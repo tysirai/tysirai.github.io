@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TysirAI: one framework from research to deployment</title>
+<meta name="description" content="TysirAI: uniform datasets, fair protocols, old and new models compared under one protocol, and leaderboards built from predictions.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232b59c3'/><text x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'>T</text></svg>">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #16181d; --muted: #5b6270; --line: #e3e6ec;
+    --card: #f6f7fa; --accent: #2b59c3; --accent-fg: #ffffff; --code: #eef1f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --fg: #e8eaee; --muted: #9aa2b1; --line: #262a33;
+      --card: #161920; --accent: #7aa2ff; --accent-fg: #0f1115; --code: #1b1f27;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--line); }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 700; font-size: 20px; color: var(--fg); text-decoration: none; letter-spacing: -0.01em; }
+  .brand span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav a:hover { color: var(--fg); }
+  .hero { padding: 88px 0 64px; }
+  .badge {
+    display: inline-block; font-size: 13px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; margin-bottom: 20px;
+  }
+  h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 20px; max-width: 760px; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 0 32px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600;
+    text-decoration: none; font-size: 15px; border: 1px solid var(--line); color: var(--fg);
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 26px; letter-spacing: -0.01em; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  pre {
+    background: var(--code); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px; overflow-x: auto; font-size: 14px; line-height: 1.55; margin: 0 0 14px;
+  }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+  .note { color: var(--muted); font-size: 14px; }
+  ol.domains { margin: 0; padding-left: 20px; }
+  ol.domains li { margin-bottom: 6px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="/">Tysir<span>AI</span></a>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#usage">Usage</a></li>
+        <li><a href="https://github.com/tysirai/tysirai">GitHub</a></li>
+        <li><a href="https://huggingface.co/tysirai">Hugging Face</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="badge">Design stage &middot; no release yet</div>
+    <h1>One framework from research to deployment.</h1>
+    <p class="lead">TysirAI loads the major datasets of a field in a uniform way, runs old and new models (including vision-language models) under one protocol, trains new methods with little code, and reports results that are traceable to their predictions.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/tysirai/tysirai">View on GitHub</a>
+      <a class="btn" href="https://huggingface.co/tysirai">Models and datasets</a>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <p class="sub">A thin layer on top of PyTorch and the Hugging Face ecosystem.</p>
+      <div class="grid">
+        <div class="card"><h3>One graph for every model</h3><p>A model is a typed graph of modules, declared in JSON. The same graph is trained, evaluated, attached inside larger stacks, and later served.</p></div>
+        <div class="card"><h3>End-to-end stacks</h3><p>Published components (a detector, an aligner, an age model, a VLM) are attached into one system, with per-component error attribution.</p></div>
+        <div class="card"><h3>Protocols as configuration</h3><p>Splits, preprocessing, metrics and post-processing are versioned files saved with every result.</p></div>
+        <div class="card"><h3>Catalogs, not hosted data</h3><p>Dataset and model cards describe where data and weights come from; a local scanner checks your own copy.</p></div>
+        <div class="card"><h3>Leaderboards from predictions</h3><p>Every row is a model of our organization, run by us, with its predictions and uncertainty; snapshots are citable.</p></div>
+        <div class="card"><h3>Old and new methods together</h3><p>Classical methods, deep models in PyTorch, JAX or ONNX, and VLMs, compared under the same protocol.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="usage">
+    <div class="wrap">
+      <h2>Planned usage</h2>
+      <p class="sub">The API is being designed and will change before the first release.</p>
+<pre><code>import tysirai
+
+model = tysirai.load("tysirai/TRBA-STR@v1")
+results = tysirai.evaluate(model, protocol="str/benchmark18")</code></pre>
+<pre><code>pip install tysirai          # not released yet
+tysirai eval --model tysirai/TRBA-STR@v1 --protocol str/benchmark18</code></pre>
+    </div>
+  </section>
+
+  <section id="domains">
+    <div class="wrap">
+      <h2>First domains</h2>
+      <ol class="domains">
+        <li>Scene text recognition: 11 specialized models, 5 VLMs, 18 datasets.</li>
+        <li>Age estimation.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    TysirAI is released under the <a href="https://github.com/tysirai/tysirai/blob/main/LICENSE">Apache License 2.0</a>.
+    &middot; <a href="https://github.com/tysirai">GitHub</a>
+    &middot; <a href="https://huggingface.co/tysirai">Hugging Face</a>
+  </div>
+</footer>
+</body>
+</html>
