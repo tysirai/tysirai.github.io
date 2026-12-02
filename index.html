@@ -79,7 +79,7 @@
 
 <main>
   <div class="wrap hero">
-    <div class="badge">Design stage &middot; no release yet</div>
+    <div class="badge">v0.0.1 released &middot; early development</div>
     <h1>One framework from research to deployment.</h1>
     <p class="lead">TysirAI loads the major datasets of a field in a uniform way, runs old and new models (including vision-language models) under one protocol, trains new methods with little code, and reports results that are traceable to their predictions.</p>
     <div class="cta">
@@ -105,14 +105,22 @@
 
   <section id="usage">
     <div class="wrap">
-      <h2>Planned usage</h2>
-      <p class="sub">The API is being designed and will change before the first release.</p>
-<pre><code>import tysirai
+      <h2>Usage</h2>
+      <p class="sub">v0.0.1 provides the graph format, validation, the reference executor and local save and load. Read the <a href="https://github.com/tysirai/tysirai/blob/main/docs/quickstart.md">quickstart</a>.</p>
+<pre><code>pip install tysirai
+tysirai validate classifier.json      # no weights loaded; errors name the node and the field
+tysirai describe classifier.json
+tysirai render classifier.json -f mermaid</code></pre>
+<pre><code>import torch
+from tysirai.core.model import GraphModel
 
-model = tysirai.load("tysirai/TRBA-STR@v1")
+model = GraphModel("classifier.json")
+out = model(x=torch.randn(4, 16))
+model.save_pretrained("my-classifier")</code></pre>
+      <h2 style="margin-top:32px">Planned</h2>
+      <p class="sub">Loading published models and evaluating them under a protocol, in the next releases.</p>
+<pre><code>model = tysirai.load("tysirai/TRBA-STR@v1")
 results = tysirai.evaluate(model, protocol="str/benchmark18")</code></pre>
-<pre><code>pip install tysirai          # not released yet
-tysirai eval --model tysirai/TRBA-STR@v1 --protocol str/benchmark18</code></pre>
     </div>
   </section>
 
