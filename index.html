@@ -34,7 +34,9 @@
   .badge {
     display: inline-block; font-size: 13px; color: var(--muted);
     border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; margin-bottom: 20px;
+    text-decoration: none;
   }
+  a.badge:hover { color: var(--fg); }
   h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 20px; max-width: 760px; }
   .lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 0 32px; }
   .cta { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -79,7 +81,7 @@
 
 <main>
   <div class="wrap hero">
-    <div class="badge">v0.0.1 released &middot; early development</div>
+    <a class="badge" href="https://github.com/tysirai/tysirai/releases/tag/v0.0.1">v0.0.1 released &middot; early development</a>
     <h1>One framework from research to deployment.</h1>
     <p class="lead">TysirAI aims to load the major datasets of a field in a uniform way, run old and new models (including vision-language models) under one protocol, train new methods with little code, and report results that are traceable to their predictions. v0.0.1 provides the first part: the graph format and its tools.</p>
     <div class="cta">
@@ -106,7 +108,7 @@
   <section id="usage">
     <div class="wrap">
       <h2>Usage</h2>
-      <p class="sub">v0.0.1 provides the graph format, validation, the reference executor and local save and load. Read the <a href="https://github.com/tysirai/tysirai/blob/main/docs/quickstart.md">quickstart</a>.</p>
+      <p class="sub">v0.0.1 provides the graph format, validation, the reference executor and local save and load. It needs Python 3.11 or newer and is on <a href="https://pypi.org/project/tysirai/">PyPI</a>. Read the <a href="https://github.com/tysirai/tysirai/blob/main/docs/quickstart.md">quickstart</a> and the <a href="https://github.com/tysirai/tysirai/releases/tag/v0.0.1">release notes</a>.</p>
 <pre><code>pip install tysirai
 tysirai validate classifier.json      # no weights loaded; errors name the node and the field
 tysirai describe classifier.json
