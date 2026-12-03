@@ -131,7 +131,7 @@ model.save_pretrained("my-classifier")</code></pre>
       <p class="sub">Evaluate a model on the STR benchmark with your local copies of the datasets (TysirAI hosts no data; the dataset cards say where each dataset comes from):</p>
 <pre><code>pip install "tysirai[vision,data,text]"
 tysirai data scan /path/to/your/str-datasets
-tysirai evaluate tysirai/CRNN-STR@v1 --protocol str/benchmark@v1 --device cuda</code></pre>
+tysirai evaluate tysirai/CRNN-STR@v1 --protocol str/benchmark@v1   # CUDA when available, else CPU</code></pre>
     </div>
   </section>
 
