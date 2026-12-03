@@ -72,6 +72,7 @@
       <ul>
         <li><a href="#features">Features</a></li>
         <li><a href="#usage">Usage</a></li>
+        <li><a href="https://huggingface.co/spaces/tysirai/STR-Leaderboard">Leaderboard</a></li>
         <li><a href="https://github.com/tysirai/tysirai">GitHub</a></li>
         <li><a href="https://huggingface.co/tysirai">Hugging Face</a></li>
       </ul>
@@ -81,11 +82,12 @@
 
 <main>
   <div class="wrap hero">
-    <a class="badge" href="https://github.com/tysirai/tysirai/releases/tag/v0.0.2">v0.0.2 released &middot; early development</a>
+    <a class="badge" href="https://github.com/tysirai/tysirai/releases/tag/v0.0.3">v0.0.3 released &middot; early development</a>
     <h1>One framework from research to deployment.</h1>
-    <p class="lead">TysirAI aims to load the major datasets of a field in a uniform way, run old and new models (including vision-language models) under one protocol, train new methods with little code, and report results that are traceable to their predictions. v0.0.2 provides the graph format and its tools, and the first published models: 10 scene text recognition models that load by name.</p>
+    <p class="lead">TysirAI aims to load the major datasets of a field in a uniform way, run old and new models (including vision-language models) under one protocol, train new methods with little code, and report results that are traceable to their predictions. v0.0.3 evaluates the first published models, 10 scene text recognition models, on 18 test sets, and shows them on a public leaderboard built from their predictions.</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/tysirai/tysirai">View on GitHub</a>
+      <a class="btn" href="https://huggingface.co/spaces/tysirai/STR-Leaderboard">STR Leaderboard</a>
       <a class="btn" href="https://huggingface.co/tysirai">Models and datasets</a>
     </div>
   </div>
@@ -93,7 +95,7 @@
   <section id="features">
     <div class="wrap">
       <h2>What it will do</h2>
-      <p class="sub">The goals of the project, built release by release as a thin layer on top of PyTorch and the Hugging Face ecosystem. Today: the typed graph, validation, execution, save and load, hosts, model cards and loading published models by name.</p>
+      <p class="sub">The goals of the project, built release by release as a thin layer on top of PyTorch and the Hugging Face ecosystem. Today: the typed graph, validation, execution, save and load, hosts, model and dataset cards, loading published models by name, evaluation under a protocol, and the first leaderboard.</p>
       <div class="grid">
         <div class="card"><h3>One graph for every model</h3><p>A model is a typed graph of modules, declared in JSON. The same graph is trained, evaluated, attached inside larger stacks, and later served.</p></div>
         <div class="card"><h3>End-to-end stacks</h3><p>Published components (a detector, an aligner, an age model, a VLM) are attached into one system, with per-component error attribution.</p></div>
@@ -108,7 +110,7 @@
   <section id="usage">
     <div class="wrap">
       <h2>Usage</h2>
-      <p class="sub">v0.0.2 adds hosts, model cards and the first published models: 10 scene text recognition models on <a href="https://huggingface.co/collections/tysirai/tysirai-str-models-6b109b8f57307b60fc08e4b9">Hugging Face</a>, each citing the original paper and code. It needs Python 3.11 or newer and is on <a href="https://pypi.org/project/tysirai/">PyPI</a>. Read the <a href="https://github.com/tysirai/tysirai/blob/main/docs/quickstart.md">quickstart</a> and the <a href="https://github.com/tysirai/tysirai/releases/tag/v0.0.2">release notes</a>.</p>
+      <p class="sub">10 scene text recognition models are published on <a href="https://huggingface.co/collections/tysirai/tysirai-str-models-6b109b8f57307b60fc08e4b9">Hugging Face</a>, each citing the original paper and code, and ranked on the <a href="https://huggingface.co/spaces/tysirai/STR-Leaderboard">STR Leaderboard</a>. TysirAI needs Python 3.11 or newer and is on <a href="https://pypi.org/project/tysirai/">PyPI</a>. Read the <a href="https://github.com/tysirai/tysirai/blob/main/docs/quickstart.md">quickstart</a> and the <a href="https://github.com/tysirai/tysirai/releases/tag/v0.0.3">release notes</a>.</p>
 <pre><code>pip install "tysirai[vision]"</code></pre>
 <pre><code>import torch
 import tysirai
@@ -126,10 +128,10 @@ from tysirai.core.model import GraphModel
 model = GraphModel("classifier.json")
 out = model(x=torch.randn(4, 16))
 model.save_pretrained("my-classifier")</code></pre>
-      <h2 style="margin-top:32px">Planned</h2>
-      <p class="sub">Evaluating models under a protocol, in the next release.</p>
-<pre><code>model = tysirai.load("tysirai/TPS-ResNet-BiLSTM-Attn-STR@v1")
-results = tysirai.evaluate(model, protocol="str/benchmark18")</code></pre>
+      <p class="sub">Evaluate a model on the STR benchmark with your local copies of the datasets (TysirAI hosts no data; the dataset cards say where each dataset comes from):</p>
+<pre><code>pip install "tysirai[vision,data,text]"
+tysirai data scan /path/to/your/str-datasets
+tysirai evaluate tysirai/CRNN-STR@v1 --protocol str/benchmark@v1   # CUDA when available, else CPU</code></pre>
     </div>
   </section>
 
