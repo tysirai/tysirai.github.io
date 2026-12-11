@@ -83,13 +83,14 @@
 
 <main>
   <div class="wrap hero">
-    <a class="badge" href="https://github.com/tysirai/tysirai/releases/tag/v0.0.9">v0.0.9 released &middot; early development</a>
+    <a class="badge" href="https://github.com/tysirai/tysirai/releases/tag/v0.1.0">v0.1.0 released &middot; early development</a>
     <h1>One framework from research to deployment.</h1>
-    <p class="lead">TysirAI aims to load the major datasets of a field in a uniform way, run old and new models (including vision-language models) under one protocol, train new methods with little code, and report results that are traceable to their predictions. Today it covers three tasks: scene text recognition (19 models and 7 VLMs on 18 test sets), face detection (4 detectors on WIDER FACE) and age estimation, with public leaderboards built from the predictions for the first two.</p>
+    <p class="lead">TysirAI aims to load the major datasets of a field in a uniform way, run old and new models (including vision-language models) under one protocol, train new methods with little code, and report results that are traceable to their predictions. Today it covers three tasks: scene text recognition (22 models, 3 of them trained by TysirAI, and 8 VLMs on 18 test sets), face detection (4 detectors on WIDER FACE) and age estimation, each with a public leaderboard built from the predictions. Since v0.1.0 it also trains models from a recipe and composes published components into end-to-end stacks.</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/tysirai/tysirai">View on GitHub</a>
       <a class="btn" href="https://huggingface.co/spaces/tysirai/STR-Leaderboard">STR Leaderboard</a>
       <a class="btn" href="https://huggingface.co/spaces/tysirai/Face-Detection-Leaderboard">Face Detection Leaderboard</a>
+      <a class="btn" href="https://huggingface.co/spaces/tysirai/Facial-Age-Estimation-Leaderboard">Age Estimation Leaderboard</a>
       <a class="btn" href="https://huggingface.co/tysirai">Models and datasets</a>
     </div>
   </div>
@@ -112,7 +113,7 @@
   <section id="usage">
     <div class="wrap">
       <h2>Usage</h2>
-      <p class="sub">The models are published on <a href="https://huggingface.co/tysirai">Hugging Face</a>, each citing the original paper and code and checked against it. TysirAI needs Python 3.11 or newer and is on <a href="https://pypi.org/project/tysirai/">PyPI</a>. Read the <a href="https://github.com/tysirai/tysirai/blob/main/docs/quickstart.md">quickstart</a> and the <a href="https://github.com/tysirai/tysirai/releases/tag/v0.0.9">release notes</a>. To cite TysirAI, use its <a href="https://doi.org/10.5281/zenodo.24922611">Zenodo DOI</a>.</p>
+      <p class="sub">The models are published on <a href="https://huggingface.co/tysirai">Hugging Face</a>, each citing the original paper and code and checked against it. TysirAI needs Python 3.11 or newer and is on <a href="https://pypi.org/project/tysirai/">PyPI</a>. Read the <a href="https://github.com/tysirai/tysirai/blob/main/docs/quickstart.md">quickstart</a> and the <a href="https://github.com/tysirai/tysirai/releases/tag/v0.1.0">release notes</a>. To cite TysirAI, use its <a href="https://doi.org/10.5281/zenodo.24922611">Zenodo DOI</a>.</p>
 <pre><code>pip install "tysirai[vision]"</code></pre>
 <pre><code>import torch
 import tysirai
@@ -142,9 +143,9 @@ tysirai evaluate tysirai/CRNN-STR@v1 --protocol str/benchmark@v1   # CUDA when a
       <h2>Tasks and leaderboards</h2>
       <p class="sub">Each task has a collection on Hugging Face with its models and datasets, and its leaderboard once it is published.</p>
       <ol class="domains">
-        <li><strong>Scene text recognition</strong>: 19 STR models and 8 VLMs evaluated zero-shot, on 18 test sets. <a href="https://huggingface.co/spaces/tysirai/STR-Leaderboard">Leaderboard</a> &middot; <a href="https://huggingface.co/collections/tysirai/tysirai-str-6b109b8f57307b60fc08e4b9">collection</a>.</li>
+        <li><strong>Scene text recognition</strong>: 22 STR models (CRNN and two PBBN models trained by TysirAI, with their training records) and 8 VLMs evaluated zero-shot, on 18 test sets. <a href="https://huggingface.co/spaces/tysirai/STR-Leaderboard">Leaderboard</a> &middot; <a href="https://huggingface.co/collections/tysirai/tysirai-str-6b109b8f57307b60fc08e4b9">collection</a>.</li>
         <li><strong>Face detection</strong>: YuNet, RetinaFace, CenterFace and Ultra-Light on the WIDER FACE validation set, from v0.0.8. <a href="https://huggingface.co/spaces/tysirai/Face-Detection-Leaderboard">Leaderboard</a> &middot; <a href="https://huggingface.co/collections/tysirai/tysirai-face-detection-6b1720b33a47aa206fd365f8">collection</a>.</li>
-        <li><strong>Age estimation</strong>: MiVOLO v2, five VLMs and a FairFace age-group model on the age protocols (FairFace and four VLMs published), with dataset cards for 7 age datasets (the data is not redistributed). The leaderboard comes with the runs on the official releases. <a href="https://github.com/tysirai/tysirai/blob/main/docs/age-results.md">Results</a> &middot; <a href="https://huggingface.co/collections/tysirai/tysirai-age-estimation-6b1722c82d966c3919b1f84d">collection</a>.</li>
+        <li><strong>Age estimation</strong>: MiVOLO v2, five VLMs and a FairFace age-group model on the age protocols (FairFace and four VLMs published), with dataset cards for 7 age datasets (the data is not redistributed). The leaderboard ranks them on the official releases, from v0.1.0. <a href="https://huggingface.co/spaces/tysirai/Facial-Age-Estimation-Leaderboard">Leaderboard</a> &middot; <a href="https://github.com/tysirai/tysirai/blob/main/docs/age-results.md">results</a> &middot; <a href="https://huggingface.co/collections/tysirai/tysirai-age-estimation-6b1722c82d966c3919b1f84d">collection</a>.</li>
       </ol>
     </div>
   </section>
