@@ -1,0 +1,2762 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research framework: one model graph for training, evaluation, composition and leaderboards.">
+      
+      
+      
+        <link rel="canonical" href="https://tysirai.com/docs/str-nodes/">
+      
+      
+      
+      
+        <link rel="prev" href="../stability/">
+      
+      
+        <link rel="next" href="../face-nodes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>STR nodes - TysirAI</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="TysirAI" class="md-header__button md-logo" aria-label="TysirAI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TysirAI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              STR nodes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/tysirai/tysirai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tysirai/tysirai
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="TysirAI" class="md-nav__button md-logo" aria-label="TysirAI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    TysirAI
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tysirai/tysirai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tysirai/tysirai
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Using a published model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Evaluation and runs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adding-a-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Adding a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../converting-checkpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Converting original checkpoints
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../face-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The face demo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pipelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pipelines
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rebuild/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rebuild repositories
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dtr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DTR configurations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vlm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VLMs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graph-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The graph format (graph/1)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dataset-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dataset cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmarks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Protocols
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../taxonomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Taxonomy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leaderboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Leaderboards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fidelity sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and nodes
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Models and nodes
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR nodes
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-node-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Node types
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Node types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-clova-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.1 CLOVA family
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-aster-dan-moran-lmim-and-srn" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.2 ASTER, DAN, MORAN, LMIM and SRN
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.3 Notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-mgp-str" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.4 MGP-STR
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-parseq" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.5 PARSeq
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-clip4str" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.6 CLIP4STR
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-maerec" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.7 MAERec
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-abinet" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.8 ABINet
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#19-pbbn" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.9 PBBN
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-differences-from-dtr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Differences from DTR
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-rewritten-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Rewritten modules
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sources-and-licenses" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Sources and licenses
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../face-nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Face nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../age-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../voice-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Voice models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video-nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Results
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Results
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../str-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR models: measured results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../age-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../face-detection-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Face detection results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Changelog
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/0.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.0.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dataset licenses
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Dataset licenses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../str-dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../age-dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-node-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Node types
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Node types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-clova-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.1 CLOVA family
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-aster-dan-moran-lmim-and-srn" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.2 ASTER, DAN, MORAN, LMIM and SRN
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.3 Notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-mgp-str" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.4 MGP-STR
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-parseq" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.5 PARSeq
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-clip4str" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.6 CLIP4STR
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-maerec" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.7 MAERec
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-abinet" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.8 ABINet
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#19-pbbn" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.9 PBBN
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-differences-from-dtr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Differences from DTR
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-rewritten-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Rewritten modules
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sources-and-licenses" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Sources and licenses
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="./.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="././" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Models and nodes
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/tysirai/tysirai/edit/main/docs/str-nodes.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
+    </a>
+  
+  
+
+
+<h1 id="str-nodes">STR nodes<a class="headerlink" href="#str-nodes" title="Permanent link">&para;</a></h1>
+<p>The STR pack registers the node types of the DTR (DeepTextRecognition) STR models, so that a converted DTR configuration (see <a href="../dtr/">DTR configurations</a>) runs with TysirAI's own nodes. This page lists the types of the 12 DTR models: the CLOVA family (CRNN, VGG and ResNet with CTC, TPS-ResNet-BiLSTM with CTC or attention), ASTER, DAN, LMIM, MORAN and ResNet-TEncoder-SRN, the types of MGP-STR, PARSeq, CLIP4STR, MAERec and ABINet, which were never in DTR (Sections 1.4 to 1.8), and PBBN, a backbone that no published model uses yet (Section 1.9).</p>
+<p>The nodes are registered by the <code>str</code> entry point of the <code>tysirai.nodes</code> group (<code>tysirai.packs.str.nodes</code>) and need the <code>vision</code> extra (torchvision, Pillow, timm):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tysirai[vision]"</span>
+</code></pre></div>
+<p>Each node keeps the class name and the submodule names of its DTR module, so DTR weights <code>pipeline_modules.&lt;node&gt;.*</code> map one to one to <code>nodes.&lt;node&gt;.*</code>; for the 12 checkpoints <code>Bekhouche/&lt;Model&gt;-STR</code>, every key maps to a weight of the converted graph with the same shape. In eval mode, every node gives the same outputs as its DTR module, except where Section 2 says otherwise (checked against DTR at full size; the test fixtures are written by <code>scripts/str_reference.py</code>). All nodes port inference only.</p>
+<h2 id="1-node-types">1. Node types<a class="headerlink" href="#1-node-types" title="Permanent link">&para;</a></h2>
+<p>Ports are listed in the order of DTR's positional routing. <code>B</code> is the batch.</p>
+<h3 id="11-clova-family">1.1 CLOVA family<a class="headerlink" href="#11-clova-family" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Inputs</th>
+<th>Outputs</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>str.ImageProcessor@1</code></td>
+<td><code>images (B, C_in, H_in, W_in)</code></td>
+<td><code>pixels (B, C, H, W)</code> [image]</td>
+<td><code>image_size</code> (height, width), <code>channels_size</code> (1 or 3), <code>normalize</code> (mean, std), each a number or one number per channel, or none, <code>resize_method</code> (<code>bilinear</code>, <code>nearest</code>, <code>bicubic</code>, <code>lanczos</code>, <code>bilinear_cv2</code>; default <code>bilinear</code>), <code>channel_order</code> (<code>rgb</code> or <code>bgr</code>; default <code>rgb</code>)</td>
+</tr>
+<tr>
+<td><code>str.CustomCNNv1@1</code></td>
+<td><code>images (B, C, H, W)</code></td>
+<td><code>features (B, D, h, w)</code> [features]</td>
+<td><code>nc</code>, <code>nh</code> (unused), <code>leakyRelu</code> (default false)</td>
+</tr>
+<tr>
+<td><code>str.VGGModel@1</code></td>
+<td><code>images (B, C, H, W)</code></td>
+<td><code>features (B, D, h, w)</code> [features]</td>
+<td><code>variant</code> (<code>DTRB</code> only), <code>input_channel</code> (1), <code>output_channel</code> (512)</td>
+</tr>
+<tr>
+<td><code>str.ResNetModel@1</code></td>
+<td><code>images (B, C, H, W)</code></td>
+<td><code>features (B, ...)</code> [features]</td>
+<td><code>variant</code> (<code>DTRB</code> or <code>ASTER</code>), <code>input_channel</code> (1), <code>output_channel</code> (512, <code>DTRB</code>), <code>n_group</code> (1, unused), <code>with_lstm</code> (false, <code>ASTER</code>)</td>
+</tr>
+<tr>
+<td><code>str.TPSModel@1</code></td>
+<td><code>images (B, C, H, W)</code></td>
+<td><code>images (B, C, H_r, W_r)</code></td>
+<td><code>F</code> (20), <code>I_size</code> (unused), <code>I_r_size</code> (32, 100), <code>I_channel_num</code> (1)</td>
+</tr>
+<tr>
+<td><code>str.BiLSTMModel@1</code></td>
+<td><code>features (B, T, D)</code></td>
+<td><code>features (B, T, E)</code> [features]</td>
+<td><code>input_size</code>, <code>hidden_sizes</code>, <code>output_size</code>, <code>use_sequence_first</code> (false), <code>bidirectional</code>, <code>dropout</code>, <code>num_layers</code> (the last three unused)</td>
+</tr>
+<tr>
+<td><code>str.TextRecognitionAttentionModel@1</code></td>
+<td><code>features (B, T, D)</code></td>
+<td><code>logits (B, S, K)</code> [text.logits]</td>
+<td><code>input_size</code>, <code>hidden_size</code>, <code>num_classes</code>, <code>max_length</code> (25)</td>
+</tr>
+<tr>
+<td><code>str.CTCTokenizer@1</code></td>
+<td><code>logits (B, T, K)</code></td>
+<td><code>labels</code> text [text]</td>
+<td><code>characters</code>, <code>max_length</code> (not used to decode)</td>
+</tr>
+<tr>
+<td><code>str.AttentionTokenizer@1</code></td>
+<td><code>logits (B, T, K)</code></td>
+<td><code>labels</code> text [text]</td>
+<td><code>characters</code>, <code>max_length</code> (25)</td>
+</tr>
+<tr>
+<td><code>str.PermuteModule@1</code></td>
+<td><code>x</code></td>
+<td><code>out</code></td>
+<td><code>dims</code></td>
+</tr>
+<tr>
+<td><code>str.SqueezeModule@1</code></td>
+<td><code>x</code></td>
+<td><code>out</code></td>
+<td><code>dim</code></td>
+</tr>
+<tr>
+<td><code>str.AdaptiveAvgPoolModule@1</code></td>
+<td><code>x</code></td>
+<td><code>out</code></td>
+<td><code>output_size</code> (<code>null</code> keeps a size)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-aster-dan-moran-lmim-and-srn">1.2 ASTER, DAN, MORAN, LMIM and SRN<a class="headerlink" href="#12-aster-dan-moran-lmim-and-srn" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Inputs</th>
+<th>Outputs</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>str.ASTERTPSModel@1</code></td>
+<td><code>images (B, C, H, W)</code></td>
+<td><code>images (B, C, H_r, W_r)</code></td>
+<td><code>F</code> (20), <code>I_size</code> (unused), <code>I_r_size</code> (32, 100), <code>I_channel_num</code> (1)</td>
+</tr>
+<tr>
+<td><code>str.ASTERSequenceModelingWrapper@1</code></td>
+<td><code>features (B, T, D)</code></td>
+<td><code>probabilities (B, S, K)</code></td>
+<td><code>model</code>: DTR's nested <code>TextRecognitionAttentionModel</code> configuration, variant <code>ASTER</code> (<code>input_size</code>, <code>hidden_size</code>, <code>num_classes</code>, <code>attention_dim</code>, <code>max_length</code> 25)</td>
+</tr>
+<tr>
+<td><code>str.ASTERTokenizer@1</code></td>
+<td><code>probabilities (B, T, K)</code></td>
+<td><code>labels</code> text [text]</td>
+<td><code>characters</code> (with <code>EOS</code>), <code>max_length</code> (not used to decode)</td>
+</tr>
+<tr>
+<td><code>str.ResNet45Model@1</code></td>
+<td><code>images (B, C, H, W)</code></td>
+<td><code>features</code> [features], a list of maps or one map</td>
+<td><code>strides</code> (6 entries), <code>compress_layer</code> (true), <code>return_multiscale</code> (true), <code>in_channels</code> (1)</td>
+</tr>
+<tr>
+<td><code>str.CAMModel@1</code></td>
+<td><code>features</code> (list of maps)</td>
+<td><code>attention (B, T, h, w)</code></td>
+<td><code>scales</code>, <code>maxT</code>, <code>depth</code> (even; the last scale must stay even at each halving), <code>num_channels</code></td>
+</tr>
+<tr>
+<td><code>str.DTDModel@1</code></td>
+<td><code>features</code>, <code>attention (B, T, h, w)</code></td>
+<td><code>predictions (sum of lengths, K)</code>, <code>lengths (B,)</code></td>
+<td><code>nclass</code>, <code>nchannel</code> (even), <code>dropout</code> (0.3, no effect)</td>
+</tr>
+<tr>
+<td><code>str.DANTokenizer@1</code></td>
+<td><code>predictions</code>, <code>lengths</code></td>
+<td><code>labels</code> text [text], <code>probabilities (B,)</code> [text.confidence]</td>
+<td><code>characters</code> (DAN's 36 by default), <code>case_sensitive</code> (not used to decode)</td>
+</tr>
+<tr>
+<td><code>str.CustomMORNModel@1</code></td>
+<td><code>images (B, C, H, W)</code></td>
+<td><code>images (B, C, targetH, targetW)</code></td>
+<td><code>nc</code>, <code>targetH</code>, <code>targetW</code> (both at least 16), <code>enhance</code> (0)</td>
+</tr>
+<tr>
+<td><code>str.CustomASRNModel@1</code></td>
+<td><code>images (B, C, H, W)</code></td>
+<td><code>logits (B, max_length, K)</code></td>
+<td><code>imgH</code> (16 or 32), <code>nc</code>, <code>nclass</code>, <code>nh</code>, <code>BidirDecoder</code> (false), <code>max_length</code> (20, positive)</td>
+</tr>
+<tr>
+<td><code>str.AttentionTokenizerModel@1</code></td>
+<td><code>logits (B, max_length, K)</code></td>
+<td><code>labels</code> text [text]</td>
+<td><code>characters</code> (MORAN's 37 by default), <code>separator</code> (<code>:</code>), <code>max_length</code> (25, positive; must equal the decoder's steps)</td>
+</tr>
+<tr>
+<td><code>str.MAEEncoderModel@1</code></td>
+<td><code>images (B, C, H, W)</code></td>
+<td><code>features (B, 1 + h * w, D)</code> [features], <code>mask</code>, <code>ids_restore</code> (both <code>None</code>)</td>
+<td><code>img_size</code> (32, 128), <code>patch_size</code> (4), <code>in_chans</code> (3), <code>embed_dim</code> (768), <code>depth</code> (12), <code>num_heads</code> (12), <code>mlp_ratio</code> (4), <code>norm_layer_eps</code> (1e-6)</td>
+</tr>
+<tr>
+<td><code>str.TransformerEncoderv1@1</code></td>
+<td><code>features (B, T, D)</code></td>
+<td><code>features (B, T, D)</code> [features]</td>
+<td><code>n_layers</code> (2), <code>n_head</code> (8), <code>d_k</code> (64), <code>d_v</code> (64), <code>d_model</code> (512), <code>d_inner</code> (1024), <code>dropout</code> (no effect), <code>n_position</code> (26)</td>
+</tr>
+<tr>
+<td><code>str.SRNDecoder@1</code></td>
+<td><code>features (B, T, 512)</code></td>
+<td><code>visual_logits</code>, <code>semantic_logits</code>, <code>logits</code>, each <code>(B, N, K)</code> [text.logits]</td>
+<td><code>n_position</code>, <code>N_max_character</code>, <code>n_class</code></td>
+</tr>
+<tr>
+<td><code>str.SRNTokenizer@1</code></td>
+<td><code>logits (B, T, K)</code></td>
+<td><code>labels</code> text [text]</td>
+<td><code>characters</code>, <code>max_length</code> (not used to decode), <code>pad_token</code> (36)</td>
+</tr>
+</tbody>
+</table>
+<p>The tag <code>text.confidence</code> (a confidence per text, in [0, 1]) is registered by the pack.</p>
+<h3 id="13-notes">1.3 Notes<a class="headerlink" href="#13-notes" title="Permanent link">&para;</a></h3>
+<ol>
+<li><code>ImageProcessor</code> processes every image of the batch, per image as DTR did for one image tensor: float32, divided by 255 if its maximum is above 1, converted to a Pillow image, to mode <code>L</code> or <code>RGB</code>, resized with the Pillow filter, back to a tensor, then <code>(x - mean) / std</code>. DTR given a 4D batch processed only its first image. DTR's <code>padding</code> was never applied and is not an argument. <code>keep_ratio</code> resizes to the input height keeping the aspect ratio, with the width capped at the input width, and pads on the right by repeating the last column, as DTR. Three options are written here, not ported: a per-channel <code>normalize</code> (CLIP4STR), <code>channel_order="bgr"</code> and <code>resize_method="bilinear_cv2"</code> (MAERec). <code>bilinear_cv2</code> resizes the 8-bit image as OpenCV's <code>INTER_LINEAR</code> (half-pixel centres, no antialiasing), computed with torch and rounded to 8 bits; on 64 IIIT5K images it differs from OpenCV 5.1 by at most one grey level.</li>
+<li>With <code>use_sequence_first</code>, <code>BiLSTMModel</code> takes and returns <code>(T, B, D)</code>, as CRNN does after its permute. <code>bidirectional</code>, <code>dropout</code> and <code>num_layers</code> (in the LMIM configuration) were ignored by DTR and are ignored here.</li>
+<li>The decoders decode greedily, as DTR did at evaluation: <code>TextRecognitionAttentionModel</code> from <code>[GO]</code> for <code>max_length + 1</code> steps (DTR always ran 26); <code>ASTERSequenceModelingWrapper</code> from <code>&lt;BOS&gt;</code> (class <code>num_classes</code>) for <code>max_length + 1</code> steps, with the softmax of each step as output; <code>DTDModel</code> from class 0 until every image has predicted class 0 or <code>maxT</code> steps; <code>CustomASRNModel</code> for <code>max_length</code> steps (DTR: always 20) with the left-to-right decoder only. Training with teacher forcing is not ported.</li>
+<li><code>ResNetModel</code> variant <code>ASTER</code> takes 3 channels (<code>input_channel</code> must be 3) and outputs the sequence of columns <code>(B, w, 512)</code>, after a 2-layer bidirectional LSTM if <code>with_lstm</code>. Because of this variant, the output port of <code>ResNetModel</code> is <code>(B, ...)</code>; for <code>DTRB</code> it is still <code>(B, output_channel, 1, w)</code>. DTR's <code>FPN</code> variant is not ported.</li>
+<li><code>ResNet45Model</code> with <code>return_multiscale</code> outputs a Python list of feature maps (after each stage that changed the spatial size, and the last), which <code>CAMModel</code> and <code>DTDModel</code> read; the executor passes it as it is. <code>DTDModel</code> outputs its scores packed image after image, as DTR did, so the first axis of <code>predictions</code> is not the batch; <code>DANTokenizer</code> unpacks them with <code>lengths</code>. <code>DTDModel</code> requires the attention maps on the grid of the feature map. <code>CustomASRNModel</code> outputs <code>(B, max_length, K)</code>; <code>AttentionTokenizerModel</code> rejects scores whose number of steps is not its <code>max_length</code> (and the graph check rejects two different <code>max_length</code> values bound together), so steps are never grouped across images. In the MORAN configuration both are 20.</li>
+<li>Tokenizers: <code>CTCTokenizer</code> class 0 is the blank, class <code>i</code> is <code>characters[i - 1]</code>; repeats are merged and blanks removed. <code>AttentionTokenizer</code> class 0 is <code>[GO]</code>, class 1 is <code>[s]</code>; the first <code>max_length + 1</code> steps are read and cut at the first <code>[s]</code>. <code>ASTERTokenizer</code> class <code>i</code> is <code>characters[i]</code>, cut at <code>EOS</code>, <code>?</code> outside <code>characters</code>. <code>DANTokenizer</code> class <code>i + 1</code> is <code>characters[i]</code>, class 0 skipped, stopped at <code>EOS</code> or <code>PAD</code>; the confidence is the geometric mean of the best probabilities. <code>SRNTokenizer</code> appends <code>[GO]</code> and <code>[s]</code> when <code>characters</code> has no more than <code>pad_token</code> entries and stops at <code>pad_token</code> (class 36, <code>[GO]</code>, in the SRN configuration); like DTR, it then cuts the text at the text of the second-to-last class, which is <code>[GO]</code> again, so the cut never applies and a predicted class 37 is written as the literal <code>[s]</code> (classes <code>[0, 37, 1]</code> give <code>0[s]1</code>). <code>AttentionTokenizerModel</code> writes the steps of each image with MORAN's alphabet, cuts at <code>$</code> and strips spaces. Encoding labels for training is not ported yet.</li>
+<li><code>MAEEncoderModel</code> outputs the class token first, then the patches in row order. Its position embedding is fixed and saved with the weights. Random masking (pre-training) is not ported; <code>mask</code> and <code>ids_restore</code> are always <code>None</code>, as in DTR at evaluation.</li>
+</ol>
+<h3 id="14-mgp-str">1.4 MGP-STR<a class="headerlink" href="#14-mgp-str" title="Permanent link">&para;</a></h3>
+<p>The MGP-STR nodes need <code>transformers</code> as well:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tysirai[vision,vlm]"</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Inputs</th>
+<th>Outputs</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>str.MGPSTRModel@1</code></td>
+<td><code>images (B, C, 32, 128)</code> in [0, 1]</td>
+<td><code>char_logits</code>, <code>bpe_logits</code>, <code>wp_logits</code>, each <code>(B, max_token_length, labels)</code></td>
+<td>those of <code>MgpstrConfig</code> of <code>transformers</code> (defaults: MGP-STR-Base), and <code>block_norm_eps</code> (1e-6)</td>
+</tr>
+<tr>
+<td><code>str.MGPSTRCharDecoder@1</code></td>
+<td><code>logits (B, T, K)</code></td>
+<td><code>labels</code> text [text], <code>scores (B,)</code> [text.confidence]</td>
+<td><code>characters</code> (the 36 of the released models)</td>
+</tr>
+<tr>
+<td><code>str.MGPSTRSubwordDecoder@1</code> (external)</td>
+<td><code>logits (B, T, K)</code></td>
+<td><code>labels</code>, <code>scores</code></td>
+<td><code>model</code>, <code>revision</code> (full commit SHA), <code>end_id</code>, <code>remove_spaces</code> (false)</td>
+</tr>
+<tr>
+<td><code>str.MGPSTRFusion@1</code></td>
+<td><code>labels</code> and <code>scores</code> of the three heads</td>
+<td><code>labels</code>, <code>scores</code></td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><code>MGPSTRModel</code> wraps <code>MgpstrForSceneTextRecognition</code> of <code>transformers</code>. <code>transformers</code> uses one LayerNorm epsilon for the whole model; the original uses 1e-6 in the transformer blocks and 1e-5 in the A3 modules, so <code>block_norm_eps</code> sets the epsilon of the blocks. With it, the logits of the original and of the node agree within 3e-4 on MGP-STR-Base.</li>
+<li>The decoders follow the test of the original (<code>test_final.py</code>): the best class at each step after the first, cut at the end string; the confidence is the product of the step probabilities up to the end, and 0 when the end is missing or nothing is left. The character head ends at <code>[s]</code> (class 1). The BPE head is decoded with the slow GPT-2 tokenizer (<code>openai-community/gpt2</code>, <code>end_id</code> 2) and the WordPiece head with the slow BERT tokenizer (<code>google-bert/bert-base-uncased</code>, <code>end_id</code> 102, <code>remove_spaces</code>), each at a pinned commit and without running code of the repository.</li>
+<li><code>MGPSTRFusion</code> keeps the answer of the most confident head, the first of characters, BPE, WordPiece on ties; the answer is empty when no head has a confidence above 0.</li>
+<li>The converted models come from the original release with <code>catalog/configs/str/&lt;name&gt;/weight_map.yaml</code>, and their fidelity sets from the original code (<code>scripts/str_models.py reference</code>, <code>scripts/str_original.py</code>), not from DTR.</li>
+</ol>
+<h3 id="15-parseq">1.5 PARSeq<a class="headerlink" href="#15-parseq" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Inputs</th>
+<th>Outputs</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>str.PARSeqModel@1</code></td>
+<td><code>images (B, 3, 32, 128)</code> in [-1, 1]</td>
+<td><code>logits (B, steps, num_classes)</code></td>
+<td><code>img_size</code>, <code>patch_size</code> (4, 8), <code>num_classes</code> (95), <code>max_label_length</code> (25), <code>embed_dim</code> (384), <code>enc_num_heads</code>, <code>enc_mlp_ratio</code>, <code>enc_depth</code>, <code>dec_num_heads</code>, <code>dec_mlp_ratio</code>, <code>dec_depth</code> (1), <code>decode_ar</code> (true), <code>refine_iters</code> (1)</td>
+</tr>
+<tr>
+<td><code>str.PARSeqTokenizer@1</code></td>
+<td><code>logits (B, T, K)</code></td>
+<td><code>labels</code> text [text], <code>scores (B,)</code> [text.confidence]</td>
+<td><code>characters</code> (the 94 of the release)</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><code>PARSeqModel</code> is ported from baudm/parseq v1.0.0 (Apache-2.0): the encoder is timm's <code>VisionTransformer</code> without class token, and the decoder and the test-time forward pass are the original's. With <code>decode_ar</code> it decodes one step at a time, then refines <code>refine_iters</code> times with the cloze mask; as in the original, the content stream of the refinement uses that mask too. The original stops decoding when every image of the batch has an end, so the refinement reads as many steps as the longest answer of the batch. The earlier steps do not depend on the later ones, and the refinement masks the tokens from the first end on, so each image gets the same logits in any batch (<code>tests/unit/test_str_parseq.py</code>). The refinement cuts the content mask to the steps decoded; the original passes it at full length, which only the released depth of 1 (no content stream in the last layer) never reads.</li>
+<li><code>PARSeqTokenizer</code>: class 0 is the end, class <code>i</code> is <code>characters[i - 1]</code>; the text is cut at the first end, and the confidence is the product of the step probabilities up to the end, included.</li>
+<li>The released model and its fidelity set come from the original release and code (<code>scripts/str_original.py</code>, runner <code>parseq</code>); the original needs timm 0.4.12.</li>
+</ol>
+<h3 id="16-clip4str">1.6 CLIP4STR<a class="headerlink" href="#16-clip4str" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Inputs</th>
+<th>Outputs</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>str.CLIP4STRModel@1</code> (external)</td>
+<td><code>images (B, 3, 224, 224)</code> normalized with the CLIP statistics</td>
+<td><code>logits (B, steps, num_classes)</code></td>
+<td><code>model</code>, <code>revision</code> (the CLIP tokenizer repository at a full commit SHA), the CLIP sizes (<code>image_size</code> 224, <code>patch_size</code> 16, <code>vision_width</code> 768, <code>vision_layers</code> 12, <code>vision_heads</code> 12, <code>embed_dim</code> 512, <code>text_width</code> 512, <code>text_layers</code> 12, <code>text_heads</code> 8, <code>vocab_size</code> 49408, <code>text_positions</code> 77), <code>context_length</code> (16), <code>characters</code> (the 94 of PARSeq), <code>caption_charset</code> (<code>0-9a-z</code>), <code>max_label_length</code> (25), <code>dec_num_heads</code>, <code>dec_mlp_ratio</code>, <code>dec_depth</code> (1), <code>refine_iters</code> (1)</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><code>CLIP4STRModel</code> is ported from VamosC/CLIP4STR 1.0.0 (<code>VL4STR</code>, Apache-2.0). The encoders are <code>CLIPModel</code> of transformers with the changes of CLIP4STR: the image features are every token after the final norm and the projection, and the text features are every token of a 16-token context. The two decoders are <code>PARSeqDecoding</code> (Section 1.5). The forward pass is the original's at test time: autoregressive decoding with the visual decoder, then with the cross-modal decoder (image features and the text features of the visual answer) for as many steps, then <code>refine_iters</code> refinements of both; the output is the logits of the cross-modal decoder, read with <code>str.PARSeqTokenizer@1</code>. The original stops the visual decoding when every image of the batch has an end, and runs the cross-modal decoder for as many steps; its first refinement can then read cross-modal tokens that an image decoded alone never has. The node hides, in that refinement, the cross-modal tokens after the steps of each image's own visual decoding, so each image gets the logits it gets alone, in any batch. The released models refine once, at decoder depth 1.</li>
+<li>The captions are the visual answers cut at the end, in lower case and without the characters outside <code>caption_charset</code> (the charset adapter of the original), tokenized with the slow CLIP tokenizer of <code>model</code> and padded with zeros. The node is <code>external</code>: it loads that tokenizer (<code>pip install "tysirai[vision,vlm]"</code>).</li>
+<li>The released checkpoints are PyTorch Lightning files; <code>scripts/str_original.py</code> reads their state dict with a restricted unpickler (<code>training_checkpoint</code>) that runs no pickled code. The released models and their fidelity sets come from the original release and code (runner <code>clip4str</code>).</li>
+</ol>
+<h3 id="17-maerec">1.7 MAERec<a class="headerlink" href="#17-maerec" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Inputs</th>
+<th>Outputs</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>str.MAERecModel@1</code></td>
+<td><code>images (B, 3, 32, 128)</code>, BGR, normalized with the ImageNet statistics</td>
+<td><code>logits (B, steps, num_classes)</code></td>
+<td><code>img_size</code>, <code>patch_size</code> (4, 4), <code>embed_dim</code> (768), <code>depth</code> (12), <code>num_heads</code> (12), <code>mlp_ratio</code> (4), <code>characters</code> (the 91 of the release), <code>n_layers</code> (6), <code>n_head</code> (8), <code>d_inner</code> (3072), <code>d_k</code>, <code>d_v</code> (96), <code>max_seq_len</code> (48), <code>n_position</code> (200)</td>
+</tr>
+<tr>
+<td><code>str.MAERecTokenizer@1</code></td>
+<td><code>logits (B, T, K)</code></td>
+<td><code>labels</code> text [text], <code>scores (B,)</code> [text.confidence]</td>
+<td><code>characters</code> (the 91 of the release)</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><code>MAERecModel</code> is ported from Mountchicken/Union14M (MIT), whose <code>mmocr-dev-1.x</code> builds MAERec on MMOCR 1.x (Apache-2.0). The encoder is timm's <code>VisionTransformer</code> with its class token (as the original, which subclasses it). The decoder is <code>MAERecDecoder</code> with MMOCR's <code>TFDecoderLayer</code> (pre-norm, GELU), <code>MultiHeadAttention</code> (no bias) and the sinusoidal position table of the checkpoint. The original attends over the whole padded sequence at each of its 48 steps; the node attends over the tokens up to the step, which the causal mask makes equal, and stops when every image has an end, which changes no earlier step.</li>
+<li><code>MAERecTokenizer</code> is MMOCR's <code>AttentionPostprocessor</code> with the dictionary <code>english_digits_symbols_space.txt</code>: classes 0 to 90 are the characters, 91 the start and end, 92 the padding (skipped), 93 the unknown (written <code>&lt;UKN&gt;</code>). The score is the mean of the character probabilities, as MMOCR's inferencer reports it, and 0 for an empty text.</li>
+<li>The checkpoint is an MMEngine training file, read with the restricted unpickler of <code>scripts/str_original.py</code> (<code>training_checkpoint</code>). The released model and its fidelity set come from the original release and code (runner <code>maerec</code>, which loads the original MMOCR files on stand-ins for the mmengine and MMOCR registries).</li>
+</ol>
+<h3 id="18-abinet">1.8 ABINet<a class="headerlink" href="#18-abinet" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Inputs</th>
+<th>Outputs</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>str.ABINetModel@1</code></td>
+<td><code>images (B, 3, 32, 128)</code> in [-1, 1]</td>
+<td><code>logits (B, max_length, num_classes)</code></td>
+<td><code>num_classes</code> (95), <code>max_length</code> (26), <code>d_model</code> (512), <code>nhead</code> (8), <code>d_inner</code> (2048), <code>vision_layers</code> (3), <code>language_layers</code> (4), <code>iter_size</code> (3), <code>eos_id</code> (0)</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><code>ABINetModel</code> is written here (Section 3): the vision model (a ResNet of 45 layers, three Transformer encoder layers and position attention), the bidirectional cloze language model and the gated fusion, with <code>iter_size</code> refinements of the language model and the fusion at test time. The output is the logits of the last fusion, read with <code>str.PARSeqTokenizer@1</code> (class 0 is the end, then the 94 characters of PARSeq).</li>
+<li>The language model reads the softmax of the last prediction up to its length (the first end, included; at least 2); each image is computed on its own, so its labels do not depend on the batch.</li>
+<li>The released model is the ABINet of the PARSeq release (baudm/parseq v1.0.0, trained on the real data of PARSeq). Its fidelity set comes from the original code run as a black box (<code>scripts/str_original.py</code>, runner <code>abinet</code>, which gives the original decoder layers the attribute and arguments that recent PyTorch expects).</li>
+</ol>
+<h3 id="19-pbbn">1.9 PBBN<a class="headerlink" href="#19-pbbn" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Inputs</th>
+<th>Outputs</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>str.PBBN@1</code></td>
+<td><code>images (B, C, H, W)</code></td>
+<td><code>features (B, D, h, w)</code> [features]</td>
+<td><code>input_channel</code> (1), <code>channels</code> (64), <code>pyramids</code> (3), <code>branches</code> (3), <code>strides</code> (<code>[2, 2]</code> per pyramid), <code>pool_stride</code> (1)</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><code>PBBN</code> is the 2D Pyramid Bottleneck Block Network of Bekhouche et al. ("Spatiotemporal CNN with Pyramid Bottleneck Blocks: Application to eye blinking detection", Neural Networks 152, 2022, doi:10.1016/j.neunet.2022.04.010), written from Section 3.3 and Fig. 4 of the paper, without its global pooling and classifier. A starting block (3x3 convolution, batch norm, ReLU, 3x3 max pooling) is followed by <code>pyramids</code> PB blocks. Branch b of a block has convolutions of size 2b-1, 2b-3, ..., 3, each with batch norm and ReLU, then a 1x1 convolution with the stride of the block and batch norm; the branches are added, then ReLU. Block i has <code>channels * 2**i</code> kernels. The paper names a network by its pyramids and branches: P3B3 has 3 blocks of 3 branches.</li>
+<li>Two arguments adapt it to text crops. <code>strides</code> gives the stride (height, width) of each block: the paper halves both sides in every block, while for CTC the width must keep one frame per position. <code>pool_stride</code> is the stride of the max pooling of the starting block: 1 in the paper; 2 halves both sides before the first block, whose large kernels otherwise run at the size of the input (on one L4 and batches of 192 crops of 32 x 100, P3B3 trains 2.3 times faster with it).</li>
+<li>Not in the paper: the convolutions have no bias, since batch norm follows each of them.</li>
+<li><code>src/tysirai/packs/str/graphs/pbbn-p4b2-ctc.json</code> and <code>pbbn-p4b2-bilstm.json</code> are P4B2 with <code>pool_stride</code> 2 and strides <code>[2, 1]</code>, which gives 512 channels, height 1 and 50 frames for 32 x 100 crops, with the processing and tokenizer of the VGG CTC models: a linear CTC head (2.1M parameters), or a BiLSTM and a CTC head (5.0M). Their recipes, <code>src/tysirai/packs/str/recipes/pbbn-ctc-mjst-v1.yaml</code> and <code>pbbn-bilstm-mjst-v1.yaml</code>, train them as <code>crnn-mjst-v1.yaml</code> trains CRNN.</li>
+</ol>
+<h2 id="2-differences-from-dtr">2. Differences from DTR<a class="headerlink" href="#2-differences-from-dtr" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>MORN.</strong> DTR's <code>CustomMORNModel</code> called MORN in its training mode at evaluation: with probability 1/2 it returned the input resized to the target size, otherwise one rectification pass without refinement. Its output was random. <code>str.CustomMORNModel@1</code> runs MORAN's test mode with <code>enhance</code> refinement passes. The default, <code>enhance=0</code>, computes exactly the rectifying branch of DTR, the deterministic part of what DTR computed; <code>enhance=1</code> is MORAN's own default. The accuracy that DTR measured for MORAN-STR mixed the two branches, so the converted graph cannot reproduce it exactly.</li>
+<li><strong>SRN decoder.</strong> Given a batch of more than one image, DTR's <code>SRNDecoder</code> reasoned over the semantic features of the first image for every image of the batch, and returned the semantic scores of the first image only, <code>(N, K)</code>. <code>str.SRNDecoder@1</code> computes each image on its own; its outputs equal DTR's run on one image at a time, and <code>semantic_logits</code> is <code>(B, N, K)</code>. DTR's results for ResNet-TEncoder-SRN-STR depend on the batch size of its evaluation for this reason.</li>
+<li><strong>DAN confidences.</strong> <code>str.DANTokenizer@1</code> returns one tensor <code>(B,)</code>; DTR returned a list of 0-d tensors with the same values.</li>
+<li><strong>ASRN scores.</strong> <code>str.CustomASRNModel@1</code> keeps the batch axis, <code>(B, max_length, K)</code>; DTR returned the same values packed, <code>(B * 20, K)</code>, and its tokenizer grouped them by its own <code>max_length</code>, which mixed images when the two differed. The MORAN configuration sets both to 20, so the labels are the same.</li>
+<li><strong>ASTER TPS padding.</strong> The initial <code>padding_matrix</code> of <code>str.ASTERTPSModel@1</code> is zero, as in aster.pytorch and in the checkpoint <code>Bekhouche/ASTER-STR</code>; DTR initialised it to <code>[[0, 0], [1, 0], [0, 1]]</code>, which shifts the grid of a model built without a checkpoint. With the checkpoint loaded, both compute with zeros.</li>
+</ol>
+<h2 id="3-rewritten-modules">3. Rewritten modules<a class="headerlink" href="#3-rewritten-modules" title="Permanent link">&para;</a></h2>
+<p>Three sources could not be ported under Apache-2.0 (two of DTR, one of baudm/parseq), so the nodes are written here instead:</p>
+<ol>
+<li><strong>SRN</strong> (<code>TransformerEncoderv1</code>, <code>SRNDecoder</code>). DTR took them from chenjun2hao/SRN.pytorch, which has no license (all rights reserved). They are written from the SRN paper (Yu et al., "Towards Accurate Scene Text Recognition with Semantic Reasoning Networks", CVPR 2020, arXiv:2003.12294) and the Transformer encoder layer (Vaswani et al., "Attention Is All You Need", NeurIPS 2017), with standard PyTorch layers. Neither SRN.pytorch nor DTR's copy of it was read. The parameter names and shapes come from the published checkpoint <code>Bekhouche/ResNet-TEncoder-SRN-STR</code>; the remaining details (post-norm layers, a final layer normalization of epsilon 1e-6, the fusion <code>g + s</code>, which has no gate weights in the checkpoint) were fixed by comparing outputs with DTR's modules run as a black box. The outputs match DTR at full size (largest difference 1e-6).</li>
+<li><strong>LMIM encoder</strong> (<code>MAEEncoderModel</code>). DTR's version follows the encoder of facebookresearch/mae (CC BY-NC 4.0, non-commercial) as used by zhangyifei01/LMIM (no license). The node is the standard ViT encoder (Dosovitskiy et al., ICLR 2021) built from timm's <code>PatchEmbed</code> and <code>Block</code>, with the position embedding computed by timm's <code>build_sincos2d_pos_embed</code> and reordered to the layout of the checkpoint. The outputs match DTR exactly; the computed position embedding differs from DTR's by 2e-6 (float32 instead of float64), and the checkpoint stores its own.</li>
+<li><strong>ABINet</strong> (<code>ABINetModel</code>). The ABINet code of baudm/parseq (<code>strhub/models/abinet</code>, all files but <code>system.py</code>) is under the license of FangShancheng/ABINet, which is for non-commercial purposes, so it is not ported. The node is written from the ABINet paper (Fang et al., "Read Like Humans: Autonomous, Bidirectional and Iterative Language Modeling for Scene Text Recognition", CVPR 2021, arXiv:2103.06495) with standard PyTorch layers (<code>nn.TransformerEncoderLayer</code>, <code>nn.MultiheadAttention</code>). The parameter names and shapes come from the released checkpoint <code>abinet-1d1e373e.pt</code> and the hyperparameters from <code>configs/model/abinet.yaml</code>; <code>system.py</code> (Apache-2.0) gives the end class and the output. The remaining details (the strides of the ResNet, the U-Net of the position attention, the masks of the language model, the length rule) were fixed by running the original as a black box and comparing the outputs of its modules. Of the original ABINet files, only one call line was seen, in an error traceback. The outputs match the original (largest logit difference 3e-6; the same labels on 64 of 64 IIIT5K images and on the fidelity set).</li>
+</ol>
+<h2 id="4-sources-and-licenses">4. Sources and licenses<a class="headerlink" href="#4-sources-and-licenses" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Source</th>
+<th>License</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ImageProcessor</code>, <code>PermuteModule</code>, <code>SqueezeModule</code>, <code>AdaptiveAvgPoolModule</code>, <code>SRNTokenizer</code></td>
+<td>DTR</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td><code>CustomCNNv1</code></td>
+<td>DTR, from meijieru/crnn.pytorch</td>
+<td>Apache-2.0 (DTR), MIT (crnn.pytorch)</td>
+</tr>
+<tr>
+<td><code>PBBN</code></td>
+<td>Written here from the paper of Bekhouche et al. (Neural Networks 2022)</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td><code>VGGModel</code>, <code>ResNetModel</code> (<code>DTRB</code>), <code>TPSModel</code>, <code>TextRecognitionAttentionModel</code>, <code>CTCTokenizer</code>, <code>AttentionTokenizer</code></td>
+<td>DTR, from clovaai/deep-text-recognition-benchmark</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td><code>BiLSTMModel</code></td>
+<td>DTR, from clovaai/deep-text-recognition-benchmark and meijieru/crnn.pytorch (sequence-first layout)</td>
+<td>Apache-2.0, MIT</td>
+</tr>
+<tr>
+<td><code>ASTERTPSModel</code>, <code>ResNetModel</code> (<code>ASTER</code>), <code>ASTERSequenceModelingWrapper</code>, <code>ASTERTokenizer</code></td>
+<td>DTR, from ayumiymk/aster.pytorch</td>
+<td>Apache-2.0 (DTR), MIT (aster.pytorch)</td>
+</tr>
+<tr>
+<td><code>ResNet45Model</code>, <code>CAMModel</code>, <code>DTDModel</code>, <code>DANTokenizer</code></td>
+<td>DTR, from Wang-Tianwei/Decoupled-attention-network</td>
+<td>Apache-2.0 (DTR), MIT (DAN)</td>
+</tr>
+<tr>
+<td><code>CustomMORNModel</code>, <code>CustomASRNModel</code>, <code>AttentionTokenizerModel</code></td>
+<td>DTR, from Canjie-Luo/MORAN_v2</td>
+<td>Apache-2.0 (DTR), MIT (MORAN_v2)</td>
+</tr>
+<tr>
+<td><code>MAEEncoderModel</code></td>
+<td>written here with timm (Section 3)</td>
+<td>Apache-2.0 (timm, a dependency)</td>
+</tr>
+<tr>
+<td><code>TransformerEncoderv1</code>, <code>SRNDecoder</code></td>
+<td>written here from the SRN paper (Section 3)</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td><code>ABINetModel</code></td>
+<td>written here from the ABINet paper (Section 3)</td>
+<td>Apache-2.0</td>
+</tr>
+</tbody>
+</table>
+<p><code>ResNet45Model</code> comes from DAN, and the ResNet of <code>ABINetModel</code> is written here, not taken from FangShancheng/ABINet, whose license is for non-commercial use. The third-party notices are in the <code>NOTICE</code> file. <code>ResNetModel</code> uses the <code>BasicBlock</code> of torchvision.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../stability/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Stability">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Stability
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../face-nodes/" class="md-footer__link md-footer__link--next" aria-label="Next: Face nodes">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Face nodes
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 TysirAI contributors. Code under Apache-2.0.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+    
+  </body>
+</html>

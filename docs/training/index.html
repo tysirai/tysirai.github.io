@@ -1,0 +1,2549 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research framework: one model graph for training, evaluation, composition and leaderboards.">
+      
+      
+      
+        <link rel="canonical" href="https://tysirai.com/docs/training/">
+      
+      
+      
+      
+        <link rel="prev" href="../evaluation/">
+      
+      
+        <link rel="next" href="../adding-a-model/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Training - TysirAI</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="TysirAI" class="md-header__button md-logo" aria-label="TysirAI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TysirAI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Training
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/tysirai/tysirai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tysirai/tysirai
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="TysirAI" class="md-nav__button md-logo" aria-label="TysirAI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    TysirAI
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tysirai/tysirai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tysirai/tysirai
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Using a published model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Evaluation and runs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Training
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Training
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-recipe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Recipe
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Recipe">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-reference-recipe-crnn-on-mjsynth-and-synthtext" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.1 Reference recipe: CRNN on MJSynth and SynthText
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-results-of-the-str-recipes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.2 Results of the STR recipes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-video-clips-augmentation-validation-and-seeds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.3 Video clips, augmentation, validation and seeds
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-output-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Output folder
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-exact-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Exact resume
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-limits-of-this-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Limits of this version
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-training-record-on-the-hub" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Training record on the Hub
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-heads-on-frozen-embeddings-pairs1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Heads on frozen embeddings (<code>pairs/1</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adding-a-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Adding a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../converting-checkpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Converting original checkpoints
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../face-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The face demo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pipelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pipelines
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rebuild/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rebuild repositories
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dtr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DTR configurations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vlm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VLMs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graph-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The graph format (graph/1)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dataset-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dataset cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmarks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Protocols
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../taxonomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Taxonomy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leaderboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Leaderboards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fidelity sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and nodes
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Models and nodes
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../str-nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../face-nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Face nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../age-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../voice-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Voice models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video-nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Results
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Results
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../str-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR models: measured results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../age-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../face-detection-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Face detection results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Changelog
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/0.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.0.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dataset licenses
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Dataset licenses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../str-dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../age-dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-recipe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Recipe
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Recipe">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-reference-recipe-crnn-on-mjsynth-and-synthtext" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.1 Reference recipe: CRNN on MJSynth and SynthText
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-results-of-the-str-recipes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.2 Results of the STR recipes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-video-clips-augmentation-validation-and-seeds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.3 Video clips, augmentation, validation and seeds
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-output-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Output folder
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-exact-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Exact resume
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-limits-of-this-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Limits of this version
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-training-record-on-the-hub" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Training record on the Hub
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-heads-on-frozen-embeddings-pairs1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Heads on frozen embeddings (<code>pairs/1</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="./.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../data/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Guides
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/tysirai/tysirai/edit/main/docs/training.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
+    </a>
+  
+  
+
+
+<h1 id="training">Training<a class="headerlink" href="#training" title="Permanent link">&para;</a></h1>
+<p><code>tysirai train</code> trains a graph from a recipe: the model, the data, the loss, the optimizer and the schedule, in one file. Install the extras first: <code>pip install "tysirai[train,vision]"</code>; evaluation also needs the <code>text</code> extra (<code>pip install "tysirai[train,vision,text]"</code>), which scores the predictions.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>tysirai<span class="w"> </span>train<span class="w"> </span>recipe.yaml<span class="w"> </span>--out<span class="w"> </span>runs/crnn<span class="w">              </span><span class="c1"># CUDA when available</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>tysirai<span class="w"> </span>train<span class="w"> </span>recipe.yaml<span class="w"> </span>--out<span class="w"> </span>runs/crnn<span class="w"> </span>--resume<span class="w">     </span><span class="c1"># continue after an interruption</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tysirai</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">folder</span> <span class="o">=</span> <span class="n">tysirai</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="s2">"recipe.yaml"</span><span class="p">,</span> <span class="s2">"runs/crnn"</span><span class="p">)</span>  <span class="c1"># returns runs/crnn/model</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">tysirai</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"file://"</span> <span class="o">+</span> <span class="n">folder</span><span class="o">.</span><span class="n">as_posix</span><span class="p">())</span>
+</code></pre></div>
+<h2 id="1-recipe">1. Recipe<a class="headerlink" href="#1-recipe" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">recipe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">recipe/1</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tysirai/CRNN-STR@v1</span><span class="w">          </span><span class="c1"># a model name, a file:// folder, or a graph file (.json, .yaml)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nt">init</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scratch</span><span class="w">                       </span><span class="c1"># scratch: new random weights; loaded: start from the loaded weights</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nt">train</span><span class="p">:</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">dataset</span><span class="p">:</span><span class="w"> </span><span class="nv">tysirai/MJSynth-STR@v1</span><span class="p p-Indicator">,</span><span class="nt"> split</span><span class="p">:</span><span class="w"> </span><span class="nv">train</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="nt">media</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image</span><span class="w">                      </span><span class="c1"># the column fed to the graph input</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">text</span><span class="w">                      </span><span class="c1"># the column the loss compares with</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">  </span><span class="nt">resize</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">32</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">100</span><span class="p p-Indicator">]</span><span class="w">                 </span><span class="c1"># height and width of every image of a batch</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="nt">loss</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="nv">ctc</span><span class="p p-Indicator">,</span><span class="nt"> logits</span><span class="p">:</span><span class="w"> </span><span class="nv">&lt;node&gt;</span><span class="p p-Indicator">:</span><span class="nv">&lt;port&gt;</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nt">optimizer</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">adadelta</span><span class="p p-Indicator">,</span><span class="nt"> lr</span><span class="p">:</span><span class="w"> </span><span class="nv">1.0</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="nt">schedule</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">constant</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="nt">steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300000</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="nt">batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="nt">precision</span><span class="p">:</span><span class="w"> </span><span class="s">"no"</span><span class="w">                     </span><span class="c1"># no, fp16 or bf16</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="nt">grad_clip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5.0</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="nt">checkpoint_every</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span>
+</code></pre></div>
+<ol>
+<li><code>loss.logits</code> names the graph output that the loss reads, as <code>node:port</code>: an inner output, not a public one. For a CTC model it is the input of its <code>str.CTCTokenizer</code> node; list the nodes with <code>tysirai.load(name).graph.nodes</code> and their bindings.</li>
+<li><code>ctc</code> encodes the labels with the alphabet of the CTC decoder that reads <code>loss.logits</code> (class 0 is the blank). As in DTR, a model without upper-case characters reads lower-case labels, and characters outside the alphabet are dropped.</li>
+<li><code>cross_entropy</code> reads class scores <code>(B, K)</code> and integer targets.</li>
+<li><code>schedule</code>: <code>constant</code>, <code>cosine</code> or <code>linear</code> decay to zero at the last step, after <code>warmup_steps</code> of linear warmup.</li>
+<li><code>resize</code> is applied when the batch is made. Without it, the images of a batch must have the same size, unless the graph input accepts images of different sizes.</li>
+<li><code>data.filter_targets: true</code> keeps only the samples whose label the CTC decoder can read: every character in its alphabet (case folded as the loss does), at most its <code>max_length</code> characters, and no more frames than the model gives (one per character, plus a blank between two equal characters; the frames are measured on the first sample, so set <code>resize</code>). The clova STR training code filters on the first two. Without the filter, a label that cannot be aligned to the frames of the model stops the training.</li>
+<li><code>adadelta</code> takes <code>rho</code> and <code>eps</code> (torch's defaults 0.9 and 1e-6; the clova STR models used 0.95 and 1e-8).</li>
+</ol>
+<h3 id="11-reference-recipe-crnn-on-mjsynth-and-synthtext">1.1 Reference recipe: CRNN on MJSynth and SynthText<a class="headerlink" href="#11-reference-recipe-crnn-on-mjsynth-and-synthtext" title="Permanent link">&para;</a></h3>
+<p><code>src/tysirai/packs/str/recipes/crnn-mjst-v1.yaml</code> retrains <code>tysirai/CRNN-STR@v1</code> from scratch with the settings of the clova training code (Adadelta, batch 192, 300,000 iterations). It needs local copies of MJSynth and SynthText, recognized by <code>tysirai data scan</code>. The SynthText copy is described by the catalog from <code>tysirai/catalog@v4</code> on. With the default setting (<code>tysirai/catalog</code>, no version), <code>tysirai catalog refresh</code> moves to the latest version (it needs network access: with <code>HF_HUB_OFFLINE=1</code> it keeps the cached version); a setting that pins an older version (<code>@v3</code>) or names an older local folder (<code>TYSIRAI_CATALOG</code>) must name <code>tysirai/catalog@v4</code> or later. <code>tysirai catalog status</code> shows the version in use. The file lists where it differs from the clova code. The commands run from the root of a clone of tysirai/tysirai; in an installed package, the recipe is <code>recipes/crnn-mjst-v1.yaml</code> under the folder of <code>tysirai.packs.str</code> (<code>python -c "from importlib.resources import files; print(files('tysirai.packs.str') / 'recipes' / 'crnn-mjst-v1.yaml')"</code>).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>tysirai<span class="w"> </span>data<span class="w"> </span>scan<span class="w"> </span>/path/to/MJSynth_STR<span class="w"> </span>/path/to/SynthText_STR
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>tysirai<span class="w"> </span>train<span class="w"> </span>src/tysirai/packs/str/recipes/crnn-mjst-v1.yaml<span class="w"> </span>--out<span class="w"> </span>runs/crnn-mjst
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>tysirai<span class="w"> </span>evaluate<span class="w"> </span>file://runs/crnn-mjst/model<span class="w"> </span>--protocol<span class="w"> </span>str/benchmark@v1
+</code></pre></div>
+<h3 id="12-results-of-the-str-recipes">1.2 Results of the STR recipes<a class="headerlink" href="#12-results-of-the-str-recipes" title="Permanent link">&para;</a></h3>
+<p>The three recipes of <code>src/tysirai/packs/str/recipes/</code> were run to 300,000 steps from scratch, each on one NVIDIA L4 (PyTorch 2.15.0, CUDA 13.2). The code was not a release: CRNN was trained at commit <code>d717441</code> (the branch of #205) and the two PBBN models at commit <code>f500e4a</code> (the branch of #210); the runs record 0.0.7, the version of the installed package metadata, and the final models were evaluated on <code>str/benchmark@v1</code>. Word accuracy (%):</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Parameters</th>
+<th>IIIT5K</th>
+<th>SVT</th>
+<th>IC03</th>
+<th>IC13</th>
+<th>IC15</th>
+<th>SVTP</th>
+<th>CUTE80</th>
+<th>SVHN</th>
+<th>COCO-Text-V2</th>
+<th>TextZoom</th>
+<th>classic</th>
+<th>harder</th>
+<th>u14m</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRNN-STR (published weights)</td>
+<td>8.3M</td>
+<td>80.2</td>
+<td>82.1</td>
+<td>83.6</td>
+<td>81.8</td>
+<td>59.8</td>
+<td>66.7</td>
+<td>59.4</td>
+<td>30.7</td>
+<td>41.5</td>
+<td>72.2</td>
+<td>73.4</td>
+<td>48.1</td>
+<td>22.2</td>
+</tr>
+<tr>
+<td>CRNN, <code>crnn-mjst-v1</code></td>
+<td>8.3M</td>
+<td>82.2</td>
+<td>82.5</td>
+<td>89.3</td>
+<td>84.4</td>
+<td>62.3</td>
+<td>68.1</td>
+<td>62.8</td>
+<td>58.8</td>
+<td>51.5</td>
+<td>78.2</td>
+<td>75.9</td>
+<td>62.8</td>
+<td>24.0</td>
+</tr>
+<tr>
+<td>PBBN P4B2 + CTC, <code>pbbn-ctc-mjst-v1</code></td>
+<td>2.1M</td>
+<td>63.9</td>
+<td>55.6</td>
+<td>70.9</td>
+<td>68.9</td>
+<td>34.0</td>
+<td>34.3</td>
+<td>33.7</td>
+<td>26.6</td>
+<td>26.2</td>
+<td>59.5</td>
+<td>51.6</td>
+<td>37.5</td>
+<td>17.3</td>
+</tr>
+<tr>
+<td>PBBN P4B2 + BiLSTM + CTC, <code>pbbn-bilstm-mjst-v1</code></td>
+<td>5.0M</td>
+<td>81.7</td>
+<td>81.1</td>
+<td>88.9</td>
+<td>85.1</td>
+<td>61.2</td>
+<td>67.4</td>
+<td>59.4</td>
+<td>54.9</td>
+<td>50.7</td>
+<td>77.2</td>
+<td>75.0</td>
+<td>60.9</td>
+<td>23.5</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>The retrained CRNN is 2.5 points above the published CRNN-STR on the classic average and 14.7 points above it on the harder average, mostly on SVHN (58.8 against 30.7) and COCO-Text-V2. The published weights (crnn.pytorch) were trained on MJSynth only; the recipe adds SynthText, as the clova training code does. The two are therefore not the same training, and the retrained model is not expected to fall within the interval of the published one.</li>
+<li>PBBN with a linear CTC head stays far below CRNN (final training loss 0.40, against 0.07 for CRNN): without a sequence model, each frame sees only the receptive field of the network. With a BiLSTM it reaches CRNN within 1 point on the classic average with 60% of its parameters (final loss 0.09).</li>
+<li>All three are weak on the Union14M-Benchmark subsets (u14m), as the other CTC models of <a href="../str-results/">STR results</a> (22.2 to 28.8).</li>
+<li>The three trained models are published on the Hub: <code>tysirai/CRNN-MJST-STR@v1</code>, <code>tysirai/PBBN-CTC-MJST-STR@v1</code> and <code>tysirai/PBBN-BiLSTM-MJST-STR@v1</code> (Apache-2.0 weights). Their training data, SynthText, is licensed for research only (VGG Terms of Access): check its terms before any commercial use. Each fidelity set holds the model's own outputs on 16 rendered words, so <code>tysirai models check</code> checks that a later release still gives the same outputs on these inputs.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>tysirai<span class="w"> </span>evaluate<span class="w"> </span>tysirai/PBBN-BiLSTM-MJST-STR@v1<span class="w"> </span>--protocol<span class="w"> </span>str/benchmark@v1
+</code></pre></div>
+<p>Speed on one L4, batches of 192 crops of 32 x 100, random inputs, without data loading (milliseconds per step, measured before training, #210):</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Parameters</th>
+<th>Train</th>
+<th>Inference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRNN</td>
+<td>8.3M</td>
+<td>70.9</td>
+<td>20.6</td>
+</tr>
+<tr>
+<td>PBBN P3B3, as in the paper</td>
+<td>2.5M</td>
+<td>216.5</td>
+<td>61.8</td>
+</tr>
+<tr>
+<td>PBBN P3B3, <code>pool_stride</code> 2</td>
+<td>2.5M</td>
+<td>93.0</td>
+<td>24.6</td>
+</tr>
+<tr>
+<td>PBBN P4B2, <code>pool_stride</code> 2, CTC head</td>
+<td>2.1M</td>
+<td>54.3</td>
+<td>15.0</td>
+</tr>
+<tr>
+<td>PBBN P4B2, <code>pool_stride</code> 2, BiLSTM and CTC head</td>
+<td>5.0M</td>
+<td>73.0</td>
+<td>19.2</td>
+</tr>
+</tbody>
+</table>
+<p>Only the two P4B2 graphs were trained.</p>
+<h3 id="13-video-clips-augmentation-validation-and-seeds">1.3 Video clips, augmentation, validation and seeds<a class="headerlink" href="#13-video-clips-augmentation-validation-and-seeds" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">train</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt">dataset</span><span class="p">:</span><span class="w"> </span><span class="nv">lab/Clips@v1</span><span class="p p-Indicator">,</span><span class="nt"> split</span><span class="p">:</span><span class="w"> </span><span class="nv">train</span><span class="p p-Indicator">,</span><span class="nt"> ids</span><span class="p">:</span><span class="w"> </span><span class="nv">splits/13/train-sub.txt</span><span class="p p-Indicator">}]</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nt">val</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt">dataset</span><span class="p">:</span><span class="w"> </span><span class="nv">lab/Clips@v1</span><span class="p p-Indicator">,</span><span class="nt"> split</span><span class="p">:</span><span class="w"> </span><span class="nv">train</span><span class="p p-Indicator">,</span><span class="nt"> ids</span><span class="p">:</span><span class="w"> </span><span class="nv">splits/13/val.txt</span><span class="p p-Indicator">}]</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">path</span><span class="w">                          </span><span class="c1"># the column matched against the ids files</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="nt">media</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">video</span><span class="w">                      </span><span class="c1"># a clip column</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">label</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">  </span><span class="nt">augment</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">hflip</span><span class="p">:</span><span class="w"> </span><span class="nv">0.5</span><span class="p p-Indicator">,</span><span class="nt"> brightness</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.2</span><span class="p p-Indicator">],</span><span class="nt"> contrast</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.2</span><span class="p p-Indicator">],</span><span class="nt"> redraw</span><span class="p">:</span><span class="w"> </span><span class="nv">per_run</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="nt">loss</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="nv">cross_entropy</span><span class="p p-Indicator">,</span><span class="nt"> logits</span><span class="p">:</span><span class="w"> </span><span class="nv">head</span><span class="p p-Indicator">:</span><span class="nv">logits</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="nt">epochs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span><span class="w">                           </span><span class="c1"># instead of steps</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="nt">select</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="nv">f1</span><span class="p p-Indicator">,</span><span class="nt"> mode</span><span class="p">:</span><span class="w"> </span><span class="nv">max</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="nt">seeds</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">42</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">43</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">44</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">45</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">46</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<ol>
+<li><strong>Clips.</strong> A clip read without decoding (a <code>video</code> column of a parquet card, or bytes) is decoded with <code>tysirai.data.video.decode_video</code> into uint8 frames <code>(T, 3, H, W)</code>. Clips of different lengths go to the graph as a list, so the graph starts with <code>video.SampleOrPad@1</code> (<a href="../video-nodes/">video nodes</a>).</li>
+<li><strong>Sample ids.</strong> <code>ids</code> names a file with one sample id per line, as written by <code>scripts/blink_validation_split.py</code>; only these rows of the split are used, in the order of the split. <code>data.id</code> is the column the ids are matched against. An id that no row has is refused.</li>
+<li><strong>Augmentation</strong>, training rows only, in this order: a horizontal flip with probability <code>hflip</code>, then a brightness factor and a contrast factor drawn uniformly in their ranges (<code>torchvision.transforms.v2.functional</code>). A row gets one draw, applied to all frames of a clip. The draw depends only on the seed, the row number in the training rows and, with <code>redraw: per_epoch</code>, the epoch; with <code>per_run</code> (the default) a row keeps its draw for the whole run. A resumed run therefore gets the same rows as a run that was never stopped.</li>
+<li><strong>Epochs.</strong> <code>epochs</code> replaces <code>steps</code> (one of the two): <code>epochs</code> times the number of full batches of the training rows. The schedule decays to zero at the last step.</li>
+<li><strong>Validation.</strong> After every epoch, the validation rows are run without augmentation, and the argmax of <code>loss.logits</code> is scored against <code>target</code> with the binary metrics of the protocols (<a href="../protocols/">protocols</a>, Section 11): <code>accuracy</code>, <code>precision</code>, <code>recall</code>, <code>f1</code>, <code>specificity</code>. It needs a <code>cross_entropy</code> loss and classes 0 and 1.</li>
+<li><strong>Selection.</strong> With <code>select</code>, the model saved in <code>model/</code> is the one of the epoch with the best value of <code>metric</code> (<code>mode: max</code> or <code>min</code>); a tie keeps the earlier epoch, and an epoch whose metric is undefined is never chosen. <code>train.json</code> names the selected epoch and step.</li>
+<li><strong>Seeds.</strong> With <code>seeds</code>, each seed runs as a recipe with that <code>seed</code> into its own folder <code>&lt;out&gt;/seed-&lt;seed&gt;/</code>. The seed fixes the order of the samples, the augmentation draws and the new weights.</li>
+</ol>
+<h2 id="2-output-folder">2. Output folder<a class="headerlink" href="#2-output-folder" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>recipe.json</code></td>
+<td>the recipe as it was run</td>
+</tr>
+<tr>
+<td><code>log.jsonl</code></td>
+<td>one line per step: <code>step</code>, <code>loss</code>, <code>lr</code></td>
+</tr>
+<tr>
+<td><code>checkpoints/step-&lt;N&gt;/</code></td>
+<td>the weights (<code>model.safetensors</code>) and the state (<code>state.pt</code>: step, optimizer, schedule, random states), read with <code>weights_only=True</code></td>
+</tr>
+<tr>
+<td><code>model/</code></td>
+<td>the trained model, a normal saved model: evaluate it as <code>file://&lt;out&gt;/model</code></td>
+</tr>
+<tr>
+<td><code>train.json</code></td>
+<td>model source, steps, framework version, environment; for a graph file, its git blob id (<code>graph_blob</code>)</td>
+</tr>
+<tr>
+<td><code>graph.blob</code></td>
+<td>the git blob id of the graph file when the run started; a resume after the file changed is refused</td>
+</tr>
+<tr>
+<td><code>val.jsonl</code></td>
+<td>with validation splits, one line per epoch: <code>epoch</code>, <code>step</code>, <code>n</code> and the five binary metrics; a checkpoint is written after each of these epochs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-exact-resume">3. Exact resume<a class="headerlink" href="#3-exact-resume" title="Permanent link">&para;</a></h2>
+<p>The order of the samples depends only on the seed and the epoch, and a checkpoint keeps the random states, so a run stopped and resumed gives the same steps as a run that was never stopped. <code>--stop-after N</code> stops after N steps with a checkpoint, for jobs with a time limit; <code>--resume</code> continues from the last checkpoint and drops the log and validation lines written after it.</p>
+<h2 id="4-limits-of-this-version">4. Limits of this version<a class="headerlink" href="#4-limits-of-this-version" title="Permanent link">&para;</a></h2>
+<ol>
+<li>One device; multi-GPU training (DDP, FSDP) comes with step 1.1b.</li>
+<li>Augmentation in the recipe is limited to a flip, brightness and contrast (Section 1.3); the joint transforms of <code>tysirai.data.transforms</code> are for use in code.</li>
+<li>Validation during training scores binary classes only; evaluate other tasks with <code>tysirai evaluate file://&lt;out&gt;/model --protocol ...</code>.</li>
+<li>The <code>ids</code> files are not part of the recipe identity: a resume does not check that they are unchanged.</li>
+</ol>
+<h2 id="5-training-record-on-the-hub">5. Training record on the Hub<a class="headerlink" href="#5-training-record-on-the-hub" title="Permanent link">&para;</a></h2>
+<p>A model trained with <code>tysirai train</code> and published on Hugging Face can show how it was trained
+on its page:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>scripts/training_cards.py<span class="w"> </span>tysirai/CRNN-MJST-STR<span class="w"> </span>--version<span class="w"> </span>v1<span class="w"> </span>--run<span class="w"> </span>&lt;out&gt;<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span>--recipe-file<span class="w"> </span>src/tysirai/packs/str/recipes/crnn-mjst-v1.yaml<span class="w"> </span>--commit<span class="w"> </span>&lt;full<span class="w"> </span>sha&gt;<span class="w"> </span><span class="o">[</span>--apply<span class="o">]</span>
+</code></pre></div>
+<ol>
+<li>The script checks that the head is the version given and that the run trained it (the
+   SHA-256 of <code>&lt;out&gt;/model/config.json</code> and <code>model.safetensors</code> are those of the manifest at
+   the head), and that the log reaches the steps of the recipe.</li>
+<li>It writes <code>training.json</code> (schema <code>training-record/1</code>: the recipe as it was run, the recipe
+   file, the code commit, the GPU, CUDA, PyTorch and Python versions, the final loss and the
+   mean of the last 1,000 steps) and the README generated again with a <code>## Training</code> section,
+   in one commit. The board results already in the README are kept, and
+   <code>scripts/board_cards.py</code> keeps the section.</li>
+<li>The hardware is given as versions only (GPU, CUDA, PyTorch, Python), with no host name. A
+   recipe whose model or datasets are not host names (<code>org/name@version</code>) is refused, as the
+   recipe is published as it was run; the model may also be a graph file of the repository
+   (<code>src/tysirai/...</code>), which the code commit publishes. The recipe file and such a graph must
+   be files of <code>tysirai/tysirai</code> at that commit on GitHub, so push the commit first. For such
+   a graph, the blob id that <code>tysirai train</code> recorded must equal the blob of the file at the
+   commit: a run that read an edited copy, or that did not record it, is refused. Without
+   <code>--apply</code> the script prints the section and writes nothing: read it before publishing. A version whose manifest lists a
+   <code>training.json</code> of its own is left unchanged.</li>
+</ol>
+<h2 id="6-heads-on-frozen-embeddings-pairs1">6. Heads on frozen embeddings (<code>pairs/1</code>)<a class="headerlink" href="#6-heads-on-frozen-embeddings-pairs1" title="Permanent link">&para;</a></h2>
+<p>A <code>pairs/1</code> recipe trains the head of a verification model on the embeddings of a frozen
+speaker model, with training triplets: a parent, its child and the child of another family,
+with the gender and language codes of the parent and the child. The model is a graph (often a
+stack with the speaker model as a component) that gives <code>embedding</code> and the outputs <code>left</code> and
+<code>right</code> of a head of <code>tysirai.packs.voice.kinship</code> (<a href="../voice-models/">Voice models</a>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">recipe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pairs/1</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">graphs/affine.json</span><span class="w">             </span><span class="c1"># a graph file (relative to the recipe) or a model name</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nt">slots</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">speaker</span><span class="p">:</span><span class="w"> </span><span class="nv">tysirai/ECAPA-Speaker@v1</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">voice/kinship-matched@v1</span><span class="w">    </span><span class="c1"># its dataset, key layer and clips name the clips</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="nt">split</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">train</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="nt">triplets</span><span class="p">:</span><span class="w">                             </span><span class="c1"># in the folder of the protocol</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">  </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">train/kinshipvoice-matched-train-seed0.csv</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">  </span><span class="nt">sha256</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">...</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="nt">head</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">head</span><span class="w">                            </span><span class="c1"># the node trained by its `fit`</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="nt">threads</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span><span class="w">                            </span><span class="c1"># CPU threads of torch during `fit` (default 8)</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="nt">settings</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">epochs</span><span class="p">:</span><span class="w"> </span><span class="nv">15</span><span class="p p-Indicator">,</span><span class="nt"> lr</span><span class="p">:</span><span class="w"> </span><span class="nv">0.001</span><span class="p p-Indicator">}</span><span class="w">     </span><span class="c1"># passed to `fit`</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>tysirai<span class="w"> </span>train<span class="w"> </span>recipe.yaml<span class="w"> </span>--out<span class="w"> </span>runs/affine<span class="w">          </span><span class="c1"># CPU</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>tysirai<span class="w"> </span>evaluate<span class="w"> </span>file://runs/affine/model<span class="w"> </span>--protocol<span class="w"> </span>voice/kinship-matched@v1
+</code></pre></div>
+<ol>
+<li>The triplets file has the columns <code>left</code>, <code>right</code>, <code>negative</code> (clip names <code>&lt;key&gt;/&lt;role&gt;</code>, as
+   in a trials file), <code>left_gender</code>, <code>right_gender</code>, <code>left_language</code> and <code>right_language</code>, and
+   is checked against the SHA-256 of the recipe.</li>
+<li>Every clip of the file is embedded once (output <code>embedding</code>); the head is then trained by
+   its <code>fit(triplets, seed=..., **settings)</code> alone, on CPU, from the seed of the recipe, with
+   <code>threads</code> torch threads. The thread count, the torch version and, for the null-space
+   projection, the number of BLAS threads (the head uses one) change the weights in the last
+   bits, and some heads move by up to 0.02 EER with them; embeddings that differ in the last
+   bits move them by up to 0.023 EER on KinshipVoice. With torch 2.7.1, 8 threads and the
+   embeddings of the paper, the heads give the KinshipVoice numbers exactly, except the
+   TripletNet, which standardizes test negatives differently (<a href="../voice-models/">Voice models</a>,
+   Section 4: up to 0.006 EER).</li>
+<li>The output folder holds <code>recipe.json</code>, <code>train.json</code> (the model, the slots, the seed, the
+   triplets file, the framework version, the environment and what <code>fit</code> returned) and
+   <code>model/</code>. There is no resume: a head trains in seconds to minutes.</li>
+<li><code>tysirai.train.pairs.train_pairs</code> takes <code>seed</code> and <code>slots</code> to override the recipe, and
+   <code>embeddings</code> (clip name to embedding) to train on embeddings computed elsewhere.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../evaluation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Evaluation and runs">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Evaluation and runs
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../adding-a-model/" class="md-footer__link md-footer__link--next" aria-label="Next: Adding a model">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Adding a model
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 TysirAI contributors. Code under Apache-2.0.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+    
+  </body>
+</html>
