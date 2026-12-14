@@ -1,0 +1,2695 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research framework: one model graph for training, evaluation, composition and leaderboards.">
+      
+      
+      
+        <link rel="canonical" href="https://tysirai.com/docs/protocols/">
+      
+      
+      
+      
+        <link rel="prev" href="../benchmarks/">
+      
+      
+        <link rel="next" href="../taxonomy/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Protocols - TysirAI</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="TysirAI" class="md-header__button md-logo" aria-label="TysirAI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TysirAI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Protocols
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/tysirai/tysirai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tysirai/tysirai
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="TysirAI" class="md-nav__button md-logo" aria-label="TysirAI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    TysirAI
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tysirai/tysirai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tysirai/tysirai
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Using a published model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Evaluation and runs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adding-a-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Adding a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../converting-checkpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Converting original checkpoints
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../face-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The face demo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pipelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pipelines
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rebuild/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rebuild repositories
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dtr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DTR configurations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vlm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VLMs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graph-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The graph format (graph/1)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dataset-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dataset cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmarks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Protocols
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Protocols
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-fields-protocol2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Fields (<code>protocol/2</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-text-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Text metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-strbenchmarkv1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. <code>str/benchmark@v1</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-numeric-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Numeric metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-age-protocols-agedatasetv1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Age protocols (<code>age/&lt;dataset&gt;@v1</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-age-group-protocols-agedataset-groupsv1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Age-group protocols (<code>age/&lt;dataset&gt;-groups@v1</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-detection-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Detection metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-facewiderv1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. <code>face/wider@v1</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-segmentation-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9. Segmentation metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-verification-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10. Verification metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-binary-classification-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        11. Binary classification metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-voicekinship-matchedv1-and-voicekinship-legacyv1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12. <code>voice/kinship-matched@v1</code> and <code>voice/kinship-legacy@v1</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../taxonomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Taxonomy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leaderboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Leaderboards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fidelity sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and nodes
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Models and nodes
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../str-nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../face-nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Face nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../age-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../voice-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Voice models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video-nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Results
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Results
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../str-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR models: measured results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../age-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../face-detection-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Face detection results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Changelog
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/0.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.0.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dataset licenses
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Dataset licenses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../str-dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../age-dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-fields-protocol2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Fields (<code>protocol/2</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-text-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Text metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-strbenchmarkv1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. <code>str/benchmark@v1</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-numeric-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Numeric metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-age-protocols-agedatasetv1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Age protocols (<code>age/&lt;dataset&gt;@v1</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-age-group-protocols-agedataset-groupsv1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Age-group protocols (<code>age/&lt;dataset&gt;-groups@v1</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-detection-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Detection metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-facewiderv1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. <code>face/wider@v1</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-segmentation-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9. Segmentation metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-verification-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10. Verification metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-binary-classification-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        11. Binary classification metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-voicekinship-matchedv1-and-voicekinship-legacyv1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12. <code>voice/kinship-matched@v1</code> and <code>voice/kinship-legacy@v1</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="./.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../cli/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/tysirai/tysirai/edit/main/docs/protocols.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
+    </a>
+  
+  
+
+
+<h1 id="protocols">Protocols<a class="headerlink" href="#protocols" title="Permanent link">&para;</a></h1>
+<p>A protocol fixes every choice that changes a number: the datasets and their splits, the labels,
+the preprocessing (with a prefix graph run before every model), the normalization or the
+clipping, the metrics and the averages. It is a versioned file of the
+core catalog, <code>protocols/&lt;pack&gt;/&lt;name&gt;-&lt;version&gt;.yaml</code>, named <code>&lt;pack&gt;/&lt;name&gt;@&lt;version&gt;</code>. A run
+records the protocol it used, and any change of a choice is a new version.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tysirai.eval.protocol</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_protocol</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">protocol</span> <span class="o">=</span> <span class="n">load_protocol</span><span class="p">(</span><span class="s2">"str/benchmark@v1"</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">protocol</span><span class="o">.</span><span class="n">check_datasets</span><span class="p">()</span>  <span class="c1"># [] when every card, split, target and media exists</span>
+</code></pre></div>
+<h2 id="1-fields-protocol2">1. Fields (<code>protocol/2</code>)<a class="headerlink" href="#1-fields-protocol2" title="Permanent link">&para;</a></h2>
+<p>A <code>protocol/1</code> file is read as <code>protocol/2</code>; it cannot use the fields added by <code>/2</code> (<code>prefix</code>,
+<code>clip</code>, <code>target_std</code>, <code>age_groups</code>, numeric metrics).</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code>, <code>version</code></td>
+<td><code>&lt;pack&gt;/&lt;name&gt;</code> and <code>v1</code>, <code>v2</code>, ...</td>
+</tr>
+<tr>
+<td><code>title</code>, <code>task</code></td>
+<td>Description and task, for example <code>str/recognition</code>.</td>
+</tr>
+<tr>
+<td><code>inputs</code></td>
+<td>Model input to the media of the dataset that feeds it: <code>{images: image}</code>. A verification protocol feeds one input with each clip of its trials: <code>{audio: clip}</code>.</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>Layer of the dataset that holds the label: <code>text</code>, <code>age</code>.</td>
+</tr>
+<tr>
+<td><code>target_std</code></td>
+<td>Layer with the standard deviation of the label (apparent age), needed by <code>epsilon_error</code>.</td>
+</tr>
+<tr>
+<td><code>prediction</code></td>
+<td>Output of the model that is scored: <code>text:labels</code>, <code>age:years</code>.</td>
+</tr>
+<tr>
+<td><code>preprocessing</code></td>
+<td>What happens to the data before the model, in one line.</td>
+</tr>
+<tr>
+<td><code>prefix</code></td>
+<td>A graph run before every model (<code>graph</code>: file relative to the protocols folder of the pack), the output that feeds the model (<code>output</code>), and the output that marks the samples where the prefix found its object (<code>found</code>).</td>
+</tr>
+<tr>
+<td><code>normalization</code></td>
+<td>Text only: <code>lowercase</code> and <code>keep</code> (the characters kept, as a regular expression class), applied to predictions and labels.</td>
+</tr>
+<tr>
+<td><code>clip</code></td>
+<td>Numbers only: predictions are bounded to <code>[low, high]</code> before scoring.</td>
+</tr>
+<tr>
+<td><code>metrics</code>, <code>primary</code></td>
+<td>Metrics computed and the one used for ranking: text (<code>word_accuracy</code>, <code>one_minus_ned</code>), numeric (<code>mae</code>, <code>cs@k</code>, <code>epsilon_error</code>), detection (<code>ap</code>, <code>ap@&lt;subset&gt;</code>), segmentation, verification (<code>eer</code>, <code>eer_roc</code>, <code>tar@far&lt;x&gt;</code>) or binary (<code>accuracy</code>, <code>precision</code>, <code>recall</code>, <code>f1</code>, <code>specificity</code>, <code>f1_macro_by</code>, with <code>binary</code>), one kind per protocol.</td>
+</tr>
+<tr>
+<td><code>detection</code></td>
+<td>Detection only: the outputs of the model with the scores and the validity mask of its boxes (<code>scores</code>, <code>valid</code>); <code>prediction</code> names the boxes.</td>
+</tr>
+<tr>
+<td><code>verification</code></td>
+<td>Verification only: the layer that names a sample in the trials files (<code>key</code>), the role of a clip to its media (<code>clips</code>, for example <code>{parent: parent_audio}</code>) and the scoring (<code>cosine</code>). See Section 10.</td>
+</tr>
+<tr>
+<td><code>binary</code></td>
+<td>Binary classification only: <code>by</code>, a layer whose values get their own metrics, and <code>values</code>, the names shown for them (<code>{zuo: left, you: right}</code>). See Section 11.</td>
+</tr>
+<tr>
+<td><code>age_groups</code></td>
+<td>Edges of the age groups of the MAE by group: <code>[0, 13, 20]</code> gives 0-12, 13-19 and 20+.</td>
+</tr>
+<tr>
+<td><code>classes</code></td>
+<td>Lower edges of the classes of <code>class_accuracy</code> and <code>one_off</code>: <code>[0, 3, 10]</code> gives the classes 0-2, 3-9 and 10+, numbered 0, 1, 2. Only with these two metrics, and without <code>clip</code> or <code>age_groups</code>.</td>
+</tr>
+<tr>
+<td><code>groups</code></td>
+<td>Groups of datasets, in table order; <code>average: false</code> reports a group without an average.</td>
+</tr>
+<tr>
+<td><code>datasets</code></td>
+<td>In table order: <code>name</code> (column), <code>dataset</code> (card with a pinned version), <code>split</code> (one split, or a list read as one set), <code>group</code>, <code>benchmark</code> (the <a href="../benchmarks/">benchmark</a> whose <code>test</code> part is this split; optional), <code>label_map</code> (text labels replaced before scoring; refused with numeric metrics), and <code>trials</code> (verification only: the trials file, relative to the protocols folder of the pack, and its SHA-256).</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>Facts a reader of the results should know, one line each.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-text-metrics">2. Text metrics<a class="headerlink" href="#2-text-metrics" title="Permanent link">&para;</a></h2>
+<p>Both metrics are computed on the normalized prediction and label.</p>
+<ol>
+<li><strong>Word accuracy:</strong> the share of samples whose normalized prediction equals the normalized
+   label.</li>
+<li><strong>1 - NED:</strong> per sample, <code>1 - d / max(len(prediction), len(label))</code>, with <code>d</code> the
+   Levenshtein distance (insertions, deletions and substitutions cost 1); two empty strings give
+   1, one empty string gives 0. The score of a dataset is the mean over its samples.</li>
+</ol>
+<p>The average of a group is the unweighted mean over its datasets, as in the DTR study;
+<code>&lt;metric&gt;_weighted</code> gives the mean weighted by the number of samples. Both are fractions in
+[0, 1].</p>
+<p>The values are equal to those of the DTR study (<code>alnum</code> and <code>ned</code> of its <code>scripts/paper_data.py</code>)
+on 48 fixed pairs, in <code>tests/fixtures/str/metrics.json</code>, made by <code>scripts/str_metrics_reference.py</code>.</p>
+<h2 id="3-strbenchmarkv1">3. <code>str/benchmark@v1</code><a class="headerlink" href="#3-strbenchmarkv1" title="Permanent link">&para;</a></h2>
+<p>The 18 test sets of the DTR study, with lowercase <code>[a-z0-9]</code> normalization:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Datasets (table order)</th>
+<th>Average</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classic suite</td>
+<td>IIIT5K, SVT, IC03, IC13, IC15, SVTP, CUTE80</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Harder real-world sets</td>
+<td>SVHN, COCO-Text-V2 (valid split), TextZoom</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Union14M-Benchmark</td>
+<td>curve, multi-oriented, artistic, contextless, salient, multi-words, incomplete</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Union14M-Benchmark, repository split</td>
+<td>incomplete-ori</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>SVHN labels the digit 0 as "10"; <code>label_map</code> maps it to "0" before scoring.</li>
+<li>The original labels are used for every dataset.</li>
+<li>The images are given as stored, decoded as RGB; the processor node of each model converts and
+   resizes them.</li>
+</ol>
+<h2 id="4-numeric-metrics">4. Numeric metrics<a class="headerlink" href="#4-numeric-metrics" title="Permanent link">&para;</a></h2>
+<p>A sample is scored when it has a prediction. A sample where the prefix found no face
+(<code>no_face</code>), or whose prediction holds no number (<code>failures</code>, for example an answer of a VLM
+without a number), is counted and reported next to the metrics; it is never scored as a guess.
+Predictions are clipped first when the protocol gives <code>clip</code>.</p>
+<ol>
+<li><strong>MAE:</strong> mean absolute error, in years.</li>
+<li><strong>CS@k:</strong> share of samples with an absolute error of at most <code>k</code> years (<code>cs@5</code>).</li>
+<li><strong>Epsilon-error</strong> (apparent age, ChaLearn LAP): the mean of
+   <code>1 - exp(-(x - mu)^2 / (2 sigma^2))</code>, with <code>mu</code> and <code>sigma</code> the mean and the standard deviation
+   of the votes. A sample with <code>sigma = 0</code> scores 0 when <code>x = mu</code> and 1 otherwise.</li>
+<li><strong>MAE by age group:</strong> the MAE and the number of samples of each group of <code>age_groups</code>.</li>
+<li><strong>Class accuracy</strong> (<code>class_accuracy</code>, models of age groups): the exact age of each label is put
+   in its class of <code>classes</code>, and the prediction is a class number; the share of samples whose
+   predicted class is the class of the label.</li>
+<li><strong>One-off accuracy</strong> (<code>one_off</code>): the share of samples whose predicted class is at most one
+   class away from the class of the label.</li>
+</ol>
+<p>The averages of a group follow Section 2; a dataset without a scored sample gives no average.</p>
+<h2 id="5-age-protocols-agedatasetv1">5. Age protocols (<code>age/&lt;dataset&gt;@v1</code>)<a class="headerlink" href="#5-age-protocols-agedatasetv1" title="Permanent link">&para;</a></h2>
+<p>Every age protocol runs the same prefix (<code>prefixes/yunet-align5-v1.json</code>): YuNet keeps the
+largest face, and <code>face.Align5</code> maps its 5 landmarks to a 224 x 224 crop with a margin of 0.4
+(<a href="../face-nodes/">face nodes</a>). Predictions are clipped to [0, 120]. The metrics are MAE
+(primary), CS@5 and the MAE by age group (0-12, 13-19, then decades up to 70+).</p>
+<p>The prefix runs once per dataset: its crops and found flags are kept per sample in the local
+cache folder (<code>&lt;TYSIRAI_CACHE&gt;/prefix/&lt;key&gt;/</code>, <code>safetensors</code> files), and the next models read
+them from there. The key is the hash of the prefix graph, the outputs the protocol reads from
+it and the media column it is fed, the dataset (card, variant, files of the splits with their
+SHA-256), and the device type, so a change of any of them starts a new cache; the run record
+lists the key of each dataset (<code>prefix_cache</code>). The results are the same with and without the
+cache, and the folder can be deleted at any time.</p>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Test sets</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>age/agedb@v1</code></td>
+<td>test folders of the 5 subject-exclusive splits of Paplham and Franc</td>
+<td>real age</td>
+</tr>
+<tr>
+<td><code>age/utkface@v1</code></td>
+<td>test folders of the 5 splits of Paplham and Franc</td>
+<td>real age</td>
+</tr>
+<tr>
+<td><code>age/cacd@v1</code></td>
+<td>test folder of Paplham and Franc</td>
+<td>real age</td>
+</tr>
+<tr>
+<td><code>age/fg-net@v1</code></td>
+<td>all 1,002 images</td>
+<td>real age</td>
+</tr>
+<tr>
+<td><code>age/imdb-clean@v1</code></td>
+<td>official test split</td>
+<td>real age</td>
+</tr>
+<tr>
+<td><code>age/appa-real@v1</code></td>
+<td>official test split; epsilon-error too</td>
+<td>apparent age</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>The splits come from the split files of Paplham and Franc (CVPR 2024), at a pinned commit of
+   their repository (MIT). For the datasets with 10 folders, split <code>k</code> tests the folders of its
+   <code>tst</code> entry in their README: [8, 9], [0, 1], [2, 3], [3, 4], [4, 5]. As written there, splits
+   2 and 3 share folder 3, and folders 6 and 7 are never tested. The average is the unweighted
+   mean over the 5 test sets.</li>
+<li>UTKFace has no identities (<code>no_subject_ids</code>), so its folders are not subject-exclusive.</li>
+<li>Their detector (RetinaFace) is not ours (YuNet), so the numbers are not equal to theirs.</li>
+<li>The models are not trained here, so leave-one-person-out on FG-NET reduces to testing on every
+   image once.</li>
+<li>FACES has age groups only; it gets a protocol with the age group models.</li>
+</ol>
+<h2 id="6-age-group-protocols-agedataset-groupsv1">6. Age-group protocols (<code>age/&lt;dataset&gt;-groups@v1</code>)<a class="headerlink" href="#6-age-group-protocols-agedataset-groupsv1" title="Permanent link">&para;</a></h2>
+<p><code>age/agedb-groups@v1</code>, <code>age/utkface-groups@v1</code>, <code>age/cacd-groups@v1</code> and <code>age/fg-net-groups@v1</code>
+keep the test sets and the prefix of their base protocol, for models that predict a class of age
+(task <code>face/age/group</code>, output <code>age:group</code>). The exact age of each label is put in one of the 9
+age classes of FairFace: 0-2, 3-9, 10-19, 20-29, 30-39, 40-49, 50-59, 60-69 and 70+ (<code>classes:
+[0, 3, 10, 20, 30, 40, 50, 60, 70]</code>). The metrics are the class accuracy (primary) and the
+one-off accuracy; nothing is clipped.</p>
+<h2 id="7-detection-metrics">7. Detection metrics<a class="headerlink" href="#7-detection-metrics" title="Permanent link">&para;</a></h2>
+<p>A detector gives, per image, <code>N</code> slots of a box <code>x, y, w, h</code> and a score, with a validity mask
+(the output of the face detectors, <a href="../face-nodes/">face nodes</a>, Section 3); the run records the
+valid boxes of each image. Average precision follows the evaluation of WIDER FACE
+(<code>tysirai.eval.metrics.detection</code>, ported from the MIT Python port of wondervictor/
+WiderFace-Evaluation):</p>
+<ol>
+<li>The scores of all predictions of the set are normalized to <code>[0, 1]</code> with their minimum and
+   maximum over the set.</li>
+<li>In each image, each prediction in decreasing score order takes the face it overlaps most
+   (pixels counted inclusively); with an IoU of at least 0.5 it finds that face, unless the face
+   is outside the subset, in which case the prediction is ignored (neither a true nor a false
+   positive). A face is found once.</li>
+<li>Proposals and found faces are summed over the images at 1,000 score thresholds; AP is the
+   area under the precision envelope (VOC, all points).</li>
+</ol>
+<p><code>ap</code> scores every face; <code>ap@&lt;subset&gt;</code> scores the faces listed in the layer <code>&lt;subset&gt;</code> of the
+card. Hand-computed cases are in <code>tests/unit/test_detection_metrics.py</code>. On the full WIDER FACE
+validation set, YuNet (<code>face_detection_yunet_2026may.onnx</code>) at the setting of opencv_zoo
+(original size, score threshold 0.3, NMS 0.45) gives 0.8844, 0.8657 and 0.7504 (Easy, Medium,
+Hard), against 0.8844, 0.8656 and 0.7503 in the YuNet README of opencv_zoo at commit
+<code>eb9f4f2d</code>, evaluated with its <code>tools/eval</code>.</p>
+<h2 id="8-facewiderv1">8. <code>face/wider@v1</code><a class="headerlink" href="#8-facewiderv1" title="Permanent link">&para;</a></h2>
+<p>The 3,226 images of the WIDER FACE validation set (<code>tysirai/WIDER-FACE-Detection@v1</code>), each
+image at its own size; the metrics are AP on the Easy, Medium and Hard subsets of the official
+evaluation (<code>ap@easy</code>, <code>ap@medium</code>, <code>ap@hard</code>; primary <code>ap@hard</code>). The boxes and the subsets
+come from the ground-truth files of the evaluation tools, read by the face pack (label reader
+<code>face.wider</code>). Each detector resizes the images as its card states, so the board gives the test
+setting of each model.</p>
+<h2 id="9-segmentation-metrics">9. Segmentation metrics<a class="headerlink" href="#9-segmentation-metrics" title="Permanent link">&para;</a></h2>
+<p>A segmentation model gives one binary mask per image, at the size of the image (<code>(B, H, W)</code> or
+<code>(B, 1, H, W)</code>; values above 0.5 are foreground): resizing to its input size and back is part
+of the model. The label is a mask file, read by the label reader of the card (<code>seg.isic</code> gives
+<code>&lt;image name&gt;_segmentation.png</code>); pixels above 127 are foreground. The run records, per image,
+the pixel counts <code>[TP, FP, FN, TN]</code> and the HD95, not the masks
+(<code>tysirai.eval.metrics.segmentation</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dice</code>, <code>iou</code></td>
+<td>Per image, <code>(2 TP + s) / (2 TP + FP + FN + s)</code> and <code>(TP + s) / (TP + FP + FN + s)</code>, then averaged over the images.</td>
+</tr>
+<tr>
+<td><code>accuracy</code>, <code>precision</code>, <code>recall</code>, <code>specificity</code></td>
+<td>Per image, from the same counts, then averaged.</td>
+</tr>
+<tr>
+<td><code>pooled_dice</code>, <code>pooled_iou</code></td>
+<td>From the counts summed over the images.</td>
+</tr>
+<tr>
+<td><code>hd95</code></td>
+<td>95th percentile Hausdorff distance in pixels (<code>medpy.metric.binary.hd95</code>); 0 when both masks are empty, the image diagonal when one is; averaged.</td>
+</tr>
+</tbody>
+</table>
+<p>The smoothing term is <code>s = 1e-7</code>, as the reference code of the ISIC models, so an image whose
+masks are both empty has a Dice of 1. Segmentation metrics take no prefix, clip or age groups,
+and are not mixed with other metrics. HD95 needs the <code>seg</code> extra. Hand-computed cases are in
+<code>tests/unit/test_segmentation.py</code>.</p>
+<h2 id="10-verification-metrics">10. Verification metrics<a class="headerlink" href="#10-verification-metrics" title="Permanent link">&para;</a></h2>
+<p>A verification protocol scores trials: pairs of clips (or images) of the dataset, each with a
+label, 1 when the two belong to the relation (two relatives) and 0 when not. The trials of each
+dataset are a CSV file of the catalog with the header <code>left,right,label</code> (other columns are
+kept for the reader), checked against the SHA-256 that the protocol gives; the protocol
+identity holds that hash, so a changed file is a new version. A clip is written
+<code>&lt;key&gt;/&lt;role&gt;</code>: the sample whose layer <code>key</code> has that value, and its media <code>clips[role]</code>
+(<code>P0001/parent</code>). The evaluator feeds every clip of the trials to the model, alone or as a
+list of clips of different lengths when the model takes one (<code>ragged</code>), never padded, and
+scores each trial with the cosine similarity of the two embeddings (<code>prediction</code>). A model
+with the outputs <code>left</code> and <code>right</code> (a trained head, <code>tysirai.packs.voice.kinship</code>) scores
+its own trials instead: each clip gives its representation as the left and as the right clip
+of a trial, and the node that gives <code>left</code> scores the trials with its method
+<code>score(left, right)</code> (for example the negative entailment energy of a hyperbolic head). The run
+records one row per trial: <code>left</code>, <code>right</code>, <code>label</code>, the score as <code>prediction</code>, the layer
+<code>target</code> of the left sample as <code>group</code>, and the two sample ids as <code>samples</code>; a trial with a
+clip whose embedding is not finite is counted in <code>failures</code> and not scored. <code>limit</code> keeps the
+first trials (<code>tysirai.eval.metrics.verification</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eer</code></td>
+<td>Over every score as a threshold, the point where the false acceptance rate (negatives at or above it) and the false rejection rate (positives below it) are closest; their mean there. Each positive counts once, the negatives are pooled. Reported with <code>eer_interval</code>, the 95% percentile bootstrap interval (2,000 resamples, positives and negatives resampled independently, NumPy <code>RandomState(0)</code>).</td>
+</tr>
+<tr>
+<td><code>eer_roc</code></td>
+<td>The same over the operating points of scikit-learn <code>roc_curve</code> (<code>drop_intermediate=True</code>), which can differ from <code>eer</code> in the third decimal.</td>
+</tr>
+<tr>
+<td><code>tar@far&lt;x&gt;</code></td>
+<td>The share of positives at or above the negative of rank <code>floor(x% * n)</code> from the top, counted from 0, as in the evaluation code it is ported from; <code>tar@far1</code> is TAR at FAR 1%. Without ties, <code>floor(x% * n) + 1</code> negatives are at or above the threshold, slightly more than <code>x%</code> (10 of 901 at 1%).</td>
+</tr>
+</tbody>
+</table>
+<p>The definitions are those of the evaluation code they are ported from (<code>evaluate.py</code>,
+<code>tar_at_far.py</code>, MIT, see NOTICE), so its numbers are reproduced to the last digit. Hand-computed cases are in
+<code>tests/unit/test_verification_evaluation.py</code>.</p>
+<h2 id="11-binary-classification-metrics">11. Binary classification metrics<a class="headerlink" href="#11-binary-classification-metrics" title="Permanent link">&para;</a></h2>
+<p>A protocol with a <code>binary</code> section scores a prediction of class 0 or 1 (for example
+<code>cls:label</code>) against a target layer of class 0 or 1, 1 being the positive class (a blink).
+<code>accuracy</code>, <code>precision</code>, <code>recall</code> and <code>specificity</code> are then binary metrics, not the
+segmentation metrics of the same names. Every metric comes from the counts <code>tp</code>, <code>fp</code>, <code>tn</code>
+and <code>fn</code>, which the run also records; a zero denominator gives 0, as scikit-learn with
+<code>zero_division=0</code> (<code>tysirai.eval.metrics.classification</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>accuracy</code></td>
+<td>(TP + TN) / n</td>
+</tr>
+<tr>
+<td><code>precision</code>, <code>recall</code></td>
+<td>TP / (TP + FP), TP / (TP + FN)</td>
+</tr>
+<tr>
+<td><code>f1</code></td>
+<td>2 TP / (2 TP + FP + FN). Reported with <code>f1_interval</code>, the 95% percentile bootstrap interval (2,000 resamples of the samples with replacement, drawn as a multinomial over the four counts, NumPy <code>default_rng(0)</code>).</td>
+</tr>
+<tr>
+<td><code>specificity</code></td>
+<td>TN / (TN + FP)</td>
+</tr>
+<tr>
+<td><code>f1_macro_by</code></td>
+<td>The mean F1 over the values of the <code>by</code> layer (needs <code>by</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>With <code>by: eye</code>, the run also records every metric and count per value of the layer, under
+<code>by</code>, with the names of <code>values</code> (two values may not share a name). A prediction or a label
+other than 0 or 1 (0.9, for example) is refused, never rounded:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">label</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">prediction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cls:label</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">f1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">accuracy</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">precision</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">recall</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">specificity</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">f1_macro_by</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nt">primary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nt">binary</span><span class="p">:</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nt">by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eye</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="nt">values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">zuo</span><span class="p">:</span><span class="w"> </span><span class="nv">left</span><span class="p p-Indicator">,</span><span class="nt"> you</span><span class="p">:</span><span class="w"> </span><span class="nv">right</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<p>A sample without a prediction is counted in <code>failures</code> and not scored. <code>by</code> names a layer of the dataset card, and every scored sample needs a value of it. Leaderboards do not rank binary metrics yet: a binary protocol gives runs, not a ranked board. Hand-computed cases and
+scikit-learn as the oracle are in <code>tests/unit/test_binary_metrics.py</code>.</p>
+<h2 id="12-voicekinship-matchedv1-and-voicekinship-legacyv1">12. <code>voice/kinship-matched@v1</code> and <code>voice/kinship-legacy@v1</code><a class="headerlink" href="#12-voicekinship-matchedv1-and-voicekinship-legacyv1" title="Permanent link">&para;</a></h2>
+<p>Parent-child trials of the test split of KinshipVoice (<code>tysirai/KinshipVoice-Kinship@v1</code>,
+Bekhouche et al.), clips named <code>&lt;pair_id&gt;/parent</code> and <code>&lt;pair_id&gt;/child</code>.</p>
+<ol>
+<li><code>voice/kinship-matched@v1</code> (the primary protocol of the paper): 315 positives, each genuine
+   pair once, and 901 negatives, up to 3 per positive, from other families of the split with
+   the same relation type and child gender whose child shares the parent's ISO country and at
+   least one ISO language. Positives whose own parent and child do not match, or that have no
+   eligible negative, are left out. Primary metric <code>eer</code>.</li>
+<li><code>voice/kinship-legacy@v1</code>: one negative per positive, matched on relation type and child
+   gender only (417 and 417), as earlier work on kinship from voice; a metadata-only baseline
+   reaches an EER of 0.122 on these trials in the paper, so a comparison of models uses the
+   matched protocol. Primary metric <code>eer_roc</code>.</li>
+</ol>
+<p>The trials are those of seed 0 of the paper's code (<code>protocol/negatives.csv.gz</code>), exported from
+its <code>PairSet.parent_child_pairs</code> and checked against its EERs. The speaker models of the voice
+pack give the paper's zero-shot numbers (<a href="../voice-models/">Voice models</a>, Section 3).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../benchmarks/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Benchmarks">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Benchmarks
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../taxonomy/" class="md-footer__link md-footer__link--next" aria-label="Next: Taxonomy">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Taxonomy
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 TysirAI contributors. Code under Apache-2.0.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+    
+  </body>
+</html>
