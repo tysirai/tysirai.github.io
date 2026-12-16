@@ -442,6 +442,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -609,6 +613,33 @@
     
   
   Converting original checkpoints
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a model
 
     
   </span>
@@ -884,6 +915,33 @@
     
   
   MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Action
 
     
   </span>
@@ -1274,6 +1332,8 @@
       
         
       
+        
+      
     
     
     
@@ -1414,6 +1474,33 @@
     
   
   Voice models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cxr-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray models
 
     
   </span>
@@ -1990,6 +2077,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2038,7 +2129,7 @@
 <h2 id="1-the-file">1. The file<a class="headerlink" href="#1-the-file" title="Permanent link">&para;</a></h2>
 <p>A pipeline file is a graph file (<code>schema: graph/1</code>, <a href="../graph-format/">graph format</a>) without <code>inputs</code> and <code>outputs</code>:</p>
 <ol>
-<li><strong>One source node.</strong> Its outputs are read as <code>&lt;source&gt;:&lt;port&gt;</code>, for example <code>video:images</code>.</li>
+<li><strong>One or more source nodes.</strong> Their outputs are read as <code>&lt;source&gt;:&lt;port&gt;</code>, for example <code>video:images</code>.</li>
 <li><strong>Model nodes</strong>, as in any graph, including <code>"type": "graph"</code> nodes with slots.</li>
 <li><strong>One or more sink nodes.</strong> They read model outputs (<code>age:age:years</code>) and source values (<code>video:time</code>).</li>
 </ol>
@@ -2054,13 +2145,20 @@
 </thead>
 <tbody>
 <tr>
-<td><code>io.Video@1</code></td>
+<td><code>io.Video@2</code></td>
 <td><code>path</code> (a file) or <code>camera</code> (a number or a stream URL); <code>every</code> (keep one frame in N, 1); <code>limit</code> (at most N frames); <code>realtime</code> (true)</td>
 <td><code>images</code> (<code>1, 3, H, W</code> uint8 RGB, input type <code>image</code>), <code>frames</code> (the frame index, input type <code>frame_index</code>); for sinks only: <code>time</code> (seconds) and <code>index</code></td>
 </tr>
+<tr>
+<td><code>io.Video@1</code></td>
+<td>as <code>io.Video@2</code></td>
+<td>as <code>io.Video@2</code>; a camera is not opened for its rate, which is given as 30</td>
+</tr>
 </tbody>
 </table>
+<p><code>io.Video@2</code> reads the frame rate of a camera from the capture that then gives the frames, so a sink that takes the rate of the source (<code>io.VideoWriter@1</code> without <code>fps</code>) records at the rate of the camera. <code>io.Video@1</code>, as released in 0.1.1, gives 30 for every camera; it still works unchanged. To move a pipeline file to the camera rate, change its source type to <code>io.Video@2</code>; for a file source the two give the same items and rate.</p>
 <p>With <code>realtime</code>, a file is read at its own frame rate in <code>--stream</code> mode, as a camera would give it.</p>
+<p>Several sources (two cameras, for example) are read in lockstep: each item has one frame of every source, and the run ends with the shortest one. Their graph inputs are named <code>&lt;source&gt;_&lt;port&gt;</code> (<code>left:images</code> becomes the input <code>left_images</code>); with one source the name is the port, as before. A file source paces the items at the latest time of the item, and the frame rate given to the sinks is the lowest of the sources.</p>
 <h2 id="3-sinks">3. Sinks<a class="headerlink" href="#3-sinks" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2078,7 +2176,7 @@
 </tr>
 <tr>
 <td><code>io.VideoWriter@1</code></td>
-<td><code>path</code>; <code>fps</code> (the frame rate of the source); <code>label</code></td>
+<td><code>path</code>; <code>fps</code> (the frame rate of the source; 30 for a camera of <code>io.Video@1</code>, and for one of <code>io.Video@2</code> that gives none or whose first open fails, so give it for a camera that may start late); <code>label</code></td>
 <td><code>images</code>, and to draw, <code>boxes</code> (<code>N, 4</code> as x, y, w, h) and label fields</td>
 </tr>
 <tr>
@@ -2111,7 +2209,7 @@
 <li>A sink path that is the source file, the pipeline file or the path of another sink is refused before anything is opened. Other paths are written as given: a pipeline file chooses what it reads and writes, so run only pipeline files you trust, as you would a script.</li>
 <li><code>--device</code> chooses the device (by default the first accelerator, <a href="../installation/">installation</a>).</li>
 <li>Without <code>--stream</code>, every frame goes through the graph, one after the other. With <code>--stream</code>, each node runs in its own thread and the image input keeps only the newest frame, so the frames the graph cannot follow are skipped. The nodes that read the image, and the nodes between them, share one thread so that they work on the same frame. The other source values (the frame index) are queued, so a node that joins them with the image path gets the values of the same frame.</li>
-<li>In <code>--stream</code> mode, type a command and Enter while it runs: <code>pause</code>, <code>resume</code>, <code>set NODE.ARG VALUE</code> (for example <code>set det__detect.score_threshold 0.8</code>), or a command of a pack. <code>set</code> refuses a value of another kind than the one it replaces (text for a number), and in <code>--stream</code> mode it is applied before the next step of the node, so it says <code>queued</code>. A wrong command is ignored with a message.</li>
+<li>In <code>--stream</code> mode, type a command and Enter while it runs: <code>pause</code>, <code>resume</code>, <code>cancel</code> (no new frame is read; the frames in flight finish and the sinks close as at the end of the video), <code>set NODE.ARG VALUE</code> (for example <code>set det__detect.score_threshold 0.8</code>), <code>swap KEY VALUE</code> (the <code>CONSTANT</code> link <code>KEY</code> holds the JSON value as a tensor for the rest of the run, whatever its producer sends; a swap before the first value of the link waits for it, in order with the other swaps, at most 16 at a time, while the other commands are still read; the swaps still waiting at the end of the run or at a cancel are dropped), or a command of a pack (a pack cannot register one of the names above). <code>set</code> refuses a value of another kind than the one it replaces (text for a number), and in <code>--stream</code> mode it is applied before the next step of the node, so it says <code>queued</code>. A wrong command is ignored with a message.</li>
 <li><code>--place NAME=DEVICE</code> puts a node or a component on a device, for example <code>--place age=cuda:1</code> to run the age model on a second GPU; it adds to and overrides <code>runtime.placement</code> of the file (<a href="../graph-format/">graph format</a>, Section 7.2). It is repeatable; the other nodes run on <code>--device</code>.</li>
 <li><code>--do "COMMAND"</code> runs a command once, after the graph is built and before any sink opens; a refused one stops the run, so no log is truncated. It is repeatable and works in both modes.</li>
 <li>The face pack adds <code>gallery DIR</code> (a new gallery from <code>DIR/&lt;name&gt;/</code> photos, as <code>--gallery</code> of the <a href="../face-demo/">face demo</a>, with the same checks; use it only with people who agreed in writing) and <code>threshold X</code> (the score threshold of the detector, in (0, 1); <code>queued</code> in <code>--stream</code> mode, as <code>set</code>). A <code>--do</code> command is applied at once, before the stream starts. A pipeline that takes a gallery declares the outputs <code>identity</code>, <code>similarity</code> and <code>gallery</code> of its <code>gallery</code> node, as <code>examples/pipelines/face_demo_full.json</code> does.</li>

@@ -442,6 +442,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -609,6 +613,33 @@
     
   
   Converting original checkpoints
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a model
 
     
   </span>
@@ -873,6 +904,33 @@
     
   
   MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Action
 
     
   </span>
@@ -1263,6 +1321,8 @@
       
         
       
+        
+      
     
     
     
@@ -1403,6 +1463,33 @@
     
   
   Voice models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cxr-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray models
 
     
   </span>
@@ -1968,6 +2055,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2019,6 +2110,7 @@
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="nt">map</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">weight_map.yaml</span><span class="w">                     </span><span class="c1"># a file of the model folder</span>
 </code></pre></div>
 <p>Some models are released as several files, for example one file per module with the same tensor names in each. Give each source a <code>prefix</code>: it is prepended to every tensor name of that file before the weight map runs, so the names cannot collide.</p>
+<p>Some releases pickle the whole network (<code>torch.save(model)</code>), not its state dict. Give such a source <code>module: true</code>: its parameters and persistent buffers are read with the names of <code>state_dict</code>, without running the classes of the network (see <a href="../converting-checkpoints/">Converting checkpoints</a>).</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="w">  </span><span class="nt">sources</span><span class="p">:</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="nv">https</span><span class="p p-Indicator">:</span><span class="nv">//example.org/M0.pth</span><span class="p p-Indicator">,</span><span class="nt"> sha256</span><span class="p">:</span><span class="w"> </span><span class="nv">&lt;sha256&gt;</span><span class="p p-Indicator">,</span><span class="nt"> prefix</span><span class="p">:</span><span class="w"> </span><span class="nv">M0.</span><span class="p p-Indicator">}</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="nv">https</span><span class="p p-Indicator">:</span><span class="nv">//example.org/M1.pth</span><span class="p p-Indicator">,</span><span class="nt"> sha256</span><span class="p">:</span><span class="w"> </span><span class="nv">&lt;sha256&gt;</span><span class="p p-Indicator">,</span><span class="nt"> prefix</span><span class="p">:</span><span class="w"> </span><span class="nv">M1.</span><span class="p p-Indicator">}</span>
@@ -2084,7 +2176,7 @@
 <li><code>config.json</code>, <code>tysirai.json</code>, the weight map and every original file are each read once and checked against their SHA-256 (in the card, and <code>sha256</code> of each source); the steps below use those bytes, so a file changed during the call is never used;</li>
 <li>a safe read of each original file (see <a href="../converting-checkpoints/">Converting checkpoints</a>), the <code>prefix</code> of its source on every tensor name, and the merge of the files: a name given by two files is an error;</li>
 <li>the weight map;</li>
-<li>the result against the graph: every problem names the tensors concerned (missing, unexpected, wrong shape, wrong dtype);</li>
+<li>the result against the graph: every problem names the tensors concerned (missing, unexpected, wrong shape, wrong dtype); a missing <code>num_batches_tracked</code> takes the value of the graph, as BatchNorm does on load (checkpoints of torch before 0.4 have none);</li>
 <li><code>model.safetensors</code>, which must match the SHA-256 recorded in <code>tysirai.json</code> at publication.</li>
 </ol>
 <p><code>out</code> receives <code>config.json</code>, <code>tysirai.json</code> and <code>model.safetensors</code>, so it loads like a hosted model. It must be outside the model folder, which stays the published repository. The three files are staged first and put in place only when all are ready, the weights last; if one of them cannot be put in place, the previous files of <code>out</code> are restored.</p>

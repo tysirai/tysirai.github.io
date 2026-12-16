@@ -442,6 +442,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -741,6 +745,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../face-demo/" class="md-nav__link">
         
   
@@ -884,6 +915,33 @@
     
   
   MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Action
 
     
   </span>
@@ -1274,6 +1332,8 @@
       
         
       
+        
+      
     
     
     
@@ -1414,6 +1474,33 @@
     
   
   Voice models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cxr-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray models
 
     
   </span>
@@ -1990,6 +2077,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2082,7 +2173,8 @@ again. The registry holds paths of your machine and is never published.</p>
 </code></pre></div>
 <p>The result is a <code>datasets.Dataset</code> with <code>sample_id</code> and the media and layers of the card. Audio
 media (type <code>audio</code>) are given undecoded, <code>{"bytes", "path"}</code>; <code>tysirai.data.audio.decode_audio</code>
-reads one as a mono float32 waveform at 16 kHz (WAV, resampled with torchaudio when needed).
+reads one as a mono float32 waveform at 16 kHz (decoded with soundfile: WAV of any PCM width
+or float, FLAC and the other formats of libsndfile; resampled with torchaudio when needed).
 Video media (type <code>video</code>) are also given undecoded; <code>tysirai.data.video.decode_video</code> reads one
 as uint8 RGB frames <code>(T, 3, H, W)</code>, every frame of the first video stream, with PyAV (the
 <code>video</code> extra). The

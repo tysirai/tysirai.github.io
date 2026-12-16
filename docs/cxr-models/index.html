@@ -1,0 +1,2467 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research framework: one model graph for training, evaluation, composition and leaderboards.">
+      
+      
+      
+        <link rel="canonical" href="https://tysirai.com/docs/cxr-models/">
+      
+      
+      
+      
+        <link rel="prev" href="../voice-models/">
+      
+      
+        <link rel="next" href="../video-nodes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Chest X-ray models - TysirAI</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="TysirAI" class="md-header__button md-logo" aria-label="TysirAI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TysirAI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Chest X-ray models
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/tysirai/tysirai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tysirai/tysirai
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="TysirAI" class="md-nav__button md-logo" aria-label="TysirAI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    TysirAI
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tysirai/tysirai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tysirai/tysirai
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Using a published model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Evaluation and runs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adding-a-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Adding a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../converting-checkpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Converting original checkpoints
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../face-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The face demo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pipelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pipelines
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rebuild/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rebuild repositories
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dtr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DTR configurations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vlm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VLMs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Action
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graph-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The graph format (graph/1)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dataset-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dataset cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmarks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Protocols
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../taxonomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Taxonomy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leaderboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Leaderboards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fidelity sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and nodes
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Models and nodes
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../str-nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../face-nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Face nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../age-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../voice-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Voice models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray models
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray models
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-nih-chestx-ray14-labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. NIH ChestX-ray14 labels
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Nodes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-torchxrayvision-densenet-121-and-resnet-50" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. TorchXRayVision DenseNet-121 and ResNet-50
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-chexnet-reimplementation-of-arnowengchexnet" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. CheXNet (reimplementation of arnoweng/CheXNet)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-biomedclip-zero-shot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. BiomedCLIP, zero-shot
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-chexzero-zero-shot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. CheXzero, zero-shot
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-vlms-zero-shot-yesno" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. VLMs, zero-shot yes/no
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video-nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Results
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Results
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../str-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR models: measured results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../age-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../face-detection-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Face detection results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Changelog
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/0.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.0.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dataset licenses
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Dataset licenses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../str-dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../age-dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-nih-chestx-ray14-labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. NIH ChestX-ray14 labels
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Nodes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-torchxrayvision-densenet-121-and-resnet-50" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. TorchXRayVision DenseNet-121 and ResNet-50
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-chexnet-reimplementation-of-arnowengchexnet" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. CheXNet (reimplementation of arnoweng/CheXNet)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-biomedclip-zero-shot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. BiomedCLIP, zero-shot
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-chexzero-zero-shot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. CheXzero, zero-shot
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-vlms-zero-shot-yesno" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. VLMs, zero-shot yes/no
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="./.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../str-nodes/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Models and nodes
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/tysirai/tysirai/edit/main/docs/cxr-models.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
+    </a>
+  
+  
+
+
+<h1 id="chest-x-ray-models">Chest X-ray models<a class="headerlink" href="#chest-x-ray-models" title="Permanent link">&para;</a></h1>
+<p>Multi-label chest X-ray classifiers of the <code>cxr</code> pack (<code>pip install "tysirai[cxr]"</code>), for the protocol <code>cxr/nih14@v1</code> (<a href="../protocols/">protocols</a>, section 12): one probability for each of the 14 findings of NIH ChestX-ray14. They are research models, not medical devices.</p>
+<h2 id="1-nih-chestx-ray14-labels">1. NIH ChestX-ray14 labels<a class="headerlink" href="#1-nih-chestx-ray14-labels" title="Permanent link">&para;</a></h2>
+<p>The label reader <code>cxr.nih14</code> reads <code>Data_Entry_2017_v2020.csv</code> of a local copy and gives each image its 14 findings as a list of 0 and 1, in the order of the NIH README (Atelectasis, Cardiomegaly, Effusion, Infiltration, Mass, Nodule, Pneumonia, Pneumothorax, Consolidation, Edema, Emphysema, Fibrosis, Pleural_Thickening, Hernia). <code>No Finding</code> gives fourteen 0. An unknown finding, or <code>No Finding</code> with another finding, is refused.</p>
+<p><code>python -m tysirai.packs.cxr COPY</code> prints the official split of every image, from <code>train_val_list.txt</code> and <code>test_list.txt</code>, for <code>scripts/make_manifest.py --assign</code>.</p>
+<h2 id="2-nodes">2. Nodes<a class="headerlink" href="#2-nodes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Role</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cxr.XRVPreprocess@1</code></td>
+<td>preprocessing</td>
+<td>the preprocessing of TorchXRayVision: scale to [-1024, 1024], mean of the channels, centred square crop, resize to <code>size</code> (default 224) with scikit-image, as the original</td>
+</tr>
+<tr>
+<td><code>cxr.DenseNet121@1</code></td>
+<td>backbone, family <code>densenet</code></td>
+<td>torchvision DenseNet-121 with a first convolution of <code>in_channels</code>; the network of TorchXRayVision has the same modules and names</td>
+</tr>
+<tr>
+<td><code>cxr.ResNet50@1</code></td>
+<td>backbone, family <code>resnet</code></td>
+<td>torchvision ResNet-50 with a first convolution of <code>in_channels</code>; the network that the <code>ResNet</code> of TorchXRayVision wraps</td>
+</tr>
+<tr>
+<td><code>cxr.TenCrop@1</code></td>
+<td>preprocessing</td>
+<td>resize the shorter side to <code>size</code> (default 256) with PIL, then ten crops of <code>crop</code> pixels (default 224: the corners and the centre, and the same of the flipped image) in [0, 1], normalized by the ImageNet mean and standard deviation: <code>(B, 10, 3, crop, crop)</code></td>
+</tr>
+<tr>
+<td><code>cxr.DenseNet121Crops@1</code></td>
+<td>backbone, family <code>densenet</code></td>
+<td><code>cxr.DenseNet121@1</code> (same modules and weight names) run on each crop: <code>(B, M, K)</code> logits</td>
+</tr>
+<tr>
+<td><code>cxr.CropMean@1</code></td>
+<td>head, family <code>multilabel</code></td>
+<td>the sigmoid of the logits of the crops, averaged over the crops of each image</td>
+</tr>
+<tr>
+<td><code>cxr.CLIPPreprocess@1</code></td>
+<td>preprocessing</td>
+<td>the preprocessing of open_clip: resize the shorter side to <code>size</code> (default 224) with PIL (bicubic), centre crop, [0, 1], normalization by the CLIP mean and standard deviation</td>
+</tr>
+<tr>
+<td><code>cxr.CLIPVision@1</code></td>
+<td>backbone, family <code>vit</code></td>
+<td>the image encoder of an open_clip model with a timm trunk (<code>model</code>) and a linear projection to <code>embed_dim</code>; normalized embeddings</td>
+</tr>
+<tr>
+<td><code>cxr.PromptPairs@1</code></td>
+<td>head, family <code>multilabel</code></td>
+<td>zero-shot scores: for each class, the softmax over a pair of prompts (positive, negative) whose text embeddings and logit scale are weights of the node; the logit is the scaled difference of the two similarities</td>
+</tr>
+<tr>
+<td><code>cxr.CheXzeroPreprocess@1</code></td>
+<td>preprocessing</td>
+<td>the preprocessing of CheXzero: resize with PIL (Lanczos) so that the longer side is <code>fit</code> (default 320), paste at the centre of a black square, normalize by the CheXzero mean and standard deviation (0 to 255 scale), resize to <code>size</code> (default 224, bicubic, without anti-aliasing)</td>
+</tr>
+<tr>
+<td><code>cxr.CLIPPairsEnsemble@1</code></td>
+<td>backbone <code>vit</code>, head <code>multilabel</code></td>
+<td>an ensemble of <code>members</code> CLIP models (transformers <code>CLIPModel</code>) and the token ids of a prompt pair per class; each member gives the softmax over the pair of the <code>scale</code> times the two cosine similarities, and the members are averaged; the prompt embeddings come from the text encoders</td>
+</tr>
+<tr>
+<td><code>cxr.Findings@1</code></td>
+<td>head, family <code>multilabel</code></td>
+<td>picks the classes of the protocol from the outputs by index (<code>select</code>), in order, and gives their logits and probabilities; with <code>thresholds</code>, the calibration of TorchXRayVision (<code>op_norm</code>) maps each threshold to 0.5</td>
+</tr>
+</tbody>
+</table>
+<p>The calibration keeps the order of the probabilities of each class, so the AUROCs are the same with or without it.</p>
+<h2 id="3-torchxrayvision-densenet-121-and-resnet-50">3. TorchXRayVision DenseNet-121 and ResNet-50<a class="headerlink" href="#3-torchxrayvision-densenet-121-and-resnet-50" title="Permanent link">&para;</a></h2>
+<p>Three classifiers of TorchXRayVision (Cohen et al., arXiv:2111.00595 and arXiv:2002.02497; code Apache-2.0, <code>torchxrayvision</code> 1.5.7), with the weights of its release <code>v1</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Weights</th>
+<th>Input</th>
+<th>Training data (TorchXRayVision)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>XRV-DenseNet121-NIH-CXR</code></td>
+<td><code>densenet121-res224-nih</code></td>
+<td>224 x 224</td>
+<td>NIH ChestX-ray14</td>
+</tr>
+<tr>
+<td><code>XRV-DenseNet121-All-CXR</code></td>
+<td><code>densenet121-res224-all</code></td>
+<td>224 x 224</td>
+<td>NIH ChestX-ray14, PadChest, CheXpert, MIMIC-CXR, the Google labels of NIH, OpenI and RSNA Pneumonia</td>
+</tr>
+<tr>
+<td><code>XRV-ResNet50-512-All-CXR</code></td>
+<td><code>resnet50-res512-all</code></td>
+<td>512 x 512</td>
+<td>PadChest, NIH ChestX-ray14, RSNA Pneumonia, SIIM-ACR Pneumothorax and VinDr-CXR</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>The graph is <code>cxr.XRVPreprocess@1</code> at the native resolution of the network, <code>cxr.DenseNet121@1</code> or <code>cxr.ResNet50@1</code> (one channel, 18 outputs) and <code>cxr.Findings@1</code>, which picks the 14 NIH findings from the 18 outputs and applies the calibration thresholds of the weights (<code>op_threshs</code>, on by default in TorchXRayVision). The ResNet reads images resized to 512 by scikit-image, as the benchmark script of TorchXRayVision (<code>scripts/model_calibrate.py</code>) does, so its own resize to 512 does nothing.</li>
+<li><code>scripts/cxr_xrv_original.py export</code> reads the original weights in an environment with <code>torchxrayvision</code> and writes their state dicts and thresholds; <code>scripts/cxr_models.py</code> writes the model folders, the fidelity sets (8 synthetic images, no X-ray) and the cards.</li>
+<li>The port was checked against the original code: <code>scripts/cxr_xrv_original.py check</code> runs the pipeline of the TorchXRayVision README on the fidelity images. The largest difference of <code>multilabel:probs</code> was 6e-8 for the DenseNets and 0 for the ResNet, within the tolerance of the cards (1e-5).</li>
+<li>Training data. The three weights were trained by TorchXRayVision on random patient-wise splits of the images, not on the official NIH split, so images of the official test split are likely in their training data. Their cards state it, and the chest X-ray board flags their rows (<code>test_overlap</code>, <a href="../leaderboards/">leaderboards</a>, section 3).</li>
+<li>
+<p>License. TorchXRayVision states CC BY 4.0 for the weights of <code>xrv.models</code> in its LICENSE (since 2026-12-09, after mlmed/torchxrayvision#206), so <code>v3</code> publishes the weights with the card, which credits the authors and states the changes (converted to safetensors, renamed under the network node; values unchanged). <code>v1</code> and <code>v2</code> are rebuild repositories, without weights (<a href="../rebuild/">Rebuild repositories</a>): <code>tysirai models rebuild tysirai/&lt;name&gt;@v2 --original &lt;release file&gt;</code> makes the weights from the release file of TorchXRayVision, checked by its SHA-256. The DenseNet files pickle the whole network: their source has <code>module: true</code>, and their state dict is read without running the classes of TorchXRayVision (<a href="../converting-checkpoints/">Converting checkpoints</a>, section 1.1). Before publishing, <code>scripts/cxr_models.py</code> checks that the staged weights equal the release file, tensor by tensor, and the file by its SHA-256.</p>
+</li>
+<li>
+<p>Versions. BiomedCLIP (section 5) is at <code>v2</code>, the three models at <code>v3</code> (item 5). Their <code>v1</code> cards set a tolerance only for <code>multilabel:probs</code>, so <code>multilabel:logits</code> had to match exactly, and it differs by about 1e-5 between platforms. <code>v2</code> adds a tolerance of 1e-4 for the logits; the graph and the weights are the same. <code>v1</code> stays published, unchanged. <code>v3</code> of the three models has the same graph, weights and tolerances as <code>v2</code>.</p>
+</li>
+</ol>
+<h2 id="4-chexnet-reimplementation-of-arnowengchexnet">4. CheXNet (reimplementation of arnoweng/CheXNet)<a class="headerlink" href="#4-chexnet-reimplementation-of-arnowengchexnet" title="Permanent link">&para;</a></h2>
+<p><code>CheXNet-DenseNet121-CXR</code> is the CheXNet reimplementation of Weng, Zhuang, Tian and Liu (<a href="https://github.com/arnoweng/CheXNet">arnoweng/CheXNet</a>, <code>model.pth.tar</code> at commit <code>63c159f9</code>) of CheXNet (Rajpurkar et al., arXiv:1711.05225): a DenseNet-121 with 14 outputs and a sigmoid, trained on NIH ChestX-ray14.</p>
+<ol>
+<li>The graph is <code>cxr.TenCrop@1</code> (256, then ten crops of 224), <code>cxr.DenseNet121Crops@1</code> (three channels, 14 outputs) and <code>cxr.CropMean@1</code>: the ten-crop test of its <code>model.py</code>. Its outputs are already in the order of the protocol.</li>
+<li>The checkpoint is a plain state dict, read with <code>torch.load(weights_only=True)</code>. <code>scripts/cxr_chexnet.py stage</code> renames its keys (the <code>DataParallel</code> prefix, the layer names of torchvision before 0.4, the linear layer of its classifier) and writes the model folder, the fidelity set (the 8 synthetic images of section 3) and the card.</li>
+<li>The port was checked against the pipeline of <code>model.py</code>: <code>scripts/cxr_chexnet.py check</code> runs the same torchvision transforms (<code>Resize(256)</code>, <code>TenCrop(224)</code>, <code>ToTensor</code>, <code>Normalize</code>) on PIL images and the DenseNet-121 with its <code>Sequential(Linear, Sigmoid)</code> classifier. The largest difference of <code>multilabel:probs</code> was 9e-8, within the tolerance of the card (1e-5).</li>
+<li>Training data. The model was trained on a random 70/10/20 split of the images (<code>ChestX-ray14/labels</code> of the repository), not on the official split, so images of the official test split are likely in its training data. Its card states it, and the board flags its row.</li>
+<li>The repository has no license, for the code or the weights (asked in arnoweng/CheXNet#50). Our code is written on torchvision, without code of the repository. The model is published as a rebuild repository, without weights: <code>tysirai models rebuild tysirai/CheXNet-DenseNet121-CXR@v1 --original model.pth.tar</code> makes them from the file of the repository, and <code>scripts/cxr_chexnet.py stage</code> checks that the rebuild gives the staged weights.</li>
+</ol>
+<h2 id="5-biomedclip-zero-shot">5. BiomedCLIP, zero-shot<a class="headerlink" href="#5-biomedclip-zero-shot" title="Permanent link">&para;</a></h2>
+<p><code>BiomedCLIP-ZeroShot-CXR</code> scores the 14 findings zero-shot with BiomedCLIP (Zhang et al., arXiv:2303.00915; <a href="https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224">microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224</a> at commit <code>9f341de2</code>, MIT), trained on PMC-15M, figure and caption pairs of PubMed Central articles.</p>
+<ol>
+<li>The graph is <code>cxr.CLIPPreprocess@1</code> (224), <code>cxr.CLIPVision@1</code> (the ViT-B/16 of timm and the projection to 512) and <code>cxr.PromptPairs@1</code>. The text encoder is not part of the model: the embeddings of the prompts are computed once by the original model and stored with the weights.</li>
+<li>Prompts. Each finding is scored by a pair, "this is a photo of <finding>" and "this is a photo of no <finding>" (the template of the BiomedCLIP README, the finding in lower case), and the softmax over the pair, as CheXzero (Tiu et al., 2022) scores findings. The pairs are ours: other prompts give other results.</li>
+<li><code>scripts/cxr_biomedclip_original.py export</code> runs in an environment with <code>open_clip_torch</code> 2.23.0 and <code>transformers</code> 4.35.2 (the versions of the README) and writes the image encoder and the prompt embeddings; <code>scripts/cxr_biomedclip.py</code> writes the model folder, the fidelity set and the card.</li>
+<li>The port was checked against the original model: <code>scripts/cxr_biomedclip_original.py check</code> runs the preprocessing of open_clip, <code>encode_image</code> and <code>encode_text</code> on the fidelity images. The largest difference of <code>multilabel:probs</code> was 0, within the tolerance of the card (1e-5).</li>
+<li>The weights are under MIT, so they can be hosted on the <code>tysirai</code> Hub with credit to their authors.</li>
+</ol>
+<h2 id="6-chexzero-zero-shot">6. CheXzero, zero-shot<a class="headerlink" href="#6-chexzero-zero-shot" title="Permanent link">&para;</a></h2>
+<p><code>CheXzero-Ensemble-CXR</code> scores the 14 findings zero-shot with CheXzero (Tiu et al., Nature Biomedical Engineering, 2022; <a href="https://github.com/rajpurkarlab/CheXzero">rajpurkarlab/CheXzero</a> at commit <code>5c341db0</code>, code under MIT), an ensemble of 10 CLIP ViT-B/32 models trained on MIMIC-CXR, chest X-rays and their reports.</p>
+<ol>
+<li>The graph is <code>cxr.CheXzeroPreprocess@1</code> and <code>cxr.CLIPPairsEnsemble@1</code> with the 10 models of the release. Unlike BiomedCLIP, the text encoders are part of the model: the prompt embeddings are computed from the weights, which are not published here.</li>
+<li>Prompts. Each finding is scored by the pair of the CheXzero notebook, "<finding>" and "no <finding>", and the softmax over the pair of the two cosine similarities (no logit scale), and the 10 models are averaged, as the notebook does. The findings are those of NIH ChestX-ray14, not the labels CheXzero was evaluated on.</li>
+<li>
+<p>A <code>rebuild</code> model. The license of the weights is not stated and they are trained on MIMIC-CXR, under a data use agreement, so the repository holds the graph, the weight map and the card, and the weights are made from the 10 files of the authors' Google Drive folder (linked from their README):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>tysirai<span class="w"> </span>models<span class="w"> </span>rebuild<span class="w"> </span>tysirai/CheXzero-Ensemble-CXR@v1<span class="w"> </span>--original<span class="w"> </span>best_128_0.0002_original_15000_0.859.pt<span class="w"> </span>...
+</code></pre></div>
+<p>The files are given in the order of the card (sorted names); each one is checked against its SHA-256 and read with the safe loader.
+4. <code>scripts/cxr_chexzero_original.py tokens</code> writes the token ids of the prompts with the tokenizer of the repository; <code>scripts/cxr_chexzero.py</code> builds the model from the 10 files, writes the folder, the fidelity set and the card, and checks that <code>rebuild</code> gives the same weights.
+5. The port was checked against the original code: <code>scripts/cxr_chexzero_original.py check</code> prepares the fidelity images as <code>data_process.preprocess</code> and <code>zero_shot.make</code> do, runs <code>zero_shot.run_softmax_eval</code> with each of the 10 models and averages them. The largest difference of <code>multilabel:probs</code> was 1.2e-7, within the tolerance of the card (1e-5).</p>
+</li>
+</ol>
+<h2 id="7-vlms-zero-shot-yesno">7. VLMs, zero-shot yes/no<a class="headerlink" href="#7-vlms-zero-shot-yesno" title="Permanent link">&para;</a></h2>
+<p>General vision-language models score the 14 findings zero-shot with <code>vlm.YesNoScore@1</code> (<code>catalog/configs/cxr/vlms.yaml</code>, built with <code>scripts/cxr_vlms.py</code>): each image, resized to 448 x 448, is asked one question per finding with the prompt <code>cxr_yesno_v1</code>, and the score of a finding is the probability of "yes" against "no" at the first answer token (<a href="../vlm/">VLMs</a>, item 6). The weights stay in their own repositories at a pinned commit.</p>
+<ol>
+<li>Results on the official test split (<code>cxr/nih14@v1</code>, 25,596 images), mean AUROC over the 14 findings with its 95% bootstrap interval, one run per model on an AMD Instinct MI300X (<code>bfloat16</code>, 112 conversations at once); no image failed.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Mean AUROC</th>
+<th>95% interval</th>
+<th>Hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3-VL-2B</td>
+<td>0.623</td>
+<td>[0.617, 0.629]</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-8B</td>
+<td>0.631</td>
+<td>[0.626, 0.637]</td>
+<td>1.8</td>
+</tr>
+<tr>
+<td>Qwen2.5-VL-7B</td>
+<td>0.562</td>
+<td>[0.555, 0.568]</td>
+<td>2.9</td>
+</tr>
+<tr>
+<td>InternVL3-8B</td>
+<td>0.642</td>
+<td>[0.637, 0.647]</td>
+<td>1.4</td>
+</tr>
+<tr>
+<td>Qwen3-VL-30B-A3B</td>
+<td><strong>0.675</strong></td>
+<td>[0.670, 0.680]</td>
+<td>1.7</td>
+</tr>
+<tr>
+<td>Qwen3-VL-32B</td>
+<td>0.647</td>
+<td>[0.641, 0.652]</td>
+<td>4.1</td>
+</tr>
+<tr>
+<td>Qwen2.5-VL-32B</td>
+<td>0.574</td>
+<td>[0.567, 0.580]</td>
+<td>6.4</td>
+</tr>
+<tr>
+<td>InternVL3-38B</td>
+<td>0.633</td>
+<td>[0.627, 0.639]</td>
+<td>7.0</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>We can observe that every VLM is far below the trained classifiers of sections 3 and 4 and below CheXzero (section 6): a general VLM asked yes or no ranks the findings only a little better than chance. Size helps little: the best model is the 30B mixture of experts with 3B active parameters, and the Qwen2.5-VL models stay below the Qwen3-VL ones at every size.</li>
+<li>The hours are the wall time of the evaluation. The Qwen2.5-VL-32B run was paused for about 30 minutes, which is counted.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../voice-models/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Voice models">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Voice models
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../video-nodes/" class="md-footer__link md-footer__link--next" aria-label="Next: Video nodes">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Video nodes
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 TysirAI contributors. Code under Apache-2.0.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+    
+  </body>
+</html>

@@ -440,6 +440,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -626,6 +630,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../face-demo/" class="md-nav__link">
         
   
@@ -769,6 +800,33 @@
     
   
   MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Action
 
     
   </span>
@@ -1252,6 +1310,8 @@
       
         
       
+        
+      
     
     
     
@@ -1392,6 +1452,33 @@
     
   
   Voice models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cxr-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray models
 
     
   </span>
@@ -2050,7 +2137,7 @@ generated from it.</p>
 </tr>
 <tr>
 <td><code>rebuild</code></td>
-<td>How a <code>rebuild</code> model produces its weights: <code>remap</code> with the original checkpoint files (<code>sources</code>, one or more, each with <code>url</code>, <code>sha256</code> and an optional name <code>prefix</code>) and a weight map (<code>map</code>), or <code>remake</code> with a training recipe (<code>recipe</code>). Required for <code>rebuild</code>, absent for <code>hosted</code>. See <a href="../rebuild/">Rebuild repositories</a>.</td>
+<td>How a <code>rebuild</code> model produces its weights: <code>remap</code> with the original checkpoint files (<code>sources</code>, one or more, each with <code>url</code>, <code>sha256</code>, an optional name <code>prefix</code> and <code>module: true</code> for a file that pickles a whole network) and a weight map (<code>map</code>), or <code>remake</code> with a training recipe (<code>recipe</code>). Required for <code>rebuild</code>, absent for <code>hosted</code>. See <a href="../rebuild/">Rebuild repositories</a>.</td>
 </tr>
 <tr>
 <td><code>notes</code></td>

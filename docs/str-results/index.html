@@ -440,6 +440,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -626,6 +630,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../face-demo/" class="md-nav__link">
         
   
@@ -769,6 +800,33 @@
     
   
   MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Action
 
     
   </span>
@@ -1159,6 +1217,8 @@
       
         
       
+        
+      
     
     
     
@@ -1299,6 +1359,33 @@
     
   
   Voice models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cxr-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray models
 
     
   </span>
@@ -3329,118 +3416,655 @@ does not isolate the kernels. Results can therefore differ across devices and li
 by a few predictions; the board names the run of each row, with its device and versions.</p>
 <details>
 <summary>The 106 predictions that differ between A and B</summary>
-
-| Dataset | Sample | First GPU | L4 |
-|---|---|---|---|
-| artistic | `benchmark_artistic/102` | `roal` | `rodal` |
-| artistic | `benchmark_artistic/393` | `white` | `while` |
-| artistic | `benchmark_artistic/457` | `behi` | `behl` |
-| artistic | `benchmark_artistic/824` | `she` | `shel` |
-| COCO-Text-V2 | `valid/1244` | `9` | `8` |
-| COCO-Text-V2 | `valid/2399` | `headser` | `headse` |
-| COCO-Text-V2 | `valid/2611` | `hes` | `hels` |
-| COCO-Text-V2 | `valid/3104` | `creavest` | `creaiest` |
-| COCO-Text-V2 | `valid/3277` | `lnosnee` | `lrosnee` |
-| COCO-Text-V2 | `valid/3761` | `5` | `f` |
-| COCO-Text-V2 | `valid/4341` | `165` | `15` |
-| COCO-Text-V2 | `valid/4347` | `12` | `122` |
-| COCO-Text-V2 | `valid/4428` | (empty) | `c` |
-| COCO-Text-V2 | `valid/4580` | `bome` | `eome` |
-| COCO-Text-V2 | `valid/7220` | `58` | `5` |
-| COCO-Text-V2 | `valid/7822` | `fr` | `fra` |
-| COCO-Text-V2 | `valid/8819` | `1g` | `jg` |
-| COCO-Text-V2 | `valid/9030` | `ls` | `is` |
-| COCO-Text-V2 | `valid/9291` | `s` | `1` |
-| COCO-Text-V2 | `valid/9567` | `cvoca` | `gvvca` |
-| COCO-Text-V2 | `valid/9789` | `2ess` | `2esss` |
-| COCO-Text-V2 | `valid/9870` | `protenianclc` | `prolenianclc` |
-| COCO-Text-V2 | `valid/10049` | `cuealortconeteiznss` | `cuealortconetetiznss` |
-| COCO-Text-V2 | `valid/10373` | `socicty` | `socicsy` |
-| COCO-Text-V2 | `valid/10692` | `nr` | `or` |
-| COCO-Text-V2 | `valid/10693` | `militomtiting` | `militumtiting` |
-| COCO-Text-V2 | `valid/10766` | `pr` | `p` |
-| COCO-Text-V2 | `valid/11282` | `pent` | `pens` |
-| COCO-Text-V2 | `valid/11664` | `5` | `p` |
-| COCO-Text-V2 | `valid/11762` | `mashablels` | `mashablets` |
-| COCO-Text-V2 | `valid/12441` | `corrpoes` | `conrpoes` |
-| COCO-Text-V2 | `valid/12561` | `vg` | `v` |
-| COCO-Text-V2 | `valid/13659` | `7j` | `2j` |
-| contextless | `benchmark_contextless/15` | `ist2m64` | `ist2m6a` |
-| contextless | `benchmark_contextless/391` | `kcochaoluan` | `mcochaoluan` |
-| contextless | `benchmark_contextless/429` | `nonts` | `noots` |
-| curve | `benchmark_curve/213` | `nontresses` | `nonresses` |
-| curve | `benchmark_curve/503` | `gssinaties` | `gssanaties` |
-| curve | `benchmark_curve/738` | `set` | `svet` |
-| curve | `benchmark_curve/948` | `dizes` | `diies` |
-| curve | `benchmark_curve/1250` | `sn` | `sxn` |
-| curve | `benchmark_curve/1481` | `dunsy` | `duny` |
-| curve | `benchmark_curve/1555` | `fzs` | `fzcs` |
-| curve | `benchmark_curve/1575` | `psaritaten` | `pearitaten` |
-| curve | `benchmark_curve/1859` | `dag` | `dazg` |
-| curve | `benchmark_curve/1866` | `enpags` | `enpas` |
-| curve | `benchmark_curve/1967` | `ardoriis` | `ardorins` |
-| curve | `benchmark_curve/2061` | `mpamozes` | `mapamozes` |
-| curve | `benchmark_curve/2242` | `jt` | `st` |
-| IC15 | `test/409` | `mouel` | `moul` |
-| IIIT5K | `test/1744` | `benf` | `bent` |
-| IIIT5K | `test/2803` | `du` | `ou` |
-| multi-oriented | `benchmark_multi_oriented/125` | `tundis` | `tndis` |
-| multi-oriented | `benchmark_multi_oriented/368` | `rez` | `rex` |
-| multi-oriented | `benchmark_multi_oriented/921` | `aoin` | `aein` |
-| multi-oriented | `benchmark_multi_oriented/930` | `skivt` | `skivz` |
-| multi-oriented | `benchmark_multi_oriented/1018` | `sohop` | `iohop` |
-| multi-words | `benchmark_multi_words/111` | `lnorsplemacy` | `lnorsplrmacy` |
-| multi-words | `benchmark_multi_words/199` | `mantintanceanded` | `mantinfanceanded` |
-| salient | `benchmark_salient/28` | `weterrais` | `wterrais` |
-| salient | `benchmark_salient/99` | `1at` | `1t` |
-| salient | `benchmark_salient/235` | `hoordals` | `joordals` |
-| salient | `benchmark_salient/331` | `farole` | `faroles` |
-| salient | `benchmark_salient/373` | `seois` | `seos` |
-| salient | `benchmark_salient/440` | `seoaigs` | `seonigs` |
-| salient | `benchmark_salient/482` | `hsrror` | `hsrrok` |
-| salient | `benchmark_salient/528` | `gste` | `gse` |
-| salient | `benchmark_salient/534` | `taegets` | `taegests` |
-| salient | `benchmark_salient/938` | `prowrns` | `prwrns` |
-| salient | `benchmark_salient/950` | `j` | `jg` |
-| salient | `benchmark_salient/1252` | `senrt` | `stnrt` |
-| salient | `benchmark_salient/1450` | `mantomery` | `montomery` |
-| salient | `benchmark_salient/1527` | `praglants` | `craglants` |
-| SVHN | `test/469` | `5` | `j` |
-| SVHN | `test/977` | `1` | `y` |
-| SVHN | `test/1637` | `e` | (empty) |
-| SVHN | `test/2208` | `y` | `yx` |
-| SVHN | `test/3128` | `en` | `e` |
-| SVHN | `test/3566` | `ce` | `je` |
-| SVHN | `test/3700` | `jt` | `9t` |
-| SVHN | `test/4641` | `q` | `9` |
-| SVHN | `test/4658` | `3` | `5` |
-| SVHN | `test/5615` | `e` | (empty) |
-| SVHN | `test/6079` | `cs` | `gs` |
-| SVHN | `test/8164` | `1` | `t` |
-| SVHN | `test/9302` | `2` | `d` |
-| SVHN | `test/9965` | `j` | `1` |
-| SVHN | `test/10303` | `2` | `2s` |
-| SVHN | `test/10304` | (empty) | `i` |
-| SVHN | `test/13559` | (empty) | `i` |
-| SVHN | `test/16444` | `y` | `yc` |
-| SVHN | `test/17449` | `e` | (empty) |
-| SVHN | `test/17799` | `0` | `o` |
-| SVHN | `test/19107` | `ten` | `eten` |
-| SVHN | `test/21369` | (empty) | `x` |
-| SVHN | `test/21471` | `z` | `2` |
-| SVHN | `test/23414` | (empty) | `i` |
-| SVHN | `test/24208` | `e` | (empty) |
-| SVHN | `test/24974` | `z` | `x` |
-| SVHN | `test/25754` | `eaten` | `aten` |
-| SVHN | `test/25780` | `j` | `i` |
-| SVHN | `test/25946` | `j` | `c` |
-| TextZoom | `test/8` | `1biolarbty` | `1biolarbts` |
-| TextZoom | `test/2064` | `80038266` | `800382665` |
-| TextZoom | `test/3031` | `obsquiousaion` | `obsqucousaion` |
-| TextZoom | `test/4256` | `3eg` | `jeg` |
-
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Sample</th>
+<th>First GPU</th>
+<th>L4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>artistic</td>
+<td><code>benchmark_artistic/102</code></td>
+<td><code>roal</code></td>
+<td><code>rodal</code></td>
+</tr>
+<tr>
+<td>artistic</td>
+<td><code>benchmark_artistic/393</code></td>
+<td><code>white</code></td>
+<td><code>while</code></td>
+</tr>
+<tr>
+<td>artistic</td>
+<td><code>benchmark_artistic/457</code></td>
+<td><code>behi</code></td>
+<td><code>behl</code></td>
+</tr>
+<tr>
+<td>artistic</td>
+<td><code>benchmark_artistic/824</code></td>
+<td><code>she</code></td>
+<td><code>shel</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/1244</code></td>
+<td><code>9</code></td>
+<td><code>8</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/2399</code></td>
+<td><code>headser</code></td>
+<td><code>headse</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/2611</code></td>
+<td><code>hes</code></td>
+<td><code>hels</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/3104</code></td>
+<td><code>creavest</code></td>
+<td><code>creaiest</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/3277</code></td>
+<td><code>lnosnee</code></td>
+<td><code>lrosnee</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/3761</code></td>
+<td><code>5</code></td>
+<td><code>f</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/4341</code></td>
+<td><code>165</code></td>
+<td><code>15</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/4347</code></td>
+<td><code>12</code></td>
+<td><code>122</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/4428</code></td>
+<td>(empty)</td>
+<td><code>c</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/4580</code></td>
+<td><code>bome</code></td>
+<td><code>eome</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/7220</code></td>
+<td><code>58</code></td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/7822</code></td>
+<td><code>fr</code></td>
+<td><code>fra</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/8819</code></td>
+<td><code>1g</code></td>
+<td><code>jg</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/9030</code></td>
+<td><code>ls</code></td>
+<td><code>is</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/9291</code></td>
+<td><code>s</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/9567</code></td>
+<td><code>cvoca</code></td>
+<td><code>gvvca</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/9789</code></td>
+<td><code>2ess</code></td>
+<td><code>2esss</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/9870</code></td>
+<td><code>protenianclc</code></td>
+<td><code>prolenianclc</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/10049</code></td>
+<td><code>cuealortconeteiznss</code></td>
+<td><code>cuealortconetetiznss</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/10373</code></td>
+<td><code>socicty</code></td>
+<td><code>socicsy</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/10692</code></td>
+<td><code>nr</code></td>
+<td><code>or</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/10693</code></td>
+<td><code>militomtiting</code></td>
+<td><code>militumtiting</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/10766</code></td>
+<td><code>pr</code></td>
+<td><code>p</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/11282</code></td>
+<td><code>pent</code></td>
+<td><code>pens</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/11664</code></td>
+<td><code>5</code></td>
+<td><code>p</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/11762</code></td>
+<td><code>mashablels</code></td>
+<td><code>mashablets</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/12441</code></td>
+<td><code>corrpoes</code></td>
+<td><code>conrpoes</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/12561</code></td>
+<td><code>vg</code></td>
+<td><code>v</code></td>
+</tr>
+<tr>
+<td>COCO-Text-V2</td>
+<td><code>valid/13659</code></td>
+<td><code>7j</code></td>
+<td><code>2j</code></td>
+</tr>
+<tr>
+<td>contextless</td>
+<td><code>benchmark_contextless/15</code></td>
+<td><code>ist2m64</code></td>
+<td><code>ist2m6a</code></td>
+</tr>
+<tr>
+<td>contextless</td>
+<td><code>benchmark_contextless/391</code></td>
+<td><code>kcochaoluan</code></td>
+<td><code>mcochaoluan</code></td>
+</tr>
+<tr>
+<td>contextless</td>
+<td><code>benchmark_contextless/429</code></td>
+<td><code>nonts</code></td>
+<td><code>noots</code></td>
+</tr>
+<tr>
+<td>curve</td>
+<td><code>benchmark_curve/213</code></td>
+<td><code>nontresses</code></td>
+<td><code>nonresses</code></td>
+</tr>
+<tr>
+<td>curve</td>
+<td><code>benchmark_curve/503</code></td>
+<td><code>gssinaties</code></td>
+<td><code>gssanaties</code></td>
+</tr>
+<tr>
+<td>curve</td>
+<td><code>benchmark_curve/738</code></td>
+<td><code>set</code></td>
+<td><code>svet</code></td>
+</tr>
+<tr>
+<td>curve</td>
+<td><code>benchmark_curve/948</code></td>
+<td><code>dizes</code></td>
+<td><code>diies</code></td>
+</tr>
+<tr>
+<td>curve</td>
+<td><code>benchmark_curve/1250</code></td>
+<td><code>sn</code></td>
+<td><code>sxn</code></td>
+</tr>
+<tr>
+<td>curve</td>
+<td><code>benchmark_curve/1481</code></td>
+<td><code>dunsy</code></td>
+<td><code>duny</code></td>
+</tr>
+<tr>
+<td>curve</td>
+<td><code>benchmark_curve/1555</code></td>
+<td><code>fzs</code></td>
+<td><code>fzcs</code></td>
+</tr>
+<tr>
+<td>curve</td>
+<td><code>benchmark_curve/1575</code></td>
+<td><code>psaritaten</code></td>
+<td><code>pearitaten</code></td>
+</tr>
+<tr>
+<td>curve</td>
+<td><code>benchmark_curve/1859</code></td>
+<td><code>dag</code></td>
+<td><code>dazg</code></td>
+</tr>
+<tr>
+<td>curve</td>
+<td><code>benchmark_curve/1866</code></td>
+<td><code>enpags</code></td>
+<td><code>enpas</code></td>
+</tr>
+<tr>
+<td>curve</td>
+<td><code>benchmark_curve/1967</code></td>
+<td><code>ardoriis</code></td>
+<td><code>ardorins</code></td>
+</tr>
+<tr>
+<td>curve</td>
+<td><code>benchmark_curve/2061</code></td>
+<td><code>mpamozes</code></td>
+<td><code>mapamozes</code></td>
+</tr>
+<tr>
+<td>curve</td>
+<td><code>benchmark_curve/2242</code></td>
+<td><code>jt</code></td>
+<td><code>st</code></td>
+</tr>
+<tr>
+<td>IC15</td>
+<td><code>test/409</code></td>
+<td><code>mouel</code></td>
+<td><code>moul</code></td>
+</tr>
+<tr>
+<td>IIIT5K</td>
+<td><code>test/1744</code></td>
+<td><code>benf</code></td>
+<td><code>bent</code></td>
+</tr>
+<tr>
+<td>IIIT5K</td>
+<td><code>test/2803</code></td>
+<td><code>du</code></td>
+<td><code>ou</code></td>
+</tr>
+<tr>
+<td>multi-oriented</td>
+<td><code>benchmark_multi_oriented/125</code></td>
+<td><code>tundis</code></td>
+<td><code>tndis</code></td>
+</tr>
+<tr>
+<td>multi-oriented</td>
+<td><code>benchmark_multi_oriented/368</code></td>
+<td><code>rez</code></td>
+<td><code>rex</code></td>
+</tr>
+<tr>
+<td>multi-oriented</td>
+<td><code>benchmark_multi_oriented/921</code></td>
+<td><code>aoin</code></td>
+<td><code>aein</code></td>
+</tr>
+<tr>
+<td>multi-oriented</td>
+<td><code>benchmark_multi_oriented/930</code></td>
+<td><code>skivt</code></td>
+<td><code>skivz</code></td>
+</tr>
+<tr>
+<td>multi-oriented</td>
+<td><code>benchmark_multi_oriented/1018</code></td>
+<td><code>sohop</code></td>
+<td><code>iohop</code></td>
+</tr>
+<tr>
+<td>multi-words</td>
+<td><code>benchmark_multi_words/111</code></td>
+<td><code>lnorsplemacy</code></td>
+<td><code>lnorsplrmacy</code></td>
+</tr>
+<tr>
+<td>multi-words</td>
+<td><code>benchmark_multi_words/199</code></td>
+<td><code>mantintanceanded</code></td>
+<td><code>mantinfanceanded</code></td>
+</tr>
+<tr>
+<td>salient</td>
+<td><code>benchmark_salient/28</code></td>
+<td><code>weterrais</code></td>
+<td><code>wterrais</code></td>
+</tr>
+<tr>
+<td>salient</td>
+<td><code>benchmark_salient/99</code></td>
+<td><code>1at</code></td>
+<td><code>1t</code></td>
+</tr>
+<tr>
+<td>salient</td>
+<td><code>benchmark_salient/235</code></td>
+<td><code>hoordals</code></td>
+<td><code>joordals</code></td>
+</tr>
+<tr>
+<td>salient</td>
+<td><code>benchmark_salient/331</code></td>
+<td><code>farole</code></td>
+<td><code>faroles</code></td>
+</tr>
+<tr>
+<td>salient</td>
+<td><code>benchmark_salient/373</code></td>
+<td><code>seois</code></td>
+<td><code>seos</code></td>
+</tr>
+<tr>
+<td>salient</td>
+<td><code>benchmark_salient/440</code></td>
+<td><code>seoaigs</code></td>
+<td><code>seonigs</code></td>
+</tr>
+<tr>
+<td>salient</td>
+<td><code>benchmark_salient/482</code></td>
+<td><code>hsrror</code></td>
+<td><code>hsrrok</code></td>
+</tr>
+<tr>
+<td>salient</td>
+<td><code>benchmark_salient/528</code></td>
+<td><code>gste</code></td>
+<td><code>gse</code></td>
+</tr>
+<tr>
+<td>salient</td>
+<td><code>benchmark_salient/534</code></td>
+<td><code>taegets</code></td>
+<td><code>taegests</code></td>
+</tr>
+<tr>
+<td>salient</td>
+<td><code>benchmark_salient/938</code></td>
+<td><code>prowrns</code></td>
+<td><code>prwrns</code></td>
+</tr>
+<tr>
+<td>salient</td>
+<td><code>benchmark_salient/950</code></td>
+<td><code>j</code></td>
+<td><code>jg</code></td>
+</tr>
+<tr>
+<td>salient</td>
+<td><code>benchmark_salient/1252</code></td>
+<td><code>senrt</code></td>
+<td><code>stnrt</code></td>
+</tr>
+<tr>
+<td>salient</td>
+<td><code>benchmark_salient/1450</code></td>
+<td><code>mantomery</code></td>
+<td><code>montomery</code></td>
+</tr>
+<tr>
+<td>salient</td>
+<td><code>benchmark_salient/1527</code></td>
+<td><code>praglants</code></td>
+<td><code>craglants</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/469</code></td>
+<td><code>5</code></td>
+<td><code>j</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/977</code></td>
+<td><code>1</code></td>
+<td><code>y</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/1637</code></td>
+<td><code>e</code></td>
+<td>(empty)</td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/2208</code></td>
+<td><code>y</code></td>
+<td><code>yx</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/3128</code></td>
+<td><code>en</code></td>
+<td><code>e</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/3566</code></td>
+<td><code>ce</code></td>
+<td><code>je</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/3700</code></td>
+<td><code>jt</code></td>
+<td><code>9t</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/4641</code></td>
+<td><code>q</code></td>
+<td><code>9</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/4658</code></td>
+<td><code>3</code></td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/5615</code></td>
+<td><code>e</code></td>
+<td>(empty)</td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/6079</code></td>
+<td><code>cs</code></td>
+<td><code>gs</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/8164</code></td>
+<td><code>1</code></td>
+<td><code>t</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/9302</code></td>
+<td><code>2</code></td>
+<td><code>d</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/9965</code></td>
+<td><code>j</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/10303</code></td>
+<td><code>2</code></td>
+<td><code>2s</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/10304</code></td>
+<td>(empty)</td>
+<td><code>i</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/13559</code></td>
+<td>(empty)</td>
+<td><code>i</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/16444</code></td>
+<td><code>y</code></td>
+<td><code>yc</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/17449</code></td>
+<td><code>e</code></td>
+<td>(empty)</td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/17799</code></td>
+<td><code>0</code></td>
+<td><code>o</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/19107</code></td>
+<td><code>ten</code></td>
+<td><code>eten</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/21369</code></td>
+<td>(empty)</td>
+<td><code>x</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/21471</code></td>
+<td><code>z</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/23414</code></td>
+<td>(empty)</td>
+<td><code>i</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/24208</code></td>
+<td><code>e</code></td>
+<td>(empty)</td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/24974</code></td>
+<td><code>z</code></td>
+<td><code>x</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/25754</code></td>
+<td><code>eaten</code></td>
+<td><code>aten</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/25780</code></td>
+<td><code>j</code></td>
+<td><code>i</code></td>
+</tr>
+<tr>
+<td>SVHN</td>
+<td><code>test/25946</code></td>
+<td><code>j</code></td>
+<td><code>c</code></td>
+</tr>
+<tr>
+<td>TextZoom</td>
+<td><code>test/8</code></td>
+<td><code>1biolarbty</code></td>
+<td><code>1biolarbts</code></td>
+</tr>
+<tr>
+<td>TextZoom</td>
+<td><code>test/2064</code></td>
+<td><code>80038266</code></td>
+<td><code>800382665</code></td>
+</tr>
+<tr>
+<td>TextZoom</td>
+<td><code>test/3031</code></td>
+<td><code>obsquiousaion</code></td>
+<td><code>obsqucousaion</code></td>
+</tr>
+<tr>
+<td>TextZoom</td>
+<td><code>test/4256</code></td>
+<td><code>3eg</code></td>
+<td><code>jeg</code></td>
+</tr>
+</tbody>
+</table>
 </details>
-
 <h2 id="6-mgp-str-against-the-published-results">6. MGP-STR against the published results<a class="headerlink" href="#6-mgp-str-against-the-published-results" title="Permanent link">&para;</a></h2>
 <p>The README of the original (OCR/MGP-STR, commit fb6187e) reports the fused answer ("Fuse") of
 each released model. The values below are word accuracy in percent; the test sets of the README
@@ -3877,14 +4501,17 @@ of the paper are named as there.</p>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">for</span><span class="w"> </span>m<span class="w"> </span><span class="k">in</span><span class="w"> </span>VGG-CTC-STR<span class="w"> </span>CRNN-STR<span class="w"> </span>VGG-BiLSTM-CTC-STR<span class="w"> </span>ResNet-CTC-STR<span class="w"> </span>ResNet-TEncoder-SRN-STR<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">         </span>TPS-ResNet-BiLSTM-CTC-STR<span class="w"> </span>TPS-ResNet-BiLSTM-Attn-STR<span class="w"> </span>TPS-ResNet-BiLSTM-Attn-CS-STR<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">         </span>MORAN-STR<span class="w"> </span>DAN-STR<span class="w"> </span>ASTER-STR<span class="w"> </span>MGP-STR-Base-STR<span class="w"> </span>MGP-STR-Base-Union14M-STR<span class="w"> </span>PARSeq-STR<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">         </span>CLIP4STR-B-STR<span class="w"> </span>CLIP4STR-B-Synth-STR<span class="w"> </span>MAERec-B-STR<span class="w"> </span>ABINet-STR<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">         </span>Florence-2-large-STR<span class="w"> </span>GOT-OCR-2.0-STR<span class="w"> </span>Qwen3-VL-2B-STR<span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span>tysirai<span class="w"> </span>evaluate<span class="w"> </span>tysirai/<span class="nv">$m</span>@v1<span class="w"> </span>--protocol<span class="w"> </span>str/benchmark@v1<span class="w"> </span>--device<span class="w"> </span>cuda
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">done</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">for</span><span class="w"> </span>m<span class="w"> </span><span class="k">in</span><span class="w"> </span>Qwen3-VL-8B-STR<span class="w"> </span>Qwen2.5-VL-7B-STR<span class="w"> </span>LLaVA-NeXT-Mistral-7B-STR<span class="w"> </span>InternVL3-8B-STR<span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span>tysirai<span class="w"> </span>evaluate<span class="w"> </span>tysirai/<span class="nv">$m</span>@v2<span class="w"> </span>--protocol<span class="w"> </span>str/benchmark@v1<span class="w"> </span>--device<span class="w"> </span>cuda
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">done</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>python<span class="w"> </span>scripts/str_compare.py<span class="w"> </span>--markdown<span class="w"> </span>results.md
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">         </span>CLIP4STR-B-STR<span class="w"> </span>CLIP4STR-B-Synth-STR<span class="w"> </span>MAERec-B-STR<span class="w"> </span>ABINet-STR<span class="w"> </span>ABINet-Synth-STR<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">         </span>CRNN-MJST-STR<span class="w"> </span>PBBN-CTC-MJST-STR<span class="w"> </span>PBBN-BiLSTM-MJST-STR<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">         </span>Florence-2-large-STR<span class="w"> </span>GOT-OCR-2.0-STR<span class="w"> </span>Qwen3-VL-2B-STR<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span>tysirai<span class="w"> </span>evaluate<span class="w"> </span>tysirai/<span class="nv">$m</span>@v1<span class="w"> </span>--protocol<span class="w"> </span>str/benchmark@v1<span class="w"> </span>--device<span class="w"> </span>cuda
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">done</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">for</span><span class="w"> </span>m<span class="w"> </span><span class="k">in</span><span class="w"> </span>Qwen3-VL-8B-STR<span class="w"> </span>Qwen2.5-VL-7B-STR<span class="w"> </span>LLaVA-NeXT-Mistral-7B-STR<span class="w"> </span>InternVL3-8B-STR<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">  </span>tysirai<span class="w"> </span>evaluate<span class="w"> </span>tysirai/<span class="nv">$m</span>@v2<span class="w"> </span>--protocol<span class="w"> </span>str/benchmark@v1<span class="w"> </span>--device<span class="w"> </span>cuda
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">done</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="c1"># about 35 GB of weights: needs several GPUs (device_map: auto), three 24 GB GPUs in the study</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>tysirai<span class="w"> </span>evaluate<span class="w"> </span>tysirai/Qwen3-VL-32B-FP8-STR@v1<span class="w"> </span>--protocol<span class="w"> </span>str/benchmark@v1<span class="w"> </span>--device<span class="w"> </span>cuda
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>python<span class="w"> </span>scripts/str_compare.py<span class="w"> </span>--markdown<span class="w"> </span>results.md
 </code></pre></div>
 
 

@@ -442,6 +442,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -609,6 +613,33 @@
     
   
   Converting original checkpoints
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a model
 
     
   </span>
@@ -839,10 +870,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-run-identity" class="md-nav__link">
+  <a href="#5-the-vlms-of-the-medical-vqa-protocols" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        5. Run identity
+        5. The VLMs of the medical VQA protocols
       </span>
     </span>
   </a>
@@ -850,10 +881,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-not-yet-supported" class="md-nav__link">
+  <a href="#6-run-identity" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        6. Not yet supported
+        6. Run identity
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-not-yet-supported" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Not yet supported
       </span>
     </span>
   </a>
@@ -884,6 +926,33 @@
     
   
   MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Action
 
     
   </span>
@@ -1274,6 +1343,8 @@
       
         
       
+        
+      
     
     
     
@@ -1414,6 +1485,33 @@
     
   
   Voice models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cxr-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray models
 
     
   </span>
@@ -1903,10 +2001,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-run-identity" class="md-nav__link">
+  <a href="#5-the-vlms-of-the-medical-vqa-protocols" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        5. Run identity
+        5. The VLMs of the medical VQA protocols
       </span>
     </span>
   </a>
@@ -1914,10 +2012,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-not-yet-supported" class="md-nav__link">
+  <a href="#6-run-identity" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        6. Not yet supported
+        6. Run identity
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-not-yet-supported" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Not yet supported
       </span>
     </span>
   </a>
@@ -1967,6 +2076,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -2071,16 +2184,34 @@
 <td><code>text</code> (the instruction), <code>system</code> (optional system message), <code>name</code> (label of the prompt in reports)</td>
 </tr>
 <tr>
+<td><code>vlm.QuestionPrompt@1</code></td>
+<td><code>images</code> as <code>vlm.ChatPrompt</code>, <code>questions</code> [text], one per image</td>
+<td><code>chat</code> [chat]</td>
+<td><code>text</code> (optional instruction after each question), <code>system</code>, <code>name</code></td>
+</tr>
+<tr>
 <td><code>vlm.External@1</code> (kind <code>external</code>)</td>
 <td><code>chat</code> [chat]</td>
 <td><code>text</code> [text]</td>
 <td><code>model</code> (repository id), <code>revision</code> (full commit SHA), <code>engine</code> (<code>transformers</code>), <code>max_new_tokens</code> (32), <code>dtype</code> (<code>float32</code>, <code>bfloat16</code>, <code>float16</code>; default <code>float32</code>), <code>padding_side</code> (<code>left</code>), <code>input_mode</code> (<code>chat</code>, <code>prompt</code>, <code>image_only</code>; default <code>chat</code>), <code>stop_strings</code> (optional), <code>max_batch</code> (optional), <code>device_map</code> (optional: <code>auto</code>, <code>balanced</code>, <code>balanced_low_0</code>, <code>sequential</code>)</td>
 </tr>
 <tr>
+<td><code>vlm.YesNoScore@1</code> (kind <code>external</code>)</td>
+<td><code>images (B, C, H, W)</code>, or a list of images of different sizes</td>
+<td><code>probs (B, K)</code> [multilabel.probs]</td>
+<td><code>model</code>, <code>revision</code>, <code>dtype</code>, <code>max_batch</code>, <code>device_map</code> (as <code>vlm.External</code>), <code>questions</code> (one per class), <code>image_size</code> (optional square side), <code>system</code> (optional system message)</td>
+</tr>
+<tr>
 <td><code>str.WordParser@1</code></td>
 <td><code>text</code> [text]</td>
 <td><code>labels</code> [text], <code>clean (B)</code> bool [text.clean]</td>
 <td><code>mode</code> (<code>extract</code>, <code>trim</code> or <code>strip</code>; default <code>extract</code>), <code>chars</code> (for <code>trim</code>; default <code>"'.,!?</code>)</td>
+</tr>
+<tr>
+<td><code>medvqa.AnswerParser@1</code></td>
+<td><code>text</code> [text]</td>
+<td><code>answers</code> [text], <code>clean (B)</code> bool [text.clean]</td>
+<td>none</td>
 </tr>
 </tbody>
 </table>
@@ -2098,6 +2229,8 @@
 <li><code>trim</code>: the answer without the surrounding white space, then without the characters of <code>chars</code> at both ends (the post-processing of the DTR study).</li>
 <li><code>extract</code>: the first non-empty line; in it, the first quoted span (<code>"..."</code>, curly double quotes, <code>`...`</code>, <code>**...**</code>, <code>'...'</code>) if there is one, else the text after the last colon; then without the punctuation at both ends.</li>
 <li><code>clean</code> is true when the answer, without the surrounding white space, is one non-empty token without quotes or punctuation at its ends. The rate of false values over a dataset is the rate of answers that did not follow the prompt.</li>
+<li><code>vlm.YesNoScore</code> scores a multi-label task without generation: each image is asked every question of <code>questions</code> (one conversation per pair, through the chat template), the model is run once on each conversation, and the score of a class is <code>sigmoid(log P(yes) - log P(no))</code> at the first answer token, each side summing its spellings that are one token (<code>Yes</code>, <code>yes</code>, ...). A ranking metric such as AUROC needs such a score; a generated yes or no gives only two values. <code>image_size</code> resizes each image to a square first, which bounds the image tokens of models with a dynamic resolution. The chest X-ray pack gives its questions (<code>tysirai.packs.cxr.vlm.yesno_questions</code>, prompt <code>cxr_yesno_v1</code>).</li>
+<li><code>vlm.QuestionPrompt</code> asks each image its own question (visual question answering): the user message holds the image, then the question, then the instruction on a new line when there is one. The protocol feeds the questions from a <code>text</code> media of the card (<a href="../protocols/">protocols</a>, Section 14). The medical VQA pack gives the instruction <code>medvqa_short_v1</code> (<code>Answer with one word or a short phrase.</code>, <code>tysirai.packs.medvqa.MEDVQA_SHORT_V1</code>) and <code>medvqa.AnswerParser</code>, which keeps the first non-empty line of the answer, trimmed; <code>clean</code> is false when the answer had more lines.</li>
 </ol>
 <h2 id="3-the-vlms-of-the-str-board">3. The VLMs of the STR board<a class="headerlink" href="#3-the-vlms-of-the-str-board" title="Permanent link">&para;</a></h2>
 <p>The seven VLMs of the DTR study are published as <code>tysirai/&lt;name&gt;</code>, at <code>@v1</code> for Florence-2-large, GOT-OCR 2.0 and Qwen3-VL-2B and at <code>@v2</code> for the other four (<code>catalog/configs/str/vlms.yaml</code>, built with <code>scripts/str_vlms.py</code>): Florence-2-large, GOT-OCR 2.0, Qwen3-VL-2B, Qwen3-VL-8B, Qwen2.5-VL-7B, LLaVA-NeXT (Mistral 7B) and InternVL3-8B. Each is a graph of the three nodes with the settings of the study: the instruction "What word is written in this image? Reply with only the word, nothing else." (Florence-2: the task token <code>&lt;OCR&gt;</code>; GOT-OCR 2.0: the prompt of its processor), greedy decoding, at most 16 new tokens, <code>bfloat16</code> weights, batches of 16 images (4 for GOT-OCR 2.0, Qwen2.5-VL-7B, LLaVA-NeXT and InternVL3, and 2 for Qwen3-VL-8B; the <code>v2</code> of the four 7B and 8B models differs from their <code>v1</code> only by this setting, since 16 images do not fit in a 24 GB GPU: the batch sizes were measured on the largest images of the benchmark), and the parser in mode <code>trim</code>. The repositories hold no weights: their cards list the repository and commit of the VLM (<code>external</code>) with its license, and <code>model_type: vlm</code>.</p>
@@ -2111,9 +2244,146 @@
 <li>The parser <code>age.IntegerParser@1</code> (role <code>parser</code>, family <code>integer</code>) reads the first integer of the answer (<code>3.5</code> gives 3). An answer without a number gives NaN: the evaluator counts it in <code>failures</code> and does not score it. The output <code>text:clean</code> marks the answers that were only an integer.</li>
 <li>The fidelity set is made from 8 drawn faces (shapes, no photograph of a person).</li>
 </ol>
-<h2 id="5-run-identity">5. Run identity<a class="headerlink" href="#5-run-identity" title="Permanent link">&para;</a></h2>
+<h2 id="5-the-vlms-of-the-medical-vqa-protocols">5. The VLMs of the medical VQA protocols<a class="headerlink" href="#5-the-vlms-of-the-medical-vqa-protocols" title="Permanent link">&para;</a></h2>
+<p>Five VLMs of the STR board answer the medical VQA protocols <code>medvqa/vqa-rad@v1</code> and <code>medvqa/slake@v1</code> zero-shot (<code>catalog/configs/medvqa/vlms.yaml</code>, built with <code>scripts/medvqa_vlms.py</code>): Qwen3-VL-2B, Qwen3-VL-8B, Qwen2.5-VL-7B, InternVL3-8B and LLaVA-NeXT (Mistral 7B), with the repository, commit and license of their STR entry.</p>
+<ol>
+<li>The inputs are the image as stored and its question (<a href="../protocols/">protocols</a>, Section 14).</li>
+<li>The prompt <code>medvqa_short_v1</code>: the question, then "Answer with one word or a short phrase." (<code>vlm.QuestionPrompt@1</code>).</li>
+<li>Greedy decoding, at most 32 new tokens, <code>bfloat16</code> weights, 2 conversations at once (8 for Qwen3-VL-2B), which fit a 24 GB GPU with the largest images of VQA-RAD.</li>
+<li>The parser <code>medvqa.AnswerParser@1</code> keeps the first non-empty line of the answer; the protocol normalizes case, spaces and end punctuation before scoring.</li>
+<li>The fidelity set is made from 8 synthetic grayscale images, each with a fixed question; the questions are stored in <code>inputs.json</code> (<a href="../fidelity/">fidelity</a>).</li>
+<li>Results, exact match after normalization, on the test splits (VQA-RAD: 451 questions, 251 closed and 200 open; SLAKE, English: 1061 questions, 416 closed and 645 open). One run per model, on an AMD Radeon RX 7900 XTX.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>VQA-RAD</th>
+<th>closed</th>
+<th>open</th>
+<th>SLAKE</th>
+<th>closed</th>
+<th>open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3-VL-2B</td>
+<td>0.499</td>
+<td>0.725</td>
+<td>0.215</td>
+<td>0.486</td>
+<td>0.748</td>
+<td>0.318</td>
+</tr>
+<tr>
+<td>Qwen3-VL-8B</td>
+<td>0.508</td>
+<td>0.737</td>
+<td>0.220</td>
+<td>0.549</td>
+<td>0.762</td>
+<td>0.412</td>
+</tr>
+<tr>
+<td>Qwen2.5-VL-7B</td>
+<td>0.539</td>
+<td>0.729</td>
+<td>0.300</td>
+<td>0.490</td>
+<td>0.733</td>
+<td>0.333</td>
+</tr>
+<tr>
+<td>InternVL3-8B</td>
+<td>0.539</td>
+<td>0.773</td>
+<td>0.245</td>
+<td><strong>0.662</strong></td>
+<td><strong>0.829</strong></td>
+<td><strong>0.553</strong></td>
+</tr>
+<tr>
+<td>LLaVA-NeXT (Mistral 7B)</td>
+<td>0.419</td>
+<td>0.629</td>
+<td>0.155</td>
+<td>0.380</td>
+<td>0.565</td>
+<td>0.260</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>We can observe that closed questions (yes/no and other fixed choices) are answered far better than open ones by every model, and that exact match is strict for open answers: a correct answer worded differently counts as wrong. InternVL3-8B leads on SLAKE; on VQA-RAD, Qwen2.5-VL-7B and InternVL3-8B tie overall, with InternVL3-8B better on closed and Qwen2.5-VL-7B on open questions.</li>
+<li>Larger VLMs. Five larger VLMs have configs too (Qwen3-VL-32B, Qwen3-VL-30B-A3B, Qwen2.5-VL-32B, InternVL3-38B and Qwen2.5-VL-72B, at the commits of their chest X-ray runs), not yet published. One run per model on an AMD Instinct MI300X, the same prompt and parser, exact match:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>VQA-RAD</th>
+<th>closed</th>
+<th>open</th>
+<th>SLAKE</th>
+<th>closed</th>
+<th>open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3-VL-32B</td>
+<td>0.550</td>
+<td>0.753</td>
+<td>0.295</td>
+<td>0.626</td>
+<td>0.796</td>
+<td>0.516</td>
+</tr>
+<tr>
+<td>Qwen3-VL-30B-A3B</td>
+<td>0.594</td>
+<td>0.837</td>
+<td>0.290</td>
+<td>0.620</td>
+<td>0.825</td>
+<td>0.488</td>
+</tr>
+<tr>
+<td>Qwen2.5-VL-32B</td>
+<td><strong>0.654</strong></td>
+<td>0.853</td>
+<td><strong>0.405</strong></td>
+<td>0.599</td>
+<td>0.827</td>
+<td>0.453</td>
+</tr>
+<tr>
+<td>InternVL3-38B</td>
+<td>0.565</td>
+<td>0.793</td>
+<td>0.280</td>
+<td>0.616</td>
+<td>0.764</td>
+<td>0.521</td>
+</tr>
+<tr>
+<td>Qwen2.5-VL-72B</td>
+<td>0.623</td>
+<td>0.853</td>
+<td>0.335</td>
+<td>0.629</td>
+<td><strong>0.849</strong></td>
+<td>0.487</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>We can observe that size helps on VQA-RAD (Qwen2.5-VL-32B reaches 0.654, against 0.539 for the best small model) but less on SLAKE, where InternVL3-8B (0.662) stays ahead of every larger model. The 72B model does not beat the 32B model of the same family on VQA-RAD.</li>
+</ol>
+<h2 id="6-run-identity">6. Run identity<a class="headerlink" href="#6-run-identity" title="Permanent link">&para;</a></h2>
 <p>The run identity holds the hash of the graph (see <a href="../evaluation/">Evaluation and runs</a>). For a VLM, the graph holds the prompt text, the repository and commit of the model, the generation settings and the parser mode: changing any of them gives another run.</p>
-<h2 id="6-not-yet-supported">6. Not yet supported<a class="headerlink" href="#6-not-yet-supported" title="Permanent link">&para;</a></h2>
+<h2 id="7-not-yet-supported">7. Not yet supported<a class="headerlink" href="#7-not-yet-supported" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Serving engines (vLLM, SGLang) through the <code>runtime</code> section.</li>
 <li>Models that need code from their repository (<code>trust_remote_code</code>).</li>
