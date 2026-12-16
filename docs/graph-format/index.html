@@ -440,6 +440,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -626,6 +630,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../face-demo/" class="md-nav__link">
         
   
@@ -769,6 +800,33 @@
     
   
   MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Action
 
     
   </span>
@@ -1363,6 +1421,8 @@
       
         
       
+        
+      
     
     
     
@@ -1503,6 +1563,33 @@
     
   
   Voice models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cxr-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray models
 
     
   </span>
@@ -2435,10 +2522,16 @@ frames of a video or a camera.</p>
 <li><strong>Same outputs.</strong> The nodes are built by the reference executor. On lossless links, <code>run</code>
    yields the outputs of the reference executor, input by input and in order. Every item
    carries the number of its input, so a node that reads two paths gets values of the same
-   input even when one path dropped items.</li>
+   input even when one path dropped items. An executor that reads no streaming key (its
+   nodes have no inputs, or read <code>CONSTANT</code> keys only) runs on the first values of its
+   constants, then each time one of them is put again; without inputs, it runs once. Its
+   outputs have no input numbers, so the keys that others read from it must be <code>CONSTANT</code>.
+   The graph outputs must read at least one streaming key.</li>
 <li><strong>Control.</strong> <code>set_param(node, name, value)</code> sets an attribute of a built node; its executor
    applies it between two steps. It has an effect only on attributes that the node reads at
-   each step.</li>
+   each step. <code>swap_constant(key, value)</code> replaces the value of the <code>CONSTANT</code> link
+   <code>key</code> in the running stream: each executor that reads it gets <code>value</code> from its next step,
+   and later values of the producer are ignored until the run ends.</li>
 <li><strong>Errors.</strong> A failing node stops every executor, and <code>run</code> raises <code>ExecutionError</code>.</li>
 <li><strong>Batches.</strong> An executor that reads a <code>BATCH</code> key concatenates the values of the items of a
    batch along their first dimension (tensors, or lists), runs its nodes once, and splits each
@@ -2447,8 +2540,12 @@ frames of a video or a camera.</p>
    many rows (<code>Node.rowwise</code>), so every node of a batching executor must be rowwise: a node
    that pads to the largest item (such as a detector that pads its boxes) or that turns images
    into faces is refused. With rowwise nodes on lossless links, the outputs are those of the
-   reference executor, up to the numerics of a larger batch. A batching executor reads one
-   streaming key and no <code>CONSTANT</code> key; the graph outputs cannot read a <code>BATCH</code> key; items of
+   reference executor, up to the numerics of a larger batch. A batching executor batches one
+   key. Its other streaming keys are joined to the items of the batch by their number and
+   merged in the same way; each must have the rows of the batch key, item by item, and an item
+   that one of them dropped (a <code>LIFO</code> path) is left out of the batch. A <code>CONSTANT</code> key it reads
+   gives one value per batch, as is, which its rowwise nodes apply to every row. The graph
+   outputs cannot read a <code>BATCH</code> key; items of
    other shapes, dtypes or devices, or an output whose first dimension is not the batch's, stop
    the run. With gradients on, the items of a batch share one forward graph. <code>stream.batched()</code> gives, per key, the number of
    batches, their items, the largest batch and the time they waited.</li>
@@ -2572,7 +2669,7 @@ pickle files.</p>
 <li>Each component keeps its weights, copied into its inlined nodes; <code>model.components</code> lists the model of each component. A node that fetches its own weights on first use (<code>age.MiVOLO@1</code>) does not hold them in the state dict, so a saved stack with it still needs that repository or the cache.</li>
 <li><code>save_pretrained</code> writes the flat graph and all the weights, so a saved stack loads, runs and hashes like any model.</li>
 <li>The public params of a component are exposed as <code>&lt;node&gt;.&lt;param&gt;</code>; a stack param with the same name is refused.</li>
-<li>The <code>runtime</code> section of a stack is dropped when it is flattened, because it names components, not inlined nodes. A document without components keeps it.</li>
+<li>The <code>runtime</code> section of a stack is kept when it is flattened. A producer key in <code>edges</code> or <code>taps</code> that reads a component output (<code>det:face:boxes</code>) becomes the inlined node that produces it (<code>det__yunet:boxes</code>); a <code>placement</code> key that names a component places all its inlined nodes (Section 7.2); <code>runtime.nodes</code> cannot name a component, which has no arguments. The <code>runtime</code> sections of the components are not read.</li>
 </ol>
 <p><code>examples/stacks/face_age.json</code> is the face stack: a detector slot (<code>tysirai/YuNet-FaceDet@v1</code>), the glue node <code>face.KeepOne@1</code> that keeps the largest face of each image, <code>face.Align5@1</code>, and an age slot (<code>tysirai/FairFace-ViT-Groups-Age@v1</code>). <code>tysirai.build("examples/stacks/face_age.json", slots={"detector": "tysirai/RetinaFace-MobileNet0.25-FaceDet@v1"})</code> swaps the detector.</p>
 <p><code>examples/stacks/face_age_all.json</code> runs the age model on every face: <code>face.Align5@2</code> crops all the faces of each image, and the split node <code>face.EveryFace@2</code> turns the padded crops into one batch of faces, with the box, the score and the index of the image of each face (output <code>image</code>). The age slot is <code>tysirai/MiVOLO-v2-Age@v1</code>, so the stack gives an age in years per face (<code>age:years</code>).</p>

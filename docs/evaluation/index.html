@@ -442,6 +442,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -719,6 +723,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../face-demo/" class="md-nav__link">
         
   
@@ -862,6 +893,33 @@
     
   
   MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Action
 
     
   </span>
@@ -1252,6 +1310,8 @@
       
         
       
+        
+      
     
     
     
@@ -1392,6 +1452,33 @@
     
   
   Voice models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cxr-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray models
 
     
   </span>
@@ -1946,6 +2033,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2072,9 +2163,19 @@ the command exits with 1.</p>
    included (<code>max_memory_allocated</code> of the device module; <code>null</code> on the CPU or a device that does
    not report it). The peak counter of the device is reset after the warm-up, for the whole
    process.</li>
+<li>Energy is read from the energy counter of the device before and after the timed passes, with
+   xpustat (<code>pip install "tysirai[monitor]"</code>): <code>joules_per_crop</code> is the energy between the two
+   readings divided by the number of timed images, and <code>mean_power_w</code> that energy divided by
+   the time between the readings (each timed at the middle of its query). The interval also
+   holds part of the two queries, a small share of a run of hundreds of images (on NVIDIA a
+   reading takes well under a millisecond, as <code>xpustat.read</code> keeps NVML open). The counter
+   covers the whole device, so other work on it in the same time is counted too; the xpustat
+   device is found once, by its UUID. <code>null</code> on the CPU, without xpustat, or on a device
+   without a counter (xpustat 0.8 reads one for NVIDIA, AMD, Intel and Apple GPUs).</li>
 </ol>
 <p>The JSON gives the mean, median and 90th percentile in milliseconds per image, the peak memory in
-GiB, the word accuracy of the first timed pass (a check that the model works), the device name,
+GiB, the energy per image and mean power, the word accuracy of the first timed pass (a check that
+the model works), the device name,
 the torch version and the number of torch threads. Measure on a GPU that runs nothing else. On a
 shared machine, set <code>OMP_NUM_THREADS</code>: with one thread per core, generation by a VLM can be much
 slower when other jobs use the CPU.</p>

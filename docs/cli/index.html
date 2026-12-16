@@ -17,7 +17,7 @@
       
       
       
-        <link rel="prev" href="../mcp/">
+        <link rel="prev" href="../github-action/">
       
       
         <link rel="next" href="../graph-format/">
@@ -440,6 +440,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -626,6 +630,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../face-demo/" class="md-nav__link">
         
   
@@ -769,6 +800,33 @@
     
   
   MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Action
 
     
   </span>
@@ -1241,6 +1299,8 @@
       
         
       
+        
+      
     
     
     
@@ -1381,6 +1441,33 @@
     
   
   Voice models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cxr-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray models
 
     
   </span>
@@ -2010,6 +2097,11 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
 <td><a href="../fidelity/">Fidelity sets</a></td>
 </tr>
 <tr>
+<td><code>tysirai export NAME</code></td>
+<td>Export the network of a model to ONNX or TensorFlow Lite (<code>--to tflite</code>) and check it on the fidelity set (needs the <code>onnx</code> or <code>tflite</code> extra).</td>
+<td><a href="../export/">Exporting a model</a></td>
+</tr>
+<tr>
 <td><code>tysirai models rebuild NAME --original FILE</code></td>
 <td>Make the weights of a rebuild model from its original files.</td>
 <td><a href="../rebuild/">Rebuild repositories</a></td>
@@ -2132,7 +2224,7 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../mcp/" class="md-footer__link md-footer__link--prev" aria-label="Previous: MCP server">
+          <a href="../github-action/" class="md-footer__link md-footer__link--prev" aria-label="Previous: GitHub Action">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -2142,7 +2234,7 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                MCP server
+                GitHub Action
               </div>
             </div>
           </a>

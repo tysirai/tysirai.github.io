@@ -20,7 +20,7 @@
         <link rel="prev" href="../vlm/">
       
       
-        <link rel="next" href="../cli/">
+        <link rel="next" href="../github-action/">
       
       
         
@@ -442,6 +442,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -609,6 +613,33 @@
     
   
   Converting original checkpoints
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a model
 
     
   </span>
@@ -830,6 +861,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="1. Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-stream-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.1 Stream sessions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -876,10 +924,48 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6-mcp-registry-entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. MCP Registry entry
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
       
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Action
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1263,6 +1349,8 @@
       
         
       
+        
+      
     
     
     
@@ -1403,6 +1491,33 @@
     
   
   Voice models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cxr-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray models
 
     
   </span>
@@ -1856,6 +1971,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="1. Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-stream-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.1 Stream sessions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1896,6 +2028,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         5. Example with the SDK client
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-mcp-registry-entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. MCP Registry entry
       </span>
     </span>
   </a>
@@ -1968,6 +2111,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2013,7 +2160,7 @@
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>tysirai<span class="w"> </span>mcp<span class="w"> </span>--root<span class="w"> </span>/path/to/images<span class="w">                  </span><span class="c1"># stdio</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>tysirai<span class="w"> </span>mcp<span class="w"> </span>--root<span class="w"> </span>/path/to/images<span class="w"> </span>--http<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span><span class="w">   </span><span class="c1"># streamable HTTP on 127.0.0.1</span>
 </code></pre></div>
-<p><code>--root</code> can be given several times. <code>--expose tysirai/PARSeq-STR@v1</code> (repeatable) also offers that model as its own tool (Section 2). <code>--allow-evaluate</code> also offers <code>evaluate</code> and <code>run_status</code> (Section 1). Add the extras of the models you run (<code>vision</code> for the STR models, <code>vlm</code> for the VLMs, <code>face</code> for the face nodes).</p>
+<p><code>--root</code> can be given several times. <code>--expose tysirai/PARSeq-STR@v1</code> (repeatable) also offers that model as its own tool (Section 2). <code>--allow-evaluate</code> also offers <code>evaluate</code> and <code>run_status</code> (Section 1), <code>--allow-stream</code> the stream sessions (Section 1.1), and <code>--allow-export</code> the <code>export</code> tool (Section 1). Add the extras of the models you run (<code>vision</code> for the STR models, <code>vlm</code> for the VLMs, <code>face</code> for the face nodes).</p>
 <h2 id="1-tools">1. Tools<a class="headerlink" href="#1-tools" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2027,7 +2174,7 @@
 <tr>
 <td><code>search</code></td>
 <td><code>query</code> (words that must all appear), <code>kind</code> (<code>model</code>, <code>dataset</code>, <code>protocol</code>, <code>board</code>), <code>license</code></td>
-<td>records of the catalogs: datasets with their tasks and license, protocols with their task, boards with their models, and the models of the boards</td>
+<td>records of the catalogs: datasets with their tasks and license, protocols with their task, boards with their models, and the models of the boards (with <code>license</code>, their licenses)</td>
 </tr>
 <tr>
 <td><code>describe</code></td>
@@ -2036,13 +2183,18 @@
 </tr>
 <tr>
 <td><code>run</code></td>
-<td><code>model</code> (<code>org/name@v1</code>), <code>files</code> (image files under the roots)</td>
-<td>per file, the outputs of the model as JSON; the provenance: pinned name, host, revision, the licenses of the code, weights and training data, and the training datasets</td>
+<td><code>model</code> (<code>org/name@v1</code>, or <code>stack:&lt;server&gt;-N</code> of <code>compose</code>), <code>files</code> (image files under the roots)</td>
+<td>per file, the outputs of the model as JSON; the provenance: pinned name, host, revision, the licenses of the code, weights and training data, and the training datasets; for a stack, the model, host, revision and licenses of each component</td>
 </tr>
 <tr>
 <td><code>validate</code></td>
 <td><code>path</code> (a graph file under the roots) or <code>document</code> (the graph itself)</td>
 <td><code>valid</code> and the list of errors; no weight is loaded</td>
+</tr>
+<tr>
+<td><code>compose</code></td>
+<td><code>path</code> (a stack file under the roots) or <code>document</code> (the stack itself), <code>slots</code> (slot to a pinned model <code>org/name@v1</code>, or a model folder <code>file://</code> under the roots)</td>
+<td>when valid: <code>model</code> (<code>stack:&lt;server&gt;-N</code>, for <code>run</code>), the ports of the stack and its components with their licenses; else <code>valid: false</code> and the errors</td>
 </tr>
 <tr>
 <td><code>evaluate</code></td>
@@ -2051,12 +2203,56 @@
 </tr>
 <tr>
 <td><code>run_status</code></td>
-<td><code>job</code>; only with <code>--allow-evaluate</code></td>
-<td><code>state</code> (<code>queued</code>, <code>running</code>, <code>done</code>, <code>failed</code>) and the progress messages; when done, the run id, its folder, the metrics and the licenses of the model; when failed, the error (a failed download included)</td>
+<td><code>job</code>; only with <code>--allow-evaluate</code> or <code>--allow-export</code></td>
+<td><code>state</code> (<code>queued</code>, <code>running</code>, <code>done</code>, <code>failed</code>) and the progress messages; when an evaluation is done, the run id, its folder, the metrics and the licenses of the model; when an export is done, its folder, its file and its manifest; when failed, the error (a failed download included)</td>
+</tr>
+<tr>
+<td><code>export</code></td>
+<td><code>model</code> (<code>org/name@v1</code>, or a model folder <code>file://</code> under the roots), <code>to</code> (<code>onnx</code> or <code>tflite</code>); only with <code>--allow-export</code></td>
+<td>a <code>job</code> id at once; the network of the model is exported and checked on its fidelity set in the background (<a href="../export/">Exporting a model</a>)</td>
 </tr>
 </tbody>
 </table>
 <p><code>evaluate</code> calls <code>tysirai.evaluate</code> with the same arguments, on the datasets of the local registry (<code>tysirai data scan</code>), so its metrics equal those of <code>tysirai evaluate</code>; the run folder goes to the run store, and a run made before is reused. Evaluations run one at a time, since they share the GPU; the jobs are kept while the server runs.</p>
+<h3 id="11-stream-sessions">1.1 Stream sessions<a class="headerlink" href="#11-stream-sessions" title="Permanent link">&para;</a></h3>
+<p>With <code>--allow-stream</code>, an agent runs a pipeline file (see <a href="../pipelines/">Pipelines</a>) in <code>stream</code> mode and follows it:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Arguments</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stream_start</code></td>
+<td><code>path</code> (a pipeline file under the roots), <code>device</code>, <code>slots</code></td>
+<td>a <code>session</code> id at once and its sink files; the pipeline runs in the background</td>
+</tr>
+<tr>
+<td><code>stream_read</code></td>
+<td><code>session</code>, <code>sink</code> (a JSONL sink; optional when there is one), <code>offset</code>, <code>limit</code> (up to 1,000)</td>
+<td><code>state</code> (<code>running</code>, <code>done</code> with the counts, <code>failed</code> with the error) and the complete lines of the sink from line <code>offset</code>; <code>next</code> is the offset of the following call</td>
+</tr>
+<tr>
+<td><code>stream_command</code></td>
+<td><code>session</code>, <code>line</code>: <code>pause</code>, <code>resume</code>, <code>set NODE.ARG VALUE</code> (a number), or <code>swap KEY VALUE</code> (a JSON value for a <code>CONSTANT</code> link)</td>
+<td>the line sent; the pipeline applies it between frames. At most 64 commands wait; a later one is refused</td>
+</tr>
+<tr>
+<td><code>stream_stop</code></td>
+<td><code>session</code>, <code>wait</code> (seconds, 30 by default)</td>
+<td>the state when the stop ends or <code>wait</code> runs out: no new frame is read, those in flight finish and the sinks close. A state still <code>running</code> means the cleanup goes on; read the sink files or start another session once the state is <code>done</code> or <code>failed</code></td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>The source reads a file under the roots (a path relative to the pipeline file) or a local camera given by its number. A stream URL is refused.</li>
+<li>The sinks are <code>io.JSONL@1</code> and <code>io.VideoWriter@1</code>. Each writes into <code>streams/&lt;session&gt;/</code> under the first root, under the file name it gives, so a session never replaces a file. The server never deletes them: a camera without a frame limit writes until it is stopped, so the operator watches and cleans <code>streams/</code>. The JSONL sink flushes each item, so <code>stream_read</code> follows it while the run goes on.</li>
+<li>Every model of the pipeline (slots, their defaults, sources of components) must be pinned or a <code>file://</code> folder under the roots; this is checked before any download.</li>
+<li>One session runs at a time, since sessions share the device. The registered commands of the command line (<code>gallery DIR</code>) are not offered: they can read paths outside the roots.</li>
+</ol>
 <p><code>run</code> takes models with one image input, such as the STR models and the VLMs. Each file is read as an RGB image and run alone, in <code>eager</code> mode, so its output equals the output of the same <code>GraphModel</code> in Python. A tensor output with more than 4,096 values is returned as its shape and type only.</p>
 <h2 id="2-one-tool-per-model">2. One tool per model<a class="headerlink" href="#2-one-tool-per-model" title="Permanent link">&para;</a></h2>
 <p><code>--expose NAME@VERSION</code> adds a tool named after the model (<code>PARSeq-STR_v1</code>), whose schemas come from the ports of its graph, so an agent sees what the model takes and gives, not a generic call:</p>
@@ -2071,15 +2267,16 @@
 <li>A model name must be pinned: <code>tysirai/CRNN-STR@v1</code> or <code>hf://org/name@v1</code>. A name without a version, or <code>@latest</code>, is refused, since a tool must not change behind the agent. A local model folder is allowed as <code>file://</code> under a root.</li>
 <li><code>trust_code</code> is always false: a graph that names code outside the registered node types and plain <code>torch.nn</code> classes is refused, by <code>run</code> and also by <code>describe</code> and <code>validate</code>, before any of that code is imported.</li>
 <li>Files are read only under the <code>--root</code> folders. Paths that leave them (<code>..</code>, other drives, links) and URLs are refused, and so is a local model folder with a link that leads out of it.</li>
-<li>The server is read-only by default: it does not train, publish or change a catalog, and it evaluates only with <code>--allow-evaluate</code>, which writes run folders to the run store. An evaluation reads the registered local copies of the datasets of the protocol, which are outside the <code>--root</code> folders. Evaluations run one at a time; at most 8 can be queued or running.</li>
+<li>The server is read-only by default: it does not train, publish or change a catalog, and it evaluates only with <code>--allow-evaluate</code>, which writes run folders to the run store. With <code>--allow-stream</code>, it runs pipelines, opens local cameras named by a pipeline file, and writes the sink files of each session under <code>streams/</code> of the first root. With <code>--allow-export</code>, it writes each export under <code>exports/&lt;job&gt;/</code> of the first root; an export that fails its check writes nothing. An evaluation reads the registered local copies of the datasets of the protocol, which are outside the <code>--root</code> folders. Evaluations and exports run one at a time; at most 8 can be queued or running.</li>
 <li>Every <code>run</code> result carries the licenses of the model (<code>not stated</code> for a local model folder without a card). Some weights are non-commercial (for example MiVOLO v2, CC BY-NC 4.0): the agent and the user see it in each answer.</li>
 <li>There is no authentication, so the HTTP transport binds to 127.0.0.1 only.</li>
 </ol>
 <h2 id="4-limits-of-this-version">4. Limits of this version<a class="headerlink" href="#4-limits-of-this-version" title="Permanent link">&para;</a></h2>
 <ol>
-<li><code>search</code> lists the models of the boards. Their licenses are in the card, so <code>describe</code> gives them (it downloads the model); <code>search</code> by license covers datasets only; asked for models, it says so.</li>
+<li><code>search</code> lists the models of the boards. With <code>license</code>, it keeps the models whose weights have that license and adds their licenses (code, weights, training data) to each record. It reads only the card of each model that matches the query, from the current hosts, not the weights. A model without a card matches no license. A model whose card cannot be read (not found on the hosts, a host that reads whole versions only, a damaged file) is listed with <code>licenses: null</code> and the reason in <code>licenses_unknown</code>, so an unchecked model is not taken for a model of another license.</li>
 <li><code>describe</code> and <code>run</code> download a model on first use, then read it from the cache. A loaded model is kept for the next calls of the session; calls on one model run one at a time.</li>
-<li>The design (<code>TYSIR.md</code>, Section 7.7) lists the later tools: stream sessions and composition.</li>
+<li><code>compose</code> fetches and loads the components (<code>trust_code</code> stays false), since the ports of a slot are known only from its graph. The last 8 stacks are kept for <code>run</code>; an older <code>stack:&lt;server&gt;-N</code> is dropped. The <code>&lt;server&gt;</code> part changes with each start of the server, so a name kept from an earlier server is unknown, never another stack. Every component the stack opens (slots, their defaults, literal sources) is checked before any fetch, and a node that fetches files by itself (<code>vlm.External</code>, <code>face.YuNetDetector</code>, <code>age.ImageClassifier</code>, <code>age.MiVOLO</code>, the tokenizers of CLIP4STR and MGP-STR) must come inside a model with a card, which states its licenses; a component folder with such a node and no card is refused. The nodes of a stack document follow the rule of a loaded model: registered node types and plain <code>torch.nn</code> classes, nothing else imported.</li>
+<li>The tools of the design (<code>TYSIR.md</code>, Section 7.7) are all here, composition and stream sessions included.</li>
 </ol>
 <h2 id="5-example-with-the-sdk-client">5. Example with the SDK client<a class="headerlink" href="#5-example-with-the-sdk-client" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
@@ -2097,6 +2294,19 @@
 <a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
 <a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </code></pre></div>
+<h2 id="6-mcp-registry-entry">6. MCP Registry entry<a class="headerlink" href="#6-mcp-registry-entry" title="Permanent link">&para;</a></h2>
+<p>The server is listed in the official <a href="https://registry.modelcontextprotocol.io">MCP Registry</a> as <code>io.github.tysirai/tysirai</code>, from version 0.1.3. The registry is in preview: its entries and format may change.</p>
+<ol>
+<li><code>server.json</code>, at the root of the repository, describes the entry: the PyPI package <code>tysirai</code>, started by <code>uvx</code> with <code>--with "mcp&gt;=2.3" --with "pillow&gt;=10.1"</code> (the <code>mcp</code> extra), the argument <code>mcp</code> and <code>--root</code> (required, at least one folder, repeatable), over stdio.</li>
+<li>The registry checks that the package belongs to the entry from the line <code>&lt;!-- mcp-name: io.github.tysirai/tysirai --&gt;</code> of <code>README.md</code>, which is the PyPI description of each version.</li>
+<li>The release workflow publishes the entry after PyPI: the job <code>mcp-registry</code> checks the signature of a pinned <code>mcp-publisher</code> with cosign, sets the version of <code>server.json</code> to the released version, logs in with GitHub OIDC and publishes. No secret is stored. The GitHub release does not wait for this job: if it fails after PyPI (a refused signature, login or entry), the package is already published, so re-run the failed job from the Actions page (<code>publish --skip-existing</code> passes when the version is already listed) and check that the version is listed at <code>https://registry.modelcontextprotocol.io/v0/servers?search=io.github.tysirai/tysirai</code>.</li>
+<li>
+<p>With the entry, a client of the registry starts the server as</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uvx<span class="w"> </span>--with<span class="w"> </span><span class="s2">"mcp&gt;=2.3"</span><span class="w"> </span>--with<span class="w"> </span><span class="s2">"pillow&gt;=10.1"</span><span class="w"> </span>tysirai<span class="w"> </span>mcp<span class="w"> </span>--root<span class="w"> </span>/path/to/images
+</code></pre></div>
+<p>The models it runs may need more extras (<code>vision</code>, <code>vlm</code>, <code>face</code>): add them with more <code>--with</code> arguments, or install <code>tysirai</code> with its extras and start <code>tysirai mcp</code>.</p>
+</li>
+</ol>
 
 
 
@@ -2151,13 +2361,13 @@
         
         
           
-          <a href="../cli/" class="md-footer__link md-footer__link--next" aria-label="Next: Command line">
+          <a href="../github-action/" class="md-footer__link md-footer__link--next" aria-label="Next: GitHub Action">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Command line
+                GitHub Action
               </div>
             </div>
             <div class="md-footer__button md-icon">

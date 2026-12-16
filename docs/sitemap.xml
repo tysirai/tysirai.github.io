@@ -28,6 +28,9 @@
         <loc>https://tysirai.com/docs/converting-checkpoints/</loc>
       </url>
       <url>
+        <loc>https://tysirai.com/docs/cxr-models/</loc>
+      </url>
+      <url>
         <loc>https://tysirai.com/docs/data/</loc>
       </url>
       <url>
@@ -40,6 +43,9 @@
         <loc>https://tysirai.com/docs/evaluation/</loc>
       </url>
       <url>
+        <loc>https://tysirai.com/docs/export/</loc>
+      </url>
+      <url>
         <loc>https://tysirai.com/docs/face-demo/</loc>
       </url>
       <url>
@@ -50,6 +56,9 @@
       </url>
       <url>
         <loc>https://tysirai.com/docs/fidelity/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/github-action/</loc>
       </url>
       <url>
         <loc>https://tysirai.com/docs/graph-format/</loc>

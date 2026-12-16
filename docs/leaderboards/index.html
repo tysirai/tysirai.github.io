@@ -440,6 +440,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -626,6 +630,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../face-demo/" class="md-nav__link">
         
   
@@ -769,6 +800,33 @@
     
   
   MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Action
 
     
   </span>
@@ -1285,6 +1343,8 @@
       
         
       
+        
+      
     
     
     
@@ -1425,6 +1485,33 @@
     
   
   Voice models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cxr-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray models
 
     
   </span>
@@ -2150,7 +2237,11 @@ version that made the run), <code>revision</code> (the host revision of the mode
 FLOPs and the counter that measured them), and from the model card: <code>task</code>, <code>type</code> (the model
 type facet of the card, for example <code>specialized</code> or <code>vlm</code>), <code>paper</code>, <code>arxiv</code>,
 <code>year</code>, <code>code</code> and <code>licenses</code>. <code>arxiv</code> and <code>year</code> are read from the free-text <code>paper</code> of the
-card (<code>null</code> when absent).</p>
+card (<code>null</code> when absent). <code>training</code> lists the training datasets of the card (<code>null</code> when the
+card says <code>undisclosed</code>), and <code>test_overlap</code> is <code>true</code> when one of them is a test dataset of
+the board and the card names no benchmark part for it: the model may have been trained on test
+images (for example on a random split of all the images). A declared part, such as the
+<code>train</code> part of the official benchmark, is kept apart by the evaluator, so it is not flagged.</p>
 <p><code>board.json</code> lists in <code>datasets</code> every dataset of the protocol, in table order, with the
 details of its dataset card: <code>name</code> (the column), <code>card</code> (the pinned card, for example
 <code>tysirai/IIIT5K-STR@v1</code>), <code>split</code>, <code>group</code>, <code>averaged</code>, and from the card <code>title</code>, <code>samples</code>
@@ -2204,9 +2295,23 @@ predictions (<code>tysirai.eval.stats</code>, built on <code>scipy.stats.bootstr
    set. <code>ci</code> is the percentile interval of these values, and the rank groups use the rule of
    item 2 on the differences over the same resamples. <code>board.json</code> names this method in
    <code>statistics.method</code>.</li>
+<li><strong>Multi-label metrics.</strong> AUROC (<code>auroc_mean</code>, <code>auroc_&lt;class&gt;</code>) is not a mean of per-sample
+   values either. The images are resampled in the same way, with the same draws for every row,
+   and the AUROCs are computed again on each resample (a drawn image counts as many times as it
+   is drawn). An image without a prediction from a model is left out of that model's
+   resamples. A multi-label board has one protocol.</li>
+<li><strong>VQA metrics.</strong> <code>exact_match</code> and <code>token_recall</code> are means over the questions: the
+   per-sample value is the score of each question (1 or 0 for <code>exact_match</code>). For the <code>_closed</code>
+   and <code>_open</code> parts, a question of the other part has no value and is left out, as a sample
+   without a prediction is for MAE. The question kinds come from the predictions (<code>kind</code>) when
+   the protocol maps a layer of the card, otherwise from the labels (<code>yes</code> or <code>no</code> is closed).
+   Rows are paired by sample id, label and kind. When the primary metric is a VQA metric,
+   every run must have read the same data (card, variant and files, as its record lists them),
+   so the rows pair the same questions; set <code>data_variant</code> when copies of several variants
+   exist.</li>
 </ol>
-<p>Building needs the extra <code>report</code> (<code>pip install "tysirai[report]"</code>: <code>scipy</code>, and <code>rapidfuzz</code> to
-score the predictions again). An earlier build in <code>--out</code>, of schema <code>board-results/1</code> or 2, is
+<p>Building needs the extra <code>report</code> (<code>pip install "tysirai[report]"</code>: <code>scipy</code>, and <code>rapidfuzz</code> and
+<code>scikit-learn</code> to score the predictions again). An earlier build in <code>--out</code>, of schema <code>board-results/1</code> or 2, is
 replaced.</p>
 <h2 id="5-publication-and-the-space">5. Publication and the Space<a class="headerlink" href="#5-publication-and-the-space" title="Permanent link">&para;</a></h2>
 <p>The built STR board is published as the dataset
@@ -2281,10 +2386,19 @@ with the results in
 <p>Its settings show the errors in years (<code>percent: false</code>), CS@5 in percent, the per-dataset tab
 lowest first (<code>lowerIsBetter</code>), and one group column per protocol. The predictions are
 published without labels, as for the other boards.</p>
+<p>The chest X-ray board ranks multi-label classifiers on <code>cxr/nih14@v1</code>, the official test split
+of NIH ChestX-ray14, by the mean AUROC over its 14 findings (Section 4, item 9). Its Space,
+from <a href="https://github.com/tysirai/tysirai/tree/main/boards/spaces/cxr">boards/spaces/cxr/</a>, shows
+the AUROC of each finding next to the mean, and a "Training data" column from <code>training</code>; a
+row with <code>test_overlap</code> has a dagger after the model name. It will be published as
+<code>tysirai/Chest-X-ray-Leaderboard</code>, with the results in
+<code>tysirai/Chest-X-ray-Leaderboard-results</code>, once its models are published:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>scripts/publish_space.py<span class="w"> </span>--folder<span class="w"> </span>boards/spaces/cxr<span class="w"> </span>--space<span class="w"> </span>tysirai/Chest-X-ray-Leaderboard
+</code></pre></div>
 <h2 id="6-release-check">6. Release check<a class="headerlink" href="#6-release-check" title="Permanent link">&para;</a></h2>
 <p>Before a release, the board is built again with the new version, from the same runs, and
 compared with the published board (TYSIR.md 5.10, item 4):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>scripts/release_check.py<span class="w"> </span>catalog/boards/str.yaml<span class="w"> </span>--runs<span class="w"> </span>RUNS<span class="w"> </span><span class="o">[</span>--revision<span class="w"> </span>main<span class="w"> </span><span class="p">|</span><span class="w"> </span>--published<span class="w"> </span>DIR<span class="o">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>scripts/release_check.py<span class="w"> </span>catalog/boards/str.yaml<span class="w"> </span>--runs<span class="w"> </span>RUNS<span class="w"> </span><span class="o">[</span>--revision<span class="w"> </span>main<span class="w"> </span><span class="p">|</span><span class="w"> </span>--published<span class="w"> </span>DIR<span class="o">]</span>
 </code></pre></div>
 <p>For every model, the run, the primary value, the averages, the group averages and the scores of
 every dataset must be the same, and so must the interval and the rank group, which every row has unless
@@ -2294,7 +2408,7 @@ results dataset (<code>--revision</code>, default <code>main</code>) or from a f
 <h2 id="7-results-on-the-model-cards">7. Results on the model cards<a class="headerlink" href="#7-results-on-the-model-cards" title="Permanent link">&para;</a></h2>
 <p>After a snapshot is published, the scores of its rows are written into the <code>model-index</code> of
 the model cards on Hugging Face, so that the model pages show them:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>scripts/board_cards.py<span class="w"> </span>tysirai/STR-Leaderboard-results<span class="w"> </span>--snapshot<span class="w"> </span><span class="m">2026</span>.2<span class="w"> </span><span class="o">[</span>--apply<span class="o">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python<span class="w"> </span>scripts/board_cards.py<span class="w"> </span>tysirai/STR-Leaderboard-results<span class="w"> </span>--snapshot<span class="w"> </span><span class="m">2026</span>.2<span class="w"> </span><span class="o">[</span>--apply<span class="o">]</span>
 </code></pre></div>
 <p>The board is read from the results dataset at the snapshot tag. Each model gets one result per
 dataset and metric (2 decimals: an error metric such as MAE in its unit, any other metric in

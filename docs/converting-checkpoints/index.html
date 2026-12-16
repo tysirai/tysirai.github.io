@@ -20,7 +20,7 @@
         <link rel="prev" href="../adding-a-model/">
       
       
-        <link rel="next" href="../face-demo/">
+        <link rel="next" href="../export/">
       
       
         
@@ -442,6 +442,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -668,6 +672,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="1. How a pickle checkpoint is read">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-pickled-networks-moduletrue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.1 Pickled networks (<code>module=True</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -685,6 +706,33 @@
   
 </nav>
       
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a model
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -840,6 +888,33 @@
     
   
   MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Action
 
     
   </span>
@@ -1230,6 +1305,8 @@
       
         
       
+        
+      
     
     
     
@@ -1370,6 +1447,33 @@
     
   
   Voice models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cxr-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray models
 
     
   </span>
@@ -1823,6 +1927,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="1. How a pickle checkpoint is read">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-pickled-networks-moduletrue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.1 Pickled networks (<code>module=True</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1902,6 +2023,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1942,13 +2067,20 @@
 
 
 <h1 id="converting-original-checkpoints">Converting original checkpoints<a class="headerlink" href="#converting-original-checkpoints" title="Permanent link">&para;</a></h1>
-<p>TysirAI models ship their weights as <code>model.safetensors</code>. Original checkpoints of other projects are often pickle files (<code>.pt</code>, <code>.pth</code>, <code>.bin</code>, <code>.ckpt</code>), and loading a pickle can run code. <code>tysirai.models.safety</code> reads them without that risk and converts them to <code>safetensors</code>.</p>
+<p>TysirAI models ship their weights as <code>model.safetensors</code>. Original checkpoints of other projects are often pickle files (<code>.pt</code>, <code>.pth</code>, <code>.pth.tar</code>, <code>.bin</code>, <code>.ckpt</code>), and loading a pickle can run code. <code>tysirai.models.safety</code> reads them without that risk and converts them to <code>safetensors</code>.</p>
 <h2 id="1-how-a-pickle-checkpoint-is-read">1. How a pickle checkpoint is read<a class="headerlink" href="#1-how-a-pickle-checkpoint-is-read" title="Permanent link">&para;</a></h2>
 <ol>
 <li><code>scan_checkpoint</code> lists the imports of the pickle with <a href="https://github.com/mmaitre314/picklescan">picklescan</a>, without running it. Any import that picklescan does not rate as innocuous (tensor rebuilders, storages, <code>OrderedDict</code>) is refused with <code>UnsafeCheckpointError</code>, which names the imports.</li>
 <li><code>torch.load(weights_only=True)</code> then loads the file with the restricted unpickler of torch. A file it refuses also raises <code>UnsafeCheckpointError</code>.</li>
 </ol>
 <p>The file is read once into memory and both steps read those bytes, so it cannot change between the scan and the load. A file larger than <code>max_bytes</code> (4 GiB by default) is refused before it is scanned. Pickle checkpoints need torch 2.6 or later: older releases have a bypass of <code>weights_only</code> (CVE-2025-32434).</p>
+<h3 id="11-pickled-networks-moduletrue">1.1 Pickled networks (<code>module=True</code>)<a class="headerlink" href="#11-pickled-networks-moduletrue" title="Permanent link">&para;</a></h3>
+<p>Some releases save the whole network (<code>torch.save(model)</code>), not its state dict, for example the DenseNets of TorchXRayVision. The pickle imports the classes of the network, and the old file format of torch stores their source code, so <code>weights_only=True</code> refuses it. <code>load_checkpoint(path, module=True)</code> reads such a file in two steps as well:</p>
+<ol>
+<li>The scan accepts the imports that picklescan rates as suspicious (classes of the network), and still refuses the dangerous ones (<code>eval</code>, <code>os.system</code>, ...).</li>
+<li><code>torch.load</code> runs with an unpickler of ours. Its <code>find_class</code> returns what the restricted unpickler of torch allows (tensor rebuilders, storages, <code>OrderedDict</code>), maps the suspicious imports of the scan to an empty class, and refuses any other import. Unpickling only creates instances of the empty class and fills their attributes: no code of the network's classes runs, and their package need not be installed. A TorchScript archive is refused in this mode, since <code>torch.load</code> would give it to <code>torch.jit.load</code>, not to this unpickler.</li>
+</ol>
+<p>The parameters and persistent buffers are then collected from the tree of submodules, with the names <code>state_dict</code> gives them. In a rebuild card, such a source has <code>module: true</code> (<a href="../rebuild/">Rebuild repositories</a>).</p>
 <p>A <code>.safetensors</code> checkpoint holds no code and is read directly, for example the <code>transformers</code> checkpoints of DTR.</p>
 <h2 id="2-converting">2. Converting<a class="headerlink" href="#2-converting" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tysirai.models.safety</span><span class="w"> </span><span class="kn">import</span> <span class="n">convert</span><span class="p">,</span> <span class="n">load_checkpoint</span>
@@ -2016,13 +2148,13 @@
         
         
           
-          <a href="../face-demo/" class="md-footer__link md-footer__link--next" aria-label="Next: The face demo">
+          <a href="../export/" class="md-footer__link md-footer__link--next" aria-label="Next: Exporting a model">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                The face demo
+                Exporting a model
               </div>
             </div>
             <div class="md-footer__button md-icon">

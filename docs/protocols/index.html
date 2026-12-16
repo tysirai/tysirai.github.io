@@ -440,6 +440,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -626,6 +630,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../face-demo/" class="md-nav__link">
         
   
@@ -769,6 +800,33 @@
     
   
   MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Action
 
     
   </span>
@@ -1186,10 +1244,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#12-voicekinship-matchedv1-and-voicekinship-legacyv1" class="md-nav__link">
+  <a href="#12-multi-label-metrics" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        12. <code>voice/kinship-matched@v1</code> and <code>voice/kinship-legacy@v1</code>
+        12. Multi-label metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-voicekinship-matchedv1-and-voicekinship-legacyv1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        13. <code>voice/kinship-matched@v1</code> and <code>voice/kinship-legacy@v1</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-visual-question-answering-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        14. Visual question answering metrics
       </span>
     </span>
   </a>
@@ -1329,6 +1409,8 @@
   
     
     
+      
+        
       
         
       
@@ -1480,6 +1562,33 @@
     
   
   Voice models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cxr-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray models
 
     
   </span>
@@ -2046,10 +2155,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#12-voicekinship-matchedv1-and-voicekinship-legacyv1" class="md-nav__link">
+  <a href="#12-multi-label-metrics" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        12. <code>voice/kinship-matched@v1</code> and <code>voice/kinship-legacy@v1</code>
+        12. Multi-label metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-voicekinship-matchedv1-and-voicekinship-legacyv1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        13. <code>voice/kinship-matched@v1</code> and <code>voice/kinship-legacy@v1</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-visual-question-answering-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        14. Visual question answering metrics
       </span>
     </span>
   </a>
@@ -2191,7 +2322,7 @@ records the protocol it used, and any change of a choice is a new version.</p>
 </tr>
 <tr>
 <td><code>inputs</code></td>
-<td>Model input to the media of the dataset that feeds it: <code>{images: image}</code>. A verification protocol feeds one input with each clip of its trials: <code>{audio: clip}</code>.</td>
+<td>Model input to the media of the dataset that feeds it: <code>{images: image}</code>. A verification protocol feeds one input with each clip of its trials: <code>{audio: clip}</code>. A VQA protocol feeds two, the images and the questions (a <code>text</code> media of the card): <code>{images: image, questions: question}</code>; no other protocol feeds more than one.</td>
 </tr>
 <tr>
 <td><code>target</code></td>
@@ -2211,7 +2342,7 @@ records the protocol it used, and any change of a choice is a new version.</p>
 </tr>
 <tr>
 <td><code>prefix</code></td>
-<td>A graph run before every model (<code>graph</code>: file relative to the protocols folder of the pack), the output that feeds the model (<code>output</code>), and the output that marks the samples where the prefix found its object (<code>found</code>).</td>
+<td>A graph run before every model (<code>graph</code>: file relative to the protocols folder of the pack), the output that feeds the model (<code>output</code>), the output that marks the samples where the prefix found its object (<code>found</code>), and, for a prefix that gives all the faces of an image, its <code>(B, N)</code> mask of face slots (<code>valid</code>, optional).</td>
 </tr>
 <tr>
 <td><code>normalization</code></td>
@@ -2223,7 +2354,7 @@ records the protocol it used, and any change of a choice is a new version.</p>
 </tr>
 <tr>
 <td><code>metrics</code>, <code>primary</code></td>
-<td>Metrics computed and the one used for ranking: text (<code>word_accuracy</code>, <code>one_minus_ned</code>), numeric (<code>mae</code>, <code>cs@k</code>, <code>epsilon_error</code>), detection (<code>ap</code>, <code>ap@&lt;subset&gt;</code>), segmentation, verification (<code>eer</code>, <code>eer_roc</code>, <code>tar@far&lt;x&gt;</code>) or binary (<code>accuracy</code>, <code>precision</code>, <code>recall</code>, <code>f1</code>, <code>specificity</code>, <code>f1_macro_by</code>, with <code>binary</code>), one kind per protocol.</td>
+<td>Metrics computed and the one used for ranking: text (<code>word_accuracy</code>, <code>one_minus_ned</code>), numeric (<code>mae</code>, <code>cs@k</code>, <code>epsilon_error</code>), detection (<code>ap</code>, <code>ap@&lt;subset&gt;</code>), segmentation, verification (<code>eer</code>, <code>eer_roc</code>, <code>tar@far&lt;x&gt;</code>), binary (<code>accuracy</code>, <code>precision</code>, <code>recall</code>, <code>f1</code>, <code>specificity</code>, <code>f1_macro_by</code>, with <code>binary</code>), multi-label (<code>auroc_mean</code>, <code>auroc_&lt;class&gt;</code>, with <code>multilabel</code>) or VQA (<code>exact_match</code>, <code>token_recall</code>, each also with <code>_closed</code> and <code>_open</code>, with <code>vqa</code>), one kind per protocol.</td>
 </tr>
 <tr>
 <td><code>detection</code></td>
@@ -2236,6 +2367,14 @@ records the protocol it used, and any change of a choice is a new version.</p>
 <tr>
 <td><code>binary</code></td>
 <td>Binary classification only: <code>by</code>, a layer whose values get their own metrics, and <code>values</code>, the names shown for them (<code>{zuo: left, you: right}</code>). See Section 11.</td>
+</tr>
+<tr>
+<td><code>multilabel</code></td>
+<td>Multi-label classification only: <code>classes</code>, the class names in the order of the model scores and of the target labels. See Section 12.</td>
+</tr>
+<tr>
+<td><code>vqa</code></td>
+<td>Visual question answering only: <code>kind</code>, a layer with the kind of each question, and <code>values</code>, its values mapped to <code>closed</code> or <code>open</code>; both left out (<code>vqa: {}</code>), a question is closed when its answer is yes or no. See Section 14.</td>
 </tr>
 <tr>
 <td><code>age_groups</code></td>
@@ -2342,7 +2481,11 @@ them from there. The key is the hash of the prefix graph, the outputs the protoc
 it and the media column it is fed, the dataset (card, variant, files of the splits with their
 SHA-256), and the device type, so a change of any of them starts a new cache; the run record
 lists the key of each dataset (<code>prefix_cache</code>). The results are the same with and without the
-cache, and the folder can be deleted at any time.</p>
+cache, and the folder can be deleted at any time. A prefix that gives all the faces of an image
+(<code>face.Align5@2</code>) names its mask of face slots in <code>prefix.valid</code>: the cache keeps the valid
+crops of each sample, and the model gets them first, padded with black to the most faces of
+the batch, with and without the cache. Without <code>valid</code>, outputs padded to another batch are
+not read from the cache: the prefix runs again on the batch.</p>
 <table>
 <thead>
 <tr>
@@ -2562,7 +2705,38 @@ other than 0 or 1 (0.9, for example) is refused, never rounded:</p>
 </code></pre></div>
 <p>A sample without a prediction is counted in <code>failures</code> and not scored. <code>by</code> names a layer of the dataset card, and every scored sample needs a value of it. Leaderboards do not rank binary metrics yet: a binary protocol gives runs, not a ranked board. Hand-computed cases and
 scikit-learn as the oracle are in <code>tests/unit/test_binary_metrics.py</code>.</p>
-<h2 id="12-voicekinship-matchedv1-and-voicekinship-legacyv1">12. <code>voice/kinship-matched@v1</code> and <code>voice/kinship-legacy@v1</code><a class="headerlink" href="#12-voicekinship-matchedv1-and-voicekinship-legacyv1" title="Permanent link">&para;</a></h2>
+<h2 id="12-multi-label-metrics">12. Multi-label metrics<a class="headerlink" href="#12-multi-label-metrics" title="Permanent link">&para;</a></h2>
+<p>A protocol with a <code>multilabel</code> section scores one score per class (for example
+<code>multilabel:probs</code>, <code>(B, K)</code>) against a target layer that holds one label per class, in the
+order of <code>classes</code>: 1 positive, 0 negative, -1 uncertain or <code>null</code> missing. Only the labels 0
+and 1 are scored (<code>tysirai.eval.metrics.multilabel</code>, scikit-learn <code>roc_auc_score</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auroc_&lt;class&gt;</code></td>
+<td>The area under the ROC curve of the scores of one class, over the samples whose label of that class is 0 or 1. The name is the class in lower case, with <code>_</code> for other characters: <code>Pleural_Thickening</code> gives <code>auroc_pleural_thickening</code>. A class with one label value only has no AUROC.</td>
+</tr>
+<tr>
+<td><code>auroc_mean</code></td>
+<td>The mean of the defined per-class AUROCs. Reported with <code>auroc_mean_interval</code>, the 95% percentile bootstrap interval (2,000 resamples of the samples with replacement, NumPy <code>default_rng(0)</code>).</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">findings</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">prediction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">multilabel:probs</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">auroc_mean</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">auroc_atelectasis</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">auroc_cardiomegaly</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nt">primary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auroc_mean</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nt">multilabel</span><span class="p">:</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="nt">classes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">Atelectasis</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Cardiomegaly</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Effusion</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<p>A score is a probability or a logit: the AUROC depends only on the order of the scores. A sample whose scores are not all finite is counted in <code>failures</code> and not scored. A multi-label protocol takes no prefix. Leaderboards do not rank multi-label metrics yet. Tests: <code>tests/unit/test_multilabel_protocol.py</code>.</p>
+<h2 id="13-voicekinship-matchedv1-and-voicekinship-legacyv1">13. <code>voice/kinship-matched@v1</code> and <code>voice/kinship-legacy@v1</code><a class="headerlink" href="#13-voicekinship-matchedv1-and-voicekinship-legacyv1" title="Permanent link">&para;</a></h2>
 <p>Parent-child trials of the test split of KinshipVoice (<code>tysirai/KinshipVoice-Kinship@v1</code>,
 Bekhouche et al.), clips named <code>&lt;pair_id&gt;/parent</code> and <code>&lt;pair_id&gt;/child</code>.</p>
 <ol>
@@ -2579,6 +2753,52 @@ Bekhouche et al.), clips named <code>&lt;pair_id&gt;/parent</code> and <code>&lt
 <p>The trials are those of seed 0 of the paper's code (<code>protocol/negatives.csv.gz</code>), exported from
 its <code>PairSet.parent_child_pairs</code> and checked against its EERs. The speaker models of the voice
 pack give the paper's zero-shot numbers (<a href="../voice-models/">Voice models</a>, Section 3).</p>
+<h2 id="14-visual-question-answering-metrics">14. Visual question answering metrics<a class="headerlink" href="#14-visual-question-answering-metrics" title="Permanent link">&para;</a></h2>
+<p>A protocol with a <code>vqa</code> section feeds each model two inputs, the images and the questions,
+and scores one answer per question (a list of strings, for example <code>text:answers</code>) against a
+target layer with the answer of the dataset (<code>tysirai.eval.metrics.vqa</code>). A sample is one
+question; an image may be asked several. Answers and labels are first put in lower case, with
+spaces collapsed and punctuation at both ends removed (<code>normalize_answer</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exact_match</code></td>
+<td>The share of questions whose normalized answer equals the normalized label.</td>
+</tr>
+<tr>
+<td><code>token_recall</code></td>
+<td>The mean over questions of the share of the label words found in the answer: partial credit for open questions, whose answers are often longer than the label.</td>
+</tr>
+<tr>
+<td><code>&lt;metric&gt;_closed</code>, <code>&lt;metric&gt;_open</code></td>
+<td>The same over the closed or the open questions only; <code>None</code> when there are none.</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">inputs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">images</span><span class="p">:</span><span class="w"> </span><span class="nv">image</span><span class="p p-Indicator">,</span><span class="nt"> questions</span><span class="p">:</span><span class="w"> </span><span class="nv">question</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">answer</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nt">prediction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">text:answers</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">exact_match</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">exact_match_closed</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">exact_match_open</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">token_recall</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nt">primary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exact_match</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nt">vqa</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">  </span><span class="c1"># closed: the answer is yes or no</span>
+</code></pre></div>
+<p>With <code>vqa: {kind: answer_type, values: {CLOSED: closed, OPEN: open}}</code>, the kind comes from the
+card. Every question is scored: an empty answer is wrong. A VQA protocol takes no prefix, and
+its runs have no complexity report yet (the model has two inputs). Leaderboards do not rank
+VQA metrics yet. Tests: <code>tests/unit/test_vqa.py</code>.</p>
+<p>The protocol <code>medvqa/vqa-rad@v1</code> scores the 451 questions of the official test split of
+VQA-RAD (<code>tysirai/VQA-RAD-VQA@v1</code>). Its mirror has no answer type, so a question is closed
+when its answer is yes or no (251 of the 451); the original answer type differs.</p>
+<p>The protocol <code>medvqa/slake@v1</code> scores the 1,061 English questions of the official test split
+of SLAKE (<code>tysirai/SLAKE-VQA@v1</code>, a <code>records</code> copy read by <code>medvqa.slake</code>), with the answer
+type of the release (<code>vqa: {kind: answer_type, values: {CLOSED: closed, OPEN: open}}</code>): 416
+closed and 645 open questions.</p>
 
 
 
