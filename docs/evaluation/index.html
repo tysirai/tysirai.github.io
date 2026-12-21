@@ -1312,6 +1312,8 @@
       
         
       
+        
+      
     
     
     
@@ -1479,6 +1481,33 @@
     
   
   Chest X-ray models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../histo-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Histopathology models
 
     
   </span>
@@ -2126,7 +2155,15 @@ made on another machine has the same id. When the store already has a run with t
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>                                       times, SHA-256 of every file
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>&lt;store&gt;/&lt;id&gt;/metrics.json              scores per dataset and averages per group
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>&lt;store&gt;/&lt;id&gt;/predictions/&lt;name&gt;.jsonl  sample_id, prediction, label
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>&lt;store&gt;/&lt;id&gt;/models/&lt;hash&gt;.json        another model that reused the run: name, provenance
 </code></pre></div>
+<p>The model name and its card are not part of the identity, so the same weights published under
+another name or version (a new card version, or a staging folder evaluated before publication)
+give the same run. When <code>evaluate</code> reuses a run for a model with a name that the run does not
+list yet, it adds that model to <code>models/</code>. A leaderboard finds the run under every model it
+lists, and still checks that the provenance files are the published files. <code>models/</code> is
+outside the files of <code>run.json</code>, so the run and its id do not change; <code>merge_runs</code> copies it
+too.</p>
 <p>The store is <code>TYSIRAI_RUNS</code>, or <code>runs</code> in the TysirAI folder (<code>TYSIRAI_HOME</code>, or <code>~/.tysirai</code>). A run is made in <code>&lt;store&gt;/.partial/&lt;id&gt;/</code>
 and moved in place when complete, under a lock per run id; an interrupted run resumes at the first dataset whose
 predictions are not complete. Runs hold no local path or machine name: the environment lists

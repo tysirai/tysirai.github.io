@@ -1276,6 +1276,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#15-single-label-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        15. Single-label metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1409,6 +1420,8 @@
   
     
     
+      
+        
       
         
       
@@ -1589,6 +1602,33 @@
     
   
   Chest X-ray models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../histo-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Histopathology models
 
     
   </span>
@@ -2187,6 +2227,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#15-single-label-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        15. Single-label metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2354,7 +2405,7 @@ records the protocol it used, and any change of a choice is a new version.</p>
 </tr>
 <tr>
 <td><code>metrics</code>, <code>primary</code></td>
-<td>Metrics computed and the one used for ranking: text (<code>word_accuracy</code>, <code>one_minus_ned</code>), numeric (<code>mae</code>, <code>cs@k</code>, <code>epsilon_error</code>), detection (<code>ap</code>, <code>ap@&lt;subset&gt;</code>), segmentation, verification (<code>eer</code>, <code>eer_roc</code>, <code>tar@far&lt;x&gt;</code>), binary (<code>accuracy</code>, <code>precision</code>, <code>recall</code>, <code>f1</code>, <code>specificity</code>, <code>f1_macro_by</code>, with <code>binary</code>), multi-label (<code>auroc_mean</code>, <code>auroc_&lt;class&gt;</code>, with <code>multilabel</code>) or VQA (<code>exact_match</code>, <code>token_recall</code>, each also with <code>_closed</code> and <code>_open</code>, with <code>vqa</code>), one kind per protocol.</td>
+<td>Metrics computed and the one used for ranking: text (<code>word_accuracy</code>, <code>one_minus_ned</code>), numeric (<code>mae</code>, <code>cs@k</code>, <code>epsilon_error</code>), detection (<code>ap</code>, <code>ap@&lt;subset&gt;</code>), segmentation, verification (<code>eer</code>, <code>eer_roc</code>, <code>tar@far&lt;x&gt;</code>), binary (<code>accuracy</code>, <code>precision</code>, <code>recall</code>, <code>f1</code>, <code>specificity</code>, <code>f1_macro_by</code>, with <code>binary</code>), multi-label (<code>auroc_mean</code>, <code>auroc_&lt;class&gt;</code>, with <code>multilabel</code>), single-label (<code>accuracy</code>, <code>balanced_accuracy</code>, <code>f1_macro</code>, <code>auroc</code>, with <code>multiclass</code>) or VQA (<code>exact_match</code>, <code>token_recall</code>, each also with <code>_closed</code> and <code>_open</code>, with <code>vqa</code>), one kind per protocol.</td>
 </tr>
 <tr>
 <td><code>detection</code></td>
@@ -2371,6 +2422,10 @@ records the protocol it used, and any change of a choice is a new version.</p>
 <tr>
 <td><code>multilabel</code></td>
 <td>Multi-label classification only: <code>classes</code>, the class names in the order of the model scores and of the target labels. See Section 12.</td>
+</tr>
+<tr>
+<td><code>multiclass</code></td>
+<td>Single-label classification only: <code>classes</code>, the class names in the order of the model probabilities; the target is the class number. See Section 15.</td>
 </tr>
 <tr>
 <td><code>vqa</code></td>
@@ -2799,6 +2854,48 @@ when its answer is yes or no (251 of the 451); the original answer type differs.
 of SLAKE (<code>tysirai/SLAKE-VQA@v1</code>, a <code>records</code> copy read by <code>medvqa.slake</code>), with the answer
 type of the release (<code>vqa: {kind: answer_type, values: {CLOSED: closed, OPEN: open}}</code>): 416
 closed and 645 open questions.</p>
+<h2 id="15-single-label-metrics">15. Single-label metrics<a class="headerlink" href="#15-single-label-metrics" title="Permanent link">&para;</a></h2>
+<p>A protocol with a <code>multiclass</code> section scores one probability per class (for example
+<code>cls:probs</code>, <code>(B, K)</code>, K &gt;= 2) against a target layer that holds the class number, 0 to K-1,
+in the order of <code>classes</code>. The predicted class is the one of the highest probability, the
+first on ties (<code>tysirai.eval.metrics.multiclass</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>accuracy</code></td>
+<td>The share of samples whose predicted class is the label.</td>
+</tr>
+<tr>
+<td><code>balanced_accuracy</code></td>
+<td>The mean recall over the classes that are a label (scikit-learn <code>balanced_accuracy_score</code>).</td>
+</tr>
+<tr>
+<td><code>f1_macro</code></td>
+<td>The mean F1 over the classes that are a label or a prediction (scikit-learn <code>f1_score(average="macro")</code>).</td>
+</tr>
+<tr>
+<td><code>auroc</code></td>
+<td>The mean one-vs-rest AUROC of the probabilities of each class, over the classes with both label values (scikit-learn <code>roc_auc_score(multi_class="ovr")</code>); with two classes, the AUROC of the probability of class 1.</td>
+</tr>
+</tbody>
+</table>
+<p>Only the metrics of the protocol are computed; <code>auroc</code> needs scikit-learn (the <code>report</code> extra).
+The primary metric is reported with <code>&lt;primary&gt;_interval</code>, the 95% percentile bootstrap
+interval (2,000 resamples of the samples with replacement, NumPy <code>default_rng(0)</code>).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tissue</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">prediction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cls:probs</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">accuracy</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">balanced_accuracy</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">f1_macro</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nt">primary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">balanced_accuracy</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nt">multiclass</span><span class="p">:</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">classes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ADI</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">BACK</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">DEB</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">LYM</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">MUC</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">MUS</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">NORM</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">STR</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">TUM</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<p>The scores must be probabilities: each in [0, 1], summing to 1 per sample (within 0.001). Logits are refused, never turned into probabilities, since the one-vs-rest AUROC of logits is not the AUROC of their softmax; a model that gives logits ends with a softmax node. A sample whose scores are not all finite is counted in <code>failures</code> and not scored. With the <code>multiclass</code> section, <code>accuracy</code> is a single-label metric, not the segmentation metric of the same name. A single-label protocol takes no prefix. A leaderboard ranks by <code>accuracy</code>, <code>balanced_accuracy</code> or <code>auroc</code> (<a href="../leaderboards/">leaderboards</a>, section 4, item 11). Tests: <code>tests/unit/test_multiclass_protocol.py</code>.</p>
 
 
 

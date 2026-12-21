@@ -20,7 +20,7 @@
         <link rel="prev" href="../voice-models/">
       
       
-        <link rel="next" href="../video-nodes/">
+        <link rel="next" href="../histo-models/">
       
       
         
@@ -1221,6 +1221,8 @@
       
         
       
+        
+      
     
     
     
@@ -1515,10 +1517,48 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#8-rad-dino-with-a-linear-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. RAD-DINO with a linear probe
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
       
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../histo-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Histopathology models
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2033,6 +2073,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#8-rad-dino-with-a-linear-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. RAD-DINO with a linear probe
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2076,6 +2127,8 @@
   
     
     
+      
+        
       
         
       
@@ -2199,6 +2252,11 @@
 <td>an ensemble of <code>members</code> CLIP models (transformers <code>CLIPModel</code>) and the token ids of a prompt pair per class; each member gives the softmax over the pair of the <code>scale</code> times the two cosine similarities, and the members are averaged; the prompt embeddings come from the text encoders</td>
 </tr>
 <tr>
+<td><code>cxr.DINOv2@1</code></td>
+<td>backbone, family <code>vit</code></td>
+<td>a DINOv2 vision transformer of transformers (<code>Dinov2Model</code>) built from <code>config</code>, the weights in the model folder; <code>features</code> is the class token after the last layer norm (<code>pooler_output</code>)</td>
+</tr>
+<tr>
 <td><code>cxr.Findings@1</code></td>
 <td>head, family <code>multilabel</code></td>
 <td>picks the classes of the protocol from the outputs by index (<code>select</code>), in order, and gives their logits and probabilities; with <code>thresholds</code>, the calibration of TorchXRayVision (<code>op_norm</code>) maps each threshold to 0.5</td>
@@ -2249,6 +2307,7 @@
 <li>
 <p>Versions. BiomedCLIP (section 5) is at <code>v2</code>, the three models at <code>v3</code> (item 5). Their <code>v1</code> cards set a tolerance only for <code>multilabel:probs</code>, so <code>multilabel:logits</code> had to match exactly, and it differs by about 1e-5 between platforms. <code>v2</code> adds a tolerance of 1e-4 for the logits; the graph and the weights are the same. <code>v1</code> stays published, unchanged. <code>v3</code> of the three models has the same graph, weights and tolerances as <code>v2</code>.</p>
 </li>
+<li>Scores on the board. On <code>cxr/nih14@v1</code> the two DenseNet-121 models score below the NIH numbers of the TorchXRayVision benchmarks (<code>BENCHMARKS.md</code>, computed on a random 20% of the patients by <code>scripts/model_calibrate.py</code>): a mean AUROC of 0.717 for <code>XRV-DenseNet121-All-CXR</code>, against 0.774 for the mean of its row there; <code>densenet121-res224-nih</code> has no row. The ResNet-50 agrees (0.817, against 0.811). We checked the port on real NIH test images: its probabilities equal those of the original README pipeline of <code>torchxrayvision</code> 1.5.7 (largest difference 0.0015 over 300 images, same AUROC), and resizing to 512 before the model, as the benchmark script does, changes the AUROC by less than 0.003 (1,000 images). The gap remains on the 4,939 official test images that are also in the benchmark split of the script (seed 0): 0.708. Its cause is not known.</li>
 </ol>
 <h2 id="4-chexnet-reimplementation-of-arnowengchexnet">4. CheXNet (reimplementation of arnoweng/CheXNet)<a class="headerlink" href="#4-chexnet-reimplementation-of-arnowengchexnet" title="Permanent link">&para;</a></h2>
 <p><code>CheXNet-DenseNet121-CXR</code> is the CheXNet reimplementation of Weng, Zhuang, Tian and Liu (<a href="https://github.com/arnoweng/CheXNet">arnoweng/CheXNet</a>, <code>model.pth.tar</code> at commit <code>63c159f9</code>) of CheXNet (Rajpurkar et al., arXiv:1711.05225): a DenseNet-121 with 14 outputs and a sigmoid, trained on NIH ChestX-ray14.</p>
@@ -2263,7 +2322,7 @@
 <p><code>BiomedCLIP-ZeroShot-CXR</code> scores the 14 findings zero-shot with BiomedCLIP (Zhang et al., arXiv:2303.00915; <a href="https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224">microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224</a> at commit <code>9f341de2</code>, MIT), trained on PMC-15M, figure and caption pairs of PubMed Central articles.</p>
 <ol>
 <li>The graph is <code>cxr.CLIPPreprocess@1</code> (224), <code>cxr.CLIPVision@1</code> (the ViT-B/16 of timm and the projection to 512) and <code>cxr.PromptPairs@1</code>. The text encoder is not part of the model: the embeddings of the prompts are computed once by the original model and stored with the weights.</li>
-<li>Prompts. Each finding is scored by a pair, "this is a photo of <finding>" and "this is a photo of no <finding>" (the template of the BiomedCLIP README, the finding in lower case), and the softmax over the pair, as CheXzero (Tiu et al., 2022) scores findings. The pairs are ours: other prompts give other results.</li>
+<li>Prompts. Each finding is scored by a pair, <code>"this is a photo of &lt;finding&gt;"</code> and <code>"this is a photo of no &lt;finding&gt;"</code> (the template of the BiomedCLIP README, the finding in lower case), and the softmax over the pair, as CheXzero (Tiu et al., 2022) scores findings. The pairs are ours: other prompts give other results.</li>
 <li><code>scripts/cxr_biomedclip_original.py export</code> runs in an environment with <code>open_clip_torch</code> 2.23.0 and <code>transformers</code> 4.35.2 (the versions of the README) and writes the image encoder and the prompt embeddings; <code>scripts/cxr_biomedclip.py</code> writes the model folder, the fidelity set and the card.</li>
 <li>The port was checked against the original model: <code>scripts/cxr_biomedclip_original.py check</code> runs the preprocessing of open_clip, <code>encode_image</code> and <code>encode_text</code> on the fidelity images. The largest difference of <code>multilabel:probs</code> was 0, within the tolerance of the card (1e-5).</li>
 <li>The weights are under MIT, so they can be hosted on the <code>tysirai</code> Hub with credit to their authors.</li>
@@ -2272,7 +2331,7 @@
 <p><code>CheXzero-Ensemble-CXR</code> scores the 14 findings zero-shot with CheXzero (Tiu et al., Nature Biomedical Engineering, 2022; <a href="https://github.com/rajpurkarlab/CheXzero">rajpurkarlab/CheXzero</a> at commit <code>5c341db0</code>, code under MIT), an ensemble of 10 CLIP ViT-B/32 models trained on MIMIC-CXR, chest X-rays and their reports.</p>
 <ol>
 <li>The graph is <code>cxr.CheXzeroPreprocess@1</code> and <code>cxr.CLIPPairsEnsemble@1</code> with the 10 models of the release. Unlike BiomedCLIP, the text encoders are part of the model: the prompt embeddings are computed from the weights, which are not published here.</li>
-<li>Prompts. Each finding is scored by the pair of the CheXzero notebook, "<finding>" and "no <finding>", and the softmax over the pair of the two cosine similarities (no logit scale), and the 10 models are averaged, as the notebook does. The findings are those of NIH ChestX-ray14, not the labels CheXzero was evaluated on.</li>
+<li>Prompts. Each finding is scored by the pair of the CheXzero notebook, <code>"&lt;finding&gt;"</code> and <code>"no &lt;finding&gt;"</code>, and the softmax over the pair of the two cosine similarities (no logit scale), and the 10 models are averaged, as the notebook does. The findings are those of NIH ChestX-ray14, not the labels CheXzero was evaluated on.</li>
 <li>
 <p>A <code>rebuild</code> model. The license of the weights is not stated and they are trained on MIMIC-CXR, under a data use agreement, so the repository holds the graph, the weight map and the card, and the weights are made from the 10 files of the authors' Google Drive folder (linked from their README):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>tysirai<span class="w"> </span>models<span class="w"> </span>rebuild<span class="w"> </span>tysirai/CheXzero-Ensemble-CXR@v1<span class="w"> </span>--original<span class="w"> </span>best_128_0.0002_original_15000_0.859.pt<span class="w"> </span>...
@@ -2345,11 +2404,25 @@
 <td>[0.627, 0.639]</td>
 <td>7.0</td>
 </tr>
+<tr>
+<td>Qwen2.5-VL-72B</td>
+<td>0.592</td>
+<td>[0.586, 0.599]</td>
+<td>10.2</td>
+</tr>
 </tbody>
 </table>
 <ol>
 <li>We can observe that every VLM is far below the trained classifiers of sections 3 and 4 and below CheXzero (section 6): a general VLM asked yes or no ranks the findings only a little better than chance. Size helps little: the best model is the 30B mixture of experts with 3B active parameters, and the Qwen2.5-VL models stay below the Qwen3-VL ones at every size.</li>
 <li>The hours are the wall time of the evaluation. The Qwen2.5-VL-32B run was paused for about 30 minutes, which is counted.</li>
+</ol>
+<h2 id="8-rad-dino-with-a-linear-probe">8. RAD-DINO with a linear probe<a class="headerlink" href="#8-rad-dino-with-a-linear-probe" title="Permanent link">&para;</a></h2>
+<p>RAD-DINO (Perez-Garcia et al., Nature Machine Intelligence, 2025), <code>microsoft/rad-dino</code> at <code>110cbc18</code>, is a ViT-B/14 chest X-ray encoder trained without labels (DINOv2). Its weights are under MIT and the model is shared for research purposes only (its README).</p>
+<ol>
+<li><code>tysirai/RAD-DINO</code> is the encoder: <code>cxr.CLIPPreprocess@1</code> at 518 with the mean 0.5307 and the std 0.2583 of the image processor of the repository (PIL bicubic resize of the shorter side, centre crop), then <code>cxr.DINOv2@1</code>. The features are the class token (768 values), the embedding that the README recommends for a classifier. <code>scripts/cxr_raddino.py encoder</code> writes the model folder after it compares the features with the original model (transformers <code>AutoModel</code> and <code>AutoImageProcessor</code> with its PIL backend) on 8 synthetic images; they are equal. The torchvision image processor that transformers 5 loads by default resizes differently (about 2 grey levels), so the script asks for the PIL one, as the transformers of the README.</li>
+<li><code>tysirai/RAD-DINO-NIH-CXR</code> adds one logistic regression per finding, fitted by <code>src/tysirai/packs/cxr/recipes/rad-dino-nih14-v1.yaml</code> (recipe <code>probe/1</code> with <code>labels: multilabel</code>, <a href="../training/">training</a>, section 7) on the official train_val split. <code>C</code> is chosen by the mean AUROC on 10% of the train_val patients (<code>holdout_group</code>), as the benchmark <code>cxr/nih14-official@v1</code> asks; the official split has no validation part.</li>
+<li>The pretraining set of RAD-DINO holds all 112,120 images of NIH ChestX-ray14 (its README and the <code>training_images.csv</code> of the repository), the 25,596 official test images included, without their labels. The score on the test split is therefore not that of an encoder that never saw the test images; the cards state it.</li>
+<li>Result on the official test split (<code>cxr/nih14@v1</code>, 25,596 images): mean AUROC 0.809 (95% bootstrap interval 0.805 to 0.813), on an NVIDIA A100. The grid of <code>C</code> is 0.00001 to 10; the first fit, on 0.001 to 10, chose 0.001, the edge of the grid, and scored 0.810 (0.806 to 0.813). The wider grid chose <code>C</code> = 0.0003 (mean AUROC on the held-out patients 0.843, against 0.842 at 0.001). On the chest X-ray board, snapshot <code>2026.1</code>, that is below CheXNet (0.850) and the TorchXRayVision ResNet-50 (0.817), above the two TorchXRayVision DenseNet-121 models (0.717 and 0.672), and above every zero-shot model of sections 5 to 7 (at most 0.696, CheXzero).</li>
 </ol>
 
 
@@ -2405,13 +2478,13 @@
         
         
           
-          <a href="../video-nodes/" class="md-footer__link md-footer__link--next" aria-label="Next: Video nodes">
+          <a href="../histo-models/" class="md-footer__link md-footer__link--next" aria-label="Next: Histopathology models">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Video nodes
+                Histopathology models
               </div>
             </div>
             <div class="md-footer__button md-icon">

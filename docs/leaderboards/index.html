@@ -1345,6 +1345,8 @@
       
         
       
+        
+      
     
     
     
@@ -1512,6 +1514,33 @@
     
   
   Chest X-ray models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../histo-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Histopathology models
 
     
   </span>
@@ -2309,6 +2338,17 @@ predictions (<code>tysirai.eval.stats</code>, built on <code>scipy.stats.bootstr
    every run must have read the same data (card, variant and files, as its record lists them),
    so the rows pair the same questions; set <code>data_variant</code> when copies of several variants
    exist.</li>
+<li><strong>Single-label metrics.</strong> On a protocol with a <code>multiclass</code> section, a board ranks by
+   <code>accuracy</code>, <code>balanced_accuracy</code> or <code>auroc</code>. Balanced accuracy and AUROC are not means of
+   per-sample values, so the samples are resampled as the images of item 9, with the same draws
+   for every row, and the metric is computed again on each resample; accuracy takes the same
+   path. A class without a drawn sample has no recall, as a class that is not a label of the
+   dataset. A sample without a prediction is left out of that model's resamples. A resample
+   that leaves the metric undefined (AUROC without a sample of a class) stops the build, as for
+   AP and multi-label AUROC: the dataset is too small for the bootstrap. As for VQA, every run
+   must have read the same data (card, variant and files), since the sample ids of a parquet
+   variant are row positions. <code>f1_macro</code> does not rank a board yet. A single-label board has one
+   protocol.</li>
 </ol>
 <p>Building needs the extra <code>report</code> (<code>pip install "tysirai[report]"</code>: <code>scipy</code>, and <code>rapidfuzz</code> and
 <code>scikit-learn</code> to score the predictions again). An earlier build in <code>--out</code>, of schema <code>board-results/1</code> or 2, is
@@ -2390,15 +2430,33 @@ published without labels, as for the other boards.</p>
 of NIH ChestX-ray14, by the mean AUROC over its 14 findings (Section 4, item 9). Its Space,
 from <a href="https://github.com/tysirai/tysirai/tree/main/boards/spaces/cxr">boards/spaces/cxr/</a>, shows
 the AUROC of each finding next to the mean, and a "Training data" column from <code>training</code>; a
-row with <code>test_overlap</code> has a dagger after the model name. It will be published as
-<code>tysirai/Chest-X-ray-Leaderboard</code>, with the results in
-<code>tysirai/Chest-X-ray-Leaderboard-results</code>, once its models are published:</p>
+row with <code>test_overlap</code> has a dagger after the model name. The Space is
+<a href="https://huggingface.co/spaces/tysirai/Chest-X-ray-Leaderboard">tysirai/Chest-X-ray-Leaderboard</a>,
+with the results in
+<a href="https://huggingface.co/datasets/tysirai/Chest-X-ray-Leaderboard-results">tysirai/Chest-X-ray-Leaderboard-results</a>
+(CC BY 4.0; first snapshot <code>2026.1</code>: six models). It is published with:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>scripts/publish_space.py<span class="w"> </span>--folder<span class="w"> </span>boards/spaces/cxr<span class="w"> </span>--space<span class="w"> </span>tysirai/Chest-X-ray-Leaderboard
+</code></pre></div>
+<p>A Space can show several boards. Its <code>config.js</code> then sets <code>globalThis.SPACES</code>, a list of
+settings with a <code>title</code> each, and <code>globalThis.SPACE</code> to the first; the page shows a "Board"
+selector that swaps the settings and loads the editions of the chosen board. The histopathology
+Space, from <a href="https://github.com/tysirai/tysirai/tree/main/boards/spaces/histo">boards/spaces/histo/</a>,
+shows the two single-label boards (Section 4, item 11): <code>histo-crc</code> on <code>histo/crc@v1</code>
+(CRC-VAL-HE-7K, ranked by balanced accuracy) and <code>histo-pcam</code> on <code>histo/pcam@v1</code>
+(PatchCamelyon, ranked by accuracy). The Space is
+<a href="https://huggingface.co/spaces/tysirai/Histopathology-Leaderboard">tysirai/Histopathology-Leaderboard</a>,
+with the results in
+<a href="https://huggingface.co/datasets/tysirai/Histopathology-CRC-Leaderboard-results">tysirai/Histopathology-CRC-Leaderboard-results</a>
+and
+<a href="https://huggingface.co/datasets/tysirai/Histopathology-PCam-Leaderboard-results">tysirai/Histopathology-PCam-Leaderboard-results</a>
+(CC BY 4.0; first snapshot <code>2026.1</code>: four models on each board; <code>2026.2</code> adds the probes of
+the five gated encoders). It is published with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>scripts/publish_space.py<span class="w"> </span>--folder<span class="w"> </span>boards/spaces/histo<span class="w"> </span>--space<span class="w"> </span>tysirai/Histopathology-Leaderboard
 </code></pre></div>
 <h2 id="6-release-check">6. Release check<a class="headerlink" href="#6-release-check" title="Permanent link">&para;</a></h2>
 <p>Before a release, the board is built again with the new version, from the same runs, and
 compared with the published board (TYSIR.md 5.10, item 4):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>scripts/release_check.py<span class="w"> </span>catalog/boards/str.yaml<span class="w"> </span>--runs<span class="w"> </span>RUNS<span class="w"> </span><span class="o">[</span>--revision<span class="w"> </span>main<span class="w"> </span><span class="p">|</span><span class="w"> </span>--published<span class="w"> </span>DIR<span class="o">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python<span class="w"> </span>scripts/release_check.py<span class="w"> </span>catalog/boards/str.yaml<span class="w"> </span>--runs<span class="w"> </span>RUNS<span class="w"> </span><span class="o">[</span>--revision<span class="w"> </span>main<span class="w"> </span><span class="p">|</span><span class="w"> </span>--published<span class="w"> </span>DIR<span class="o">]</span>
 </code></pre></div>
 <p>For every model, the run, the primary value, the averages, the group averages and the scores of
 every dataset must be the same, and so must the interval and the rank group, which every row has unless
@@ -2408,7 +2466,7 @@ results dataset (<code>--revision</code>, default <code>main</code>) or from a f
 <h2 id="7-results-on-the-model-cards">7. Results on the model cards<a class="headerlink" href="#7-results-on-the-model-cards" title="Permanent link">&para;</a></h2>
 <p>After a snapshot is published, the scores of its rows are written into the <code>model-index</code> of
 the model cards on Hugging Face, so that the model pages show them:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python<span class="w"> </span>scripts/board_cards.py<span class="w"> </span>tysirai/STR-Leaderboard-results<span class="w"> </span>--snapshot<span class="w"> </span><span class="m">2026</span>.2<span class="w"> </span><span class="o">[</span>--apply<span class="o">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python<span class="w"> </span>scripts/board_cards.py<span class="w"> </span>tysirai/STR-Leaderboard-results<span class="w"> </span>--snapshot<span class="w"> </span><span class="m">2026</span>.2<span class="w"> </span><span class="o">[</span>--apply<span class="o">]</span>
 </code></pre></div>
 <p>The board is read from the results dataset at the snapshot tag. Each model gets one result per
 dataset and metric (2 decimals: an error metric such as MAE in its unit, any other metric in
