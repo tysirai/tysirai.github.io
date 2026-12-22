@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TysirAI: one framework from research to deployment</title>
 <meta name="description" content="TysirAI: uniform datasets, fair protocols, old and new models compared under one protocol, and leaderboards built from predictions.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232b59c3'/><text x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'>T</text></svg>">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
 <style>
   :root {
     --bg: #ffffff; --fg: #16181d; --muted: #5b6270; --line: #e3e6ec;
@@ -26,6 +26,7 @@
   header { border-bottom: 1px solid var(--line); }
   nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 22px; min-height: 64px; padding: 8px 0; box-sizing: border-box; }
   .brand { font-weight: 700; font-size: 20px; color: var(--fg); text-decoration: none; letter-spacing: -0.01em; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; }
   .brand span { color: var(--accent); }
   nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; }
   nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
@@ -69,7 +70,7 @@
 <header>
   <div class="wrap">
     <nav>
-      <a class="brand" href="/">Tysir<span>AI</span></a>
+      <a class="brand" href="/"><img src="/logo.svg" alt="" width="28" height="28">Tysir<span>AI</span></a>
       <ul>
         <li><a href="#features">Features</a></li>
         <li><a href="#usage">Usage</a></li>
