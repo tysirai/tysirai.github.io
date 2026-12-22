@@ -4,120 +4,159 @@
         <loc>https://tysirai.com/docs/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/adding-a-model/</loc>
-      </url>
-      <url>
-        <loc>https://tysirai.com/docs/age-dataset-licenses/</loc>
-      </url>
-      <url>
-        <loc>https://tysirai.com/docs/age-models/</loc>
-      </url>
-      <url>
-        <loc>https://tysirai.com/docs/age-results/</loc>
-      </url>
-      <url>
-        <loc>https://tysirai.com/docs/benchmarks/</loc>
-      </url>
-      <url>
         <loc>https://tysirai.com/docs/changelog/0.0/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/cli/</loc>
+        <loc>https://tysirai.com/docs/guides/adding-a-model/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/converting-checkpoints/</loc>
+        <loc>https://tysirai.com/docs/guides/converting-checkpoints/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/cxr-models/</loc>
+        <loc>https://tysirai.com/docs/guides/data/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/data/</loc>
+        <loc>https://tysirai.com/docs/guides/dtr/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/dataset-cards/</loc>
+        <loc>https://tysirai.com/docs/guides/evaluation/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/dtr/</loc>
+        <loc>https://tysirai.com/docs/guides/explorer/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/evaluation/</loc>
+        <loc>https://tysirai.com/docs/guides/export/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/export/</loc>
+        <loc>https://tysirai.com/docs/guides/github-action/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/face-demo/</loc>
+        <loc>https://tysirai.com/docs/guides/mcp/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/face-detection-results/</loc>
+        <loc>https://tysirai.com/docs/guides/pipelines/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/face-nodes/</loc>
+        <loc>https://tysirai.com/docs/guides/rebuild/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/fidelity/</loc>
+        <loc>https://tysirai.com/docs/guides/training/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/github-action/</loc>
+        <loc>https://tysirai.com/docs/guides/video/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/graph-format/</loc>
+        <loc>https://tysirai.com/docs/guides/vlm/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/histo-models/</loc>
+        <loc>https://tysirai.com/docs/packs/age/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/installation/</loc>
+        <loc>https://tysirai.com/docs/packs/age/dataset-licenses/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/leaderboards/</loc>
+        <loc>https://tysirai.com/docs/packs/age/results/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/mcp/</loc>
+        <loc>https://tysirai.com/docs/packs/blink/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/model-cards/</loc>
+        <loc>https://tysirai.com/docs/packs/blink/dataset-licenses/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/pipelines/</loc>
+        <loc>https://tysirai.com/docs/packs/cxr/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/protocols/</loc>
+        <loc>https://tysirai.com/docs/packs/cxr/dataset-licenses/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/quickstart/</loc>
+        <loc>https://tysirai.com/docs/packs/cxr/results/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/rebuild/</loc>
+        <loc>https://tysirai.com/docs/packs/face/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/stability/</loc>
+        <loc>https://tysirai.com/docs/packs/face/demo/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/str-dataset-licenses/</loc>
+        <loc>https://tysirai.com/docs/packs/face/results/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/str-nodes/</loc>
+        <loc>https://tysirai.com/docs/packs/histo/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/str-results/</loc>
+        <loc>https://tysirai.com/docs/packs/histo/dataset-licenses/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/taxonomy/</loc>
+        <loc>https://tysirai.com/docs/packs/histo/results/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/training/</loc>
+        <loc>https://tysirai.com/docs/packs/medvqa/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/using-models/</loc>
+        <loc>https://tysirai.com/docs/packs/medvqa/dataset-licenses/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/video-nodes/</loc>
+        <loc>https://tysirai.com/docs/packs/medvqa/results/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/vlm/</loc>
+        <loc>https://tysirai.com/docs/packs/retina/</loc>
       </url>
       <url>
-        <loc>https://tysirai.com/docs/voice-models/</loc>
+        <loc>https://tysirai.com/docs/packs/seg/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/packs/seg/dataset-licenses/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/packs/str/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/packs/str/dataset-licenses/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/packs/str/results/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/packs/voice/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/reference/benchmarks/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/reference/cli/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/reference/dataset-cards/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/reference/fidelity/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/reference/graph-format/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/reference/leaderboards/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/reference/model-cards/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/reference/protocols/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/reference/stability/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/reference/taxonomy/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/start/installation/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/start/quickstart/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/start/using-models/</loc>
       </url>
 </urlset>

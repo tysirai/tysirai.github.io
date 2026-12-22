@@ -1,0 +1,4235 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research framework: one model graph for training, evaluation, composition and leaderboards.">
+      
+      
+      
+        <link rel="canonical" href="https://tysirai.com/docs/packs/age/results/">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../dataset-licenses/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/logo.svg">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Age results - TysirAI</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="TysirAI" class="md-header__button md-logo" aria-label="TysirAI" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="TysirAI">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TysirAI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Age results
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/tysirai/tysirai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tysirai/tysirai
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="TysirAI" class="md-nav__button md-logo" aria-label="TysirAI" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="TysirAI">
+
+    </a>
+    TysirAI
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tysirai/tysirai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tysirai/tysirai
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../start/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../start/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../start/using-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Using a published model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Evaluation and runs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/explorer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prediction explorer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/adding-a-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Adding a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/converting-checkpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Converting original checkpoints
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/pipelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pipelines
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/rebuild/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rebuild repositories
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/dtr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DTR configurations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/vlm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VLMs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Action
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/graph-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The graph format (graph/1)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/model-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/dataset-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dataset cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmarks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Protocols
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/taxonomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Taxonomy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/leaderboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Leaderboards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fidelity sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Packs
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Packs
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../str/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scene text recognition
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Scene text recognition
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../str/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR models: measured results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../str/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age estimation
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Age estimation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age results
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age results
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-these-results-are" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. What these results are
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Tables
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Tables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-official-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.1 Official releases
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agefg-netv1-fg-net-all-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/fg-net@v1</code>: FG-NET, all images
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageutkfacev1-utkface-test-folders-of-the-5-splits-of-paplham-and-franc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/utkface@v1</code>: UTKFace, test folders of the 5 splits of Paplham and Franc
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageagedbv1-agedb-test-folders-of-the-5-subject-exclusive-splits-of-paplham-and-franc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/agedb@v1</code>: AgeDB, test folders of the 5 subject-exclusive splits of Paplham and Franc
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agecacdv1-cacd-test-folder-of-paplham-and-franc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/cacd@v1</code>: CACD, test folder of Paplham and Franc
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageappa-realv1-appa-real-official-test-split-apparent-age" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/appa-real@v1</code>: APPA-REAL, official test split, apparent age
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agefg-net-groupsv1-fg-net-all-images-fairface-age-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/fg-net-groups@v1</code>: FG-NET, all images, FairFace age groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageutkface-groupsv1-utkface-test-folders-of-the-5-splits-of-paplham-and-franc-fairface-age-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/utkface-groups@v1</code>: UTKFace, test folders of the 5 splits of Paplham and Franc, FairFace age groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageagedb-groupsv1-agedb-test-folders-of-the-5-subject-exclusive-splits-of-paplham-and-franc-fairface-age-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/agedb-groups@v1</code>: AgeDB, test folders of the 5 subject-exclusive splits of Paplham and Franc, FairFace age groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agecacd-groupsv1-cacd-test-folder-of-paplham-and-franc-fairface-age-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/cacd-groups@v1</code>: CACD, test folder of Paplham and Franc, FairFace age groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-crops-2021" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.2 crops-2021
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agefg-netv1-fg-net-all-images_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/fg-net@v1</code>: FG-NET, all images
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageutkfacev1-utkface-test-folders-of-the-5-splits-of-paplham-and-franc_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/utkface@v1</code>: UTKFace, test folders of the 5 splits of Paplham and Franc
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageagedbv1-agedb-test-folders-of-the-5-subject-exclusive-splits-of-paplham-and-franc_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/agedb@v1</code>: AgeDB, test folders of the 5 subject-exclusive splits of Paplham and Franc
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agecacdv1-cacd-test-folder-of-paplham-and-franc_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/cacd@v1</code>: CACD, test folder of Paplham and Franc
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agefg-net-groupsv1-fg-net-all-images-fairface-age-groups_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/fg-net-groups@v1</code>: FG-NET, all images, FairFace age groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageutkface-groupsv1-utkface-test-folders-of-the-5-splits-of-paplham-and-franc-fairface-age-groups_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/utkface-groups@v1</code>: UTKFace, test folders of the 5 splits of Paplham and Franc, FairFace age groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageagedb-groupsv1-agedb-test-folders-of-the-5-subject-exclusive-splits-of-paplham-and-franc-fairface-age-groups_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/agedb-groups@v1</code>: AgeDB, test folders of the 5 subject-exclusive splits of Paplham and Franc, FairFace age groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agecacd-groupsv1-cacd-test-folder-of-paplham-and-franc-fairface-age-groups_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/cacd-groups@v1</code>: CACD, test folder of Paplham and Franc, FairFace age groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-comparison-with-published-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Comparison with published values
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-making-the-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Making the tables
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../face/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Face
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Face
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../face/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Face detection results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../face/demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The face demo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../voice/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Voice
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../cxr/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Chest X-ray
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cxr/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cxr/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../medvqa/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Medical VQA
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Medical VQA
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../medvqa/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Medical VQA results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../medvqa/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Medical VQA dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../histo/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Histopathology
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Histopathology
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../histo/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Histopathology results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../histo/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Histopathology dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../retina/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../seg/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Skin lesion segmentation
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Skin lesion segmentation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../seg/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Skin lesion segmentation dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../blink/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Blink
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_10" id="__nav_5_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_10">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Blink
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blink/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Eye blink dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Changelog
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../changelog/0.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.0.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-these-results-are" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. What these results are
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Tables
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Tables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-official-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.1 Official releases
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agefg-netv1-fg-net-all-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/fg-net@v1</code>: FG-NET, all images
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageutkfacev1-utkface-test-folders-of-the-5-splits-of-paplham-and-franc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/utkface@v1</code>: UTKFace, test folders of the 5 splits of Paplham and Franc
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageagedbv1-agedb-test-folders-of-the-5-subject-exclusive-splits-of-paplham-and-franc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/agedb@v1</code>: AgeDB, test folders of the 5 subject-exclusive splits of Paplham and Franc
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agecacdv1-cacd-test-folder-of-paplham-and-franc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/cacd@v1</code>: CACD, test folder of Paplham and Franc
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageappa-realv1-appa-real-official-test-split-apparent-age" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/appa-real@v1</code>: APPA-REAL, official test split, apparent age
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agefg-net-groupsv1-fg-net-all-images-fairface-age-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/fg-net-groups@v1</code>: FG-NET, all images, FairFace age groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageutkface-groupsv1-utkface-test-folders-of-the-5-splits-of-paplham-and-franc-fairface-age-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/utkface-groups@v1</code>: UTKFace, test folders of the 5 splits of Paplham and Franc, FairFace age groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageagedb-groupsv1-agedb-test-folders-of-the-5-subject-exclusive-splits-of-paplham-and-franc-fairface-age-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/agedb-groups@v1</code>: AgeDB, test folders of the 5 subject-exclusive splits of Paplham and Franc, FairFace age groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agecacd-groupsv1-cacd-test-folder-of-paplham-and-franc-fairface-age-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/cacd-groups@v1</code>: CACD, test folder of Paplham and Franc, FairFace age groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-crops-2021" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.2 crops-2021
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agefg-netv1-fg-net-all-images_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/fg-net@v1</code>: FG-NET, all images
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageutkfacev1-utkface-test-folders-of-the-5-splits-of-paplham-and-franc_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/utkface@v1</code>: UTKFace, test folders of the 5 splits of Paplham and Franc
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageagedbv1-agedb-test-folders-of-the-5-subject-exclusive-splits-of-paplham-and-franc_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/agedb@v1</code>: AgeDB, test folders of the 5 subject-exclusive splits of Paplham and Franc
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agecacdv1-cacd-test-folder-of-paplham-and-franc_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/cacd@v1</code>: CACD, test folder of Paplham and Franc
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agefg-net-groupsv1-fg-net-all-images-fairface-age-groups_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/fg-net-groups@v1</code>: FG-NET, all images, FairFace age groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageutkface-groupsv1-utkface-test-folders-of-the-5-splits-of-paplham-and-franc-fairface-age-groups_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/utkface-groups@v1</code>: UTKFace, test folders of the 5 splits of Paplham and Franc, FairFace age groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ageagedb-groupsv1-agedb-test-folders-of-the-5-subject-exclusive-splits-of-paplham-and-franc-fairface-age-groups_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/agedb-groups@v1</code>: AgeDB, test folders of the 5 subject-exclusive splits of Paplham and Franc, FairFace age groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agecacd-groupsv1-cacd-test-folder-of-paplham-and-franc-fairface-age-groups_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>age/cacd-groups@v1</code>: CACD, test folder of Paplham and Franc, FairFace age groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-comparison-with-published-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Comparison with published values
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-making-the-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Making the tables
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../../str/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Packs
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Age estimation
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/tysirai/tysirai/edit/main/docs/packs/age/results.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
+    </a>
+  
+  
+
+
+<h1 id="age-results">Age results<a class="headerlink" href="#age-results" title="Permanent link">&para;</a></h1>
+<p>Results of the age models on the age protocols (<a href="../../../reference/protocols/">protocols</a>, sections 5 and 6), on two dataset variants: the official releases, and the <code>crops-2021</code> copies of the first runs (v0.0.6). Existing models are evaluated only: no model is trained here.</p>
+<h2 id="1-what-these-results-are">1. What these results are<a class="headerlink" href="#1-what-these-results-are" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Images.</strong> Two dataset variants:</li>
+<li><code>release</code>: local copies of the official releases of FG-NET, UTKFace, AgeDB, CACD and APPA-REAL (Section 2.1).</li>
+<li><code>crops-2021</code>: face images of AgeDB, UTKFace, CACD and FG-NET that were cropped in 2021 (MTCNN at 160 x 160, the dlib CNN detector when MTCNN finds no face) from the owner's copies, kept in a private catalog (Section 2.2). The protocols, the splits and the face prefix are those of the release, but the images are not the official releases, so these numbers are not those of the official images.</li>
+<li><strong>Face prefix.</strong> Every model gets the same face crop: YuNet keeps the largest face, and <code>face.Align5</code> aligns it to 224 x 224 (<a href="../../face/">face nodes</a>). An image where YuNet finds no face is not scored (column "No face"). "Scored" and "No face" count evaluations summed over the test sets of a protocol, not distinct images: the AgeDB test sets reuse folders 3 and 4, so an image there is counted once per test set that holds it.</li>
+<li><strong>Models.</strong></li>
+<li>MiVOLO v2 (<code>age.MiVOLO@1</code>, weights of <code>iitolstykh/mivolo_v2</code>, CC BY-NC 4.0), on the face crop only; the person crop is the zero image (<a href="../">age models</a>, section 1). The port gives the outputs of the original MiVOLO code (#213); the weights are also published as <code>tysirai/MiVOLO-v2-Age@v1</code>.</li>
+<li>Five VLMs of the STR board, zero-shot, with the prompt <code>age_integer_v1</code> and the parser <code>age.IntegerParser@1</code> (<a href="../../../guides/vlm/">VLMs</a>, section 4). Florence-2-large is left out: it knows only its task tokens and gives no number for the age.</li>
+<li>The FairFace age-group model (<code>FairFace-ViT-Groups-Age</code>, Apache-2.0) on the protocols <code>age/&lt;dataset&gt;-groups@v1</code>, scored as the 9 FairFace age classes (<a href="../">age models</a>, section 2).</li>
+<li><strong>Columns.</strong> MAE in years; CS@5, accuracy and one-off accuracy in percent. A protocol with several test sets gives the unweighted mean over them. "No number" counts the answers in which the parser found no number: 2 answers of InternVL3 on UTKFace (<code>release</code>), none otherwise.</li>
+<li><strong>Hardware.</strong> <code>bfloat16</code> weights for the VLMs and <code>float32</code> for MiVOLO and the FairFace model. <code>crops-2021</code>: one AMD GPU with ROCm. <code>release</code>: one NVIDIA L4 per run (PyTorch 2.15.0, CUDA 13.2), with the code of <code>main</code> at commit <code>4c69720</code> or <code>ad97095</code>; the two differ only by the case-insensitive match of label file names (#214), and every FG-NET run scores the same 998 of 1,002 images. AgeDB (<code>release</code>): one AMD Radeon RX 7900 XTX with ROCm 7.2 (PyTorch 2.9.1), with the code of <code>main</code> of 2026-12-13 and 2026-12-14; the runs span several commits, and every one scores the same 16,452 of 16,503 evaluations (51 without a face), with the same cached face crops.</li>
+</ol>
+<h2 id="2-tables">2. Tables<a class="headerlink" href="#2-tables" title="Permanent link">&para;</a></h2>
+<p>The tables below are written by <code>scripts/age_results.py</code> from the run directories (Section 4).</p>
+<h3 id="21-official-releases">2.1 Official releases<a class="headerlink" href="#21-official-releases" title="Permanent link">&para;</a></h3>
+<p>The MAE runs of MiVOLO v2 and the five VLMs make the <a href="https://huggingface.co/spaces/tysirai/Facial-Age-Estimation-Leaderboard">Facial Age Estimation Leaderboard</a> (snapshot <code>2026.1</code>), which ranks the models by the mean MAE over FG-NET, UTKFace and CACD (<a href="../../../reference/leaderboards/">leaderboards</a>); the AgeDB runs came later and are not in that snapshot. The age-group runs of the FairFace model are not on the board.</p>
+<!-- age-tables:release:start -->
+
+<h3 id="agefg-netv1-fg-net-all-images"><code>age/fg-net@v1</code>: FG-NET, all images<a class="headerlink" href="#agefg-netv1-fg-net-all-images" title="Permanent link">&para;</a></h3>
+<p>Dataset variant: <code>release</code>. 1 test set; primary metric MAE.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">CS@5 (%)</th>
+<th style="text-align: right;">Scored</th>
+<th style="text-align: right;">No face</th>
+<th style="text-align: right;">No number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLaVA-NeXT-Mistral-7B-Age</td>
+<td style="text-align: right;">3.05</td>
+<td style="text-align: right;">84.67</td>
+<td style="text-align: right;">998 of 1,002</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>MiVOLO-v2-Age</td>
+<td style="text-align: right;">3.77</td>
+<td style="text-align: right;">71.74</td>
+<td style="text-align: right;">998 of 1,002</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-8B-Age</td>
+<td style="text-align: right;">3.92</td>
+<td style="text-align: right;">76.65</td>
+<td style="text-align: right;">998 of 1,002</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>InternVL3-8B-Age</td>
+<td style="text-align: right;">4.50</td>
+<td style="text-align: right;">70.84</td>
+<td style="text-align: right;">998 of 1,002</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen2.5-VL-7B-Age</td>
+<td style="text-align: right;">4.58</td>
+<td style="text-align: right;">71.84</td>
+<td style="text-align: right;">998 of 1,002</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-2B-Age</td>
+<td style="text-align: right;">4.77</td>
+<td style="text-align: right;">71.04</td>
+<td style="text-align: right;">998 of 1,002</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ageutkfacev1-utkface-test-folders-of-the-5-splits-of-paplham-and-franc"><code>age/utkface@v1</code>: UTKFace, test folders of the 5 splits of Paplham and Franc<a class="headerlink" href="#ageutkfacev1-utkface-test-folders-of-the-5-splits-of-paplham-and-franc" title="Permanent link">&para;</a></h3>
+<p>Dataset variant: <code>release</code>. 5 test sets; primary metric MAE.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">CS@5 (%)</th>
+<th style="text-align: right;">Scored</th>
+<th style="text-align: right;">No face</th>
+<th style="text-align: right;">No number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MiVOLO-v2-Age</td>
+<td style="text-align: right;">3.47</td>
+<td style="text-align: right;">75.83</td>
+<td style="text-align: right;">24,073 of 24,104</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>LLaVA-NeXT-Mistral-7B-Age</td>
+<td style="text-align: right;">4.93</td>
+<td style="text-align: right;">66.68</td>
+<td style="text-align: right;">24,073 of 24,104</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>InternVL3-8B-Age</td>
+<td style="text-align: right;">5.01</td>
+<td style="text-align: right;">65.86</td>
+<td style="text-align: right;">24,071 of 24,104</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Qwen3-VL-8B-Age</td>
+<td style="text-align: right;">5.41</td>
+<td style="text-align: right;">64.60</td>
+<td style="text-align: right;">24,073 of 24,104</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-2B-Age</td>
+<td style="text-align: right;">5.42</td>
+<td style="text-align: right;">62.75</td>
+<td style="text-align: right;">24,073 of 24,104</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen2.5-VL-7B-Age</td>
+<td style="text-align: right;">5.53</td>
+<td style="text-align: right;">62.59</td>
+<td style="text-align: right;">24,073 of 24,104</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ageagedbv1-agedb-test-folders-of-the-5-subject-exclusive-splits-of-paplham-and-franc"><code>age/agedb@v1</code>: AgeDB, test folders of the 5 subject-exclusive splits of Paplham and Franc<a class="headerlink" href="#ageagedbv1-agedb-test-folders-of-the-5-subject-exclusive-splits-of-paplham-and-franc" title="Permanent link">&para;</a></h3>
+<p>Dataset variant: <code>release</code>. 5 test sets; primary metric MAE.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">CS@5 (%)</th>
+<th style="text-align: right;">Scored</th>
+<th style="text-align: right;">No face</th>
+<th style="text-align: right;">No number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MiVOLO-v2-Age</td>
+<td style="text-align: right;">5.51</td>
+<td style="text-align: right;">55.00</td>
+<td style="text-align: right;">16,452 of 16,503</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>LLaVA-NeXT-Mistral-7B-Age</td>
+<td style="text-align: right;">6.87</td>
+<td style="text-align: right;">52.24</td>
+<td style="text-align: right;">16,452 of 16,503</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>InternVL3-8B-Age</td>
+<td style="text-align: right;">7.13</td>
+<td style="text-align: right;">48.36</td>
+<td style="text-align: right;">16,452 of 16,503</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen2.5-VL-7B-Age</td>
+<td style="text-align: right;">8.19</td>
+<td style="text-align: right;">43.23</td>
+<td style="text-align: right;">16,452 of 16,503</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-8B-Age</td>
+<td style="text-align: right;">8.55</td>
+<td style="text-align: right;">44.23</td>
+<td style="text-align: right;">16,452 of 16,503</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-2B-Age</td>
+<td style="text-align: right;">11.85</td>
+<td style="text-align: right;">30.28</td>
+<td style="text-align: right;">16,452 of 16,503</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="agecacdv1-cacd-test-folder-of-paplham-and-franc"><code>age/cacd@v1</code>: CACD, test folder of Paplham and Franc<a class="headerlink" href="#agecacdv1-cacd-test-folder-of-paplham-and-franc" title="Permanent link">&para;</a></h3>
+<p>Dataset variant: <code>release</code>. 1 test set; primary metric MAE.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">CS@5 (%)</th>
+<th style="text-align: right;">Scored</th>
+<th style="text-align: right;">No face</th>
+<th style="text-align: right;">No number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MiVOLO-v2-Age</td>
+<td style="text-align: right;">3.75</td>
+<td style="text-align: right;">74.52</td>
+<td style="text-align: right;">10,571 of 10,571</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>InternVL3-8B-Age</td>
+<td style="text-align: right;">5.03</td>
+<td style="text-align: right;">62.51</td>
+<td style="text-align: right;">10,571 of 10,571</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-2B-Age</td>
+<td style="text-align: right;">5.05</td>
+<td style="text-align: right;">62.67</td>
+<td style="text-align: right;">10,571 of 10,571</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>LLaVA-NeXT-Mistral-7B-Age</td>
+<td style="text-align: right;">5.17</td>
+<td style="text-align: right;">62.96</td>
+<td style="text-align: right;">10,571 of 10,571</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen2.5-VL-7B-Age</td>
+<td style="text-align: right;">5.69</td>
+<td style="text-align: right;">56.84</td>
+<td style="text-align: right;">10,571 of 10,571</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-8B-Age</td>
+<td style="text-align: right;">6.33</td>
+<td style="text-align: right;">51.65</td>
+<td style="text-align: right;">10,571 of 10,571</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ageappa-realv1-appa-real-official-test-split-apparent-age"><code>age/appa-real@v1</code>: APPA-REAL, official test split, apparent age<a class="headerlink" href="#ageappa-realv1-appa-real-official-test-split-apparent-age" title="Permanent link">&para;</a></h3>
+<p>Dataset variant: <code>release</code>. 1 test set; primary metric MAE.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">CS@5 (%)</th>
+<th style="text-align: right;">Scored</th>
+<th style="text-align: right;">No face</th>
+<th style="text-align: right;">No number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MiVOLO-v2-Age</td>
+<td style="text-align: right;">2.99</td>
+<td style="text-align: right;">82.30</td>
+<td style="text-align: right;">1,977 of 1,978</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>LLaVA-NeXT-Mistral-7B-Age</td>
+<td style="text-align: right;">3.42</td>
+<td style="text-align: right;">79.56</td>
+<td style="text-align: right;">1,977 of 1,978</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>InternVL3-8B-Age</td>
+<td style="text-align: right;">3.97</td>
+<td style="text-align: right;">74.61</td>
+<td style="text-align: right;">1,977 of 1,978</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen2.5-VL-7B-Age</td>
+<td style="text-align: right;">4.33</td>
+<td style="text-align: right;">71.62</td>
+<td style="text-align: right;">1,977 of 1,978</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-8B-Age</td>
+<td style="text-align: right;">4.79</td>
+<td style="text-align: right;">67.73</td>
+<td style="text-align: right;">1,977 of 1,978</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-2B-Age</td>
+<td style="text-align: right;">5.82</td>
+<td style="text-align: right;">64.34</td>
+<td style="text-align: right;">1,977 of 1,978</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="agefg-net-groupsv1-fg-net-all-images-fairface-age-groups"><code>age/fg-net-groups@v1</code>: FG-NET, all images, FairFace age groups<a class="headerlink" href="#agefg-net-groupsv1-fg-net-all-images-fairface-age-groups" title="Permanent link">&para;</a></h3>
+<p>Dataset variant: <code>release</code>. 1 test set; primary metric Accuracy (%).</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Accuracy (%)</th>
+<th style="text-align: right;">One-off (%)</th>
+<th style="text-align: right;">Scored</th>
+<th style="text-align: right;">No face</th>
+<th style="text-align: right;">No number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FairFace-ViT-Groups-Age</td>
+<td style="text-align: right;">51.30</td>
+<td style="text-align: right;">93.69</td>
+<td style="text-align: right;">998 of 1,002</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ageutkface-groupsv1-utkface-test-folders-of-the-5-splits-of-paplham-and-franc-fairface-age-groups"><code>age/utkface-groups@v1</code>: UTKFace, test folders of the 5 splits of Paplham and Franc, FairFace age groups<a class="headerlink" href="#ageutkface-groupsv1-utkface-test-folders-of-the-5-splits-of-paplham-and-franc-fairface-age-groups" title="Permanent link">&para;</a></h3>
+<p>Dataset variant: <code>release</code>. 5 test sets; primary metric Accuracy (%).</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Accuracy (%)</th>
+<th style="text-align: right;">One-off (%)</th>
+<th style="text-align: right;">Scored</th>
+<th style="text-align: right;">No face</th>
+<th style="text-align: right;">No number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FairFace-ViT-Groups-Age</td>
+<td style="text-align: right;">57.45</td>
+<td style="text-align: right;">93.65</td>
+<td style="text-align: right;">24,073 of 24,104</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ageagedb-groupsv1-agedb-test-folders-of-the-5-subject-exclusive-splits-of-paplham-and-franc-fairface-age-groups"><code>age/agedb-groups@v1</code>: AgeDB, test folders of the 5 subject-exclusive splits of Paplham and Franc, FairFace age groups<a class="headerlink" href="#ageagedb-groupsv1-agedb-test-folders-of-the-5-subject-exclusive-splits-of-paplham-and-franc-fairface-age-groups" title="Permanent link">&para;</a></h3>
+<p>Dataset variant: <code>release</code>. 5 test sets; primary metric Accuracy (%).</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Accuracy (%)</th>
+<th style="text-align: right;">One-off (%)</th>
+<th style="text-align: right;">Scored</th>
+<th style="text-align: right;">No face</th>
+<th style="text-align: right;">No number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FairFace-ViT-Groups-Age</td>
+<td style="text-align: right;">38.87</td>
+<td style="text-align: right;">85.04</td>
+<td style="text-align: right;">16,452 of 16,503</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="agecacd-groupsv1-cacd-test-folder-of-paplham-and-franc-fairface-age-groups"><code>age/cacd-groups@v1</code>: CACD, test folder of Paplham and Franc, FairFace age groups<a class="headerlink" href="#agecacd-groupsv1-cacd-test-folder-of-paplham-and-franc-fairface-age-groups" title="Permanent link">&para;</a></h3>
+<p>Dataset variant: <code>release</code>. 1 test set; primary metric Accuracy (%).</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Accuracy (%)</th>
+<th style="text-align: right;">One-off (%)</th>
+<th style="text-align: right;">Scored</th>
+<th style="text-align: right;">No face</th>
+<th style="text-align: right;">No number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FairFace-ViT-Groups-Age</td>
+<td style="text-align: right;">43.00</td>
+<td style="text-align: right;">85.97</td>
+<td style="text-align: right;">10,571 of 10,571</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<!-- age-tables:release:end -->
+
+<h3 id="22-crops-2021">2.2 crops-2021<a class="headerlink" href="#22-crops-2021" title="Permanent link">&para;</a></h3>
+<!-- age-tables:crops-2021:start -->
+
+<h3 id="agefg-netv1-fg-net-all-images_1"><code>age/fg-net@v1</code>: FG-NET, all images<a class="headerlink" href="#agefg-netv1-fg-net-all-images_1" title="Permanent link">&para;</a></h3>
+<p>Dataset variant: <code>crops-2021</code>. 1 test set; primary metric MAE.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">CS@5 (%)</th>
+<th style="text-align: right;">Scored</th>
+<th style="text-align: right;">No face</th>
+<th style="text-align: right;">No number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MiVOLO-v2-Age</td>
+<td style="text-align: right;">3.14</td>
+<td style="text-align: right;">78.21</td>
+<td style="text-align: right;">996 of 1,001</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>LLaVA-NeXT-Mistral-7B-Age</td>
+<td style="text-align: right;">3.20</td>
+<td style="text-align: right;">81.53</td>
+<td style="text-align: right;">996 of 1,001</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>InternVL3-8B-Age</td>
+<td style="text-align: right;">4.18</td>
+<td style="text-align: right;">72.09</td>
+<td style="text-align: right;">996 of 1,001</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-8B-Age</td>
+<td style="text-align: right;">4.28</td>
+<td style="text-align: right;">72.79</td>
+<td style="text-align: right;">996 of 1,001</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-2B-Age</td>
+<td style="text-align: right;">5.24</td>
+<td style="text-align: right;">66.77</td>
+<td style="text-align: right;">996 of 1,001</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen2.5-VL-7B-Age</td>
+<td style="text-align: right;">5.33</td>
+<td style="text-align: right;">64.96</td>
+<td style="text-align: right;">996 of 1,001</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ageutkfacev1-utkface-test-folders-of-the-5-splits-of-paplham-and-franc_1"><code>age/utkface@v1</code>: UTKFace, test folders of the 5 splits of Paplham and Franc<a class="headerlink" href="#ageutkfacev1-utkface-test-folders-of-the-5-splits-of-paplham-and-franc_1" title="Permanent link">&para;</a></h3>
+<p>Dataset variant: <code>crops-2021</code>. 5 test sets; primary metric MAE.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">CS@5 (%)</th>
+<th style="text-align: right;">Scored</th>
+<th style="text-align: right;">No face</th>
+<th style="text-align: right;">No number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MiVOLO-v2-Age</td>
+<td style="text-align: right;">3.77</td>
+<td style="text-align: right;">73.09</td>
+<td style="text-align: right;">23,590 of 23,679</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>InternVL3-8B-Age</td>
+<td style="text-align: right;">5.10</td>
+<td style="text-align: right;">66.01</td>
+<td style="text-align: right;">23,590 of 23,679</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-8B-Age</td>
+<td style="text-align: right;">5.37</td>
+<td style="text-align: right;">65.05</td>
+<td style="text-align: right;">23,590 of 23,679</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>LLaVA-NeXT-Mistral-7B-Age</td>
+<td style="text-align: right;">5.47</td>
+<td style="text-align: right;">63.68</td>
+<td style="text-align: right;">23,590 of 23,679</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-2B-Age</td>
+<td style="text-align: right;">5.84</td>
+<td style="text-align: right;">61.41</td>
+<td style="text-align: right;">23,590 of 23,679</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen2.5-VL-7B-Age</td>
+<td style="text-align: right;">6.17</td>
+<td style="text-align: right;">59.48</td>
+<td style="text-align: right;">23,590 of 23,679</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ageagedbv1-agedb-test-folders-of-the-5-subject-exclusive-splits-of-paplham-and-franc_1"><code>age/agedb@v1</code>: AgeDB, test folders of the 5 subject-exclusive splits of Paplham and Franc<a class="headerlink" href="#ageagedbv1-agedb-test-folders-of-the-5-subject-exclusive-splits-of-paplham-and-franc_1" title="Permanent link">&para;</a></h3>
+<p>Dataset variant: <code>crops-2021</code>. 5 test sets; primary metric MAE.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">CS@5 (%)</th>
+<th style="text-align: right;">Scored</th>
+<th style="text-align: right;">No face</th>
+<th style="text-align: right;">No number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MiVOLO-v2-Age</td>
+<td style="text-align: right;">5.77</td>
+<td style="text-align: right;">53.80</td>
+<td style="text-align: right;">16,157 of 16,310</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>InternVL3-8B-Age</td>
+<td style="text-align: right;">7.58</td>
+<td style="text-align: right;">45.91</td>
+<td style="text-align: right;">16,157 of 16,310</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>LLaVA-NeXT-Mistral-7B-Age</td>
+<td style="text-align: right;">8.02</td>
+<td style="text-align: right;">47.33</td>
+<td style="text-align: right;">16,157 of 16,310</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen2.5-VL-7B-Age</td>
+<td style="text-align: right;">8.19</td>
+<td style="text-align: right;">43.90</td>
+<td style="text-align: right;">16,157 of 16,310</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-8B-Age</td>
+<td style="text-align: right;">9.15</td>
+<td style="text-align: right;">41.18</td>
+<td style="text-align: right;">16,157 of 16,310</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-2B-Age</td>
+<td style="text-align: right;">12.26</td>
+<td style="text-align: right;">30.99</td>
+<td style="text-align: right;">16,157 of 16,310</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="agecacdv1-cacd-test-folder-of-paplham-and-franc_1"><code>age/cacd@v1</code>: CACD, test folder of Paplham and Franc<a class="headerlink" href="#agecacdv1-cacd-test-folder-of-paplham-and-franc_1" title="Permanent link">&para;</a></h3>
+<p>Dataset variant: <code>crops-2021</code>. 1 test set; primary metric MAE.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">CS@5 (%)</th>
+<th style="text-align: right;">Scored</th>
+<th style="text-align: right;">No face</th>
+<th style="text-align: right;">No number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MiVOLO-v2-Age</td>
+<td style="text-align: right;">4.53</td>
+<td style="text-align: right;">65.91</td>
+<td style="text-align: right;">10,402 of 10,415</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>InternVL3-8B-Age</td>
+<td style="text-align: right;">5.44</td>
+<td style="text-align: right;">59.01</td>
+<td style="text-align: right;">10,402 of 10,415</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-2B-Age</td>
+<td style="text-align: right;">5.62</td>
+<td style="text-align: right;">58.61</td>
+<td style="text-align: right;">10,402 of 10,415</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen2.5-VL-7B-Age</td>
+<td style="text-align: right;">5.79</td>
+<td style="text-align: right;">57.24</td>
+<td style="text-align: right;">10,402 of 10,415</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>LLaVA-NeXT-Mistral-7B-Age</td>
+<td style="text-align: right;">5.79</td>
+<td style="text-align: right;">57.40</td>
+<td style="text-align: right;">10,402 of 10,415</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-8B-Age</td>
+<td style="text-align: right;">5.99</td>
+<td style="text-align: right;">55.22</td>
+<td style="text-align: right;">10,402 of 10,415</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="agefg-net-groupsv1-fg-net-all-images-fairface-age-groups_1"><code>age/fg-net-groups@v1</code>: FG-NET, all images, FairFace age groups<a class="headerlink" href="#agefg-net-groupsv1-fg-net-all-images-fairface-age-groups_1" title="Permanent link">&para;</a></h3>
+<p>Dataset variant: <code>crops-2021</code>. 1 test set; primary metric Accuracy (%).</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Accuracy (%)</th>
+<th style="text-align: right;">One-off (%)</th>
+<th style="text-align: right;">Scored</th>
+<th style="text-align: right;">No face</th>
+<th style="text-align: right;">No number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FairFace-ViT-Groups-Age</td>
+<td style="text-align: right;">46.39</td>
+<td style="text-align: right;">89.96</td>
+<td style="text-align: right;">996 of 1,001</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ageutkface-groupsv1-utkface-test-folders-of-the-5-splits-of-paplham-and-franc-fairface-age-groups_1"><code>age/utkface-groups@v1</code>: UTKFace, test folders of the 5 splits of Paplham and Franc, FairFace age groups<a class="headerlink" href="#ageutkface-groupsv1-utkface-test-folders-of-the-5-splits-of-paplham-and-franc-fairface-age-groups_1" title="Permanent link">&para;</a></h3>
+<p>Dataset variant: <code>crops-2021</code>. 5 test sets; primary metric Accuracy (%).</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Accuracy (%)</th>
+<th style="text-align: right;">One-off (%)</th>
+<th style="text-align: right;">Scored</th>
+<th style="text-align: right;">No face</th>
+<th style="text-align: right;">No number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FairFace-ViT-Groups-Age</td>
+<td style="text-align: right;">52.59</td>
+<td style="text-align: right;">90.50</td>
+<td style="text-align: right;">23,590 of 23,679</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ageagedb-groupsv1-agedb-test-folders-of-the-5-subject-exclusive-splits-of-paplham-and-franc-fairface-age-groups_1"><code>age/agedb-groups@v1</code>: AgeDB, test folders of the 5 subject-exclusive splits of Paplham and Franc, FairFace age groups<a class="headerlink" href="#ageagedb-groupsv1-agedb-test-folders-of-the-5-subject-exclusive-splits-of-paplham-and-franc-fairface-age-groups_1" title="Permanent link">&para;</a></h3>
+<p>Dataset variant: <code>crops-2021</code>. 5 test sets; primary metric Accuracy (%).</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Accuracy (%)</th>
+<th style="text-align: right;">One-off (%)</th>
+<th style="text-align: right;">Scored</th>
+<th style="text-align: right;">No face</th>
+<th style="text-align: right;">No number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FairFace-ViT-Groups-Age</td>
+<td style="text-align: right;">35.13</td>
+<td style="text-align: right;">79.40</td>
+<td style="text-align: right;">16,157 of 16,310</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="agecacd-groupsv1-cacd-test-folder-of-paplham-and-franc-fairface-age-groups_1"><code>age/cacd-groups@v1</code>: CACD, test folder of Paplham and Franc, FairFace age groups<a class="headerlink" href="#agecacd-groupsv1-cacd-test-folder-of-paplham-and-franc-fairface-age-groups_1" title="Permanent link">&para;</a></h3>
+<p>Dataset variant: <code>crops-2021</code>. 1 test set; primary metric Accuracy (%).</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Accuracy (%)</th>
+<th style="text-align: right;">One-off (%)</th>
+<th style="text-align: right;">Scored</th>
+<th style="text-align: right;">No face</th>
+<th style="text-align: right;">No number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FairFace-ViT-Groups-Age</td>
+<td style="text-align: right;">41.09</td>
+<td style="text-align: right;">84.39</td>
+<td style="text-align: right;">10,402 of 10,415</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<!-- age-tables:crops-2021:end -->
+
+<h2 id="3-comparison-with-published-values">3. Comparison with published values<a class="headerlink" href="#3-comparison-with-published-values" title="Permanent link">&para;</a></h2>
+<p>None of the published values below was measured with these protocols, so none is expected to match. The differences come from the training data, the test sets, the face crops and the model versions.</p>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th style="text-align: right;">MiVOLO v2 here (<code>release</code>)</th>
+<th style="text-align: right;">MiVOLO v2 here (<code>crops-2021</code>)</th>
+<th style="text-align: right;">Published</th>
+<th>Source</th>
+<th>Not the same because</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UTKFace</td>
+<td style="text-align: right;">3.47</td>
+<td style="text-align: right;">3.77</td>
+<td style="text-align: right;">3.86 (MiVOLO-D1, face only)</td>
+<td>Kuprashevich and Tolstykh, arXiv:2307.04616, Table 3</td>
+<td>trained on LAGENDA; the test split of Berg et al. (ages 21 to 60 only); their detector and crops; the first MiVOLO weights, not v2</td>
+</tr>
+<tr>
+<td>AgeDB</td>
+<td style="text-align: right;">5.51</td>
+<td style="text-align: right;">5.77</td>
+<td style="text-align: right;">5.55 (MiVOLO-D1, face only)</td>
+<td>arXiv:2307.04616, Table 4</td>
+<td>the whole of AgeDB as test set; their detector and crops; the first MiVOLO weights</td>
+</tr>
+<tr>
+<td>AgeDB</td>
+<td style="text-align: right;">5.51</td>
+<td style="text-align: right;">5.77</td>
+<td style="text-align: right;">5.81 (ResNet-50, cross-entropy); 5.64 (FaRL + MLP)</td>
+<td>Paplham and Franc, CVPR 2024, arXiv:2307.04570, Table 6</td>
+<td>models trained on the training folders of each split (after IMDB-WIKI); RetinaFace, the whole head at 256 x 256</td>
+</tr>
+<tr>
+<td>UTKFace</td>
+<td style="text-align: right;">3.47</td>
+<td style="text-align: right;">3.77</td>
+<td style="text-align: right;">4.38 (ResNet-50, cross-entropy); 3.87 (FaRL + MLP)</td>
+<td>arXiv:2307.04570, Table 6</td>
+<td>as above</td>
+</tr>
+<tr>
+<td>CACD</td>
+<td style="text-align: right;">3.75</td>
+<td style="text-align: right;">4.53</td>
+<td style="text-align: right;">3.96 (ResNet-50, cross-entropy; FaRL + MLP)</td>
+<td>arXiv:2307.04570, Table 6</td>
+<td>as above</td>
+</tr>
+<tr>
+<td>FG-NET</td>
+<td style="text-align: right;">3.77</td>
+<td style="text-align: right;">3.14</td>
+<td style="text-align: right;">4.41 (best cross-dataset: ResNet-50, regression, trained on UTKFace)</td>
+<td>arXiv:2307.04570, Table 6</td>
+<td>FG-NET is only a test set there; models trained on other datasets</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>The values of Paplham and Franc are those with IMDB-WIKI pre-training, trained and tested on the same dataset (FG-NET: tested only). Their splits are ours, but their models are trained on each training folder, while MiVOLO v2 and the VLMs here are not.</li>
+<li>MiVOLO v2 does better here than the ResNet-50 models of Paplham and Franc on UTKFace, AgeDB, CACD and FG-NET with the official releases (AgeDB: 5.51 against 5.81), and about as well on AgeDB with <code>crops-2021</code> (5.77). On CACD the variant matters: 3.75 on the release, 4.53 on <code>crops-2021</code>, against 3.96 published.</li>
+<li>For the five VLMs, no published MAE was found on these datasets for the same model sizes. Their differences with published values are therefore not known.</li>
+<li>For the FairFace age-group model, the README of its repository reports 58.92% accuracy on 10,000 FairFace images without saying which; no protocol here uses FairFace, so the value is not compared.</li>
+</ol>
+<h2 id="4-making-the-tables">4. Making the tables<a class="headerlink" href="#4-making-the-tables" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>scripts/age_results.py<span class="w"> </span>--variant<span class="w"> </span>release<span class="w"> </span>--runs<span class="w"> </span>RUNS<span class="w"> </span><span class="o">[</span>--runs<span class="w"> </span>RUNS2<span class="o">]</span>
+</code></pre></div>
+<p><code>RUNS</code> are run folders (<code>TYSIRAI_RUNS</code> of the evaluations). The script keeps the latest complete run of each model and protocol, names a run by its graph (matched with <code>catalog/configs/age/&lt;name&gt;/config.json</code>), and rewrites only the part between the markers of its variant in Section 2 (<code>release</code> or <code>crops-2021</code>).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Age models">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Age models
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../dataset-licenses/" class="md-footer__link md-footer__link--next" aria-label="Next: Age dataset licenses">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Age dataset licenses
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 TysirAI contributors. Code under Apache-2.0.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../../redirect.json","search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+    
+  </body>
+</html>
