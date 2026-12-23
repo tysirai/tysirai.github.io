@@ -7,6 +7,7 @@
   --bg: #ffffff; --fg: #16181d; --muted: #5b6270; --line: #e3e6ec;
   --card: #f6f7fa; --accent: #2b59c3; --accent-fg: #ffffff; --code: #eef1f6; --warn: #8a4b00;
   --width: 980px; --radius: 8px;
+  color-scheme: light dark;  /* scrollbars and form controls follow the mode */
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -17,6 +18,7 @@
 
 /* 2. Base */
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }  /* a display rule below must not show a hidden element */
 body {
   margin: 0; background: var(--bg); color: var(--fg);
   font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
