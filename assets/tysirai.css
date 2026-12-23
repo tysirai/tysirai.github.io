@@ -1,0 +1,77 @@
+/* The shared style of the TysirAI pages: tysirai.com, the literature tables, the leaderboard Spaces and the demo pages.
+   A page links to https://tysirai.com/assets/tysirai.css and keeps only the rules of its own content.
+   The documentation at /docs/ has its own theme and takes only the logo and the accent color. */
+
+/* 1. Tokens */
+:root {
+  --bg: #ffffff; --fg: #16181d; --muted: #5b6270; --line: #e3e6ec;
+  --card: #f6f7fa; --accent: #2b59c3; --accent-fg: #ffffff; --code: #eef1f6; --warn: #8a4b00;
+  --width: 980px; --radius: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115; --fg: #e8eaee; --muted: #9aa2b1; --line: #262a33;
+    --card: #161920; --accent: #7aa2ff; --accent-fg: #0f1115; --code: #1b1f27; --warn: #f0b860;
+  }
+}
+
+/* 2. Base */
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--accent); }
+.wrap { max-width: var(--width); margin: 0 auto; padding: 0 24px; }
+h2 { font-size: 26px; letter-spacing: -0.01em; margin: 0 0 8px; }
+.sub { color: var(--muted); margin: 0 0 28px; }
+.small { color: var(--muted); font-size: 13px; }
+code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+pre {
+  background: var(--code); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px; overflow-x: auto; font-size: 14px; line-height: 1.55; margin: 0 0 14px;
+}
+
+/* 3. Header and footer */
+header { border-bottom: 1px solid var(--line); }
+nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 22px; min-height: 64px; padding: 8px 0; }
+.brand { display: inline-flex; align-items: center; font-weight: 700; font-size: 20px; color: var(--fg); text-decoration: none; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+.brand img { margin-right: 8px; }  /* no gap between "Tysir" and "AI": the name is one word */
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; }
+nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+nav a:hover, nav a[aria-current] { color: var(--fg); }
+nav a.brand { color: var(--fg); font-size: 20px; }
+@media (max-width: 480px) { nav ul { gap: 6px 14px; } nav ul a { font-size: 14px; } }
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+footer a { color: var(--muted); }
+
+/* 4. Pieces */
+.btn {
+  display: inline-block; padding: 10px 18px; border-radius: var(--radius); font-weight: 600;
+  text-decoration: none; font-size: 15px; border: 1px solid var(--line); color: var(--fg); background: none; cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.card h3 { margin: 0 0 6px; font-size: 17px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.tag { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; font-size: 12px; white-space: nowrap; color: var(--muted); }
+.tag.accent { border-color: var(--accent); color: var(--accent); }
+.callout { border-left: 3px solid var(--accent); padding: 2px 12px; margin: 10px 0; }
+.callout.warn { border-color: var(--warn); color: var(--warn); }
+
+/* 5. Tables */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+caption { text-align: left; padding: 6px 0; font-weight: 600; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { white-space: nowrap; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 6. Forms and boxes */
+label { display: grid; gap: 2px; font-size: 13px; color: var(--muted); }
+select, input, button { font: inherit; color: var(--fg); }
+select, input[type=search], input[type=text] { padding: 5px 8px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); max-width: 100%; }
+details { border: 1px solid var(--line); border-radius: 10px; margin: 8px 0; background: var(--card); }
+details > summary { cursor: pointer; padding: 8px 14px; font-weight: 600; }
+details > :not(summary) { margin: 0 14px 12px; }
