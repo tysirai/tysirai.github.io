@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.6">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
       
         
           
@@ -446,6 +446,8 @@
       
         
       
+        
+      
     
     
     
@@ -650,6 +652,33 @@
     
   
   Prediction explorer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page and HTTP API
 
     
   </span>
@@ -996,6 +1025,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1055,6 +1090,33 @@
     
   
   Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment variables
 
     
   </span>
@@ -1209,6 +1271,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Metrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/taxonomy/" class="md-nav__link">
         
   
@@ -1298,6 +1387,33 @@
     
   
   Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dependencies and their licenses
 
     
   </span>
@@ -2236,6 +2352,10 @@
           
         
       
+        
+      
+        
+      
     
     
     
@@ -2266,8 +2386,82 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Retina
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/retina/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/retina/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
         
       
     </li>
@@ -2731,6 +2925,8 @@
       
         
       
+        
+      
     
     
     
@@ -2813,7 +3009,23 @@ board refuses them). The run record keeps the published name and lists the overr
 </ol>
 <p>The device, the batch size and the machine are recorded but not hashed: the same evaluation
 made on another machine has the same id. When the store already has a run with that id,
-<code>evaluate</code> returns it without running the model again.</p>
+<code>evaluate</code> returns it without running the model again, and says so when the device or the
+batch size asked differ from those of the run. A run made in shards lists the settings, the
+environment and the code of each shard in <code>shards</code>.</p>
+<p>The code is not hashed either. <code>run.json</code> records it as <code>code</code>: the git commit and whether the
+source files of the package were changed (<code>dirty</code>), when TysirAI runs from a git checkout, and
+<code>null</code> for both from an installed package. A reused run made by another commit, or a reuse from
+a changed checkout, prints a warning: remove the run from the store to evaluate the new code. A
+leaderboard does not take a run made from a changed checkout.</p>
+<p>Before any model or sample is read, <code>evaluate</code> checks the protocol against the cards of its
+datasets (the card, the splits, the benchmark and part, the layers and the media) and stops with
+the list of problems.</p>
+<p>The evaluator also refuses a run whose test samples are in the training data of the model, as
+its card names it by benchmark and part. When it cannot compare them, <code>run.json</code> records
+<code>leak_check</code> of the dataset as <code>unknown</code> with the reasons, and the evaluator prints them: the
+model has no card, its training data is undisclosed, a training dataset is another dataset or
+has no benchmark part, the part is on another version of the dataset, or the variant read has
+no file of its split. Otherwise <code>leak_check</code> is <code>checked</code>.</p>
 <h2 id="2-the-run-folder">2. The run folder<a class="headerlink" href="#2-the-run-folder" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>&lt;store&gt;/&lt;id&gt;/run.json                  identity, model name and provenance, taxonomy
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>                                       record, settings, environment, complexity,
@@ -2830,9 +3042,16 @@ lists, and still checks that the provenance files are the published files. <code
 outside the files of <code>run.json</code>, so the run and its id do not change; <code>merge_runs</code> copies it
 too.</p>
 <p>The store is <code>TYSIRAI_RUNS</code>, or <code>runs</code> in the TysirAI folder (<code>TYSIRAI_HOME</code>, or <code>~/.tysirai</code>). A run is made in <code>&lt;store&gt;/.partial/&lt;id&gt;/</code>
-and moved in place when complete, under a lock per run id; an interrupted run resumes at the first dataset whose
-predictions are not complete. Runs hold no local path or machine name: the environment lists
-the Python and library versions, the operating system, the processor and the GPU.</p>
+and moved in place when complete, under a lock per run id. Each batch of predictions is appended to
+<code>predictions/&lt;dataset&gt;.jsonl.part</code> as it is made, so an interrupted run, run again with the same command,
+resumes after the last saved batch (the saved samples must be the first ones of the dataset, in order;
+else the dataset starts again). A line cut by the interruption is dropped. While it runs, the command prints
+<code>&lt;dataset&gt;: &lt;done&gt; of &lt;total&gt; samples, &lt;rate&gt;/s, about &lt;time&gt; left</code> at the first batch, then at most once a
+minute, and at the end of the dataset. Verification protocols (trials) keep the older rule: a dataset is
+kept only when it is complete. Runs hold no local path or machine name: the environment lists
+the Python and library versions, the operating system, the processor and the GPU. Its field
+<code>dependencies</code> gives the version of every installed direct dependency of TysirAI, core and
+extras (<code>transformers</code>, <code>opencv-python-headless</code>, <code>scikit-learn</code>, ...); it is not part of the run id.</p>
 <p>Complexity is measured once per model and kept in <code>&lt;store&gt;/.complexity/</code>: parameters, bytes of
 the weights, and the FLOPs of one forward pass on the first sample of the protocol, kept per
 model and input shape (later runs with the same shape reuse it; the protocol is recorded), counted by
@@ -3047,7 +3266,7 @@ slower when other jobs use the CPU.</p>
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
       
       
     

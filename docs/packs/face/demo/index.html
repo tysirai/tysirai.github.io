@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.6">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.66234c7e.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.eb881c21.min.css">
       
         
           
@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -557,6 +559,33 @@
     
   
   Prediction explorer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page and HTTP API
 
     
   </span>
@@ -903,6 +932,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -962,6 +997,33 @@
     
   
   Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment variables
 
     
   </span>
@@ -1116,6 +1178,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../reference/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Metrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../reference/taxonomy/" class="md-nav__link">
         
   
@@ -1205,6 +1294,33 @@
     
   
   Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dependencies and their licenses
 
     
   </span>
@@ -2249,6 +2365,10 @@
           
         
       
+        
+      
+        
+      
     
     
     
@@ -2279,8 +2399,82 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Retina
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../retina/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../retina/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
         
       
     </li>
@@ -2901,7 +3095,7 @@
 <li><code>VIDEO</code> is a video file, or the number of a camera (<code>0</code>).</li>
 <li>The log has one JSON line per face and frame: <code>frame</code>, <code>time</code>, <code>track</code>, <code>box</code>, <code>score</code>, <code>age</code>, <code>quality</code>, and with a gallery <code>identity</code>, <code>similarity</code> and <code>gallery</code>, the number of the gallery that gave the match (1 for <code>--gallery</code>, then one more for each <code>gallery DIR</code> command), so a match after a live change can be traced to the gallery that made it. Its first line gives the version of TysirAI, the mode, the frame rate, the number of people in the gallery, <code>min_quality</code> and, per component (<code>det</code>, <code>age</code>), the model of its slot and, for a published one, the host, the revision and the SHA-256 of each of its files as loaded (<code>models</code>), so a recording can be traced to the exact weights. The quality and recognition models are pinned in the code of the nodes (a file SHA-256 and a commit, Section 3), so the version of TysirAI names them; they are not listed in <code>models</code>.</li>
 <li><code>--video-out</code> writes the frames with a box and a label (<code>#track age quality name</code>) per face.</li>
-<li><code>--min-quality Q</code> gives no age (null in the log, <code>?</code> on the video) to a face whose quality is below Q: a blurred or turned face gives a poor age (TYSIR.md decision 41). Without it, every face gets an age.</li>
+<li><code>--min-quality Q</code> gives no age (null in the log, <code>?</code> on the video) to a face whose quality is below Q: a blurred or turned face gives a poor age. Without it, every face gets an age.</li>
 <li><code>--every N</code> keeps one frame in N. The tracker matches faces between kept frames, so a large N lets faces move too far and their tracks restart.</li>
 <li><code>--slot NAME=MODEL</code> replaces a slot, for example another detector or a local copy of an age model.</li>
 <li><code>--place NODE=DEVICE</code> puts a node or a component on its own device, for example <code>--place age=cuda:1</code> to run the age model on a second GPU while the rest stays on <code>--device</code>; the inputs of a placed node are moved to its device (graph format Section 7.2).</li>
@@ -2921,7 +3115,7 @@
 <h2 id="4-the-gallery-and-privacy">4. The gallery and privacy<a class="headerlink" href="#4-the-gallery-and-privacy" title="Permanent link">&para;</a></h2>
 <ol>
 <li><code>--gallery DIR</code> holds one folder per person, named after the person, with photos of that person only. The largest face of each photo is embedded, and a person is the mean of their embeddings. The photos are embedded by a small stack of their own, <code>src/tysirai/packs/face/gallery.json</code> (the detector the demo uses, with any <code>--slot</code> override, the 112 x 112 alignment and AdaFace). It is built without <code>--trust-code</code>, and its detector must have the same host, revision and files as the running one, so they never pass through the tracker. The node that gives <code>align112</code> its landmarks must be a node of that detector component, with the same type, arguments and weights as in the gallery stack. A photo that cannot be read refuses the gallery, and the gallery in use stays. A detector from a local folder has no recorded host, revision or files, so this check cannot cover it: its files must not change while the demo runs. A gallery is refused when the face path of the stack (<code>align112</code>, <code>every112</code> and <code>embed</code>) is not the same as in this stack: each node must have the same type, arguments and inputs, and every input that comes from the detector must come from the node that gives <code>align112</code> its landmarks. Otherwise the embeddings would not be comparable. The outputs <code>identity</code>, <code>similarity</code> and <code>gallery</code> must also come from one <code>gallery</code> node of type <code>face.Gallery@2</code> that reads <code>embed:embedding</code>, the node the demo gives each new gallery. A name keeps its number for the whole run, so a frame matched with an earlier gallery still gets the right name.</li>
-<li>Only people who agreed in writing go into a gallery (TYSIR.md decision 42). The gallery, the log and the annotated video stay on the machine that runs the demo; they are not committed, published or kept in run directories.</li>
+<li>Only people who agreed in writing go into a gallery. The gallery, the log and the annotated video stay on the machine that runs the demo; they are not committed, published or kept in run directories.</li>
 <li>Without a gallery, the demo gives no identity.</li>
 </ol>
 <h2 id="5-checks">5. Checks<a class="headerlink" href="#5-checks" title="Permanent link">&para;</a></h2>
@@ -3043,7 +3237,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../../redirect.json","search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.40ef154a.min.js"></script>
       
       
     

@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.6">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
       
         
           
@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -557,6 +559,33 @@
     
   
   Prediction explorer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page and HTTP API
 
     
   </span>
@@ -903,6 +932,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -962,6 +997,33 @@
     
   
   Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment variables
 
     
   </span>
@@ -1116,6 +1178,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Metrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/taxonomy/" class="md-nav__link">
         
   
@@ -1205,6 +1294,33 @@
     
   
   Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dependencies and their licenses
 
     
   </span>
@@ -2147,6 +2263,10 @@
           
         
       
+        
+      
+        
+      
     
     
     
@@ -2177,8 +2297,82 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Retina
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retina/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retina/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
         
       
     </li>
@@ -2761,6 +2955,7 @@
 
 <h1 id="histopathology-models">Histopathology models<a class="headerlink" href="#histopathology-models" title="Permanent link">&para;</a></h1>
 <p>Patch classifiers of the <code>histo</code> pack, for the protocols <code>histo/crc@v1</code> (CRC-VAL-HE-7K, the nine tissue classes of NCT-CRC-HE) and <code>histo/pcam@v1</code> (the test split of PatchCamelyon, metastatic tissue or not) (<a href="../../reference/protocols/">protocols</a>, section 15). Each model gives one probability per class. They are research models, not medical devices.</p>
+<p><strong>Example.</strong> The <a href="https://github.com/tysirai/examples/tree/main/histo">histo folder of tysirai/examples</a> classifies four patches of a colon tissue image with three published models and shows the effect of a stain shift. It installs a pinned release and opens in Colab.</p>
 <h2 id="1-labels-and-benchmarks">1. Labels and benchmarks<a class="headerlink" href="#1-labels-and-benchmarks" title="Permanent link">&para;</a></h2>
 <ol>
 <li>The label reader <code>histo.nct_crc</code> gives each image of a copy of NCT-CRC-HE-100K or CRC-VAL-HE-7K (Kather et al., 2019) its tissue class, from the folder that holds it: ADI, BACK, DEB, LYM, MUC, MUS, NORM, STR, TUM (adipose, background, debris, lymphocytes, mucus, smooth muscle, normal colon mucosa, cancer-associated stroma, colorectal adenocarcinoma epithelium). An image outside the nine class folders has no label.</li>
@@ -2815,7 +3010,7 @@
 <tr>
 <td><code>histo.HubTimmViT@1</code></td>
 <td>backbone, family <code>vit</code></td>
-<td><code>histo.TimmViT@1</code> (<code>arch</code>, <code>args</code>, <code>pool</code>) with the weights of one file of a Hub repository (<code>model</code>) at a commit (<code>revision</code>), checked against its SHA-256 and kept out of the graph</td>
+<td><code>histo.TimmViT@1</code> (<code>arch</code>, <code>args</code>, <code>pool</code>) with the weights of one file of a Hub repository (<code>model</code>) at a commit (<code>revision</code>), checked against its SHA-256 and kept out of the graph; <code>drop_head: true</code> leaves out the classifier <code>head.*</code> of the file</td>
 </tr>
 <tr>
 <td><code>histo.HubDINOv2@1</code></td>
@@ -3052,7 +3247,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
       
       
     

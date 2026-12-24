@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.6">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
       
         
           
@@ -481,6 +481,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="4. Evaluate it">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#without-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Without network
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -530,6 +547,8 @@
   
     
     
+      
+        
       
         
       
@@ -672,6 +691,33 @@
     
   
   Prediction explorer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page and HTTP API
 
     
   </span>
@@ -1018,6 +1064,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1077,6 +1129,33 @@
     
   
   Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment variables
 
     
   </span>
@@ -1231,6 +1310,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Metrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/taxonomy/" class="md-nav__link">
         
   
@@ -1320,6 +1426,33 @@
     
   
   Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dependencies and their licenses
 
     
   </span>
@@ -2258,6 +2391,10 @@
           
         
       
+        
+      
+        
+      
     
     
     
@@ -2288,8 +2425,82 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Retina
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/retina/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/retina/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
         
       
     </li>
@@ -2679,6 +2890,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="4. Evaluate it">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#without-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Without network
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2828,13 +3056,36 @@ with it (<a href="../../reference/fidelity/">Fidelity sets</a>).</p>
 <li>Move the model and the images to a GPU with <code>model.to("cuda")</code> and <code>image.to("cuda")</code>.</li>
 </ol>
 <h2 id="4-evaluate-it">4. Evaluate it<a class="headerlink" href="#4-evaluate-it" title="Permanent link">&para;</a></h2>
-<p>An evaluation runs the model on a protocol, with your local copies of the datasets:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>tysirai<span class="w"> </span>data<span class="w"> </span>scan<span class="w"> </span>/path/to/STR/datasets<span class="w">   </span><span class="c1"># once: record the local copies</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>tysirai<span class="w"> </span>evaluate<span class="w"> </span>tysirai/CRNN-STR@v1<span class="w"> </span>--protocol<span class="w"> </span>str/benchmark@v1<span class="w"> </span>--device<span class="w"> </span>cuda
+<p>An evaluation runs a model on a protocol, with your local copies of its datasets. TysirAI does
+not distribute datasets in general, but a few cards point to a public copy pinned at one
+revision. PatchCamelyon is one of them (CC0), so a first evaluation takes about a minute on a
+CPU:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tysirai[vision,data,report]"</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>hf<span class="w"> </span>download<span class="w"> </span>tysirai/PatchCamelyon<span class="w"> </span>--repo-type<span class="w"> </span>dataset<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>--revision<span class="w"> </span>edd85b32d5fca0c6b88663a95ec8b2dd6c1a6e46<span class="w"> </span>--include<span class="w"> </span><span class="s2">"data/test-*"</span><span class="w"> </span>--local-dir<span class="w"> </span>PatchCamelyon
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>tysirai<span class="w"> </span>data<span class="w"> </span>scan<span class="w"> </span>PatchCamelyon<span class="w">        </span><span class="c1"># once: record the local copy (717 MB, the test split)</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>tysirai<span class="w"> </span>evaluate<span class="w"> </span>tysirai/TIAToolbox-ResNet18-PCam@v2<span class="w"> </span>--protocol<span class="w"> </span>histo/pcam@v1<span class="w"> </span>--limit<span class="w"> </span><span class="m">1000</span>
 </code></pre></div>
-<p>The datasets are not distributed by TysirAI; their cards say where to get them and under which
-terms (<a href="../../guides/data/">Datasets</a>, <a href="../../packs/str/dataset-licenses/">STR dataset licenses</a>). The run keeps
-every prediction and the scores (<a href="../../guides/evaluation/">Evaluation and runs</a>).</p>
+<ol>
+<li><code>--limit 1000</code> scores the first 1,000 of the 32,768 test patches; without it the whole test
+   split takes a few minutes on a CPU. A run with <code>--limit</code> is never put on a board.</li>
+<li>The table prints accuracy, AUROC, balanced accuracy and macro F1; the run keeps every
+   prediction and the scores (<a href="../../guides/evaluation/">Evaluation and runs</a>).</li>
+<li>On a GPU, add <code>--device cuda</code>.</li>
+</ol>
+<p>The STR models are evaluated the same way, on local copies of the STR datasets:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>tysirai<span class="w"> </span>data<span class="w"> </span>scan<span class="w"> </span>/path/to/STR/datasets
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>tysirai<span class="w"> </span>evaluate<span class="w"> </span>tysirai/CRNN-STR@v1<span class="w"> </span>--protocol<span class="w"> </span>str/benchmark@v1<span class="w"> </span>--device<span class="w"> </span>cuda
+</code></pre></div>
+<p>Their cards recognise the parquet copies made for the DTR study, which these pages do not
+explain how to rebuild; each card says where the original data is and under which terms
+(<a href="../../guides/data/">Datasets</a>, <a href="../../packs/str/dataset-licenses/">STR dataset licenses</a>).</p>
+<h3 id="without-network">Without network<a class="headerlink" href="#without-network" title="Permanent link">&para;</a></h3>
+<p>Models and the catalog are kept in the cache after the first use. On a machine without
+network (a compute node, for example), set <code>HF_HUB_OFFLINE=1</code>: the cached versions are used: a
+model name without a version gives the latest cached version of that model, and the catalog stays
+at the version in use until <code>tysirai catalog refresh</code> runs with network. Without it, a command first tries to reach
+the Hub and fails after a timeout.</p>
 <h2 id="5-combine-it-with-other-models">5. Combine it with other models<a class="headerlink" href="#5-combine-it-with-other-models" title="Permanent link">&para;</a></h2>
 <p>A stack puts published models in one graph, for example a face detector, an alignment and an
 age model: see <a href="../../reference/graph-format/">The graph format</a>, Section 9, and the example <code>examples/stacks/face_age.json</code>.</p>
@@ -2953,7 +3204,7 @@ age model: see <a href="../../reference/graph-format/">The graph format</a>, Sec
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
       
       
     

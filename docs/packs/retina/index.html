@@ -20,14 +20,14 @@
         <link rel="prev" href="../histo/dataset-licenses/">
       
       
-        <link rel="next" href="../seg/">
+        <link rel="next" href="./results/">
       
       
         
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.6">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
       
         
           
@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -557,6 +559,33 @@
     
   
   Prediction explorer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page and HTTP API
 
     
   </span>
@@ -903,6 +932,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -962,6 +997,33 @@
     
   
   Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment variables
 
     
   </span>
@@ -1116,6 +1178,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Metrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/taxonomy/" class="md-nav__link">
         
   
@@ -1205,6 +1294,33 @@
     
   
   Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dependencies and their licenses
 
     
   </span>
@@ -2147,6 +2263,10 @@
           
         
       
+        
+      
+        
+      
     
     
     
@@ -2177,8 +2297,82 @@
 
             </a>
             
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Retina
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
         
       
     </li>
@@ -2548,6 +2742,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#3-datasets-and-protocols" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Datasets and protocols
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-linear-probes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Linear probes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2661,6 +2877,10 @@
           
         
       
+        
+      
+        
+      
     
     
     
@@ -2701,7 +2921,7 @@
 
 
 <h1 id="retina-models">Retina models<a class="headerlink" href="#retina-models" title="Permanent link">&para;</a></h1>
-<p>Encoders of color fundus photographs of the <code>retina</code> pack (#397). Each encoder gives one embedding per photograph. A linear probe (recipe <code>probe/1</code>) adds a classifier; the probes, the datasets and the boards come with the next steps of #397. They are research models, not medical devices.</p>
+<p>Encoders of color fundus photographs of the <code>retina</code> pack (#397). Each encoder gives one embedding per photograph. A linear probe (recipe <code>probe/1</code>) adds a classifier; the datasets and protocols are in section 3, the probes in section 4, and their boards in <a href="results/">retina results</a>. They are research models, not medical devices.</p>
 <h2 id="1-nodes">1. Nodes<a class="headerlink" href="#1-nodes" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2777,14 +2997,187 @@
 <td>mean of the patch tokens, then <code>fc_norm</code>, 768</td>
 <td>MIT</td>
 </tr>
+<tr>
+<td><code>DINOv2-ViT-L</code></td>
+<td><code>timm/vit_large_patch14_dinov2.lvd142m</code> at <code>4741e1ca</code></td>
+<td>ViT-L/14 (DINOv2, LVD-142M), 518 interpolated to 224</td>
+<td>class token, 1,024</td>
+<td>Apache-2.0, baseline</td>
+</tr>
+<tr>
+<td><code>ViT-L-IN21k</code></td>
+<td><code>timm/vit_large_patch16_224.augreg_in21k_ft_in1k</code> at <code>0930ab33</code></td>
+<td>ViT-L/16, supervised on ImageNet-21k then ImageNet-1k, 224</td>
+<td>class token, 1,024</td>
+<td>Apache-2.0, baseline</td>
+</tr>
 </tbody>
 </table>
 <ol>
-<li>Preprocessing. FLAIR: <code>retina.FLAIRPreprocess@1</code> with size 512. RETFound and UrFound: their evaluation transform, <code>Resize(256)</code> bicubic, <code>CenterCrop(224)</code>, ImageNet mean and std (<code>histo.Preprocess@2</code>).</li>
-<li>TysirAI hosts the weights of FLAIR only. RETFound and UrFound load the checkpoint of their repository at the pinned commit. The two RETFound repositories are gated: accept their terms on the Hub and set a Hugging Face token (<code>HF_TOKEN</code>).</li>
+<li>Preprocessing. FLAIR: <code>retina.FLAIRPreprocess@1</code> with size 512. RETFound, UrFound and the two baselines: the evaluation transform of RETFound, <code>Resize(256)</code> bicubic, <code>CenterCrop(224)</code>, ImageNet mean and std (<code>histo.Preprocess@2</code>).</li>
+<li>TysirAI hosts the weights of FLAIR only. RETFound and UrFound load the checkpoint of their repository at the pinned commit (<code>retina.RETFound@1</code>), and the two baselines the timm checkpoint of theirs (<code>histo.HubTimmViT@1</code>; <code>drop_head</code> leaves out the ImageNet classifier of <code>ViT-L-IN21k</code>). The two RETFound repositories are gated: accept their terms on the Hub and set a Hugging Face token (<code>HF_TOKEN</code>).</li>
 <li>The code and the weights of RETFound are under CC BY-NC 4.0 (the LICENSE of github.com/rmaphoh/RETFound and the README of each repository): non-commercial use only. They are in the pack as an exception to the rule of the histopathology pack, which leaves out non-commercial encoders.</li>
-<li>Fidelity. <code>scripts/retina_encoders.py</code> writes the model folders, the fidelity sets (8 synthetic images of 256 x 320, not square, so that the FLAIR padding is used) and the cards. It first compares each graph with the original code, copied unchanged: <code>VisionModel</code> and <code>FLAIRModel.preprocess_image</code> of the <code>model.py</code> of FLAIR; the <code>models_vit.py</code> and the checkpoint loading of the fine-tuning code of RETFound and UrFound, with their evaluation transform. It stops above 1e-3. On CPU all four gave a difference of 0, and on an NVIDIA L4 FLAIR differed by at most 4e-05 (cosine similarity 1.000000) and the three others by 0.</li>
+<li>Fidelity. <code>scripts/retina_encoders.py</code> writes the model folders, the fidelity sets (8 synthetic images of 256 x 320, not square, so that the FLAIR padding is used) and the cards. It first compares each graph with the original code, copied unchanged: <code>VisionModel</code> and <code>FLAIRModel.preprocess_image</code> of the <code>model.py</code> of FLAIR; the <code>models_vit.py</code> and the checkpoint loading of the fine-tuning code of RETFound and UrFound, with their evaluation transform. It stops above 1e-3. On CPU all four gave a difference of 0, and on an NVIDIA L4 FLAIR differed by at most 4e-05 (cosine similarity 1.000000) and the three others by 0. The original of the two baselines is timm itself, loading the same file with <code>pretrained=True</code>; both gave 0 on CPU and on an NVIDIA L4.</li>
 <li>The text encoders of FLAIR (Bio_ClinicalBERT) and UrFound are left out: the probes use the image embedding.</li>
+<li>The two baselines saw no retina image (DINOv2 on LVD-142M, the supervised ViT on ImageNet): their probes show what the retina pretraining of the four other encoders adds.</li>
+</ol>
+<h2 id="3-datasets-and-protocols">3. Datasets and protocols<a class="headerlink" href="#3-datasets-and-protocols" title="Permanent link">&para;</a></h2>
+<p>Two catalog cards, both under CC BY 4.0 (<a href="dataset-licenses/">retina dataset licenses</a>). The data are on IEEE DataPort, behind a free IEEE login; TysirAI hosts no image.</p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Release</th>
+<th>Splits</th>
+<th>Layers</th>
+<th>Label reader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tysirai/IDRiD-Cls@v1</code></td>
+<td>"B. Disease Grading" of IDRiD</td>
+<td>train 413, test 103</td>
+<td><code>dr_grade</code> (0 to 4), <code>dme_grade</code> (0 to 2)</td>
+<td><code>retina.idrid</code></td>
+</tr>
+<tr>
+<td><code>tysirai/RFMiD-Cls@v1</code></td>
+<td>"B. RFMiD_Challenge_Dataset" of RFMiD</td>
+<td>train 1,920, valid 640, test 640</td>
+<td><code>diseases</code> (28 labels), <code>disease_risk</code> (0 or 1)</td>
+<td><code>retina.rfmid</code></td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Both releases keep one folder of images and one CSV file of labels per split, and the image names restart in each split (<code>IDRiD_001.jpg</code> is in train and in test). The readers match an image by its split (Training, Validation or Testing in the name of its folder) and its file name.</li>
+<li>RFMiD has two releases of the same 3,200 images: A labels 45 conditions, B merges the diseases of 10 images or fewer into OTHER, 28 labels in all. The card uses B, the labels of the RIADD challenge; <code>retina.rfmid</code> refuses the label files of A.</li>
+<li>The archive of RFMiD has LZMA entries, which old versions of <code>unzip</code> cannot extract; check that the copy has 3,200 images, or run <code>tysirai data scan</code> on it.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Benchmark</th>
+<th>Target</th>
+<th>Primary</th>
+<th>Other metrics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>retina/idrid-dr@v1</code></td>
+<td><code>retina/idrid-official@v1</code></td>
+<td><code>dr_grade</code>, 5 grades</td>
+<td><code>quadratic_kappa</code></td>
+<td>accuracy, balanced accuracy, macro F1</td>
+</tr>
+<tr>
+<td><code>retina/idrid-dme@v1</code></td>
+<td><code>retina/idrid-official@v1</code></td>
+<td><code>dme_grade</code>, 3 grades</td>
+<td><code>quadratic_kappa</code></td>
+<td>accuracy, balanced accuracy, macro F1</td>
+</tr>
+<tr>
+<td><code>retina/rfmid@v1</code></td>
+<td><code>retina/rfmid-official@v1</code></td>
+<td><code>diseases</code>, 28 labels</td>
+<td><code>auroc_mean</code></td>
+<td>AUROC per label</td>
+</tr>
+<tr>
+<td><code>retina/rfmid-risk@v1</code></td>
+<td><code>retina/rfmid-official@v1</code></td>
+<td><code>disease_risk</code>, normal or abnormal</td>
+<td><code>auroc</code></td>
+<td>accuracy, balanced accuracy, macro F1</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>The grades are ordered, so the IDRiD protocols rank by Cohen's kappa with quadratic weights of the predicted grade.</li>
+<li>The test splits are small: IDRiD has 5 test images of retinopathy grade 1, and four labels of RFMiD have 2 or 3 test positives. Their scores have wide confidence intervals.</li>
+<li>506 of the 640 test images of RFMiD are abnormal, so <code>retina/rfmid-risk@v1</code> ranks by AUROC, not accuracy.</li>
+<li>The RIADD challenge ranked by a combined score of its own; the protocols do not reproduce it.</li>
+</ol>
+<h2 id="4-linear-probes">4. Linear probes<a class="headerlink" href="#4-linear-probes" title="Permanent link">&para;</a></h2>
+<p>One recipe <code>probe/1</code> (<a href="../../guides/training/">training</a>, section 7) per encoder and protocol, 24 in all: <code>src/tysirai/packs/retina/recipes/&lt;encoder&gt;-&lt;protocol&gt;-v1.yaml</code>, with <code>&lt;encoder&gt;</code> one of <code>retfound-mae</code>, <code>retfound-dinov2</code>, <code>flair</code>, <code>urfound</code>, <code>dinov2-vitl</code>, <code>vitl-in21k</code>, and <code>&lt;protocol&gt;</code> one of <code>idrid-dr</code>, <code>idrid-dme</code>, <code>rfmid-risk</code>, <code>rfmid</code>.</p>
+<ol>
+<li>Fit. A scikit-learn logistic regression on the standardized features of the frozen encoder (float32), for each <code>C</code> of 0.00001 to 10 (one per power of ten); the <code>C</code> with the best primary metric of the protocol on the validation images is kept: <code>quadratic_kappa</code> for the IDRiD grades, <code>auroc</code> for the disease risk of RFMiD, <code>auroc_mean</code> (one regression per label) for the 28 labels.</li>
+<li>IDRiD has no validation part: <code>C</code> is chosen on 10% of the official training images (41, drawn with seed 0), then the probe is fitted again on all 413. RFMiD: <code>C</code> is chosen on the official validation split (640), and the probe is fitted on the official training split only (1,920).</li>
+<li>The scores are those of <code>tysirai evaluate</code> on the official test split (IDRiD 103 images, RFMiD 640), with the 95% bootstrap interval of the evaluator.</li>
+<li>Before the runs, each of the six encoder folders passed <code>tysirai models check</code> (its fidelity set, section 2, item 4) on the GPU of the runs (NVIDIA L4).</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Encoder</th>
+<th>IDRiD DR, quadratic kappa</th>
+<th>IDRiD DME, quadratic kappa</th>
+<th>RFMiD risk, AUROC</th>
+<th>RFMiD 28 labels, mean AUROC</th>
+<th>C (DR, DME, risk, labels)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RETFound-MAE-CFP</code></td>
+<td>0.550 [0.387, 0.687]</td>
+<td>0.595 [0.439, 0.741]</td>
+<td>0.970 [0.958, 0.980]</td>
+<td>0.853 [0.822, 0.889]</td>
+<td>10, 0.001, 0.01, 0.01</td>
+</tr>
+<tr>
+<td><code>RETFound-DINOv2-MEH</code></td>
+<td>0.670 [0.519, 0.799]</td>
+<td>0.773 [0.650, 0.876]</td>
+<td>0.960 [0.946, 0.974]</td>
+<td>0.887 [0.860, 0.914]</td>
+<td>1, 0.1, 0.001, 0.01</td>
+</tr>
+<tr>
+<td><code>FLAIR</code></td>
+<td>0.774 [0.650, 0.867]</td>
+<td>0.753 [0.614, 0.864]</td>
+<td>0.980 [0.971, 0.988] (test overlap)</td>
+<td>0.896 [0.872, 0.921] (test overlap)</td>
+<td>0.01, 0.1, 0.00001, 0.01</td>
+</tr>
+<tr>
+<td><code>UrFound</code></td>
+<td>0.669 [0.519, 0.791]</td>
+<td>0.751 [0.615, 0.868]</td>
+<td>0.983 [0.974, 0.990] (test overlap)</td>
+<td>0.919 [0.896, 0.947] (test overlap)</td>
+<td>0.1, 0.01, 0.001, 0.01</td>
+</tr>
+<tr>
+<td><code>DINOv2-ViT-L</code></td>
+<td>0.592 [0.436, 0.725]</td>
+<td>0.736 [0.605, 0.845]</td>
+<td>0.971 [0.959, 0.981]</td>
+<td>0.867 [0.841, 0.893]</td>
+<td>0.01, 0.1, 0.01, 0.01</td>
+</tr>
+<tr>
+<td><code>ViT-L-IN21k</code></td>
+<td>0.536 [0.383, 0.663]</td>
+<td>0.685 [0.541, 0.811]</td>
+<td>0.970 [0.958, 0.981]</td>
+<td>0.880 [0.855, 0.908]</td>
+<td>0.1, 1, 0.01, 0.01</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Test overlap. FLAIR and UrFound were pretrained on the images of RFMiD, test split included, so their RFMiD scores are not those of models that never saw the test images. FLAIR: <code>local_data/prepare_partitions.py</code> of github.com/jusiro/FLAIR (the same file at the commit of section 2) reads the training, validation and test splits of RFMiD, with their labels written as text. UrFound: table 1 of its README lists RFMiD (3,170 images) among its pretraining data. The cards of their RFMiD probes name <code>tysirai/RFMiD-Cls</code> among the training data, so the boards mark these rows (<code>test_overlap</code>).</li>
+<li>IDRiD. FLAIR read the training images of the disease grading set (with their grades) and of the segmentation set, not the test images of the grading set; none of the 54 training images of the segmentation set is byte-identical to one of the 103 grading test images. UrFound lists no IDRiD set. The model cards of the two RETFound checkpoints name no IDRiD or RFMiD set (the card of the DINOv2 checkpoint names a part of the AlzEye data). These rows are not marked.</li>
+<li>The edges of the grid. Two fits kept an end of the grid of <code>C</code>: <code>RETFound-MAE-CFP</code> on the DR grade (10; the holdout kappa was 0.81 to 0.84 for every <code>C</code> of 0.01 to 10) and <code>FLAIR</code> on the disease risk (0.00001; the validation AUROC was 0.960 to 0.965 for every <code>C</code>). The scores are flat there, so the grid was not widened.</li>
+<li>The intervals are wide on IDRiD (103 test images, 5 of DR grade 1), and <code>C</code> is chosen on 41 images, so the IDRiD ranking is uncertain. 506 of the 640 RFMiD test images are abnormal, and four labels have 2 or 3 test positives (section 3).</li>
+<li>Staging. <code>scripts/retina_encoders.py --staging STAGING_DIR --probe FIT_DIR --encoder NAME --data PROTOCOL --scores EVAL_JSON</code> writes the model folder <code>&lt;encoder&gt;-IDRiD-DR</code>, <code>-IDRiD-DME</code>, <code>-RFMiD-Risk</code> or <code>-RFMiD</code> (the encoder graph and the linear head), its fidelity set (the 8 synthetic images of section 2, made on CPU; tolerance 0.01 on the logits, 0.001 on the probabilities) and its card, after it checks that the fit is of the recipe (splits, holdout, target, classes and encoder) and that the run scored that model on the protocol of the catalog (its content hash, as the board checks it). The card names the benchmark part the probe was fitted on, the RFMiD validation part where it chose C, and the catalog datasets in the pretraining data of the encoder (<code>PRETRAINED_ON</code>). The folders of the RETFound and baseline probes hold the head only; those of FLAIR also hold its encoder weights.</li>
 </ol>
 
 
@@ -2840,13 +3233,13 @@
         
         
           
-          <a href="../seg/" class="md-footer__link md-footer__link--next" aria-label="Next: Skin lesion segmentation">
+          <a href="./results/" class="md-footer__link md-footer__link--next" aria-label="Next: Retina results">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Skin lesion segmentation
+                Retina results
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -2896,7 +3289,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
       
       
     

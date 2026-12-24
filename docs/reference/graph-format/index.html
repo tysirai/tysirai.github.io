@@ -17,7 +17,7 @@
       
       
       
-        <link rel="prev" href="../cli/">
+        <link rel="prev" href="../environment/">
       
       
         <link rel="next" href="../model-cards/">
@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.6">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
       
         
           
@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -557,6 +559,33 @@
     
   
   Prediction explorer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page and HTTP API
 
     
   </span>
@@ -905,6 +934,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -964,6 +999,33 @@
     
   
   Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment variables
 
     
   </span>
@@ -1320,6 +1382,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Metrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../taxonomy/" class="md-nav__link">
         
   
@@ -1409,6 +1498,33 @@
     
   
   Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dependencies and their licenses
 
     
   </span>
@@ -2347,6 +2463,10 @@
           
         
       
+        
+      
+        
+      
     
     
     
@@ -2377,8 +2497,82 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Retina
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/retina/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/retina/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
         
       
     </li>
@@ -2945,6 +3139,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -3282,7 +3482,10 @@ runs it once and gives each request its own rows back:</p>
    On lossless links, each request gets the outputs of the reference executor on its inputs,
    up to the numerics of a larger batch.</li>
 <li>Placement: <code>runtime.placement</code> of the graph, with <code>place</code> on top, as <code>tysirai run</code> does
-   (Section 7.2); without a placement, <code>device</code> moves the whole model.</li>
+   (Section 7.2); without a placement, <code>device</code> moves the whole model.
+   The server puts the model in evaluation mode (<code>eval</code>), as <code>tysirai run</code> does: dropout is
+   off and batch normalization uses its running statistics, so a request does not change
+   the answer to the others in its batch.</li>
 <li>Limits: at most <code>max_pending</code> requests are in the server, queued or running (a cancelled
    request holds its place until it leaves the queue); <code>submit</code> waits for a place up to
    <code>wait</code> seconds, then raises <code>Busy</code>. <code>timeout</code> bounds the whole request, the wait for a
@@ -3291,10 +3494,16 @@ runs it once and gives each request its own rows back:</p>
 <li>Every request gets its own answer: <code>LIFO</code> links (they drop items) and <code>CONSTANT</code> links
    (they give one request's value to the next ones) are refused, and result tensors are
    copied per request. These checks run before the placement moves the model.</li>
-<li>A node error fails the requests in the stream at that time, each with its own
-   <code>ExecutionError</code> that names no other request (the error goes to the log of
-   <code>tysirai.runtime.serve.server</code>); the server waits for the threads of that stream to stop
-   and starts a new stream for the next ones. A result that cannot be copied fails its request
+<li><code>submit</code> checks each input against its input port and the input ports of the nodes that
+   read it (a tensor, or a list of tensors where the graph accepts ragged items; its number
+   of dimensions, its fixed sizes and its dtype; text as a list of strings; a chat as a list
+   of conversations, each a list of messages with a <code>role</code>) and refuses a malformed request
+   with <code>ValueError</code>, so it never enters the stream. A node error fails every request in the
+   stream at that time, the valid requests batched with it included, each with its own
+   <code>ExecutionError</code> that names no other request (the error goes to the log of <code>tysirai.runtime.serve.server</code>); the server
+   waits for the threads of that stream to stop and starts a new stream for the next ones.
+   The items of a failed batch are not retried one by one, since a retry would run a
+   stateful node twice on the same items. A result that cannot be copied fails its request
    only. <code>close</code> answers the queued requests, then stops; a <code>submit</code> that races with <code>close</code>
    is either queued before it or refused.</li>
 <li><code>server.batched()</code> gives the batches of the <code>BATCH</code> links, as in <code>stream</code>.
@@ -3307,8 +3516,10 @@ runs it once and gives each request its own rows back:</p>
    <code>ExecutionError</code>, its state may or may not include the failed request: to retry a request
    on a clean state, build the model again and serve the new model (a new server on the same
    model keeps the state of its nodes).</li>
-<li>Input tensors are not copied: the graph may read them until the future of the request is
-   done, even after a <code>TimeoutError</code>. Do not refill an input buffer before then; <code>infer</code> does
+<li>Input lists are copied at <code>submit</code> (shallow); input tensors are not: the graph may read
+   them until the future of the request is done, even after a <code>TimeoutError</code>, and a tensor
+   changed before then is not the one <code>submit</code> checked. Do not change or refill an input
+   buffer before then; <code>infer</code> does
    not give that future, so use <code>submit</code> when a buffer is reused. On a GPU, a done future
    means the work was queued on the stream of the server: before a read of an output or a
    write of an input on another CUDA stream, synchronize (<code>tysirai.devices.synchronize</code>).
@@ -3341,9 +3552,10 @@ runs it once and gives each request its own rows back:</p>
 </tbody>
 </table>
 <p><code>GraphModel.from_pretrained(folder)</code> checks every checksum before reading, and never loads
-pickle files.</p>
+pickle files. Like <code>tysirai.load</code>, it allows only registered node types and plain <code>torch.nn</code>
+classes unless <code>trust_code=True</code>.</p>
 <h2 id="9-stacks">9. Stacks<a class="headerlink" href="#9-stacks" title="Permanent link">&para;</a></h2>
-<p>A stack attaches published components into one model (<code>TYSIR.md</code>, Section 5.8). A node of type <code>graph</code> names a model in <code>source</code>: a pinned name (<code>tysirai/CRNN-STR@v1</code>), a <code>file://</code> folder, or a slot (<code>${detector}</code>). Its <code>inputs</code> bind the inputs of that model, and the public outputs of the model are read as <code>&lt;node&gt;:&lt;public output&gt;</code>: the node name ends at the first colon.</p>
+<p>A stack attaches published components into one model. A node of type <code>graph</code> names a model in <code>source</code>: a pinned name (<code>tysirai/CRNN-STR@v1</code>), a <code>file://</code> folder, or a slot (<code>${detector}</code>). Its <code>inputs</code> bind the inputs of that model, and the public outputs of the model are read as <code>&lt;node&gt;:&lt;public output&gt;</code>: the node name ends at the first colon.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">"schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"graph/1"</span><span class="p">,</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nt">"inputs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"images"</span><span class="p">:</span><span class="w"> </span><span class="s2">"image"</span><span class="p">},</span>
@@ -3416,7 +3628,7 @@ pickle files.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../cli/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Command line">
+          <a href="../environment/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Environment variables">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -3426,7 +3638,7 @@ pickle files.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Command line
+                Environment variables
               </div>
             </div>
           </a>
@@ -3489,7 +3701,7 @@ pickle files.</p>
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
       
       
     

@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.6">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
       
         
           
@@ -446,6 +446,8 @@
       
         
       
+        
+      
     
     
     
@@ -559,6 +561,33 @@
     
   
   Prediction explorer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page and HTTP API
 
     
   </span>
@@ -1035,6 +1064,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1094,6 +1129,33 @@
     
   
   Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment variables
 
     
   </span>
@@ -1248,6 +1310,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Metrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/taxonomy/" class="md-nav__link">
         
   
@@ -1337,6 +1426,33 @@
     
   
   Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dependencies and their licenses
 
     
   </span>
@@ -2275,6 +2391,10 @@
           
         
       
+        
+      
+        
+      
     
     
     
@@ -2305,8 +2425,82 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Retina
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/retina/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/retina/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
         
       
     </li>
@@ -2809,6 +3003,8 @@
       
         
       
+        
+      
     
     
     
@@ -2892,7 +3088,7 @@
 </tr>
 <tr>
 <td><code>literature</code></td>
-<td><code>topic</code> (<code>age</code>; without it, the list of topics), <code>dataset</code>, <code>metric</code> (<code>mae</code>, <code>cs@5</code>, <code>accuracy</code>), <code>year</code>, <code>status</code> (one of the six statuses of the tables; another value is refused), <code>query</code> (words that must all appear in the result or its paper), <code>limit</code> (50 by default, up to 200)</td>
+<td><code>topic</code> (the id of a task, for example <code>facial-age-estimation</code>; without it, the list of topics), <code>dataset</code>, <code>metric</code> (<code>mae</code>, <code>cs@5</code>, <code>accuracy</code>), <code>year</code>, <code>status</code> (one of the six statuses of the tables; another value is refused), <code>query</code> (words that must all appear in the result or its paper), <code>limit</code> (50 by default, up to 200)</td>
 <td>the results that papers report on the topic (<a href="https://tysirai.com/literature/">literature tables</a>): <code>total</code>, the results (value, dataset, protocol as the paper states it, <code>source</code>, <code>checked</code>, and <code>ours</code> with a <code>status</code> when a board has the model), the <code>papers</code> of these results and the <code>coverage</code> of the topic</td>
 </tr>
 <tr>
@@ -2976,7 +3172,7 @@
 <li><code>describe</code> and <code>run</code> download a model on first use, then read it from the cache. A loaded model is kept for the next calls of the session; calls on one model run one at a time.</li>
 <li><code>compose</code> fetches and loads the components (<code>trust_code</code> stays false), since the ports of a slot are known only from its graph. The last 8 stacks are kept for <code>run</code>; an older <code>stack:&lt;server&gt;-N</code> is dropped. The <code>&lt;server&gt;</code> part changes with each start of the server, so a name kept from an earlier server is unknown, never another stack. Every component the stack opens (slots, their defaults, literal sources) is checked before any fetch, and a node that fetches files by itself (<code>vlm.External</code>, <code>face.YuNetDetector</code>, <code>age.ImageClassifier</code>, <code>age.MiVOLO</code>, the tokenizers of CLIP4STR and MGP-STR) must come inside a model with a card, which states its licenses; a component folder with such a node and no card is refused. The nodes of a stack document follow the rule of a loaded model: registered node types and plain <code>torch.nn</code> classes, nothing else imported.</li>
 <li><code>literature</code> reads the tables published at <code>https://tysirai.com/literature/</code> at each call, so it needs network access; <code>TYSIRAI_LITERATURE</code> names another address or a local build of <code>tysirai/literature</code> (<code>file:///path/to/build</code>). Its values are copied from papers and are not run by TysirAI: a value with <code>checked: false</code> was not yet compared with the paper by a person, and values under different stated protocols are not comparable. A paper without a recorded value (a review, for example) appears in the coverage counts only.</li>
-<li>The tools of the design (<code>TYSIR.md</code>, Section 7.7) are all here, composition and stream sessions included.</li>
+<li>Every planned tool is here, composition and stream sessions included.</li>
 </ol>
 <h2 id="5-example-with-the-sdk-client">5. Example with the SDK client<a class="headerlink" href="#5-example-with-the-sdk-client" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
@@ -2997,12 +3193,12 @@
 <h2 id="6-mcp-registry-entry">6. MCP Registry entry<a class="headerlink" href="#6-mcp-registry-entry" title="Permanent link">&para;</a></h2>
 <p>The server is listed in the official <a href="https://registry.modelcontextprotocol.io">MCP Registry</a> as <code>io.github.tysirai/tysirai</code>, from version 0.1.3. The registry is in preview: its entries and format may change.</p>
 <ol>
-<li><code>server.json</code>, at the root of the repository, describes the entry: the PyPI package <code>tysirai</code>, started by <code>uvx</code> with <code>--with "mcp&gt;=2.3" --with "pillow&gt;=10.1"</code> (the <code>mcp</code> extra), the argument <code>mcp</code> and <code>--root</code> (required, at least one folder, repeatable), over stdio.</li>
+<li><code>server.json</code>, at the root of the repository, describes the entry: the PyPI package <code>tysirai</code>, started by <code>uvx</code> with <code>--with "mcp&gt;=2.3" --with "pillow&gt;=13.0"</code> (the <code>mcp</code> extra), the argument <code>mcp</code> and <code>--root</code> (required, at least one folder, repeatable), over stdio.</li>
 <li>The registry checks that the package belongs to the entry from the line <code>&lt;!-- mcp-name: io.github.tysirai/tysirai --&gt;</code> of <code>README.md</code>, which is the PyPI description of each version.</li>
 <li>The release workflow publishes the entry after PyPI: the job <code>mcp-registry</code> checks the signature of a pinned <code>mcp-publisher</code> with cosign, sets the version of <code>server.json</code> to the released version, logs in with GitHub OIDC and publishes. No secret is stored. The GitHub release does not wait for this job: if it fails after PyPI (a refused signature, login or entry), the package is already published, so re-run the failed job from the Actions page (<code>publish --skip-existing</code> passes when the version is already listed) and check that the version is listed at <code>https://registry.modelcontextprotocol.io/v0/servers?search=io.github.tysirai/tysirai</code>.</li>
 <li>
 <p>With the entry, a client of the registry starts the server as</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uvx<span class="w"> </span>--with<span class="w"> </span><span class="s2">"mcp&gt;=2.3"</span><span class="w"> </span>--with<span class="w"> </span><span class="s2">"pillow&gt;=10.1"</span><span class="w"> </span>tysirai<span class="w"> </span>mcp<span class="w"> </span>--root<span class="w"> </span>/path/to/images
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uvx<span class="w"> </span>--with<span class="w"> </span><span class="s2">"mcp&gt;=2.3"</span><span class="w"> </span>--with<span class="w"> </span><span class="s2">"pillow&gt;=13.0"</span><span class="w"> </span>tysirai<span class="w"> </span>mcp<span class="w"> </span>--root<span class="w"> </span>/path/to/images
 </code></pre></div>
 <p>The models it runs may need more extras (<code>vision</code>, <code>vlm</code>, <code>face</code>): add them with more <code>--with</code> arguments, or install <code>tysirai</code> with its extras and start <code>tysirai mcp</code>.</p>
 </li>
@@ -3117,7 +3313,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
       
       
     

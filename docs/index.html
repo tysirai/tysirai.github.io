@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="./assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.6">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -36,7 +36,7 @@
       
         
       
-      <link rel="stylesheet" href="./assets/stylesheets/modern/main.66234c7e.min.css">
+      <link rel="stylesheet" href="./assets/stylesheets/modern/main.eb881c21.min.css">
       
         
           
@@ -555,6 +555,8 @@
       
         
       
+        
+      
     
     
     
@@ -668,6 +670,33 @@
     
   
   Prediction explorer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./guides/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page and HTTP API
 
     
   </span>
@@ -1014,6 +1043,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1073,6 +1108,33 @@
     
   
   Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./reference/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment variables
 
     
   </span>
@@ -1227,6 +1289,33 @@
   
   
     <li class="md-nav__item">
+      <a href="./reference/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Metrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="./reference/taxonomy/" class="md-nav__link">
         
   
@@ -1316,6 +1405,33 @@
     
   
   Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./reference/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dependencies and their licenses
 
     
   </span>
@@ -2254,6 +2370,10 @@
           
         
       
+        
+      
+        
+      
     
     
     
@@ -2284,8 +2404,82 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Retina
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./packs/retina/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./packs/retina/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
         
       
     </li>
@@ -2738,7 +2932,9 @@
 <h1 id="tysirai-documentation">TysirAI documentation<a class="headerlink" href="#tysirai-documentation" title="Permanent link">&para;</a></h1>
 <p>TysirAI is a research framework organized in domain packs. One model graph is trained,
 evaluated, composed into end-to-end stacks and compared on leaderboards. The packs cover scene
-text recognition (STR), age estimation and face detection.</p>
+text recognition (STR), age estimation, face detection, chest X-ray, medical visual question
+answering, histopathology and retina, with voice, skin lesion segmentation and blink parked;
+<a href="reference/stability/">Stability</a>, Section 5, gives the status of each pack.</p>
 <h2 id="getting-started">Getting started<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="start/installation/">Installation</a>: pip, the extras, GPU, from source, where the files are kept.</li>
@@ -2750,6 +2946,7 @@ text recognition (STR), age estimation and face detection.</p>
 <li><a href="guides/data/">Datasets: local copies, scan and load</a>: <code>tysirai data scan</code>, <code>tysirai data list</code>, <code>tysirai.load_dataset</code>.</li>
 <li><a href="guides/evaluation/">Evaluation and runs</a>: <code>tysirai evaluate</code>, run ids, run folders, <code>tysirai runs merge</code>.</li>
 <li><a href="guides/explorer/">Prediction explorer</a>: <code>tysirai runs show</code>, the samples of a run with labels, predictions and per-sample values in the FiftyOne app.</li>
+<li><a href="guides/ui/">Page and HTTP API</a>: <code>tysirai ui</code> and <code>tysirai api</code>, the catalogs, boards with your local runs, runs, datasets and literature in the browser.</li>
 <li><a href="guides/training/">Training</a>: <code>tysirai train</code>, recipes, the CTC and cross-entropy losses, checkpoints and exact resume.</li>
 <li><a href="guides/adding-a-model/">Adding a model</a>: port a model from its original code, with a worked example.</li>
 <li><a href="guides/converting-checkpoints/">Converting checkpoints</a>: reading pickle checkpoints safely, conversion to <code>safetensors</code>.</li>
@@ -2757,6 +2954,10 @@ text recognition (STR), age estimation and face detection.</p>
 <li><a href="guides/dtr/">DTR configurations</a>: converting DTR <code>PipelineConfig</code> files and weights to TysirAI.</li>
 <li><a href="guides/vlm/">VLMs</a>: vision-language models as graphs: chat and question prompts, generation through <code>transformers</code>, and the parsers of the STR, age and medical VQA packs.</li>
 <li><a href="guides/mcp/">MCP server</a>: <code>tysirai mcp</code>, models and catalogs as tools for agent frameworks.</li>
+<li><a href="guides/pipelines/">Pipelines</a>: <code>tysirai run</code>, one graph file with a video source, the models and the sinks.</li>
+<li><a href="guides/video/">Video nodes</a>: clips of a dataset for a video backbone, and their classification.</li>
+<li><a href="guides/export/">Exporting a model</a>: <code>tysirai export</code> to ONNX or TensorFlow Lite, checked on the fidelity set.</li>
+<li><a href="guides/github-action/">GitHub Action</a>: evaluate a model on a protocol in a GitHub workflow.</li>
 </ul>
 <h2 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2764,11 +2965,15 @@ text recognition (STR), age estimation and face detection.</p>
 <li><a href="reference/graph-format/">The graph format</a>: every field, input types, node kinds, ports, versions, stacks.</li>
 <li><a href="reference/model-cards/">Model cards</a>: <code>tysirai_card.yaml</code>, its fields and its checks.</li>
 <li><a href="reference/dataset-cards/">Dataset cards</a>: <code>card.yaml</code> of a dataset, its fields and its checks; the STR catalog.</li>
+<li><a href="reference/benchmarks/">Benchmarks</a>: named, versioned and cited ways of splitting one dataset.</li>
+<li><a href="reference/metrics/">Metrics</a>: the metric cards, what each metric computes.</li>
 <li><a href="reference/protocols/">Protocols</a>: <code>protocol/2</code>, prefix graphs, the text and numeric metrics, <code>str/benchmark@v1</code> and the age protocols.</li>
 <li><a href="reference/taxonomy/">Taxonomy</a>: <code>taxonomy.yaml</code> of a pack, node declarations and the taxonomy record of a model.</li>
 <li><a href="reference/leaderboards/">Leaderboards</a>: board specifications, <code>tysirai leaderboard build</code>, and the files of a built board.</li>
 <li><a href="reference/fidelity/">Fidelity sets</a>: published inputs and expected outputs, and <code>tysirai models check</code>.</li>
 <li><a href="reference/stability/">Stability</a>: the public API from v0.1.0, frozen node types, the zoo test, deprecation and the release checks.</li>
+<li><a href="reference/environment/">Environment variables</a>: the <code>TYSIRAI_*</code> variables and the library variables that TysirAI reads.</li>
+<li><a href="reference/dependencies/">Dependencies</a>: the packages that <code>pyproject.toml</code> names and their licenses.</li>
 <li>JSON Schema of <a href="schema/graph-1.json">graph/1</a> and of <a href="schema/model-card-3.json">model-card/3</a>.</li>
 </ul>
 <h2 id="models-and-nodes">Models and nodes<a class="headerlink" href="#models-and-nodes" title="Permanent link">&para;</a></h2>
@@ -2780,7 +2985,7 @@ text recognition (STR), age estimation and face detection.</p>
 <li><a href="packs/cxr/">Chest X-ray</a>: the NIH ChestX-ray14 classifiers, the zero-shot models and RAD-DINO with a linear probe.</li>
 <li><a href="packs/medvqa/">Medical VQA</a>: vision-language models on VQA-RAD and SLAKE.</li>
 <li><a href="packs/histo/">Histopathology</a>: Midnight-12k, TIAToolbox, QuiltNet and the probes of the gated pathology encoders.</li>
-<li><a href="packs/retina/">Retina</a>: FLAIR, RETFound and UrFound as encoders.</li>
+<li><a href="packs/retina/">Retina</a>: FLAIR, RETFound and UrFound as encoders; the IDRiD and RFMiD protocols.</li>
 <li><a href="packs/seg/">Skin lesion segmentation</a>: binary masks of skin lesions on the ISIC releases of 2016, 2017 and 2018.</li>
 <li><a href="packs/blink/">Eye blink detection</a>: short video clips of one eye classified as blink or no blink.</li>
 </ul>
@@ -2800,6 +3005,7 @@ text recognition (STR), age estimation and face detection.</p>
 <li><a href="packs/cxr/dataset-licenses/">Chest X-ray dataset licenses</a>: the terms of the chest x-ray datasets, from their catalog cards.</li>
 <li><a href="packs/medvqa/dataset-licenses/">Medical VQA dataset licenses</a>: the terms of the medical vqa datasets, from their catalog cards.</li>
 <li><a href="packs/histo/dataset-licenses/">Histopathology dataset licenses</a>: the terms of the histopathology datasets, from their catalog cards.</li>
+<li><a href="packs/retina/dataset-licenses/">Retina dataset licenses</a>: the terms of the retina datasets, from their catalog cards.</li>
 <li><a href="packs/seg/dataset-licenses/">Skin lesion segmentation dataset licenses</a>: the terms of the skin lesion segmentation datasets, from their catalog cards.</li>
 <li><a href="packs/blink/dataset-licenses/">Eye blink dataset licenses</a>: the terms of the eye blink datasets, from their catalog cards.</li>
 </ul>
@@ -2899,7 +3105,7 @@ test suite validates and runs.</p>
       <script id="__config" type="application/json">{"annotate":null,"base":".","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"./redirect.json","search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="./assets/javascripts/bundle.6e080b7b.min.js"></script>
+      <script src="./assets/javascripts/bundle.40ef154a.min.js"></script>
       
       
     
