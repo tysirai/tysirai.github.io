@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.6">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
       
         
           
@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -557,6 +559,33 @@
     
   
   Prediction explorer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page and HTTP API
 
     
   </span>
@@ -903,6 +932,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -962,6 +997,33 @@
     
   
   Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment variables
 
     
   </span>
@@ -1116,6 +1178,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Metrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/taxonomy/" class="md-nav__link">
         
   
@@ -1205,6 +1294,33 @@
     
   
   Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dependencies and their licenses
 
     
   </span>
@@ -2147,6 +2263,10 @@
           
         
       
+        
+      
+        
+      
     
     
     
@@ -2177,8 +2297,82 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Retina
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retina/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retina/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
         
       
     </li>
@@ -2772,6 +2966,7 @@
 
 <h1 id="chest-x-ray-models">Chest X-ray models<a class="headerlink" href="#chest-x-ray-models" title="Permanent link">&para;</a></h1>
 <p>Multi-label chest X-ray classifiers of the <code>cxr</code> pack (<code>pip install "tysirai[cxr]"</code>), for the protocol <code>cxr/nih14@v1</code> (<a href="../../reference/protocols/">protocols</a>, section 12): one probability for each of the 14 findings of NIH ChestX-ray14. They are research models, not medical devices.</p>
+<p><strong>Example.</strong> The <a href="https://github.com/tysirai/examples/tree/main/cxr">cxr folder of tysirai/examples</a> runs four published chest X-ray classifiers on one public radiograph and prints their probabilities for the 14 findings. It installs a pinned release and opens in Colab.</p>
 <h2 id="1-nih-chestx-ray14-labels">1. NIH ChestX-ray14 labels<a class="headerlink" href="#1-nih-chestx-ray14-labels" title="Permanent link">&para;</a></h2>
 <p>The label reader <code>cxr.nih14</code> reads <code>Data_Entry_2017_v2020.csv</code> of a local copy and gives each image its 14 findings as a list of 0 and 1, in the order of the NIH README (Atelectasis, Cardiomegaly, Effusion, Infiltration, Mass, Nodule, Pneumonia, Pneumothorax, Consolidation, Edema, Emphysema, Fibrosis, Pleural_Thickening, Hernia). <code>No Finding</code> gives fourteen 0. An unknown finding, or <code>No Finding</code> with another finding, is refused.</p>
 <p><code>python -m tysirai.packs.cxr COPY</code> prints the official split of every image, from <code>train_val_list.txt</code> and <code>test_list.txt</code>, for <code>scripts/make_manifest.py --assign</code>.</p>
@@ -2902,7 +3097,7 @@
 <p><code>CheXNet-DenseNet121-CXR</code> is the CheXNet reimplementation of Weng, Zhuang, Tian and Liu (<a href="https://github.com/arnoweng/CheXNet">arnoweng/CheXNet</a>, <code>model.pth.tar</code> at commit <code>63c159f9</code>) of CheXNet (Rajpurkar et al., arXiv:1711.05225): a DenseNet-121 with 14 outputs and a sigmoid, trained on NIH ChestX-ray14.</p>
 <ol>
 <li>The graph is <code>cxr.TenCrop@1</code> (256, then ten crops of 224), <code>cxr.DenseNet121Crops@1</code> (three channels, 14 outputs) and <code>cxr.CropMean@1</code>: the ten-crop test of its <code>model.py</code>. Its outputs are already in the order of the protocol.</li>
-<li>The checkpoint is a plain state dict, read with <code>torch.load(weights_only=True)</code>. <code>scripts/cxr_chexnet.py stage</code> renames its keys (the <code>DataParallel</code> prefix, the layer names of torchvision before 0.4, the linear layer of its classifier) and writes the model folder, the fidelity set (the 8 synthetic images of section 3) and the card.</li>
+<li>The checkpoint is a plain state dict in the format before torch 1.6, read with the restricted unpickler of torch (see <a href="../../guides/converting-checkpoints/">Converting checkpoints</a>). <code>scripts/cxr_chexnet.py stage</code> renames its keys (the <code>DataParallel</code> prefix, the layer names of torchvision before 0.4, the linear layer of its classifier) and writes the model folder, the fidelity set (the 8 synthetic images of section 3) and the card.</li>
 <li>The port was checked against the pipeline of <code>model.py</code>: <code>scripts/cxr_chexnet.py check</code> runs the same torchvision transforms (<code>Resize(256)</code>, <code>TenCrop(224)</code>, <code>ToTensor</code>, <code>Normalize</code>) on PIL images and the DenseNet-121 with its <code>Sequential(Linear, Sigmoid)</code> classifier. The largest difference of <code>multilabel:probs</code> was 9e-8, within the tolerance of the card (1e-5).</li>
 <li>Training data. The model was trained on a random 70/10/20 split of the images (<code>ChestX-ray14/labels</code> of the repository), not on the official split, so images of the official test split are likely in its training data. Its card states it, and the board flags its row.</li>
 <li>The repository has no license, for the code or the weights (asked in arnoweng/CheXNet#50). Our code is written on torchvision, without code of the repository. The model is published as a rebuild repository, without weights: <code>tysirai models rebuild tysirai/CheXNet-DenseNet121-CXR@v1 --original model.pth.tar</code> makes them from the file of the repository, and <code>scripts/cxr_chexnet.py stage</code> checks that the rebuild gives the staged weights.</li>
@@ -3130,7 +3325,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
       
       
     

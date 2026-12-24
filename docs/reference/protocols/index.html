@@ -20,14 +20,14 @@
         <link rel="prev" href="../benchmarks/">
       
       
-        <link rel="next" href="../taxonomy/">
+        <link rel="next" href="../metrics/">
       
       
         
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.6">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
       
         
           
@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -557,6 +559,33 @@
     
   
   Prediction explorer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page and HTTP API
 
     
   </span>
@@ -905,6 +934,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -964,6 +999,33 @@
     
   
   Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment variables
 
     
   </span>
@@ -1330,6 +1392,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Metrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../taxonomy/" class="md-nav__link">
         
   
@@ -1419,6 +1508,33 @@
     
   
   Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dependencies and their licenses
 
     
   </span>
@@ -2357,6 +2473,10 @@
           
         
       
+        
+      
+        
+      
     
     
     
@@ -2387,8 +2507,82 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Retina
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/retina/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/retina/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
         
       
     </li>
@@ -2965,6 +3159,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -3068,7 +3268,7 @@ records the protocol it used, and any change of a choice is a new version.</p>
 </tr>
 <tr>
 <td><code>metrics</code>, <code>primary</code></td>
-<td>Metrics computed and the one used for ranking: text (<code>word_accuracy</code>, <code>one_minus_ned</code>), numeric (<code>mae</code>, <code>cs@k</code>, <code>epsilon_error</code>), detection (<code>ap</code>, <code>ap@&lt;subset&gt;</code>), segmentation, verification (<code>eer</code>, <code>eer_roc</code>, <code>tar@far&lt;x&gt;</code>), binary (<code>accuracy</code>, <code>precision</code>, <code>recall</code>, <code>f1</code>, <code>specificity</code>, <code>f1_macro_by</code>, with <code>binary</code>), multi-label (<code>auroc_mean</code>, <code>auroc_&lt;class&gt;</code>, with <code>multilabel</code>), single-label (<code>accuracy</code>, <code>balanced_accuracy</code>, <code>f1_macro</code>, <code>auroc</code>, with <code>multiclass</code>) or VQA (<code>exact_match</code>, <code>token_recall</code>, each also with <code>_closed</code> and <code>_open</code>, with <code>vqa</code>), one kind per protocol.</td>
+<td>Metrics computed and the one used for ranking: text (<code>word_accuracy</code>, <code>one_minus_ned</code>), numeric (<code>mae</code>, <code>cs@k</code>, and <code>epsilon_error</code> of the age pack), detection (<code>ap</code>, <code>ap@&lt;subset&gt;</code>), segmentation, verification (<code>eer</code>, <code>eer_roc</code>, <code>tar@far&lt;x&gt;</code>), binary (<code>accuracy</code>, <code>precision</code>, <code>recall</code>, <code>f1</code>, <code>specificity</code>, <code>f1_macro_by</code>, with <code>binary</code>), multi-label (<code>auroc_mean</code>, <code>auroc_&lt;class&gt;</code>, with <code>multilabel</code>), single-label (<code>accuracy</code>, <code>balanced_accuracy</code>, <code>f1_macro</code>, <code>auroc</code>, with <code>multiclass</code>) or VQA (<code>exact_match</code>, <code>token_recall</code>, each also with <code>_closed</code> and <code>_open</code>, with <code>vqa</code>), one kind per protocol. A name may also be a card of a pack with a scorer, of the family of the protocol (<a href="../metrics/">Metrics</a>, Section 4); at least one metric is of the core.</td>
 </tr>
 <tr>
 <td><code>detection</code></td>
@@ -3097,6 +3297,10 @@ records the protocol it used, and any change of a choice is a new version.</p>
 <tr>
 <td><code>age_groups</code></td>
 <td>Edges of the age groups of the MAE by group: <code>[0, 13, 20]</code> gives 0-12, 13-19 and 20+.</td>
+</tr>
+<tr>
+<td><code>by_layers</code></td>
+<td>Layers of the dataset cards whose values split the MAE (<code>mae_by_layer</code>), for example <code>[gender, race]</code>. Numeric metrics with <code>mae</code> only; every dataset must have the layers. The run records the values of each sample (<code>layers</code>).</td>
 </tr>
 <tr>
 <td><code>classes</code></td>
@@ -3180,7 +3384,9 @@ Predictions are clipped first when the protocol gives <code>clip</code>.</p>
 <li><strong>Epsilon-error</strong> (apparent age, ChaLearn LAP): the mean of
    <code>1 - exp(-(x - mu)^2 / (2 sigma^2))</code>, with <code>mu</code> and <code>sigma</code> the mean and the standard deviation
    of the votes. A sample with <code>sigma = 0</code> scores 0 when <code>x = mu</code> and 1 otherwise.</li>
-<li><strong>MAE by age group:</strong> the MAE and the number of samples of each group of <code>age_groups</code>.</li>
+<li><strong>MAE by age group:</strong> the MAE and the number of samples of each group of <code>age_groups</code>.
+   <strong>MAE by layer</strong> (<code>mae_by_layer</code>): for each layer of <code>by_layers</code>, the MAE and the number of
+   samples of each of its values; a sample without a value is in no group.</li>
 <li><strong>Class accuracy</strong> (<code>class_accuracy</code>, models of age groups): the exact age of each label is put
    in its class of <code>classes</code>, and the prediction is a class number; the share of samples whose
    predicted class is the class of the label.</li>
@@ -3214,13 +3420,13 @@ not read from the cache: the prefix runs again on the batch.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>age/agedb@v1</code></td>
-<td>test folders of the 5 subject-exclusive splits of Paplham and Franc</td>
+<td><code>age/agedb@v1</code>, <code>@v2</code></td>
+<td>test folders of the 5 subject-exclusive splits of Paplham and Franc; v2 adds the MAE by gender</td>
 <td>real age</td>
 </tr>
 <tr>
-<td><code>age/utkface@v1</code></td>
-<td>test folders of the 5 splits of Paplham and Franc</td>
+<td><code>age/utkface@v1</code>, <code>@v2</code></td>
+<td>test folders of the 5 splits of Paplham and Franc; v2 adds the MAE by gender and race</td>
 <td>real age</td>
 </tr>
 <tr>
@@ -3239,8 +3445,8 @@ not read from the cache: the prefix runs again on the batch.</p>
 <td>real age</td>
 </tr>
 <tr>
-<td><code>age/appa-real@v1</code></td>
-<td>official test split; epsilon-error too</td>
+<td><code>age/appa-real@v1</code>, <code>@v2</code></td>
+<td>official test split; epsilon-error too; v2 adds the MAE by gender and race</td>
 <td>apparent age</td>
 </tr>
 </tbody>
@@ -3322,7 +3528,7 @@ the pixel counts <code>[TP, FP, FN, TN]</code> and the HD95, not the masks
 </tr>
 <tr>
 <td><code>hd95</code></td>
-<td>95th percentile Hausdorff distance in pixels (<code>medpy.metric.binary.hd95</code>); 0 when both masks are empty, the image diagonal when one is; averaged.</td>
+<td>95th percentile Hausdorff distance in pixels (the definition of <code>medpy.metric.binary.hd95</code>, computed with scipy); 0 when both masks are empty, the image diagonal when one is; averaged.</td>
 </tr>
 </tbody>
 </table>
@@ -3617,13 +3823,13 @@ interval (2,000 resamples of the samples with replacement, NumPy <code>default_r
         
         
           
-          <a href="../taxonomy/" class="md-footer__link md-footer__link--next" aria-label="Next: Taxonomy">
+          <a href="../metrics/" class="md-footer__link md-footer__link--next" aria-label="Next: Metrics">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Taxonomy
+                Metrics
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -3673,7 +3879,7 @@ interval (2,000 resamples of the samples with replacement, NumPy <code>default_r
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
       
       
     

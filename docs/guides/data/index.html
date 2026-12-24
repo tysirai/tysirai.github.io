@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.6">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
       
         
           
@@ -446,6 +446,8 @@
       
         
       
+        
+      
     
     
     
@@ -672,6 +674,33 @@
     
   
   Prediction explorer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page and HTTP API
 
     
   </span>
@@ -1018,6 +1047,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1077,6 +1112,33 @@
     
   
   Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment variables
 
     
   </span>
@@ -1231,6 +1293,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Metrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/taxonomy/" class="md-nav__link">
         
   
@@ -1320,6 +1409,33 @@
     
   
   Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dependencies and their licenses
 
     
   </span>
@@ -2258,6 +2374,10 @@
           
         
       
+        
+      
+        
+      
     
     
     
@@ -2288,8 +2408,82 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Retina
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/retina/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/retina/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
         
       
     </li>
@@ -2775,6 +2969,8 @@
       
         
       
+        
+      
     
     
     
@@ -2877,6 +3073,17 @@ hashed, and a mismatch raises <code>ScanError</code>; <code>rehash=True</code> h
 checks detect changes of your own copy; they do not protect files that another party can modify
 while they are read. A name without a version gives a warning. Loading uses no network
 once the core catalog is in the cache, so it works offline.</p>
+<p>The <code>governance</code> of a card is acted on in three ways:</p>
+<ol>
+<li><code>status: withdrawn</code>: reading the dataset raises <code>WithdrawnDatasetError</code>. To read it anyway, for
+   example to reproduce an old result, give <code>--allow-withdrawn</code> to <code>tysirai evaluate</code> or
+   <code>tysirai train</code>, or wrap the call in <code>tysirai.data.loaders.allowing_withdrawn()</code>.</li>
+<li><code>status: deprecated</code> (and a withdrawn dataset read anyway): a <code>DeprecatedDatasetWarning</code>.</li>
+<li>The <code>run.json</code> of an evaluation records, per dataset, its <code>status</code>, <code>access</code> and
+   <code>allowed_uses</code> under <code>terms</code>, so the terms of the data follow the results.</li>
+</ol>
+<p>The other fields (<code>access</code>, <code>allowed_uses</code>, <code>personal_data</code>) are stated, not enforced: no command
+of TysirAI uploads the samples of a dataset.</p>
 <h2 id="3-configuration">3. Configuration<a class="headerlink" href="#3-configuration" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># ~/.tysirai/config.yaml</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">catalog</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tysirai/catalog</span><span class="w">          </span><span class="c1"># the core catalog (default); @v3 pins a version</span>
@@ -2886,12 +3093,14 @@ once the core catalog is in the cache, so it works offline.</p>
 <p>A catalog is a folder of cards (<code>&lt;name&gt;/card.yaml</code>, see <a href="../../reference/dataset-cards/">Dataset cards</a>). The
 core catalog is not part of the package: it is the published item <code>tysirai/catalog</code> (dataset
 cards, protocols, boards and the graph configurations of the zoo), fetched through the hosts at
-the first use and kept in the cache. <code>catalog: file:///path/to/catalog</code> (or <code>TYSIRAI_CATALOG</code>)
+the first use and kept in the cache. Each release reads by default the catalog version published
+with it (<code>tysirai/catalog@v10</code> for this one), so a newer catalog with fields the release does not
+read never breaks it; <code>catalog: tysirai/catalog</code> follows the latest version instead. <code>catalog: file:///path/to/catalog</code> (or <code>TYSIRAI_CATALOG</code>)
 uses a local folder instead, for example a clone of
 <a href="https://github.com/tysirai/catalog">github.com/tysirai/catalog</a>. A file without <code>hosts</code> uses the
 default hosts (a local store, then Hugging Face); <code>hosts: []</code> uses none.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>tysirai<span class="w"> </span>catalog<span class="w"> </span>status<span class="w">            </span><span class="c1"># the setting, the version in use and the latest version</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>tysirai<span class="w"> </span>catalog<span class="w"> </span>refresh<span class="w">           </span><span class="c1"># move to the latest version</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>tysirai<span class="w"> </span>catalog<span class="w"> </span>refresh<span class="w">           </span><span class="c1"># fetch the setting again (the latest version if unpinned)</span>
 </code></pre></div>
 <p>A run records the catalog version it used (<code>catalog</code> in <code>run.json</code>; <code>local folder</code> for a
 folder).</p>
@@ -3036,7 +3245,7 @@ needs a new version. Only the README on the main branch is written again when it
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
       
       
     
