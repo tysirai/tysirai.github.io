@@ -85,15 +85,19 @@ details > :not(summary) { margin: 0 14px 12px; }
 .tabs button { font: inherit; background: none; border: none; border-bottom: 2px solid transparent; color: var(--muted); padding: 8px 14px; cursor: pointer; }
 .tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
 
-/* 8. Icons: <span class="icon icon-search" aria-hidden="true"></span> beside a text; an icon alone also needs
-   role="img" and an aria-label. The drawings are Lucide 1.96.0 (https://lucide.dev, ISC; some derive from
+/* 8. Icons. Beside a text: <span class="icon icon-search" aria-hidden="true"></span>. Alone, without aria-hidden:
+   <span class="icon icon-search" role="img" aria-label="Search"></span>. The drawings are Lucide 1.96.0 (https://lucide.dev, ISC; some derive from
    Feather, MIT; both notices are in LUCIDE-LICENSE.txt beside this file). They are written by scripts/icons.py:
    do not edit the rules between the two markers by hand. */
 .icon {
   display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; flex: none; background: currentColor;
   -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
 }
-@media (forced-colors: active) { .icon { background: CanvasText; forced-color-adjust: none; } }  /* the forced background would hide it */
+@media (forced-colors: active) {  /* the forced background would hide the icon: it takes the forced color of its text */
+  .icon { background: CanvasText; forced-color-adjust: none; }
+  a .icon { background: LinkText; }
+  button .icon { background: ButtonText; }
+}
 /* icons:start */
 .icon-external-link { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='M10 14 21 3'/%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E"); }
 .icon-file-text { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/%3E%3Cpath d='M14 2v5a1 1 0 0 0 1 1h5'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E"); }
