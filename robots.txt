@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tysirai.com/sitemap.xml
+Sitemap: https://tysirai.com/docs/sitemap.xml
