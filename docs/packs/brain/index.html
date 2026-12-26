@@ -1,0 +1,3687 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research framework: one model graph for training, evaluation, composition and leaderboards.">
+      
+      
+      
+        <link rel="canonical" href="https://tysirai.com/docs/packs/brain/">
+      
+      
+      
+      
+        <link rel="prev" href="../retina/dataset-licenses/">
+      
+      
+        <link rel="next" href="./results/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/logo.svg">
+      <meta name="generator" content="zensical-0.1.7">
+    
+    
+      
+        <title>Brain MRI - TysirAI</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/tysirai-docs.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="TysirAI" class="md-header__button md-logo" aria-label="TysirAI" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="TysirAI">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TysirAI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Brain MRI
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/tysirai/tysirai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tysirai/tysirai
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="TysirAI" class="md-nav__button md-logo" aria-label="TysirAI" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="TysirAI">
+
+    </a>
+    TysirAI
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tysirai/tysirai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tysirai/tysirai
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/using-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Using a published model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Evaluation and runs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/explorer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prediction explorer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page and HTTP API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/adding-a-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Adding a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/converting-checkpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Converting original checkpoints
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/pipelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pipelines
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/rebuild/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rebuild repositories
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/dtr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DTR configurations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/vlm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VLMs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Action
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment variables
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/graph-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The graph format (graph/1)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/model-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dataset-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dataset cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmarks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Protocols
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Metrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/taxonomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Taxonomy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/leaderboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Leaderboards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Paper tables
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fidelity sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dependencies and their licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Packs
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Packs
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../str/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scene text recognition
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Scene text recognition
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../str/guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scene text recognition: guide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../str/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR models: measured results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../str/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../age/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age estimation
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Age estimation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../age/guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Facial age estimation: guide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../age/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../age/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../face/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Face
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Face
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../face/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Face detection results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../face/demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The face demo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../voice/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Voice
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../cxr/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Chest X-ray
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cxr/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cxr/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../medvqa/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Medical VQA
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Medical VQA
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../medvqa/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Medical VQA results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../medvqa/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Medical VQA dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../histo/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Histopathology
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Histopathology
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../histo/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Histopathology results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../histo/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Histopathology dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../retina/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Retina
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retina/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retina/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="././" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Brain MRI
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Brain MRI
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Brain MRI results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Brain MRI dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../seg/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Skin lesion segmentation
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_10" id="__nav_5_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_10">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Skin lesion segmentation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seg/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Skin lesion segmentation dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../blink/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Blink
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_11" id="__nav_5_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Blink
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../blink/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Eye blink dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Changelog
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/0.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.0.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-install" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Install
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Datasets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-protocols" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Protocols
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-linear-probes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Linear probes
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Linear probes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-five-folds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.1 Five folds
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-zero-shot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Zero-shot
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Board
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-external-test-bdneuro-mri" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. External test: BDNeuro-MRI
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../str/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Packs
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="././" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Brain MRI
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/tysirai/tysirai/edit/main/docs/packs/brain/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
+    </a>
+  
+  
+
+
+<h1 id="brain-mri">Brain MRI<a class="headerlink" href="#brain-mri" title="Permanent link">&para;</a></h1>
+<p>The <code>brain</code> pack classifies the tumor type of 2D brain MRI slices (#586). It holds the label readers of the Figshare brain tumor dataset and of BDNeuro-MRI, the script that lays the Figshare copy out by patient, the script that finds the Figshare slices in BDNeuro-MRI, linear probes of six encoders, three zero-shot models and the boards <code>brain-figshare</code> and <code>brain-bdneuro</code>. The models are research models, not medical devices.</p>
+<p>The topic is limited to the tumor type. No open dataset of a neurological disease was found with subject ids, a fixed split and terms that allow a public board: the OASIS and ADNI agreements forbid sharing the data, and the Alzheimer slice sets on Kaggle have no clear source. Volumes (3D) wait for a reader of NIfTI files.</p>
+<h2 id="1-install">1. Install<a class="headerlink" href="#1-install" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tysirai[vision,data,report,matlab]"</span><span class="w">   </span><span class="c1"># matlab: h5py, the MATLAB v7.3 slice files</span>
+</code></pre></div>
+<h2 id="2-datasets">2. Datasets<a class="headerlink" href="#2-datasets" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Slices</th>
+<th>Patients</th>
+<th>Classes</th>
+<th>Splits</th>
+<th>License</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tysirai/Figshare-Brain-Tumor-Cls@v1</code></td>
+<td>3,064</td>
+<td>233</td>
+<td>meningioma 708, glioma 1,426, pituitary tumor 930</td>
+<td>the 5 folds of <code>cvind.mat</code>, by patient</td>
+<td>CC BY 4.0</td>
+</tr>
+<tr>
+<td><code>tysirai/BDNeuro-Brain-Tumor-Cls@v1</code>, variant <code>without-figshare</code></td>
+<td>412 images</td>
+<td>not known</td>
+<td>meningioma 167, glioma 121, pituitary tumor 124</td>
+<td><code>all</code> (not official)</td>
+<td>CC BY 4.0</td>
+</tr>
+</tbody>
+</table>
+<p>The release of Cheng et al. (figshare, version 8) holds one MATLAB v7.3 file per slice. The label reader <code>brain.figshare</code> reads the slice, its tumor type and its patient from each file; the image is the slice converted to 8 bits as the README of the release does it (<code>uint8(255/(max-min)*(im-min))</code>, MATLAB rounding), in the three channels of an RGB image. The card reads a copy in which each file of the release, unchanged, is in the folder of its patient:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># RELEASE: the four zip files unzipped into one folder, with cvind.mat and "README 2024.txt"</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>-m<span class="w"> </span>tysirai.packs.brain.layout<span class="w"> </span>RELEASE<span class="w"> </span>OUT
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>tysirai<span class="w"> </span>data<span class="w"> </span>scan<span class="w"> </span>OUT
+</code></pre></div>
+<p>The sample id is then <code>&lt;patient&gt;/&lt;n&gt;.mat</code>, so the intervals of a board resample whole patients (the card, <code>samples.cluster</code>). No patient is in two folds of <code>cvind.mat</code>, when slice <code>n.mat</code> is entry <code>n</code> of the file (checked on the copy; the README does not state the order). Many papers split the slices at random, so slices of one patient fall on both sides of the split; their scores are not comparable with the folds.</p>
+<p>BDNeuro-MRI (Mendeley Data, version 9) is said by its record to come from a hospital in Bangladesh, with no duplicates across its splits. 4,742 of its 5,154 tumor images (92%) are slices of the Figshare dataset, often mirrored, rotated or with another contrast. <code>scripts/brain_bdneuro.py</code> finds them and writes the manifest of the variant <code>without-figshare</code>, the 412 tumor images that are no Figshare slice:</p>
+<ol>
+<li>Four scores of each image against its closest Figshare slice: the pixel correlation at 128 x 128; the same after cropping to the head, over the 8 flips and rotations by 90 degrees; the same after histogram equalization; and the ORB keypoint inliers of a RANSAC similarity transform with the 5 closest slices by DINOv2-base embeddings.</li>
+<li>Figshare has no slice without a tumor, so the 787 images of class <code>no_tumor</code> show how high an image that is no Figshare slice can score. A tumor image is kept when each of its four scores is at most 0.93 of the largest score of those images.</li>
+<li>The kept images were looked at once (the 16 closest and 16 at random, each beside its closest Figshare slice): none was a Figshare slice. Copies with heavier changes may remain.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># RELEASE: Brain_Tumor_MRI_Dataset_Final.zip unzipped (train, val, test)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>tysirai<span class="w"> </span>data<span class="w"> </span>scan<span class="w"> </span>RELEASE
+</code></pre></div>
+<p>The label reader <code>brain.bdneuro</code> reads the class from the folder of each image and the image as RGB. The release has no patient ids, so several images may be of one patient.</p>
+<h2 id="3-protocols">3. Protocols<a class="headerlink" href="#3-protocols" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Test set</th>
+<th>Training data of a model</th>
+<th>Metrics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>brain/figshare@v1</code></td>
+<td>fold 1: 542 slices of 45 patients</td>
+<td>folds 2 to 5</td>
+<td>balanced accuracy (primary), accuracy, macro F1</td>
+</tr>
+<tr>
+<td><code>brain/figshare-fold2@v1</code> to <code>-fold5@v1</code></td>
+<td>fold 2 (679 slices), 3 (572), 4 (628) or 5 (643)</td>
+<td>the other four folds</td>
+<td>the same</td>
+</tr>
+<tr>
+<td><code>brain/bdneuro@v1</code></td>
+<td>the 412 BDNeuro images of <code>without-figshare</code> (external)</td>
+<td>Figshare, never BDNeuro</td>
+<td>the same</td>
+</tr>
+</tbody>
+</table>
+<p>The benchmark <code>brain/figshare-folds@v1</code> lists the 5 folds; fold <code>k</code> (0 to 4) tests on the split <code>fold(k+1)</code> of the card. Each Figshare protocol names its fold of this benchmark, so the five protocols give the five-fold mean. A model card names each fold it was trained on, and a run on a fold of its training data is refused.</p>
+<h2 id="4-linear-probes">4. Linear probes<a class="headerlink" href="#4-linear-probes" title="Permanent link">&para;</a></h2>
+<p>One recipe <code>probe/1</code> (<a href="../../guides/training/">training</a>, section 7) per encoder: <code>src/tysirai/packs/brain/recipes/&lt;encoder&gt;-figshare-v1.yaml</code>, with <code>&lt;encoder&gt;</code> one of <code>dinov2-vitl</code>, <code>vitl-in21k</code>, <code>rad-dino</code>, <code>biomedclip</code>, <code>radimagenet-resnet50</code>, <code>medsiglip-448</code>.</p>
+<ol>
+<li>Fit. A scikit-learn logistic regression on the standardized features of the frozen encoder, for each <code>C</code> of 0.00001 to 10 (one per power of ten). Folds 2 to 5 (2,522 slices) are the training data. The <code>C</code> with the best balanced accuracy on 10% of their patients (269 slices, drawn with seed 0; <code>holdout_group</code> keeps all slices of a patient on one side) is kept, then the probe is fitted again on all 2,522 slices.</li>
+<li>The scores are those of <code>tysirai evaluate</code> on fold 1 (542 slices of 45 patients, no patient in the training folds), with the 95% bootstrap interval of the evaluator.</li>
+<li>BiomedCLIP. The encoder <code>tysirai/BiomedCLIP@v1</code> is the image encoder of <code>tysirai/BiomedCLIP-ZeroShot-CXR@v2</code> without its prompt head; on 8 synthetic images its features equal those of the zero-shot model. It was pretrained on PMC-15M, figure and caption pairs of PubMed Central articles; whether Figshare slices are among them is not known.</li>
+<li>RadImageNet. The encoder <code>tysirai/RadImageNet-ResNet50@v1</code> holds <code>ResNet50.pt</code> of the PyTorch release of <a href="https://github.com/BMEII-AI/RadImageNet">BMEII-AI/RadImageNet</a> (MIT), the keys renamed to those of a torchvision ResNet-50 (node <code>brain.ResNetEncoder@1</code>). On 8 synthetic images its features equal those of the <code>Backbone</code> of the <code>pytorch_example.ipynb</code> of the repository with the same weights. The input is scaled as <code>(x - 127.5) / 127.5</code>, as in that notebook; the model card of the Hub copy Lab-Rasool/RadImageNet gives the ImageNet mean and std instead, and the graph follows the code of the authors. RadImageNet holds CT, MRI and ultrasound images, neurologic pathology among them; whether Figshare slices are among them is not known.</li>
+<li>MedSigLIP. The encoder <code>tysirai/MedSigLIP-448@v1</code> reads the vision tower of <a href="https://huggingface.co/google/medsiglip-448">google/medsiglip-448</a> at a pinned commit (node <code>brain.HubSigLIPVision@1</code>); TysirAI hosts no copy of the weights, and each user accepts the Health AI Developer Foundations terms on the Hub. The graph resizes the shorter side to 448 and crops the center; the <code>SiglipImageProcessor</code> of the repository resizes the whole image to 448 x 448, which is the same on a square image, and all Figshare slices are square (512 x 512, 15 of 256 x 256). On 8 synthetic square images its pixels agree with the processor within 2 gray levels, and its features equal <code>get_image_features</code> of transformers. Google states that MedSigLIP was trained on slices of CT and MRI volumes among other images; whether Figshare slices are among them is not known.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Encoder</th>
+<th>Balanced accuracy</th>
+<th>Accuracy</th>
+<th>Macro F1</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ViT-L-IN21k</code></td>
+<td>0.935 [0.912, 0.955]</td>
+<td>0.935</td>
+<td>0.925</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td><code>BiomedCLIP</code></td>
+<td>0.929 [0.905, 0.950]</td>
+<td>0.930</td>
+<td>0.920</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td><code>RAD-DINO</code></td>
+<td>0.900 [0.874, 0.925]</td>
+<td>0.897</td>
+<td>0.884</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td><code>DINOv2-ViT-L</code></td>
+<td>0.891 [0.862, 0.918]</td>
+<td>0.895</td>
+<td>0.881</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>MedSigLIP-448</code></td>
+<td>0.961 [0.943, 0.977]</td>
+<td>0.961</td>
+<td>0.955</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>RadImageNet-ResNet50</code></td>
+<td>0.896 [0.869, 0.922]</td>
+<td>0.897</td>
+<td>0.884</td>
+<td>0.01</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>No fit kept an end of the grid of <code>C</code>.</li>
+<li>The intervals of the first two rows overlap, and so do those of the next two, so these pairs are not ranked. The interval of MedSigLIP overlaps those of ViT-L-IN21k and BiomedCLIP at their upper ends, and that of RadImageNet overlaps those of RAD-DINO and DINOv2. The board resamples patients and decides the groups.</li>
+<li>Staging. <code>scripts/brain_models.py encoder STAGING_DIR</code> writes the BiomedCLIP encoder folder, its fidelity set and its card. <code>scripts/brain_models.py probe FIT_DIR EVAL_JSON STAGING_DIR</code> writes the probe folder <code>&lt;encoder&gt;-Figshare</code>, its fidelity set and its card, after it checks that the fit is of a brain recipe (folds, holdout by patient, target, classes) and that the run scored that model on <code>brain/figshare@v1</code> (its content hash). A fit of the staged BiomedCLIP encoder gives its card with <code>--encoder-card</code>. <code>scripts/brain_models.py encoder STAGING_DIR --radimagenet RESNET50_PT</code> writes the RadImageNet encoder after it checks the SHA-256 of the file; <code>scripts/brain_medsiglip.py encoder STAGING_DIR</code> writes the MedSigLIP encoder from the files of the Hub cache. The card names the four benchmark folds the probe was trained on. A fit of a staged encoder copies its recipe with <code>model</code> set to the <code>file://</code> folder of that encoder, and <code>probe</code> takes its card with <code>--encoder-card</code>.</li>
+<li>Published. The encoders <code>tysirai/BiomedCLIP@v1</code>, <code>tysirai/RadImageNet-ResNet50@v1</code> and <code>tysirai/MedSigLIP-448@v1</code> and the probes <code>tysirai/&lt;encoder&gt;-Figshare@v1</code> (<code>DINOv2-ViT-L</code>, <code>ViT-L-IN21k</code>, <code>RAD-DINO</code>, <code>BiomedCLIP</code>, <code>RadImageNet-ResNet50</code>, <code>MedSigLIP-448</code>) are on the Hub; each passed <code>tysirai models check</code> once loaded from there.</li>
+</ol>
+<h3 id="41-five-folds">4.1 Five folds<a class="headerlink" href="#41-five-folds" title="Permanent link">&para;</a></h3>
+<p>The papers that keep the patients of Figshare apart report the mean over the 5 folds of <code>cvind.mat</code>, not fold 1 alone. The same recipes were fitted on each set of four folds and scored on the fifth; fold 1 is the run of the table above, and folds 2 to 5 are scored on <code>brain/figshare-fold2@v1</code> to <code>brain/figshare-fold5@v1</code> of the catalog. These differ from <code>brain/figshare@v1</code> only in the test split, which each names as its fold of the benchmark <code>brain/figshare-folds@v1</code> (field <code>fold</code>, <a href="../../reference/protocols/">protocols</a>). These folds are not on the board.</p>
+<table>
+<thead>
+<tr>
+<th>Encoder</th>
+<th>Balanced accuracy, folds 1 to 5</th>
+<th>Mean (SD)</th>
+<th>Accuracy</th>
+<th>Macro F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MedSigLIP-448</code></td>
+<td>0.961, 0.939, 0.940, 0.946, 0.940</td>
+<td>0.945 (0.010)</td>
+<td>0.951</td>
+<td>0.945</td>
+</tr>
+<tr>
+<td><code>BiomedCLIP</code></td>
+<td>0.929, 0.898, 0.924, 0.898, 0.890</td>
+<td>0.908 (0.017)</td>
+<td>0.918</td>
+<td>0.907</td>
+</tr>
+<tr>
+<td><code>ViT-L-IN21k</code></td>
+<td>0.935, 0.893, 0.915, 0.926, 0.867</td>
+<td>0.907 (0.027)</td>
+<td>0.915</td>
+<td>0.904</td>
+</tr>
+<tr>
+<td><code>DINOv2-ViT-L</code></td>
+<td>0.891, 0.884, 0.894, 0.922, 0.871</td>
+<td>0.892 (0.019)</td>
+<td>0.899</td>
+<td>0.888</td>
+</tr>
+<tr>
+<td><code>RAD-DINO</code></td>
+<td>0.900, 0.876, 0.853, 0.890, 0.831</td>
+<td>0.870 (0.028)</td>
+<td>0.882</td>
+<td>0.868</td>
+</tr>
+<tr>
+<td><code>RadImageNet-ResNet50</code></td>
+<td>0.896, 0.847, 0.889, 0.891, 0.828</td>
+<td>0.870 (0.031)</td>
+<td>0.881</td>
+<td>0.866</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Accuracy and macro F1 are means over the 5 folds; SD is the sample standard deviation of the 5 balanced accuracies.</li>
+<li><code>C</code> is chosen again on each fold (10% of the patients of its training folds); no fit kept an end of the grid.</li>
+<li>Fold 1 gives the highest balanced accuracy of five of the six encoders, 0.016 to 0.030 above their five-fold mean; for DINOv2 it is 0.001 below. The fold-1 board is therefore optimistic for most encoders.</li>
+<li>MedSigLIP is first on every fold. BiomedCLIP and ViT-L-IN21k differ by 0.001 in the mean, and RAD-DINO and RadImageNet have the same mean to three decimals.</li>
+<li>The papers report accuracy over 5 folds of fine-tuned or masked models (97.3 and 96.82 for Díaz-Pernas et al. 2021 and Akter et al. 2026, see the <a href="https://tysirai.com/literature/">literature tables</a>); these are frozen encoders with a linear probe and no tumor mask.</li>
+</ol>
+<h2 id="5-zero-shot">5. Zero-shot<a class="headerlink" href="#5-zero-shot" title="Permanent link">&para;</a></h2>
+<p><code>tysirai/BiomedCLIP-ZeroShot-Brain@v1</code> scores each slice against one prompt per class, "this is a photo of " (the template of the BiomedCLIP README) followed by <code>meningioma</code>, <code>glioma</code> or <code>pituitary tumor</code>, with the image encoder of <code>tysirai/BiomedCLIP@v1</code> and the prompt embeddings of the original text encoder. The prompts are ours and were fixed before any score on Figshare was seen. <code>scripts/brain_biomedclip.py</code> exports the prompt embeddings with open_clip, stages the model and checks it against the original model (largest difference of the probabilities on the 8 fidelity images: 2.5e-6).</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Balanced accuracy</th>
+<th>Accuracy</th>
+<th>Macro F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BiomedCLIP-ZeroShot-Brain</code></td>
+<td>0.599 [0.565, 0.628]</td>
+<td>0.535</td>
+<td>0.488</td>
+</tr>
+<tr>
+<td><code>MedSigLIP-ZeroShot-Brain</code></td>
+<td>0.543 [0.512, 0.572]</td>
+<td>0.437</td>
+<td>0.415</td>
+</tr>
+<tr>
+<td><code>MedGemma-4B-ZeroShot-Brain</code></td>
+<td>0.460 [0.423, 0.499]</td>
+<td>0.530</td>
+<td>0.473</td>
+</tr>
+</tbody>
+</table>
+<p>Chance is 0.333. The probes of section 4, trained on folds 2 to 5, score 0.29 to 0.34 higher than the zero-shot BiomedCLIP.</p>
+<p><code>tysirai/MedSigLIP-ZeroShot-Brain@v1</code> (on the Hub, passed <code>tysirai models check</code> once loaded from there) uses the same prompts, padded to 64 tokens as the README of MedSigLIP does, the normalized image embedding of <code>tysirai/MedSigLIP-448@v1</code> and the logit scale of the model; on the 8 fidelity images its probabilities equal the softmax of <code>logits_per_image</code> of transformers within 1e-4 (<code>scripts/brain_medsiglip.py zeroshot STAGING_DIR</code>). The README resizes with <code>tf.image.resize</code> to reproduce its own results; TysirAI has no TensorFlow and resizes as the image processor of the repository does.</p>
+<p><code>MedGemma-4B-ZeroShot-Brain</code> asks <code>google/medgemma-4b-it</code> (commit <code>290cda5eecc</code>, bfloat16) one question per slice through <code>vlm.ChoiceScore@1</code> (<a href="../../guides/vlm/">VLMs</a>): the system message "You are an expert radiologist." of the examples of the MedGemma README, then "What type of brain tumor does this MRI slice show?" with the options A. meningioma, B. glioma, C. pituitary tumor and "Answer with the letter of the correct option only.". The probability of a class is the softmax over the three letters at the first answer token; no text is generated. The prompt is ours and was fixed before any score on Figshare was seen. <code>scripts/brain_medgemma.py</code> stages the model; on the 8 fidelity images the letter generated by transformers is the class of highest probability for all 8.</p>
+<p>Notes:</p>
+<ol>
+<li>Two other orders of the options (<code>scripts/brain_medgemma.py stage --order</code> and <code>order</code>), on the same 542 slices:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Options</th>
+<th>Balanced accuracy</th>
+<th>Same class as the protocol order</th>
+<th>Slices answered meningioma, glioma, pituitary tumor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. meningioma, B. glioma, C. pituitary tumor (protocol)</td>
+<td>0.460</td>
+<td></td>
+<td>113, 330, 99</td>
+</tr>
+<tr>
+<td>A. pituitary tumor, B. glioma, C. meningioma</td>
+<td>0.522</td>
+<td>472 (87.1%)</td>
+<td>83, 344, 115</td>
+</tr>
+<tr>
+<td>A. glioma, B. pituitary tumor, C. meningioma</td>
+<td>0.512</td>
+<td>454 (83.8%)</td>
+<td>74, 337, 131</td>
+</tr>
+</tbody>
+</table>
+<p>The scores depend on the position of an option, not only on its name. The board keeps the protocol order, fixed before the scores were seen.
+2. Fold 1 holds 112 meningioma, 245 glioma and 185 pituitary tumor slices. The model answers glioma for 330 to 344 slices whether glioma is option A or B, so the excess of glioma is a preference for that class, not for the middle letter.
+3. The README of MedGemma lists no brain MRI dataset among its training data, and part of the data is not published, so whether Figshare slices are among it is not known.</p>
+<h2 id="6-board">6. Board<a class="headerlink" href="#6-board" title="Permanent link">&para;</a></h2>
+<p><code>boards/brain-figshare.yaml</code> of the catalog ranks the nine published models on <code>brain/figshare@v1</code> by balanced accuracy, from runs that read the variant <code>by-patient</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>tysirai<span class="w"> </span>leaderboard<span class="w"> </span>build<span class="w"> </span>brain-figshare<span class="w"> </span>--out<span class="w"> </span>BOARD_DIR
+</code></pre></div>
+<p>The board resamples patients for its intervals, so they are wider than those of <code>tysirai evaluate</code> (sections 4 and 5). Its groups in snapshot <code>2026.3</code>: the six probes (1) and the three zero-shot models (2). The Space <a href="https://huggingface.co/spaces/tysirai/Brain-Leaderboard">tysirai/Brain-Leaderboard</a> shows it; the snapshot is in <a href="results/">brain results</a>.</p>
+<h2 id="7-external-test-bdneuro-mri">7. External test: BDNeuro-MRI<a class="headerlink" href="#7-external-test-bdneuro-mri" title="Permanent link">&para;</a></h2>
+<p>The published models, by their Hub names, on <code>brain/bdneuro@v1</code>: the 412 tumor images of BDNeuro-MRI that are no Figshare slice (section 2). No model was trained or tuned on BDNeuro. The interval is the 95% bootstrap interval of <code>tysirai evaluate</code>, which resamples images (the release has no patient ids).</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Balanced accuracy</th>
+<th>Accuracy</th>
+<th>Macro F1</th>
+<th>Fold 1 of Figshare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BiomedCLIP-Figshare</code> (probe)</td>
+<td>0.727 [0.684, 0.769]</td>
+<td>0.718</td>
+<td>0.718</td>
+<td>0.929</td>
+</tr>
+<tr>
+<td><code>BiomedCLIP-ZeroShot-Brain</code></td>
+<td>0.669 [0.622, 0.714]</td>
+<td>0.670</td>
+<td>0.667</td>
+<td>0.599</td>
+</tr>
+<tr>
+<td><code>MedSigLIP-448-Figshare</code> (probe)</td>
+<td>0.666 [0.622, 0.705]</td>
+<td>0.667</td>
+<td>0.649</td>
+<td>0.961</td>
+</tr>
+<tr>
+<td><code>MedSigLIP-ZeroShot-Brain</code></td>
+<td>0.631 [0.596, 0.664]</td>
+<td>0.665</td>
+<td>0.595</td>
+<td>0.543</td>
+</tr>
+<tr>
+<td><code>ViT-L-IN21k-Figshare</code> (probe)</td>
+<td>0.527 [0.480, 0.567]</td>
+<td>0.498</td>
+<td>0.485</td>
+<td>0.935</td>
+</tr>
+<tr>
+<td><code>RadImageNet-ResNet50-Figshare</code> (probe)</td>
+<td>0.499 [0.465, 0.535]</td>
+<td>0.485</td>
+<td>0.442</td>
+<td>0.896</td>
+</tr>
+<tr>
+<td><code>RAD-DINO-Figshare</code> (probe)</td>
+<td>0.465 [0.427, 0.501]</td>
+<td>0.437</td>
+<td>0.404</td>
+<td>0.900</td>
+</tr>
+<tr>
+<td><code>DINOv2-ViT-L-Figshare</code> (probe)</td>
+<td>0.444 [0.411, 0.479]</td>
+<td>0.420</td>
+<td>0.371</td>
+<td>0.891</td>
+</tr>
+<tr>
+<td><code>MedGemma-4B-ZeroShot-Brain</code></td>
+<td>0.395 [0.365, 0.425]</td>
+<td>0.350</td>
+<td>0.293</td>
+<td>0.460</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Every probe loses 0.20 to 0.45 of balanced accuracy from fold 1 of Figshare to BDNeuro. The two zero-shot CLIP models, which never saw Figshare labels, score higher on BDNeuro than on Figshare; BiomedCLIP zero-shot is level with the MedSigLIP probe (0.669 against 0.666) and above the other four probes.</li>
+<li>The probes of the two encoders pretrained on image and text pairs of medical papers (BiomedCLIP, MedSigLIP) hold up best; the probes of the encoders pretrained on images alone (ViT-L-IN21k, RadImageNet, RAD-DINO, DINOv2) fall to 0.44 to 0.53 (chance is 0.333).</li>
+<li>BDNeuro mixes sources, sequences and sizes (the card), while Figshare holds T1-weighted contrast-enhanced slices of two hospitals; the drop measures the shift between the two, not a single cause.</li>
+<li>The board <code>brain-bdneuro</code> of the catalog ranks the same nine models from runs of the models read from the Hub; the Space shows it beside <code>brain-figshare</code>, and its snapshot <code>2026.1</code> is in <a href="results/">brain results</a>, section 2.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../retina/dataset-licenses/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Retina dataset licenses">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Retina dataset licenses
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="./results/" class="md-footer__link md-footer__link--next" aria-label="Next: Brain MRI results">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Brain MRI results
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 TysirAI contributors. Code under Apache-2.0.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      
+      
+    
+  </body>
+</html>

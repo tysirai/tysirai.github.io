@@ -58,6 +58,9 @@
         <loc>https://tysirai.com/docs/packs/age/dataset-licenses/</loc>
       </url>
       <url>
+        <loc>https://tysirai.com/docs/packs/age/guide/</loc>
+      </url>
+      <url>
         <loc>https://tysirai.com/docs/packs/age/results/</loc>
       </url>
       <url>
@@ -65,6 +68,15 @@
       </url>
       <url>
         <loc>https://tysirai.com/docs/packs/blink/dataset-licenses/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/packs/brain/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/packs/brain/dataset-licenses/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/packs/brain/results/</loc>
       </url>
       <url>
         <loc>https://tysirai.com/docs/packs/cxr/</loc>
@@ -124,6 +136,9 @@
         <loc>https://tysirai.com/docs/packs/str/dataset-licenses/</loc>
       </url>
       <url>
+        <loc>https://tysirai.com/docs/packs/str/guide/</loc>
+      </url>
+      <url>
         <loc>https://tysirai.com/docs/packs/str/results/</loc>
       </url>
       <url>
@@ -161,6 +176,9 @@
       </url>
       <url>
         <loc>https://tysirai.com/docs/reference/protocols/</loc>
+      </url>
+      <url>
+        <loc>https://tysirai.com/docs/reference/report/</loc>
       </url>
       <url>
         <loc>https://tysirai.com/docs/reference/stability/</loc>
