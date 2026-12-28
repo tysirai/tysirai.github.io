@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -442,6 +442,8 @@
       
         
       
+        
+      
     
     
     
@@ -609,6 +611,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -1277,6 +1306,463 @@
       </span>
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. The formulas
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. The formulas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>accuracy</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ap_wider_face" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>ap_wider_face</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#auroc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>auroc</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#auroc_class" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>auroc_class</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#auroc_mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>auroc_mean</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#balanced_accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>balanced_accuracy</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#brier" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>brier</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#brier_class" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>brier_class</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#brier_mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>brier_mean</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class_accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>class_accuracy</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>cs</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dice" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>dice</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ece" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>ece</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ece_class" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>ece_class</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ece_mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>ece_mean</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>eer</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eer_roc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>eer_roc</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epsilon_error" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>epsilon_error</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exact_match" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>exact_match</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>f1</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1_macro" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>f1_macro</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1_macro_by" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>f1_macro_by</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hd95" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>hd95</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iou" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>iou</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mae" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>mae</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one_minus_ned" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>one_minus_ned</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one_off" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>one_off</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pixel_accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>pixel_accuracy</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pixel_precision" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>pixel_precision</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pixel_recall" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>pixel_recall</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pixel_specificity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>pixel_specificity</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pooled_dice" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>pooled_dice</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pooled_iou" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>pooled_iou</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#precision" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>precision</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quadratic_kappa" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>quadratic_kappa</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recall" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>recall</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specificity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>specificity</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tar_at_far" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tar_at_far</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#token_recall" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>token_recall</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#word_accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>word_accuracy</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3068,6 +3554,463 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#5-the-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. The formulas
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. The formulas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>accuracy</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ap_wider_face" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>ap_wider_face</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#auroc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>auroc</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#auroc_class" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>auroc_class</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#auroc_mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>auroc_mean</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#balanced_accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>balanced_accuracy</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#brier" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>brier</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#brier_class" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>brier_class</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#brier_mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>brier_mean</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class_accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>class_accuracy</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>cs</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dice" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>dice</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ece" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>ece</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ece_class" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>ece_class</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ece_mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>ece_mean</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>eer</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eer_roc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>eer_roc</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epsilon_error" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>epsilon_error</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exact_match" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>exact_match</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>f1</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1_macro" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>f1_macro</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1_macro_by" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>f1_macro_by</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hd95" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>hd95</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iou" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>iou</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mae" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>mae</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one_minus_ned" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>one_minus_ned</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one_off" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>one_off</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pixel_accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>pixel_accuracy</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pixel_precision" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>pixel_precision</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pixel_recall" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>pixel_recall</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pixel_specificity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>pixel_specificity</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pooled_dice" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>pooled_dice</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pooled_iou" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>pooled_iou</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#precision" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>precision</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quadratic_kappa" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>quadratic_kappa</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recall" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>recall</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specificity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>specificity</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tar_at_far" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tar_at_far</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#token_recall" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>token_recall</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#word_accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>word_accuracy</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3188,13 +4131,18 @@ benchmark.</p>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">card_for</span><span class="p">(</span><span class="s2">"number"</span><span class="p">,</span> <span class="s2">"cs@5"</span><span class="p">)</span><span class="o">.</span><span class="n">title</span>  <span class="c1"># 'Cumulative score'</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">card_for</span><span class="p">(</span><span class="s2">"segmentation"</span><span class="p">,</span> <span class="s2">"accuracy"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>  <span class="c1"># 'pixel_accuracy'</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">len</span><span class="p">(</span><span class="n">metric_cards</span><span class="p">())</span>  <span class="c1"># 34</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">card_for</span><span class="p">(</span><span class="s2">"number"</span><span class="p">,</span> <span class="s2">"mae"</span><span class="p">)</span><span class="o">.</span><span class="n">formula</span>  <span class="c1"># the equation in LaTeX, its symbols in `.symbols`</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">len</span><span class="p">(</span><span class="n">metric_cards</span><span class="p">())</span>  <span class="c1"># 40</span>
 </code></pre></div>
 <p>The cards describe the metrics as they are computed. Version 2 of the cards whose <code>missing</code> is
 <code>wrong</code> or <code>lowest</code> (decision 64, <a href="https://github.com/tysirai/tysirai/issues/474">#474</a>) changes
 the value of a run with samples without a prediction; version 1 left those samples out. Such a
 card lists 1 in <code>same_when_answered</code>, so a run scored with version 1 that answered every sample
-still counts as version 2. They are read by:</p>
+still counts as version 2. Version 3 of <code>quadratic_kappa</code>, <code>auroc</code>, <code>auroc_mean</code> and <code>auroc_class</code>
+scores a missing answer as the worst answer for its sample
+(<a href="https://github.com/tysirai/tysirai/issues/839">#839</a>): in version 2 a model could score higher by
+not answering. It equals versions 1 and 2 when every sample is answered.</p>
+<p>They are read by:</p>
 <ol>
 <li>the protocol, for the metric names of each kind of protocol;</li>
 <li>the boards, for the direction of the ranking and for the per-sample value of the statistics;</li>
@@ -3243,6 +4191,10 @@ protocol. A metric of a pack is scored by the function that its card names in <c
 <td>Full name, and the computation in one or two sentences.</td>
 </tr>
 <tr>
+<td><code>formula</code>, <code>symbols</code></td>
+<td>Optional, and always together: the equation in LaTeX without <code>$</code>, and the meaning of each of its symbols, written as in the formula. <code>definition</code> holds what the equation leaves out: missing answers, zero denominators, bin edges.</td>
+</tr>
+<tr>
 <td><code>families</code></td>
 <td>The kinds of protocol that can ask for the metric: <code>text</code>, <code>number</code>, <code>binary</code>, <code>multiclass</code>, <code>multilabel</code>, <code>detection</code>, <code>verification</code>, <code>segmentation</code>, <code>vqa</code>.</td>
 </tr>
@@ -3276,7 +4228,7 @@ protocol. A metric of a pack is scored by the function that its card names in <c
 </tr>
 <tr>
 <td><code>missing</code></td>
-<td>What a sample without a usable prediction scores: <code>wrong</code> (an error of the metric: the other class of a binary label, a probability of 1 on the class after the label, an error above every bound of <code>cs@k</code>), <code>lowest</code> (for AUROC and the verification metrics: 1 below the lowest score of the dataset, -1 for probabilities), <code>excluded</code> (left out, and counted next to the metrics: MAE and the epsilon-error) or <code>scored</code> (the family has no missing prediction: an empty text, answer, mask or list of boxes is scored as it is). A run reports the samples with a prediction (<code>n</code>) and the others (<code>failures</code>, <code>no_face</code>) either way.</td>
+<td>What a sample without a usable prediction scores: <code>wrong</code> (an error of the metric: the other class of a binary label, a probability of 1 on the class after the label, an error above every bound of <code>cs@k</code>), <code>worst</code> (the worst answer for that sample: the class farthest from the label for <code>quadratic_kappa</code>; for AUROC, a score below all others on a class where the sample is positive and above all others where it is negative), <code>lowest</code> (for the verification metrics: 1 below the lowest score of the dataset), <code>excluded</code> (left out, and counted next to the metrics: MAE and the epsilon-error) or <code>scored</code> (the family has no missing prediction: an empty text, answer, mask or list of boxes is scored as it is). A run reports the samples with a prediction (<code>n</code>) and the others (<code>failures</code>, <code>no_face</code>) either way.</td>
 </tr>
 <tr>
 <td><code>scorer</code></td>
@@ -3448,7 +4400,7 @@ protocol. A metric of a pack is scored by the function that its card names in <c
 <td>higher</td>
 <td>share</td>
 <td>no</td>
-<td>lowest</td>
+<td>worst</td>
 <td>scikit-learn</td>
 </tr>
 <tr>
@@ -3456,6 +4408,26 @@ protocol. A metric of a pack is scored by the function that its card names in <c
 <td><code>balanced_accuracy</code></td>
 <td>multiclass</td>
 <td>higher</td>
+<td>share</td>
+<td>no</td>
+<td>wrong</td>
+<td>numpy</td>
+</tr>
+<tr>
+<td><code>brier</code></td>
+<td><code>brier</code></td>
+<td>multiclass</td>
+<td>lower</td>
+<td>score</td>
+<td>no</td>
+<td>wrong</td>
+<td>numpy</td>
+</tr>
+<tr>
+<td><code>ece</code></td>
+<td><code>ece</code></td>
+<td>multiclass</td>
+<td>lower</td>
 <td>share</td>
 <td>no</td>
 <td>wrong</td>
@@ -3478,7 +4450,7 @@ protocol. A metric of a pack is scored by the function that its card names in <c
 <td>higher</td>
 <td>score</td>
 <td>no</td>
-<td>wrong</td>
+<td>worst</td>
 <td>scikit-learn</td>
 </tr>
 <tr>
@@ -3488,7 +4460,7 @@ protocol. A metric of a pack is scored by the function that its card names in <c
 <td>higher</td>
 <td>share</td>
 <td>no</td>
-<td>lowest</td>
+<td>worst</td>
 <td>scikit-learn</td>
 </tr>
 <tr>
@@ -3498,8 +4470,48 @@ protocol. A metric of a pack is scored by the function that its card names in <c
 <td>higher</td>
 <td>share</td>
 <td>no</td>
-<td>lowest</td>
+<td>worst</td>
 <td>scikit-learn</td>
+</tr>
+<tr>
+<td><code>brier_class</code></td>
+<td><code>brier_(?!mean$)[a-z0-9_]+</code></td>
+<td>multilabel</td>
+<td>lower</td>
+<td>score</td>
+<td>no</td>
+<td>excluded</td>
+<td>numpy</td>
+</tr>
+<tr>
+<td><code>brier_mean</code></td>
+<td><code>brier_mean</code></td>
+<td>multilabel</td>
+<td>lower</td>
+<td>score</td>
+<td>no</td>
+<td>excluded</td>
+<td>numpy</td>
+</tr>
+<tr>
+<td><code>ece_class</code></td>
+<td><code>ece_(?!mean$)[a-z0-9_]+</code></td>
+<td>multilabel</td>
+<td>lower</td>
+<td>share</td>
+<td>no</td>
+<td>excluded</td>
+<td>numpy</td>
+</tr>
+<tr>
+<td><code>ece_mean</code></td>
+<td><code>ece_mean</code></td>
+<td>multilabel</td>
+<td>lower</td>
+<td>share</td>
+<td>no</td>
+<td>excluded</td>
+<td>numpy</td>
 </tr>
 <tr>
 <td><code>ap_wider_face</code></td>
@@ -3653,6 +4665,27 @@ protocol. A metric of a pack is scored by the function that its card names in <c
 </tr>
 </tbody>
 </table>
+<p><strong>Calibration</strong> (#696). <code>ece</code> and <code>brier</code> measure whether a probability of 0.8 is right 80% of
+the time; they are secondary metrics, and no board ranks by them.</p>
+<ol>
+<li><code>ece</code>: the samples go in 15 bins of equal width by their highest probability, a value <code>c</code> in
+   bin <code>ceil(15 c) - 1</code> (bins <code>(lo, hi]</code>, as Guo et al., 2017; the first bin takes 0). The ECE
+   is the mean over the bins, weighted by their share of the samples, of
+   <code>|accuracy - mean confidence|</code>. Off the bin edges it equals torchmetrics
+   <code>MulticlassCalibrationError(norm="l1", n_bins=15)</code>, which puts a value on an edge in the
+   upper bin.</li>
+<li><code>brier</code>: the mean over the samples of <code>sum_k (p_k - y_k)^2</code>, <code>y</code> the one-hot label, from 0 to
+   2 (scikit-learn <code>brier_score_loss</code> with several classes).</li>
+<li>Multi-label protocols score each class against its positive label: <code>ece_&lt;class&gt;</code> and
+   <code>brier_&lt;class&gt;</code> over the samples whose label of that class is 0 or 1, and <code>ece_mean</code> and
+   <code>brier_mean</code>, their means over the classes. A sample without a prediction is left out.</li>
+<li>Only probabilities are scored: a single-label score outside [0, 1] or a row whose sum is away
+   from 1, and a multi-label score outside [0, 1], are refused. A model that rescales its
+   probabilities is scored on the probabilities it gives: the TorchXRayVision classifiers map
+   each threshold to 0.5, which keeps their AUROC and changes their calibration.</li>
+<li><code>tysirai runs score RUN ece brier</code> scores a stored run again from its predictions, with
+   metrics that its protocol does not list; the model does not run again.</li>
+</ol>
 <p>The modifiers <code>_closed</code> and <code>_open</code> of the VQA metrics, the subsets of <code>ap@&lt;subset&gt;</code> and the
 groups of <code>mae</code> are parts of the samples chosen by the protocol (<a href="../protocols/">Protocols</a>).</p>
 <h2 id="4-adding-a-metric">4. Adding a metric<a class="headerlink" href="#4-adding-a-metric" title="Permanent link">&para;</a></h2>
@@ -3690,6 +4723,360 @@ of its family (<code>n</code>, <code>total</code>, <code>failures</code>), nor e
 no bootstrap interval of the family. The
 <code>epsilon_error</code> of the age pack (<a href="https://github.com/tysirai/tysirai/blob/main/src/tysirai/packs/age/metrics/__init__.py"><code>tysirai.packs.age.metrics</code></a>)
 is such a metric, and its values are the values of the core function it replaced.</p>
+<h2 id="5-the-formulas">5. The formulas<a class="headerlink" href="#5-the-formulas" title="Permanent link">&para;</a></h2>
+<p>The equation and the symbols of each card, written from the cards by
+<code>scripts/metric_formulas.py</code>. <span class="arithmatex">\(\mathbf{1}[\cdot]\)</span> is 1 when the condition holds, else 0. The
+<code>definition</code> of the card holds the edge cases that an equation leaves out.</p>
+<!-- formulas -->
+
+<h3 id="accuracy"><code>accuracy</code><a class="headerlink" href="#accuracy" title="Permanent link">&para;</a></h3>
+<p>Accuracy.</p>
+<div class="arithmatex">\mathrm{Accuracy} = \frac{1}{N} \sum_{i=1}^{N} \mathbf{1}[\hat{y}_i = y_i]</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of samples</li>
+<li><span class="arithmatex">\(\hat{y}_i\)</span>: predicted class of sample i</li>
+<li><span class="arithmatex">\(y_i\)</span>: label of sample i</li>
+</ul>
+<h3 id="ap_wider_face"><code>ap_wider_face</code><a class="headerlink" href="#ap_wider_face" title="Permanent link">&para;</a></h3>
+<p>Average precision, as the evaluation of WIDER FACE.</p>
+<div class="arithmatex">\mathrm{AP} = \sum_{t=1}^{1000} (r_t - r_{t-1}) \max_{u \ge t} p_u, \quad p_t = \frac{F_t}{D_t}, \quad r_t = \frac{F_t}{G}, \quad r_0 = 0</div>
+<ul>
+<li><span class="arithmatex">\(t\)</span>: index of the score threshold 1 - t / 1000</li>
+<li><span class="arithmatex">\(p_t\)</span>: precision at threshold t</li>
+<li><span class="arithmatex">\(r_t\)</span>: recall at threshold t</li>
+<li><span class="arithmatex">\(F_t\)</span>: faces of the subset found by the predictions at or above threshold t, summed over the images</li>
+<li><span class="arithmatex">\(D_t\)</span>: predictions at or above threshold t, without those matched to a face outside the subset</li>
+<li><span class="arithmatex">\(G\)</span>: number of faces of the subset</li>
+</ul>
+<h3 id="auroc"><code>auroc</code><a class="headerlink" href="#auroc" title="Permanent link">&para;</a></h3>
+<p>Area under the ROC curve, one label per sample.</p>
+<div class="arithmatex">\mathrm{AUROC} = \frac{1}{|C|} \sum_{c \in C} \frac{1}{P_c Q_c} \sum_{i:\, y_i = c} \; \sum_{j:\, y_j \ne c} \left(\mathbf{1}[p_{ic} &gt; p_{jc}] + \tfrac{1}{2}\,\mathbf{1}[p_{ic} = p_{jc}]\right)</div>
+<ul>
+<li><span class="arithmatex">\(C\)</span>: classes with both label values; class 1 only when there are two classes</li>
+<li><span class="arithmatex">\(P_c\)</span>: number of samples of class c</li>
+<li><span class="arithmatex">\(Q_c\)</span>: number of samples of the other classes</li>
+<li><span class="arithmatex">\(p_{ic}\)</span>: score of class c for sample i</li>
+<li><span class="arithmatex">\(y_i\)</span>: label of sample i</li>
+</ul>
+<h3 id="auroc_class"><code>auroc_class</code><a class="headerlink" href="#auroc_class" title="Permanent link">&para;</a></h3>
+<p>Area under the ROC curve of one class.</p>
+<div class="arithmatex">\mathrm{AUROC} = \frac{1}{P Q} \sum_{i:\, y_i = 1} \; \sum_{j:\, y_j = 0} \left(\mathbf{1}[p_i &gt; p_j] + \tfrac{1}{2}\,\mathbf{1}[p_i = p_j]\right)</div>
+<ul>
+<li><span class="arithmatex">\(P\)</span>: number of samples whose label of the class is 1</li>
+<li><span class="arithmatex">\(Q\)</span>: number of samples whose label of the class is 0</li>
+<li><span class="arithmatex">\(p_i\)</span>: score of the class for sample i</li>
+<li><span class="arithmatex">\(y_i\)</span>: label of the class for sample i</li>
+</ul>
+<h3 id="auroc_mean"><code>auroc_mean</code><a class="headerlink" href="#auroc_mean" title="Permanent link">&para;</a></h3>
+<p>Mean area under the ROC curve over the classes.</p>
+<div class="arithmatex">\mathrm{AUROC}_{\mathrm{mean}} = \frac{1}{|C|} \sum_{c \in C} \mathrm{AUROC}_c</div>
+<ul>
+<li><span class="arithmatex">\(C\)</span>: classes whose AUROC is defined</li>
+<li><span class="arithmatex">\(\mathrm{AUROC}_c\)</span>: AUROC of class c (card auroc_class)</li>
+</ul>
+<h3 id="balanced_accuracy"><code>balanced_accuracy</code><a class="headerlink" href="#balanced_accuracy" title="Permanent link">&para;</a></h3>
+<p>Balanced accuracy.</p>
+<div class="arithmatex">\mathrm{BA} = \frac{1}{|C|} \sum_{c \in C} \frac{TP_c}{TP_c + FN_c}</div>
+<ul>
+<li><span class="arithmatex">\(C\)</span>: classes that are a label</li>
+<li><span class="arithmatex">\(TP_c\)</span>: samples of class c predicted as c</li>
+<li><span class="arithmatex">\(FN_c\)</span>: samples of class c predicted as another class</li>
+</ul>
+<h3 id="brier"><code>brier</code><a class="headerlink" href="#brier" title="Permanent link">&para;</a></h3>
+<p>Brier score.</p>
+<div class="arithmatex">\mathrm{BS} = \frac{1}{N} \sum_{i=1}^{N} \sum_{k=1}^{K} (p_{ik} - y_{ik})^2</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of samples</li>
+<li><span class="arithmatex">\(K\)</span>: number of classes</li>
+<li><span class="arithmatex">\(p_{ik}\)</span>: probability of class k for sample i</li>
+<li><span class="arithmatex">\(y_{ik}\)</span>: 1 when class k is the label of sample i, else 0</li>
+</ul>
+<h3 id="brier_class"><code>brier_class</code><a class="headerlink" href="#brier_class" title="Permanent link">&para;</a></h3>
+<p>Brier score of one class.</p>
+<div class="arithmatex">\mathrm{BS} = \frac{1}{N} \sum_{i=1}^{N} (p_i - y_i)^2</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of samples whose label of the class is 0 or 1</li>
+<li><span class="arithmatex">\(p_i\)</span>: probability of the class for sample i</li>
+<li><span class="arithmatex">\(y_i\)</span>: label of the class for sample i</li>
+</ul>
+<h3 id="brier_mean"><code>brier_mean</code><a class="headerlink" href="#brier_mean" title="Permanent link">&para;</a></h3>
+<p>Mean Brier score over the classes.</p>
+<div class="arithmatex">\mathrm{BS}_{\mathrm{mean}} = \frac{1}{|C|} \sum_{c \in C} \mathrm{BS}_c</div>
+<ul>
+<li><span class="arithmatex">\(C\)</span>: classes whose Brier score is defined</li>
+<li><span class="arithmatex">\(\mathrm{BS}_c\)</span>: Brier score of class c (card brier_class)</li>
+</ul>
+<h3 id="class_accuracy"><code>class_accuracy</code><a class="headerlink" href="#class_accuracy" title="Permanent link">&para;</a></h3>
+<p>Accuracy over classes of a number.</p>
+<div class="arithmatex">\mathrm{Accuracy} = \frac{1}{N} \sum_{i=1}^{N} \mathbf{1}[\hat{c}_i = c_i]</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of samples</li>
+<li><span class="arithmatex">\(\hat{c}_i\)</span>: predicted class index of sample i, rounded to the nearest integer</li>
+<li><span class="arithmatex">\(c_i\)</span>: index of the class that holds the target of sample i; a target below the first edge is never right</li>
+</ul>
+<h3 id="cs"><code>cs</code><a class="headerlink" href="#cs" title="Permanent link">&para;</a></h3>
+<p>Cumulative score.</p>
+<div class="arithmatex">\mathrm{CS}@k = \frac{1}{N} \sum_{i=1}^{N} \mathbf{1}\big[\,|\hat{y}_i - y_i| \le k\,\big]</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of samples</li>
+<li><span class="arithmatex">\(\hat{y}_i\)</span>: prediction for sample i</li>
+<li><span class="arithmatex">\(y_i\)</span>: target of sample i</li>
+<li><span class="arithmatex">\(k\)</span>: largest error counted as right, in the unit of the target</li>
+</ul>
+<h3 id="dice"><code>dice</code><a class="headerlink" href="#dice" title="Permanent link">&para;</a></h3>
+<p>Dice, per image.</p>
+<div class="arithmatex">\mathrm{Dice} = \frac{1}{N} \sum_{i=1}^{N} \frac{2\,TP_i + s}{2\,TP_i + FP_i + FN_i + s}</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of images</li>
+<li><span class="arithmatex">\(TP_i\)</span>: true positives among the pixels of image i</li>
+<li><span class="arithmatex">\(FP_i\)</span>: false positives among the pixels of image i</li>
+<li><span class="arithmatex">\(FN_i\)</span>: false negatives among the pixels of image i</li>
+<li><span class="arithmatex">\(s\)</span>: smoothing term, 1e-7</li>
+</ul>
+<h3 id="ece"><code>ece</code><a class="headerlink" href="#ece" title="Permanent link">&para;</a></h3>
+<p>Expected calibration error.</p>
+<div class="arithmatex">\mathrm{ECE} = \sum_{m=1}^{15} \frac{|B_m|}{N} \left|\mathrm{acc}(B_m) - \mathrm{conf}(B_m)\right|</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of samples</li>
+<li><span class="arithmatex">\(B_m\)</span>: samples whose highest probability is in bin m, ((m - 1) / 15, m / 15]</li>
+<li><span class="arithmatex">\(\mathrm{acc}(B_m)\)</span>: share of the samples of the bin whose predicted class is the label</li>
+<li><span class="arithmatex">\(\mathrm{conf}(B_m)\)</span>: mean highest probability of the samples of the bin</li>
+</ul>
+<h3 id="ece_class"><code>ece_class</code><a class="headerlink" href="#ece_class" title="Permanent link">&para;</a></h3>
+<p>Expected calibration error of one class.</p>
+<div class="arithmatex">\mathrm{ECE} = \sum_{m=1}^{15} \frac{|B_m|}{N} \left|\mathrm{pos}(B_m) - \mathrm{conf}(B_m)\right|</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of samples whose label of the class is 0 or 1</li>
+<li><span class="arithmatex">\(B_m\)</span>: samples whose probability of the class is in bin m, ((m - 1) / 15, m / 15]</li>
+<li><span class="arithmatex">\(\mathrm{pos}(B_m)\)</span>: share of the samples of the bin whose label of the class is 1</li>
+<li><span class="arithmatex">\(\mathrm{conf}(B_m)\)</span>: mean probability of the class over the samples of the bin</li>
+</ul>
+<h3 id="ece_mean"><code>ece_mean</code><a class="headerlink" href="#ece_mean" title="Permanent link">&para;</a></h3>
+<p>Mean expected calibration error over the classes.</p>
+<div class="arithmatex">\mathrm{ECE}_{\mathrm{mean}} = \frac{1}{|C|} \sum_{c \in C} \mathrm{ECE}_c</div>
+<ul>
+<li><span class="arithmatex">\(C\)</span>: classes whose ECE is defined</li>
+<li><span class="arithmatex">\(\mathrm{ECE}_c\)</span>: ECE of class c (card ece_class)</li>
+</ul>
+<h3 id="eer"><code>eer</code><a class="headerlink" href="#eer" title="Permanent link">&para;</a></h3>
+<p>Equal error rate.</p>
+<div class="arithmatex">\mathrm{EER} = \frac{\mathrm{FAR}(t^*) + \mathrm{FRR}(t^*)}{2}, \quad t^* = \arg\min_{t \in T} |\mathrm{FAR}(t) - \mathrm{FRR}(t)|</div>
+<ul>
+<li><span class="arithmatex">\(T\)</span>: scores of the trials</li>
+<li><span class="arithmatex">\(t^*\)</span>: threshold where the two rates are closest</li>
+<li><span class="arithmatex">\(\mathrm{FAR}(t)\)</span>: share of the negative trials with a score of at least t</li>
+<li><span class="arithmatex">\(\mathrm{FRR}(t)\)</span>: share of the positive trials with a score below t</li>
+</ul>
+<h3 id="eer_roc"><code>eer_roc</code><a class="headerlink" href="#eer_roc" title="Permanent link">&para;</a></h3>
+<p>Equal error rate over the ROC points.</p>
+<div class="arithmatex">\mathrm{EER} = \frac{\mathrm{FAR}(t^*) + \mathrm{FRR}(t^*)}{2}, \quad t^* = \arg\min_{t \in T} |\mathrm{FAR}(t) - \mathrm{FRR}(t)|</div>
+<ul>
+<li><span class="arithmatex">\(T\)</span>: thresholds of the points of the ROC curve, collinear points dropped</li>
+<li><span class="arithmatex">\(t^*\)</span>: threshold where the two rates are closest</li>
+<li><span class="arithmatex">\(\mathrm{FAR}(t)\)</span>: share of the negative trials with a score of at least t</li>
+<li><span class="arithmatex">\(\mathrm{FRR}(t)\)</span>: share of the positive trials with a score below t</li>
+</ul>
+<h3 id="epsilon_error"><code>epsilon_error</code><a class="headerlink" href="#epsilon_error" title="Permanent link">&para;</a></h3>
+<p>Epsilon-error of apparent age.</p>
+<div class="arithmatex">\epsilon = \frac{1}{N} \sum_{i=1}^{N} \left(1 - \exp\left(-\frac{(x_i - \mu_i)^2}{2 \sigma_i^2}\right)\right)</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of samples with a prediction</li>
+<li><span class="arithmatex">\(x_i\)</span>: predicted age of sample i</li>
+<li><span class="arithmatex">\(\mu_i\)</span>: mean of the votes of the annotators for sample i</li>
+<li><span class="arithmatex">\(\sigma_i\)</span>: standard deviation of these votes</li>
+</ul>
+<h3 id="exact_match"><code>exact_match</code><a class="headerlink" href="#exact_match" title="Permanent link">&para;</a></h3>
+<p>Exact match of an answer.</p>
+<div class="arithmatex">\mathrm{EM} = \frac{1}{N} \sum_{i=1}^{N} \mathbf{1}[\hat{a}_i = a_i]</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of questions of the part (all, closed or open)</li>
+<li><span class="arithmatex">\(\hat{a}_i\)</span>: normalized answer to question i</li>
+<li><span class="arithmatex">\(a_i\)</span>: normalized label of question i</li>
+</ul>
+<h3 id="f1"><code>f1</code><a class="headerlink" href="#f1" title="Permanent link">&para;</a></h3>
+<p>F1 of the positive class.</p>
+<div class="arithmatex">F_1 = \frac{2\,TP}{2\,TP + FP + FN}</div>
+<ul>
+<li><span class="arithmatex">\(TP\)</span>: true positives of class 1</li>
+<li><span class="arithmatex">\(FP\)</span>: false positives of class 1</li>
+<li><span class="arithmatex">\(FN\)</span>: false negatives of class 1</li>
+</ul>
+<h3 id="f1_macro"><code>f1_macro</code><a class="headerlink" href="#f1_macro" title="Permanent link">&para;</a></h3>
+<p>Macro F1.</p>
+<div class="arithmatex">F_1^{\mathrm{macro}} = \frac{1}{|C|} \sum_{c \in C} \frac{2\,TP_c}{2\,TP_c + FP_c + FN_c}</div>
+<ul>
+<li><span class="arithmatex">\(C\)</span>: classes that are a label or a prediction</li>
+<li><span class="arithmatex">\(TP_c\)</span>: samples of class c predicted as c</li>
+<li><span class="arithmatex">\(FP_c\)</span>: samples of another class predicted as c</li>
+<li><span class="arithmatex">\(FN_c\)</span>: samples of class c predicted as another class</li>
+</ul>
+<h3 id="f1_macro_by"><code>f1_macro_by</code><a class="headerlink" href="#f1_macro_by" title="Permanent link">&para;</a></h3>
+<p>Macro F1 over the values of a layer.</p>
+<div class="arithmatex">F_1^{\mathrm{by}} = \frac{1}{|V|} \sum_{v \in V} \frac{2\,TP_v}{2\,TP_v + FP_v + FN_v}</div>
+<ul>
+<li><span class="arithmatex">\(V\)</span>: values of the layer; the F1 of a value is 0 for a zero denominator</li>
+<li><span class="arithmatex">\(TP_v\)</span>: true positives of class 1 among the samples of value v</li>
+<li><span class="arithmatex">\(FP_v\)</span>: false positives of class 1 among the samples of value v</li>
+<li><span class="arithmatex">\(FN_v\)</span>: false negatives of class 1 among the samples of value v</li>
+</ul>
+<h3 id="hd95"><code>hd95</code><a class="headerlink" href="#hd95" title="Permanent link">&para;</a></h3>
+<p>95th percentile Hausdorff distance.</p>
+<div class="arithmatex">\mathrm{HD95} = \frac{1}{N} \sum_{i=1}^{N} P_{95}\!\left(\{d(a, \partial Y_i) : a \in \partial \hat{Y}_i\} \uplus \{d(b, \partial \hat{Y}_i) : b \in \partial Y_i\}\right)</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of images</li>
+<li><span class="arithmatex">\(P_{95}\)</span>: 95th percentile of the distances of both sets pooled</li>
+<li><span class="arithmatex">\(\partial \hat{Y}_i\)</span>: border pixels of the predicted mask of image i</li>
+<li><span class="arithmatex">\(\partial Y_i\)</span>: border pixels of the label mask of image i</li>
+<li><span class="arithmatex">\(d\)</span>: Euclidean distance from a pixel to the nearest pixel of a border</li>
+</ul>
+<h3 id="iou"><code>iou</code><a class="headerlink" href="#iou" title="Permanent link">&para;</a></h3>
+<p>Intersection over union, per image.</p>
+<div class="arithmatex">\mathrm{IoU} = \frac{1}{N} \sum_{i=1}^{N} \frac{TP_i + s}{TP_i + FP_i + FN_i + s}</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of images</li>
+<li><span class="arithmatex">\(TP_i\)</span>: true positives among the pixels of image i</li>
+<li><span class="arithmatex">\(FP_i\)</span>: false positives among the pixels of image i</li>
+<li><span class="arithmatex">\(FN_i\)</span>: false negatives among the pixels of image i</li>
+<li><span class="arithmatex">\(s\)</span>: smoothing term, 1e-7</li>
+</ul>
+<h3 id="mae"><code>mae</code><a class="headerlink" href="#mae" title="Permanent link">&para;</a></h3>
+<p>Mean absolute error.</p>
+<div class="arithmatex">\mathrm{MAE} = \frac{1}{N} \sum_{i=1}^{N} |\hat{y}_i - y_i|</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of samples with a prediction</li>
+<li><span class="arithmatex">\(\hat{y}_i\)</span>: prediction for sample i</li>
+<li><span class="arithmatex">\(y_i\)</span>: target of sample i</li>
+</ul>
+<h3 id="one_minus_ned"><code>one_minus_ned</code><a class="headerlink" href="#one_minus_ned" title="Permanent link">&para;</a></h3>
+<p>1 - normalized edit distance.</p>
+<div class="arithmatex">1 - \mathrm{NED} = \frac{1}{N} \sum_{i=1}^{N} \left(1 - \frac{d(\hat{t}_i, t_i)}{\max(|\hat{t}_i|, |t_i|)}\right)</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of samples</li>
+<li><span class="arithmatex">\(\hat{t}_i\)</span>: normalized prediction for sample i</li>
+<li><span class="arithmatex">\(t_i\)</span>: normalized label of sample i</li>
+<li><span class="arithmatex">\(d\)</span>: Levenshtein distance</li>
+</ul>
+<h3 id="one_off"><code>one_off</code><a class="headerlink" href="#one_off" title="Permanent link">&para;</a></h3>
+<p>One-off accuracy.</p>
+<div class="arithmatex">\mathrm{Accuracy}_{\pm 1} = \frac{1}{N} \sum_{i=1}^{N} \mathbf{1}\big[\,|\hat{c}_i - c_i| \le 1\,\big]</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of samples</li>
+<li><span class="arithmatex">\(\hat{c}_i\)</span>: predicted class index of sample i, rounded to the nearest integer</li>
+<li><span class="arithmatex">\(c_i\)</span>: index of the class that holds the target of sample i; a target below the first edge is never right</li>
+</ul>
+<h3 id="pixel_accuracy"><code>pixel_accuracy</code><a class="headerlink" href="#pixel_accuracy" title="Permanent link">&para;</a></h3>
+<p>Pixel accuracy, per image.</p>
+<div class="arithmatex">\mathrm{Accuracy} = \frac{1}{N} \sum_{i=1}^{N} \frac{TP_i + TN_i + s}{TP_i + TN_i + FP_i + FN_i + s}</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of images</li>
+<li><span class="arithmatex">\(TP_i\)</span>: true positives among the pixels of image i</li>
+<li><span class="arithmatex">\(TN_i\)</span>: true negatives among the pixels of image i</li>
+<li><span class="arithmatex">\(FP_i\)</span>: false positives among the pixels of image i</li>
+<li><span class="arithmatex">\(FN_i\)</span>: false negatives among the pixels of image i</li>
+<li><span class="arithmatex">\(s\)</span>: smoothing term, 1e-7</li>
+</ul>
+<h3 id="pixel_precision"><code>pixel_precision</code><a class="headerlink" href="#pixel_precision" title="Permanent link">&para;</a></h3>
+<p>Pixel precision, per image.</p>
+<div class="arithmatex">\mathrm{Precision} = \frac{1}{N} \sum_{i=1}^{N} \frac{TP_i + s}{TP_i + FP_i + s}</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of images</li>
+<li><span class="arithmatex">\(TP_i\)</span>: true positives among the pixels of image i</li>
+<li><span class="arithmatex">\(FP_i\)</span>: false positives among the pixels of image i</li>
+<li><span class="arithmatex">\(s\)</span>: smoothing term, 1e-7</li>
+</ul>
+<h3 id="pixel_recall"><code>pixel_recall</code><a class="headerlink" href="#pixel_recall" title="Permanent link">&para;</a></h3>
+<p>Pixel recall, per image.</p>
+<div class="arithmatex">\mathrm{Recall} = \frac{1}{N} \sum_{i=1}^{N} \frac{TP_i + s}{TP_i + FN_i + s}</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of images</li>
+<li><span class="arithmatex">\(TP_i\)</span>: true positives among the pixels of image i</li>
+<li><span class="arithmatex">\(FN_i\)</span>: false negatives among the pixels of image i</li>
+<li><span class="arithmatex">\(s\)</span>: smoothing term, 1e-7</li>
+</ul>
+<h3 id="pixel_specificity"><code>pixel_specificity</code><a class="headerlink" href="#pixel_specificity" title="Permanent link">&para;</a></h3>
+<p>Pixel specificity, per image.</p>
+<div class="arithmatex">\mathrm{Specificity} = \frac{1}{N} \sum_{i=1}^{N} \frac{TN_i + s}{TN_i + FP_i + s}</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of images</li>
+<li><span class="arithmatex">\(TN_i\)</span>: true negatives among the pixels of image i</li>
+<li><span class="arithmatex">\(FP_i\)</span>: false positives among the pixels of image i</li>
+<li><span class="arithmatex">\(s\)</span>: smoothing term, 1e-7</li>
+</ul>
+<h3 id="pooled_dice"><code>pooled_dice</code><a class="headerlink" href="#pooled_dice" title="Permanent link">&para;</a></h3>
+<p>Dice, pooled over the images.</p>
+<div class="arithmatex">\mathrm{Dice}_{\mathrm{pooled}} = \frac{2 \sum_i TP_i + s}{2 \sum_i TP_i + \sum_i FP_i + \sum_i FN_i + s}</div>
+<ul>
+<li><span class="arithmatex">\(TP_i\)</span>: true positives among the pixels of image i</li>
+<li><span class="arithmatex">\(FP_i\)</span>: false positives among the pixels of image i</li>
+<li><span class="arithmatex">\(FN_i\)</span>: false negatives among the pixels of image i</li>
+<li><span class="arithmatex">\(s\)</span>: smoothing term, 1e-7</li>
+</ul>
+<h3 id="pooled_iou"><code>pooled_iou</code><a class="headerlink" href="#pooled_iou" title="Permanent link">&para;</a></h3>
+<p>Intersection over union, pooled over the images.</p>
+<div class="arithmatex">\mathrm{IoU}_{\mathrm{pooled}} = \frac{\sum_i TP_i + s}{\sum_i TP_i + \sum_i FP_i + \sum_i FN_i + s}</div>
+<ul>
+<li><span class="arithmatex">\(TP_i\)</span>: true positives among the pixels of image i</li>
+<li><span class="arithmatex">\(FP_i\)</span>: false positives among the pixels of image i</li>
+<li><span class="arithmatex">\(FN_i\)</span>: false negatives among the pixels of image i</li>
+<li><span class="arithmatex">\(s\)</span>: smoothing term, 1e-7</li>
+</ul>
+<h3 id="precision"><code>precision</code><a class="headerlink" href="#precision" title="Permanent link">&para;</a></h3>
+<p>Precision.</p>
+<div class="arithmatex">\mathrm{Precision} = \frac{TP}{TP + FP}</div>
+<ul>
+<li><span class="arithmatex">\(TP\)</span>: true positives of class 1</li>
+<li><span class="arithmatex">\(FP\)</span>: false positives of class 1</li>
+</ul>
+<h3 id="quadratic_kappa"><code>quadratic_kappa</code><a class="headerlink" href="#quadratic_kappa" title="Permanent link">&para;</a></h3>
+<p>Cohen's kappa with quadratic weights.</p>
+<div class="arithmatex">\kappa = 1 - \frac{\sum_{i,j} (i - j)^2 \, O_{ij}}{\sum_{i,j} (i - j)^2 \, E_{ij}}, \quad E_{ij} = \frac{1}{N} \sum_{k} O_{ik} \sum_{k} O_{kj}</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of samples</li>
+<li><span class="arithmatex">\(O_{ij}\)</span>: number of samples of class i predicted as class j</li>
+<li><span class="arithmatex">\(E_{ij}\)</span>: number expected by chance from the labels and the predictions</li>
+</ul>
+<h3 id="recall"><code>recall</code><a class="headerlink" href="#recall" title="Permanent link">&para;</a></h3>
+<p>Recall.</p>
+<div class="arithmatex">\mathrm{Recall} = \frac{TP}{TP + FN}</div>
+<ul>
+<li><span class="arithmatex">\(TP\)</span>: true positives of class 1</li>
+<li><span class="arithmatex">\(FN\)</span>: false negatives of class 1</li>
+</ul>
+<h3 id="specificity"><code>specificity</code><a class="headerlink" href="#specificity" title="Permanent link">&para;</a></h3>
+<p>Specificity.</p>
+<div class="arithmatex">\mathrm{Specificity} = \frac{TN}{TN + FP}</div>
+<ul>
+<li><span class="arithmatex">\(TN\)</span>: true negatives of class 1</li>
+<li><span class="arithmatex">\(FP\)</span>: false positives of class 1</li>
+</ul>
+<h3 id="tar_at_far"><code>tar_at_far</code><a class="headerlink" href="#tar_at_far" title="Permanent link">&para;</a></h3>
+<p>True acceptance rate at a false acceptance rate.</p>
+<div class="arithmatex">\mathrm{TAR}@x = \frac{1}{P} \sum_{i=1}^{P} \mathbf{1}[s_i \ge \tau], \quad \tau = n_{(r)}, \quad r = \lfloor x Q / 100 \rfloor</div>
+<ul>
+<li><span class="arithmatex">\(x\)</span>: false acceptance rate in percent</li>
+<li><span class="arithmatex">\(P\)</span>: number of positive trials</li>
+<li><span class="arithmatex">\(Q\)</span>: number of negative trials</li>
+<li><span class="arithmatex">\(s_i\)</span>: score of positive trial i</li>
+<li><span class="arithmatex">\(\tau\)</span>: threshold</li>
+<li><span class="arithmatex">\(n_{(r)}\)</span>: score of rank r among the negative trials, from the highest, the rank counted from 0</li>
+</ul>
+<h3 id="token_recall"><code>token_recall</code><a class="headerlink" href="#token_recall" title="Permanent link">&para;</a></h3>
+<p>Token recall of an answer.</p>
+<div class="arithmatex">\mathrm{TR} = \frac{1}{N} \sum_{i=1}^{N} \frac{1}{|W_i|} \sum_{w \in W_i} \mathbf{1}[w \in A_i]</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of questions of the part (all, closed or open)</li>
+<li><span class="arithmatex">\(W_i\)</span>: words of the normalized label of question i, repeated words counted each time; for a label without words the value is 1 when the answer has none either, else 0</li>
+<li><span class="arithmatex">\(A_i\)</span>: set of the words of the normalized answer to question i</li>
+</ul>
+<h3 id="word_accuracy"><code>word_accuracy</code><a class="headerlink" href="#word_accuracy" title="Permanent link">&para;</a></h3>
+<p>Word accuracy.</p>
+<div class="arithmatex">\mathrm{WA} = \frac{1}{N} \sum_{i=1}^{N} \mathbf{1}[\hat{t}_i = t_i]</div>
+<ul>
+<li><span class="arithmatex">\(N\)</span>: number of samples</li>
+<li><span class="arithmatex">\(\hat{t}_i\)</span>: normalized prediction for sample i</li>
+<li><span class="arithmatex">\(t_i\)</span>: normalized label of sample i</li>
+</ul>
+<!-- /formulas -->
 
 
 
@@ -3800,8 +5187,10 @@ is such a metric, and its values are the values of the core function it replaced
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

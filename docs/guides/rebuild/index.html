@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -611,6 +613,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3164,6 +3193,8 @@
       
         
       
+        
+      
     
     
     
@@ -3227,7 +3258,7 @@
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="nv">head.safetensors</span><span class="p p-Indicator">,</span><span class="nt"> sha256</span><span class="p">:</span><span class="w"> </span><span class="nv">&lt;sha256&gt;</span><span class="p p-Indicator">}</span>
 </code></pre></div>
 <h2 id="2-the-weight-map">2. The weight map<a class="headerlink" href="#2-the-weight-map" title="Permanent link">&para;</a></h2>
-<p><code>weight_map.yaml</code> turns the tensors of the original checkpoint into the state dict of the graph. The rules run in order, on the merged and prefixed tensors of all sources. Each rule matches tensor names with a regular expression on the whole name, and must match at least one tensor.</p>
+<p><code>weight_map.yaml</code> turns the tensors of the original checkpoint into the state dict of the graph. The rules run in order, on the merged and prefixed tensors of all sources. Each rule matches tensor names with a regular expression on the whole name, and must match at least one tensor. A pattern with a repetition of variable count inside another repetition, such as <code>(a+)+</code> or <code>(.*)*</code>, is refused when the map is read: Python matches it with no time limit, and its time can double with each character of a name.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">weight-map/1</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">state_dict</span><span class="w">                  </span><span class="c1"># nested state dict in each original file (optional)</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nt">rules</span><span class="p">:</span>
@@ -3420,8 +3451,10 @@ them and makes the weights. For other sources, the error gives the command to ru
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

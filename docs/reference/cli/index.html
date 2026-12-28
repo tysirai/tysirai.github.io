@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -442,6 +442,8 @@
       
         
       
+        
+      
     
     
     
@@ -609,6 +611,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3172,7 +3201,7 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
 <tbody>
 <tr>
 <td><code>tysirai validate GRAPH</code></td>
-<td>Validate a graph file, or a stack of components, without loading any weights.</td>
+<td>Validate a graph file, or a stack of components, without loading any weights; <code>--shape NAME=3x32x100</code> also tries each node of a graph on inputs of these sizes.</td>
 <td><a href="../../start/quickstart/">Quickstart</a></td>
 </tr>
 <tr>
@@ -3207,7 +3236,7 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
 </tr>
 <tr>
 <td><code>tysirai export NAME</code></td>
-<td>Export the network of a model to ONNX or TensorFlow Lite (<code>--to tflite</code>) and check it on the fidelity set (needs the <code>onnx</code> or <code>tflite</code> extra).</td>
+<td>Export the network of a model to ONNX or TensorFlow Lite (<code>--to tflite</code>) and check it on the fidelity set; <code>--precision fp16</code> or <code>int8</code> for a smaller ONNX file (needs the <code>onnx</code> or <code>tflite</code> extra).</td>
 <td><a href="../../guides/export/">Exporting a model</a></td>
 </tr>
 <tr>
@@ -3234,13 +3263,23 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
 </tr>
 <tr>
 <td><code>tysirai literature [TOPIC]</code></td>
-<td>Show the results that papers report on a topic, not run here; without a topic, the list of topics. <code>--dataset</code>, <code>--metric</code>, <code>--year</code>, <code>--status</code>, <code>--query</code>, <code>--limit</code>.</td>
+<td>Show the results that papers report on a topic, not run here; without a topic, the list of topics. <code>--dataset</code>, <code>--metric</code>, <code>--year</code>, <code>--status</code>, <code>--query</code>, <code>--limit</code>. The tables are a fixed version, named in the output, downloaded once and checked; <code>TYSIRAI_LITERATURE=tysirai/literature</code> reads the latest.</td>
 <td><a href="https://tysirai.com/literature/">Literature tables</a></td>
 </tr>
 <tr>
 <td><code>tysirai data scan FOLDERS</code></td>
-<td>Recognize local copies of the catalog datasets, check their files, record them.</td>
+<td>Recognize local copies of the catalog datasets, check their files, record them; <code>--verify</code> hashes every file again.</td>
 <td><a href="../../guides/data/">Datasets</a></td>
+</tr>
+<tr>
+<td><code>tysirai data overlap A:SPLIT B:SPLIT --out FILE</code></td>
+<td>Search the images of one split in another by content and write the pairs found; <code>--control</code>, <code>--max-distance</code>.</td>
+<td><a href="../../guides/data/">Datasets</a></td>
+</tr>
+<tr>
+<td><code>tysirai data make NAME --from DOWNLOAD --out FOLDER</code></td>
+<td>Write a dataset from its official files, when its card has a maker, check the result and record it.</td>
+<td><a href="../dataset-cards/">Dataset cards</a></td>
 </tr>
 <tr>
 <td><code>tysirai data list</code></td>
@@ -3259,17 +3298,32 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
 </tr>
 <tr>
 <td><code>tysirai evaluate MODEL --protocol P</code></td>
-<td>Evaluate a model on a protocol; the run is written to the run store, or reused. <code>--shard I/N</code> makes one shard of the run, for one GPU each.</td>
+<td>Evaluate a model on a protocol; the run is written to the run store, or reused. <code>--shard I/N</code> makes one shard of the run, for one GPU each. <code>--check</code> only checks that the evaluation can run.</td>
 <td><a href="../../guides/evaluation/">Evaluation and runs</a></td>
 </tr>
 <tr>
 <td><code>tysirai benchmark-latency MODEL</code></td>
-<td>Time a model one image at a time; print its latency and peak memory as JSON.</td>
+<td>Time a model on a text or image classification protocol, <code>--batch-size</code> images per call; print its latency, throughput and peak memory as JSON.</td>
 <td><a href="../../guides/evaluation/">Evaluation and runs</a></td>
 </tr>
 <tr>
 <td><code>tysirai runs list</code></td>
-<td>List the runs of the run store.</td>
+<td>List the runs of the run store; <code>--dataset</code>, <code>--model</code> and <code>--protocol</code> keep those that used a name, with or without its version, and <code>--outdated</code> those with a dataset card that changed since.</td>
+<td><a href="../../guides/evaluation/">Evaluation and runs</a></td>
+</tr>
+<tr>
+<td><code>tysirai runs score RUN METRIC...</code></td>
+<td>Score a stored run again from its predictions with other metrics of its protocol family, such as <code>ece</code> and <code>brier</code>, and print JSON; the model does not run.</td>
+<td><a href="../metrics/">Metrics</a></td>
+</tr>
+<tr>
+<td><code>tysirai compare RUN RUN...</code></td>
+<td>Compare runs of one protocol by pairs: the difference, its paired bootstrap interval, the p-value with Holm's correction and, for right or wrong metrics, McNemar's test; the versions and settings that differ between the runs; JSON, and a LaTeX table with <code>--latex</code>.</td>
+<td><a href="../../guides/evaluation/">Evaluation and runs</a></td>
+</tr>
+<tr>
+<td><code>tysirai score FILE --protocol P</code></td>
+<td>Score a prediction file made outside TysirAI on a single-label or text protocol, with the labels of the local copies; the run never ranks on a board.</td>
 <td><a href="../../guides/evaluation/">Evaluation and runs</a></td>
 </tr>
 <tr>
@@ -3284,11 +3338,21 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
 </tr>
 <tr>
 <td><code>tysirai train RECIPE --out DIR</code></td>
-<td>Train the model of a recipe (needs the <code>train</code> extra). <code>--track mlflow</code> also logs the curves to MLflow (the <code>mlflow</code> extra).</td>
+<td>Train the model of a recipe (needs the <code>train</code> extra). <code>--track mlflow</code> also logs the curves to MLflow (the <code>mlflow</code> extra); <code>--set FIELD=VALUE</code> changes a field of a <code>recipe/1</code> recipe for this run; <code>--check</code> only checks that the training can run.</td>
 <td><a href="../../guides/training/">Training</a></td>
 </tr>
 <tr>
-<td><code>tysirai leaderboard build SPEC</code></td>
+<td><code>tysirai evaluate-checkpoints RUN --protocol P</code></td>
+<td>Evaluate the checkpoints of a training folder on a validation split, one row per checkpoint; a second call evaluates only the new ones. <code>--every N</code>, <code>--allow-test</code>.</td>
+<td><a href="../../guides/training/">Training</a>, Section 3.4</td>
+</tr>
+<tr>
+<td><code>tysirai sweep FILE --out DIR</code></td>
+<td>Train every combination of values of a sweep file (<code>sweep/1</code>), one process per configuration; complete ones are skipped, <code>--device</code> (repeatable) runs one per device.</td>
+<td><a href="../../guides/training/">Training</a>, Section 3.3</td>
+</tr>
+<tr>
+<td><code>tysirai leaderboard build SPEC --out DIR</code></td>
 <td>Build a board: check one run per model, write the results and the predictions.</td>
 <td><a href="../leaderboards/">Leaderboards</a></td>
 </tr>
@@ -3310,7 +3374,7 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>tysirai mcp</code></td>
+<td><code>tysirai mcp --root DIR</code></td>
 <td>Start the MCP server: catalogs, models and literature as tools (needs the <code>mcp</code> extra).</td>
 <td><a href="../../guides/mcp/">MCP server</a></td>
 </tr>
@@ -3436,8 +3500,10 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

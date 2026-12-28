@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -574,6 +574,8 @@
       
         
       
+        
+      
     
     
     
@@ -741,6 +743,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3296,11 +3325,22 @@ CPU:</p>
 explain how to rebuild; each card says where the original data is and under which terms
 (<a href="../../guides/data/">Datasets</a>, <a href="../../packs/str/dataset-licenses/">STR dataset licenses</a>).</p>
 <h3 id="without-network">Without network<a class="headerlink" href="#without-network" title="Permanent link">&para;</a></h3>
-<p>Models and the catalog are kept in the cache after the first use. On a machine without
-network (a compute node, for example), set <code>HF_HUB_OFFLINE=1</code>: the cached versions are used: a
-model name without a version gives the latest cached version of that model, and the catalog stays
-at the version in use until <code>tysirai catalog refresh</code> runs with network. Without it, a command first tries to reach
-the Hub and fails after a timeout.</p>
+<p>Models and the catalog are kept in the cache after the first use.</p>
+<ol>
+<li>A name with a version (<code>tysirai/CRNN-STR@v1</code>) that is in the cache loads without asking the
+   Hub, so it also works when the Hub is down or refuses the request. Its files are checked
+   against their SHA-256 at every load, and a damaged file is downloaded again.</li>
+<li>A name without a version, or a version that is not in the cache, needs the Hub. A request for
+   the versions of a model that gets no answer ends with an error after 10 seconds
+   (<code>HF_HUB_ETAG_TIMEOUT</code> changes the limit). For a name without a version, the error names the
+   newest version in the cache.</li>
+<li>On a machine without network (a compute node, for example), set <code>HF_HUB_OFFLINE=1</code>: only the
+   cached versions are used. A model name without a version gives the latest cached version of
+   that model, and the catalog stays at the version in use until <code>tysirai catalog refresh</code> runs
+   with network.</li>
+</ol>
+<p>A published version does not change, so a load does not notice that a version was removed from
+the Hub. To ask the Hub again, delete the folder of that version in the cache.</p>
 <h2 id="5-combine-it-with-other-models">5. Combine it with other models<a class="headerlink" href="#5-combine-it-with-other-models" title="Permanent link">&para;</a></h2>
 <p>A stack puts published models in one graph, for example a face detector, an alignment and an
 age model: see <a href="../../reference/graph-format/">The graph format</a>, Section 9, and the example <code>examples/stacks/face_age.json</code>.</p>
@@ -3419,8 +3459,10 @@ age model: see <a href="../../reference/graph-format/">The graph format</a>, Sec
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

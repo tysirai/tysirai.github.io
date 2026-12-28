@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -437,6 +437,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#6-the-same-installation-on-a-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. The same installation on a cluster
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -526,6 +537,8 @@
   
     
     
+      
+        
       
         
       
@@ -724,6 +737,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3102,6 +3142,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#6-the-same-installation-on-a-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. The same installation on a cluster
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3202,7 +3253,7 @@
 
 
 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
-<p>TysirAI needs Python 3.11 or newer and PyTorch 2.6 or newer. It is tested on Linux and Windows.</p>
+<p>TysirAI needs Python 3.11 or newer and PyTorch 2.6 or newer; the extras for images, such as <code>vision</code>, need PyTorch 2.8 (torchvision 0.23). It is tested on Linux and Windows.</p>
 <h2 id="1-from-pypi">1. From PyPI<a class="headerlink" href="#1-from-pypi" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>tysirai
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>tysirai<span class="w"> </span>--version
@@ -3321,6 +3372,11 @@ model families, the evaluation and the training need extras:</p>
 <td><code>tysirai train --track mlflow</code>: training curves in the MLflow UI (<a href="../../guides/training/">Training</a>, Section 3.2)</td>
 </tr>
 <tr>
+<td><code>peft</code></td>
+<td>peft</td>
+<td><code>adapter</code> in a recipe: LoRA adapters (<a href="../../guides/training/">Training</a>, Section 1.6)</td>
+</tr>
+<tr>
 <td><code>dev</code></td>
 <td>pytest, ruff, mypy, pre-commit</td>
 <td>working on TysirAI itself</td>
@@ -3432,9 +3488,61 @@ shows how to use a GPU build with uv.</p>
 <p><a href="../../guides/data/">Datasets</a>, Section 3, lists every setting.</p>
 <h2 id="5-checking-a-downloaded-release">5. Checking a downloaded release<a class="headerlink" href="#5-checking-a-downloaded-release" title="Permanent link">&para;</a></h2>
 <p>From 0.1.3 on, the wheel and the source archive of each release (on PyPI and on the <a href="https://github.com/tysirai/tysirai/releases">GitHub release</a>) carry a signed build provenance attestation: a <a href="https://www.sigstore.dev/">Sigstore</a> signature that ties the file to the release workflow of <code>tysirai/tysirai</code> and to the commit it was built from. To check a file you downloaded:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>gh<span class="w"> </span>attestation<span class="w"> </span>verify<span class="w"> </span>tysirai-0.1.7-py3-none-any.whl<span class="w"> </span>--repo<span class="w"> </span>tysirai/tysirai<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>gh<span class="w"> </span>attestation<span class="w"> </span>verify<span class="w"> </span>tysirai-0.1.8-py3-none-any.whl<span class="w"> </span>--repo<span class="w"> </span>tysirai/tysirai<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>--signer-workflow<span class="w"> </span>tysirai/tysirai/.github/workflows/release.yml
 </code></pre></div>
+<h2 id="6-the-same-installation-on-a-cluster">6. The same installation on a cluster<a class="headerlink" href="#6-the-same-installation-on-a-cluster" title="Permanent link">&para;</a></h2>
+<p>A cluster job often runs on a node without network, and a result is only comparable when it
+was made with the same versions. The steps below were followed on Linux with an NVIDIA L4, from
+an empty environment to a <code>tysirai evaluate</code> without network, whose metrics were those of the
+published board run.</p>
+<ol>
+<li><strong>A fixed version with its extras.</strong> Name the version and every extra the job needs: on
+   Linux, the PyTorch wheels of PyPI are CUDA builds. A pack that reads local copies needs
+   <code>data</code>, and some packs need more (the brain pack reads MATLAB files with <code>matlab</code>); a missing
+   extra is named in the error.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>.<span class="w"> </span>venv/bin/activate
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tysirai[vision,data,matlab]==0.1.8"</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import torch; print(torch.__version__, torch.cuda.is_available())"</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>pip<span class="w"> </span>freeze<span class="w"> </span>&gt;<span class="w"> </span>requirements-lock.txt<span class="w">   </span><span class="c1"># the same packages for the next environment</span>
+</code></pre></div>
+<ol>
+<li><strong>Shared cache folders.</strong> Put the settings, the models, the catalog and the Hugging Face
+   files on a disk that the nodes see, and set the same variables in the job:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">TYSIRAI_HOME</span><span class="o">=</span>/shared/tysirai/home<span class="w"> </span><span class="nv">TYSIRAI_CACHE</span><span class="o">=</span>/shared/tysirai/cache
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">HF_HOME</span><span class="o">=</span>/shared/tysirai/hf
+</code></pre></div>
+<ol>
+<li><strong>Downloads before the job,</strong> on a machine with network: the catalog of the release, each
+   model of the job, and the scan of the local copies of the datasets.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>tysirai<span class="w"> </span>catalog<span class="w"> </span>refresh
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>tysirai<span class="w"> </span>models<span class="w"> </span>get<span class="w"> </span>tysirai/RadImageNet-ResNet50-Figshare@v1
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>tysirai<span class="w"> </span>data<span class="w"> </span>scan<span class="w"> </span>/shared/data/figshare-by-patient
+</code></pre></div>
+<ol>
+<li><strong>The job without network.</strong> <code>HF_HUB_OFFLINE=1</code> makes every read come from the caches; a
+   file that is missing fails at once instead of waiting for the network.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>tysirai<span class="w"> </span>evaluate<span class="w"> </span>tysirai/RadImageNet-ResNet50-Figshare@v1<span class="w"> </span>--protocol<span class="w"> </span>brain/figshare@v1<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span>--device<span class="w"> </span>cuda<span class="w"> </span>--json
+</code></pre></div>
+<ol>
+<li><strong>The versions of a record.</strong> From 0.1.8 on, <code>environment.packages</code> of <code>run.json</code> and
+   <code>train.json</code> has the version of every installed package that TysirAI depends on, directly
+   or not; <code>environment.libraries.tysirai</code> is the version of TysirAI and <code>catalog</code> the catalog
+   that the run read. To install them again:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import json, sys; p = json.load(open(sys.argv[1]))['environment']['packages']</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="s2">print('\n'.join(f'{n}=={v}' for n, v in sorted(p.items())))"</span><span class="w"> </span>run.json<span class="w"> </span>&gt;<span class="w"> </span>requirements-run.txt
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tysirai[vision,data]==&lt;version&gt;"</span><span class="w"> </span>-r<span class="w"> </span>requirements-run.txt
+</code></pre></div>
+<p>The list names no package of your own, so a package that only your job uses must be added
+   by hand. PyTorch is recorded without its build (<code>2.16.0</code>, not <code>2.16.0+cu132</code>): on Windows,
+   install it first from the index of Section 2.</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../quickstart/">Quickstart</a>: write, validate, run and save a graph.</li>
@@ -3550,8 +3658,10 @@ shows how to use a GPU build with uv.</p>
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

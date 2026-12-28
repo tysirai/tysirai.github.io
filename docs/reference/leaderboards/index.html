@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -442,6 +442,8 @@
       
         
       
+        
+      
     
     
     
@@ -609,6 +611,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3302,7 +3331,7 @@ published model at a pinned version, evaluated by TysirAI on the board's protoco
 </tr>
 <tr>
 <td><code>sample_ids</code></td>
-<td>Optional: <code>sha256</code> publishes each prediction with the SHA-256 (hex) of <code>&lt;card name&gt;/&lt;sample id&gt;</code> in place of the sample id, for datasets whose file names hold labels (<code>UTKFace-Age/part1/10_0_0_20170104013211746.jpg</code>). The run store keeps the file names; anyone with the release computes the same ids (<code>python -m tysirai.packs.age.ids &lt;card&gt; &lt;root&gt;</code> for the age cards, which prints each path as a JSON string).</td>
+<td>Optional: <code>sha256</code> publishes each prediction with the SHA-256 (hex) of <code>&lt;card name&gt;/&lt;sample id&gt;</code> in place of the sample id, for datasets whose file names hold labels (<code>UTKFace/part1/10_0_0_20170104013211746.jpg</code>). The run store keeps the file names; anyone with the release computes the same ids (<code>python -m tysirai.packs.age.ids &lt;card&gt; &lt;root&gt;</code> for the age cards, which prints each path as a JSON string).</td>
 </tr>
 <tr>
 <td><code>statistics</code></td>
@@ -3310,13 +3339,34 @@ published model at a pinned version, evaluated by TysirAI on the board's protoco
 </tr>
 <tr>
 <td><code>models</code></td>
-<td>Published models, each pinned to a version tag (<code>org/name@v1</code>), without repeats (ignoring case).</td>
+<td>Published models, each pinned to a version tag (<code>org/name@v1</code>), without repeats (ignoring case). On a board with <code>protocols</code>, an entry can also be a mapping from each protocol to a model: a row of several models (below).</td>
 </tr>
 </tbody>
 </table>
 <p>The STR board is <a href="https://github.com/tysirai/catalog/blob/main/boards/str.yaml">catalog/boards/str.yaml</a>: the 22 STR models (3 of them trained by TysirAI, see <a href="../../guides/training/">Training</a>) and the 8 VLMs on
 <code>str/benchmark@v1</code>, ranked by the mean word accuracy over the 17 averaged datasets
 (<code>incomplete-ori</code> is reported but not averaged).</p>
+<p>A row of several models is one method that is trained again for each test set, such as the five
+probes of a cross-validation, each scored on the fold it was not trained on:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">protocols</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">ref</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">brain/figshare@v1</span><span class="w">          </span><span class="c1"># the test set is fold 1</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">ref</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">brain/figshare-fold2@v1</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nt">primary</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="nv">balanced_accuracy</span><span class="p p-Indicator">,</span><span class="nt"> aggregate</span><span class="p">:</span><span class="w"> </span><span class="nv">mean_over_protocols</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nt">models</span><span class="p">:</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">brain/figshare@v1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tysirai/BiomedCLIP-Figshare@v1</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">brain/figshare-fold2@v1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tysirai/BiomedCLIP-Figshare-fold2@v1</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tysirai/BiomedCLIP-ZeroShot-Brain@v1</span><span class="w">      </span><span class="c1"># one model on every fold</span>
+</code></pre></div>
+<ol>
+<li>The mapping names a model for every protocol of the board. The models of a row have the same
+   <code>config.json</code>: only their weights differ.</li>
+<li>The row has the name of the model of the first protocol, and lists all of them in <code>models</code>.</li>
+<li>The training data and the overlap of each model are taken on its own protocol only, since the
+   probe of fold 2 is trained on fold 1.</li>
+<li>The intervals cover the choice of the test samples, not the variation between trainings: the
+   training sets of the folds share samples, so the values of the folds are not independent.</li>
+</ol>
+<p>A dataset name that several protocols use gets its split on the board (<code>Figshare-fold2</code>).</p>
 <h2 id="2-which-run-makes-a-row">2. Which run makes a row<a class="headerlink" href="#2-which-run-makes-a-row" title="Permanent link">&para;</a></h2>
 <p>For each model, the build reads the run stores (<code>--runs</code>, repeatable; default: the run store,
 <code>TYSIRAI_RUNS</code>) and takes a run that:</p>
@@ -3331,10 +3381,13 @@ published model at a pinned version, evaluated by TysirAI on the board's protoco
 <li>covers every sample (no <code>--limit</code>), and is complete (its files match its record);</li>
 <li>when the board names a <code>data_variant</code>, read every dataset from that variant of its card.</li>
 </ol>
-<p>On a board with <code>protocols</code>, every model needs such a run on each protocol. All the runs of a
+<p>On a board with <code>protocols</code>, every row needs such a run on each protocol. All the runs of a
 board read the same data (card, variant and files, as their records list them), for every kind
 of protocol, since their rows are ranked against each other; set <code>data_variant</code> when copies of
-several variants exist.</p>
+several variants exist. A run made before its card got a cluster (<code>samples.cluster</code>), or before
+the dataset was renamed, has read the same card: only the statistics of the board use the
+cluster, and they take it from the card of today. Any other change of the card is refused, and
+the message names what differs.</p>
 <p>The runs of a protocol are also scored with the same <a href="../metrics/">metric cards</a>, name and
 version, as their records list them (<code>metric_cards</code>); a run made before the record listed
 them counts as version 1 of each card. A version listed in <code>same_when_answered</code> of the
@@ -3350,19 +3403,19 @@ be read, or whose <code>run.json</code> has a field of another type than the bui
 <code>metric_cards</code> value that is not a text), is reported and skipped, with the field; when the
 build fails, the skipped runs are listed with the reasons.</p>
 <h2 id="3-output">3. Output<a class="headerlink" href="#3-output" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>&lt;out&gt;/board.json                                    the specification, the protocol and
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>                                                    its hash, the averaged datasets, the
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>                                                    datasets with the details of their
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>                                                    cards, and the statistics settings
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>&lt;out&gt;/results.jsonl                                 one row per model, ranked
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>&lt;out&gt;/predictions/&lt;org&gt;/&lt;name&gt;/&lt;version&gt;/&lt;dataset&gt;.jsonl   sample_id, prediction
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>&lt;out&gt;/samples.json                                  per-sample views, VQA and single-label
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>                                                    boards only
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>&lt;out&gt;/board.json                                    the specification, the protocol and
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>                                                    its hash, the averaged datasets, the
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>                                                    datasets with the details of their
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>                                                    cards, and the statistics settings
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>&lt;out&gt;/results.jsonl                                 one row per model, ranked
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>&lt;out&gt;/predictions/&lt;org&gt;/&lt;name&gt;/&lt;version&gt;/&lt;dataset&gt;.jsonl   sample_id, prediction
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>&lt;out&gt;/samples.json                                  per-sample views, VQA and single-label
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>                                                    boards only
 </code></pre></div>
 <p><code>board.json</code> has the schema <code>board-results/2</code> (version 1 had no statistics). A row of
 <code>results.jsonl</code> holds: <code>ranked</code>, <code>rank</code>, <code>rank_group</code>, <code>ci</code> (Section 4; <code>rank</code> and <code>rank_group</code>
-are null for a row that is not ranked, item 15), <code>model</code>, <code>version</code>, <code>run</code> (the run id; on a board with <code>protocols</code>, the run id of each protocol), <code>tysirai</code> (the
-version that made the run), <code>revision</code> (the host revision of the model), <code>primary</code>, <code>average</code>
+are null for a row that is not ranked, items 15 and 16), <code>model</code>, <code>version</code>, <code>models</code> (only for a row of several models: the model of each protocol), <code>run</code> (the run id; on a board with <code>protocols</code>, the run id of each protocol), <code>tysirai</code> (the
+version that made the run), <code>made_with</code> (what the runs were made with, below), <code>revision</code> (the host revision of the model), <code>primary</code>, <code>average</code>
 (each metric over the averaged datasets, with the weights of the aggregation), <code>groups</code> (the group averages of the protocol; on a board with <code>protocols</code>, per protocol name the mean of its averaged datasets),
 <code>datasets</code> (per dataset: <code>n</code>, each metric, and the groups the run scored: <code>mae_by_group</code>, <code>mae_by_layer</code>), <code>coverage</code> (per averaged dataset, <code>[answered, total]</code>: the samples with a value of the primary metric, or with a prediction for AP, AUROC and the single-label metrics, and all samples; for the <code>_closed</code> and <code>_open</code> VQA parts the questions of the other part count as without a value), <code>complexity</code> (parameters, bytes of the weights,
 FLOPs and the counter that measured them), and from the model card: <code>task</code>, <code>type</code> (the model
@@ -3376,6 +3429,15 @@ when every training dataset is a declared part, such as the <code>train</code> p
 benchmark, which the evaluator keeps apart by sample ids. It is <code>null</code> (unknown) otherwise: the
 card is undisclosed, a training dataset has another name and may hold the test images, or the
 <code>leak_check</code> of a run is <code>unknown</code> (<a href="../../guides/evaluation/">evaluation</a>, section 1).</p>
+<p><code>made_with</code> lists what changes predictions and is not in the run id: <code>device</code> (the type, for
+example <code>cuda</code>), <code>torch</code>, <code>precision</code> (the dtype of the weights, and the <code>torch.autocast</code> if there
+was one) and <code>tysirai</code>, and the git <code>commit</code> of the code. Each is a list, since a run made in
+shards or in several attempts can have several values; <code>null</code> means that a run does not record
+it (an installed package has no commit, and runs up to v0.1.7 have no precision).
+<code>made_with</code> of <code>board.json</code> lists the values of <code>tysirai</code>, <code>torch</code>, <code>device</code> and <code>precision</code> that
+are not the same in all the rows, and is empty when they are. The Space shows the values of a
+row in its last column, and the differences above the table. Boards built before v0.1.8 have
+neither.</p>
 <p><code>board.json</code> lists in <code>datasets</code> every dataset of the protocol, in table order, with the
 details of its dataset card: <code>name</code> (the column), <code>card</code> (the pinned card, for example
 <code>tysirai/IIIT5K-STR@v1</code>), <code>split</code>, <code>group</code>, <code>averaged</code>, and from the card <code>title</code>, <code>samples</code>
@@ -3416,10 +3478,9 @@ predictions (<code>tysirai.eval.stats</code>, built on <code>scipy.stats.bootstr
    by 1 over the number of averaged datasets of its protocol, so that every protocol has the
    same weight (the five UTKFace splits count as much as FG-NET).</li>
 <li><strong>Rank groups.</strong> Rows are taken in rank order. A row joins the group of the row before it
-   when the bootstrap interval of its paired difference (per sample, on the same samples) with
-   the first row of that group contains 0; otherwise it starts a new group. Comparing with the
-   first row of the group, not with the row just above, keeps a group from chaining rows that
-   differ.</li>
+   when it does not differ significantly from the first row of that group (item 13); otherwise it
+   starts a new group. Comparing with the first row of the group, not with the row just above,
+   keeps a group from chaining rows that differ.</li>
 <li><strong>Same files.</strong> The resamples come from a generator seeded by <code>seed</code>: the same runs, settings
    and library versions give the same intervals and groups.</li>
 <li>
@@ -3447,8 +3508,9 @@ predictions (<code>tysirai.eval.stats</code>, built on <code>scipy.stats.bootstr
 <li><strong>Multi-label metrics.</strong> AUROC (<code>auroc_mean</code>, <code>auroc_&lt;class&gt;</code>) is not a mean of per-sample
    values either. The images are resampled in the same way, with the same draws for every row,
    and the AUROCs are computed again on each resample (a drawn image counts as many times as it
-   is drawn). An image without a prediction from a model takes the lowest score (item 15), so
-   every row is resampled on the same images. A multi-label board has one protocol.</li>
+   is drawn). An image without a prediction from a model takes the worst scores for its labels (item 15), so
+   every row is resampled on the same images. With several protocols the metric is computed
+   again on each dataset, and the means are weighted as the primary value.</li>
 <li><strong>VQA metrics.</strong> <code>exact_match</code> and <code>token_recall</code> are means over the questions: the
    per-sample value is the score of each question (1 or 0 for <code>exact_match</code>). For the <code>_closed</code>
    and <code>_open</code> parts, a question of the other part has no value and is left out, as a sample
@@ -3464,7 +3526,7 @@ predictions (<code>tysirai.eval.stats</code>, built on <code>scipy.stats.bootstr
    for every row, and the metric is computed again on each resample; accuracy takes the same
    path. A class without a drawn sample has no recall, as a class that is not a label of the
    dataset. A sample without a prediction is filled as item 15 says (a wrong class, or the
-   lowest score for AUROC), so every row is resampled on the same samples. With more than
+   worst answer for AUROC and kappa), so every row is resampled on the same samples. With more than
    two classes, the AUROC of a resample is the mean over the classes it can score (a class
    without a drawn sample, or with only its own samples, has none); with two classes it is the
    AUROC of class 1. A resample that leaves the metric undefined (no class scored, or no class 1
@@ -3474,38 +3536,58 @@ predictions (<code>tysirai.eval.stats</code>, built on <code>scipy.stats.bootstr
    variant are row positions. <code>f1_macro</code> does not rank a board yet. A single-label board has one
    protocol.</li>
 <li><strong>Clusters.</strong> When the card of an averaged dataset names a <code>cluster</code> (several images of one
-   patient, several questions of one image), the bootstrap draws whole clusters of that dataset
+   patient, several questions of one image), or a <code>clusters.tsv</code> beside it lists one
+   (<a href="../dataset-cards/">dataset cards</a>, Section 8), the bootstrap draws whole clusters of that dataset
    instead of single samples, for the intervals, the rank groups and the resampled metrics of
    items 8, 9 and 11; the mean of a dataset in a resample is over the samples of the drawn
    clusters. Samples of one cluster are not independent, so the intervals of a sample bootstrap
    are too narrow there (on the NIH ChestX-ray14 test set, about 1.4 times, #473). Without a
    cluster the samples are drawn one by one, as before. <code>board.json</code> gives the unit of each
    dataset in <code>resample_unit</code>, and <code>statistics.method</code> says so.</li>
-<li><strong>Holm's correction.</strong> Each row is compared with the first row of the group before it, and
-   the comparisons of the board (one per ranked row after the first) are corrected with Holm's
-   method at the family-wise level <code>1 - confidence</code> of <code>statistics</code>: the p-value of a comparison
-   is the two-sided bootstrap p-value of the paired difference, and a row starts a new group
-   when its comparison is rejected. Since the row a row is compared with depends on the earlier
-   decisions, the decisions are made again with the comparisons they give until they no longer
-   change. <code>statistics.method</code> says so (decision 64,
-   <a href="https://github.com/tysirai/tysirai/issues/474">#474</a>).</li>
-<li><strong>No common sample.</strong> When a row and the first row of its group score no common sample on a
+<li>
+<p><strong>All pairs at once.</strong> The first row of a group is chosen by the same scores that are then
+   tested, so the test must hold for any choice. All pairs of ranked rows are tested together, at
+   the family-wise level <code>1 - confidence</code> of <code>statistics</code> (0.05 by default), with the step-down
+   max-T bootstrap (Romano and Wolf, 2005):</p>
+<ol>
+<li>every row is resampled on the same samples, and the paired difference of each pair is divided
+   by its bootstrap standard error;</li>
+<li>in each resample, the largest deviation from the observed difference over all pairs is
+   kept; two rows differ when their own value is above the <code>confidence</code> quantile of these;</li>
+<li>the quantile is taken again over the pairs not yet found different, until nothing changes.</li>
+</ol>
+<p>In simulations of 30 equal models, about 5% of the boards get more than one group with 1,800
+samples in all, and about 8% with 600: the level is a little above the stated one on small test
+sets, and more resamples do not change it. The price is power: a single model that is truly better
+by 5 points stands alone in group 1 in 73% of the boards of 10 models, and in 25% of those of 30
+models (three test sets of 600 samples). <code>statistics.method</code> names the rule
+(<a href="https://github.com/tysirai/tysirai/issues/756">#756</a>). Boards built up to v0.1.7 compare each
+row with the first row of its group only, with Holm's correction: their groups split equal models
+too often (29% in the same simulation). A published snapshot keeps its groups.
+14. <strong>No common sample.</strong> When two ranked rows score no common sample on a
    dataset (every sample lacks a value in one of them), there is no paired difference and the
-   build stops, naming the two rows and the dataset.</li>
-<li><strong>Missing answers and coverage.</strong> A sample without a usable answer is scored as the card of
+   build stops, naming the two rows and the dataset.
+15. <strong>Missing answers and coverage.</strong> A sample without a usable answer is scored as the card of
    the metric says (<code>missing</code>, <a href="../metrics/">Metrics</a>): wrong for the accuracy-type metrics, the
-   lowest score for AUROC, left out for MAE. A row that answers less than 95% of the samples of
+   worst answer for its label for AUROC and the quadratic kappa, left out for MAE. A row that answers less than 95% of the samples of
    an averaged dataset (<code>coverage</code>) is shown with its value and interval, and is not ranked (a
    metric whose card scores every sample, such as the VQA and text metrics, has no missing
    answer, so the rule does not apply there):
    <code>ranked</code> is false, <code>rank</code> and <code>rank_group</code> are null, and <code>results.jsonl</code>, the command line and
-   the Spaces put it after the ranked rows.</li>
-<li><strong>Cards of the build.</strong> The build scores the predictions again with the installed metric
+   the Spaces put it after the ranked rows.
+16. <strong>Test overlap.</strong> A row with <code>test_overlap: true</code> (Section 3) is shown with its value and
+   interval, and is not ranked, like a row of item 15: a model that may have been trained on the
+   test images is not compared with the others. A row whose overlap is unknown (<code>null</code>) stays
+   ranked, since most vision-language models do not say what they were trained on; its training
+   data are shown as undisclosed or listed. Snapshots built before this rule ranked every row; <code>statistics.method</code> of <code>board.json</code> says
+   which rule a snapshot used.
+17. <strong>Cards of the build.</strong> The build scores the predictions again with the installed metric
    cards and shows the stored values of the other metrics, so a run scored with another version
    of the card of any metric of the board (a run without <code>metric_cards</code> counts as version 1) is
    refused: a new version of a card is a new edition. A version that differs only in the
    treatment of missing answers (<code>same_when_answered</code>) is accepted when the run answered every
-   sample; the refusal names the datasets with a sample without an answer.</li>
+   sample; the refusal names the datasets with a sample without an answer.</p>
+</li>
 </ol>
 <p>Building needs the extra <code>report</code> (<code>pip install "tysirai[report]"</code>: <code>scipy</code>, and <code>rapidfuzz</code> and
 <code>scikit-learn</code> to score the predictions again). An earlier build in <code>--out</code>, of schema <code>board-results/1</code> or 2, is
@@ -3530,7 +3612,7 @@ snapshot tag, so a new snapshot appears without a change of code. Its tabs:</p>
 <li><strong>Leaderboard</strong>: the ranked rows, with the rank group and the 95% interval of the average
    (boards built with <code>board-results/2</code>), the model type (with a selector that shows one type
    in every tab, when the board has more than one), the group averages, 1 - NED, parameters, FLOPs, size,
-   year, paper and license; "Show every test set" adds one column per dataset, whose header
+   year, paper, license and what the runs were made with; "Show every test set" adds one column per dataset, whose header
    links to the dataset card.</li>
 <li><strong>Per dataset</strong>: the models ranked on one test set, with the sample count, the board rank
    and a link to the dataset card. On the age board, also the MAE by group of the test set,
@@ -3562,7 +3644,7 @@ template "Request a model"; we port, check, publish and evaluate them ourselves.
 <a href="https://huggingface.co/spaces/tysirai/Face-Detection-Leaderboard">tysirai/Face-Detection-Leaderboard</a>,
 from <a href="https://github.com/tysirai/tysirai/tree/main/boards/spaces/face-detection">boards/spaces/face-detection/</a>, with the results in
 <a href="https://huggingface.co/datasets/tysirai/Face-Detection-Leaderboard-results">tysirai/Face-Detection-Leaderboard-results</a>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>scripts/publish_space.py<span class="w"> </span>--folder<span class="w"> </span>boards/spaces/face-detection<span class="w"> </span>--space<span class="w"> </span>tysirai/Face-Detection-Leaderboard
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>scripts/publish_space.py<span class="w"> </span>--folder<span class="w"> </span>boards/spaces/face-detection<span class="w"> </span>--space<span class="w"> </span>tysirai/Face-Detection-Leaderboard
 </code></pre></div>
 <p>Its board has one dataset and one group, so the group columns and "Show every test set" are
 hidden; the dataset name links to the card in the catalog, since WIDER FACE is not mirrored on
@@ -3584,8 +3666,8 @@ built from <a href="https://github.com/tysirai/tysirai/tree/main/boards/spaces/a
 with the results in
 <a href="https://huggingface.co/datasets/tysirai/Facial-Age-Estimation-Leaderboard-results">tysirai/Facial-Age-Estimation-Leaderboard-results</a>
 (CC BY 4.0; first snapshot <code>2026.1</code>: MiVOLO v2 and five VLMs; <code>2026.2</code> has the same models on the
-<code>@v2</code> protocols of UTKFace and APPA-REAL, with hashed sample ids). It is published with:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>scripts/publish_space.py<span class="w"> </span>--folder<span class="w"> </span>boards/spaces/age<span class="w"> </span>--space<span class="w"> </span>tysirai/Facial-Age-Estimation-Leaderboard
+<code>@v2</code> protocols of UTKFace and APPA-REAL, with hashed sample ids; <code>2026.3</code> adds two classical models). It is published with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>scripts/publish_space.py<span class="w"> </span>--folder<span class="w"> </span>boards/spaces/age<span class="w"> </span>--space<span class="w"> </span>tysirai/Facial-Age-Estimation-Leaderboard
 </code></pre></div>
 <p>Its settings show the errors in years (<code>percent: false</code>), CS@5 in percent, the per-dataset tab
 lowest first (<code>lowerIsBetter</code>), and one group column per protocol. The predictions are
@@ -3600,8 +3682,10 @@ with the results in
 <a href="https://huggingface.co/datasets/tysirai/Chest-X-ray-Leaderboard-results">tysirai/Chest-X-ray-Leaderboard-results</a>
 (CC BY 4.0; first snapshot <code>2026.1</code>: six models; <code>2026.2</code> adds <code>RAD-DINO-NIH-CXR@v2</code>, a
 linear probe on RAD-DINO, with <code>test_overlap</code>; from <code>2026.3</code> the intervals resample whole
-patients, the <code>cluster</code> of the NIH ChestX-ray14 card). It is published with:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>scripts/publish_space.py<span class="w"> </span>--folder<span class="w"> </span>boards/spaces/cxr<span class="w"> </span>--space<span class="w"> </span>tysirai/Chest-X-ray-Leaderboard
+patients, the <code>cluster</code> of the NIH ChestX-ray14 card; <code>2026.4</code> adds three linear probes fitted
+on the official train_val split, and the rows with <code>test_overlap</code> are not ranked). It is
+published with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>scripts/publish_space.py<span class="w"> </span>--folder<span class="w"> </span>boards/spaces/cxr<span class="w"> </span>--space<span class="w"> </span>tysirai/Chest-X-ray-Leaderboard
 </code></pre></div>
 <p>A Space can show several boards. Its <code>config.js</code> then sets <code>globalThis.SPACES</code>, a list of
 settings with a <code>title</code> each, and <code>globalThis.SPACE</code> to the first; the page shows a "Board"
@@ -3619,41 +3703,45 @@ with the results in
 and
 <a href="https://huggingface.co/datasets/tysirai/Histopathology-PCam-Leaderboard-results">tysirai/Histopathology-PCam-Leaderboard-results</a>
 (CC BY 4.0; first snapshot <code>2026.1</code>: four models on each board; <code>2026.2</code> adds the probes of
-the five gated encoders). It is published with:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>scripts/publish_space.py<span class="w"> </span>--folder<span class="w"> </span>boards/spaces/histo<span class="w"> </span>--space<span class="w"> </span>tysirai/Histopathology-Leaderboard
+the five gated encoders; from <code>2026.3</code> of the PCam board the intervals resample whole slides). It is published with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python<span class="w"> </span>scripts/publish_space.py<span class="w"> </span>--folder<span class="w"> </span>boards/spaces/histo<span class="w"> </span>--space<span class="w"> </span>tysirai/Histopathology-Leaderboard
 </code></pre></div>
 <p>The retina Space, from <a href="https://github.com/tysirai/tysirai/tree/main/boards/spaces/retina">boards/spaces/retina/</a>,
 shows four single-protocol boards of the linear probes of the retina pack: <code>retina-idrid</code> on
 <code>retina/idrid-dr@v1</code> and <code>retina-idrid-dme</code> on <code>retina/idrid-dme@v1</code> (IDRiD, ranked by quadratic
 weighted kappa), <code>retina-rfmid</code> on <code>retina/rfmid@v1</code> (RFMiD, 28 labels, ranked by the mean AUROC)
 and <code>retina-rfmid-risk</code> on <code>retina/rfmid-risk@v1</code> (ranked by AUROC). A probe answers one protocol,
-so each target has its own board. The Space is published as <code>tysirai/Retina-Leaderboard</code> (snapshot <code>2026.1</code>),
+so each target has its own board. The Space is published as <code>tysirai/Retina-Leaderboard</code> (first snapshot <code>2026.1</code>; from <code>2026.2</code> the RFMiD
+boards show FLAIR and UrFound without a rank, since they were pretrained on RFMiD),
 with the results in <code>tysirai/Retina-IDRiD-DR-Leaderboard-results</code>,
 <code>tysirai/Retina-IDRiD-DME-Leaderboard-results</code>, <code>tysirai/Retina-RFMiD-Leaderboard-results</code> and
 <code>tysirai/Retina-RFMiD-Risk-Leaderboard-results</code>, with:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python<span class="w"> </span>scripts/publish_space.py<span class="w"> </span>--folder<span class="w"> </span>boards/spaces/retina<span class="w"> </span>--space<span class="w"> </span>tysirai/Retina-Leaderboard
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python<span class="w"> </span>scripts/publish_space.py<span class="w"> </span>--folder<span class="w"> </span>boards/spaces/retina<span class="w"> </span>--space<span class="w"> </span>tysirai/Retina-Leaderboard
 </code></pre></div>
 <p>The brain Space, from <a href="https://github.com/tysirai/tysirai/tree/main/boards/spaces/brain">boards/spaces/brain/</a>,
 shows the board <code>brain-figshare</code> on <code>brain/figshare@v1</code> (the tumor type of fold 1 of Figshare,
 ranked by balanced accuracy; the intervals resample whole patients). It is published as
-<code>tysirai/Brain-Leaderboard</code>, with the results in <code>tysirai/Brain-Figshare-Leaderboard-results</code>,
-with:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python<span class="w"> </span>scripts/publish_space.py<span class="w"> </span>--folder<span class="w"> </span>boards/spaces/brain<span class="w"> </span>--space<span class="w"> </span>tysirai/Brain-Leaderboard
+<code>tysirai/Brain-Leaderboard</code>, with the results in <code>tysirai/Brain-Figshare-Leaderboard-results</code>.
+It also shows <code>brain-figshare-5fold</code>, the mean over the five folds with one model per fold
+(Section 1; results in <code>tysirai/Brain-Figshare-5fold-Leaderboard-results</code>), and the external test
+<code>brain-bdneuro</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python<span class="w"> </span>scripts/publish_space.py<span class="w"> </span>--folder<span class="w"> </span>boards/spaces/brain<span class="w"> </span>--space<span class="w"> </span>tysirai/Brain-Leaderboard
 </code></pre></div>
 <h2 id="6-release-check">6. Release check<a class="headerlink" href="#6-release-check" title="Permanent link">&para;</a></h2>
 <p>Before a release, the board is built again with the new version, from the same runs, and
 compared with the published board:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python<span class="w"> </span>scripts/release_check.py<span class="w"> </span>catalog/boards/str.yaml<span class="w"> </span>--runs<span class="w"> </span>RUNS<span class="w"> </span><span class="o">[</span>--revision<span class="w"> </span>main<span class="w"> </span><span class="p">|</span><span class="w"> </span>--published<span class="w"> </span>DIR<span class="o">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>python<span class="w"> </span>scripts/release_check.py<span class="w"> </span>catalog/boards/str.yaml<span class="w"> </span>--runs<span class="w"> </span>RUNS<span class="w"> </span><span class="o">[</span>--revision<span class="w"> </span>main<span class="w"> </span><span class="p">|</span><span class="w"> </span>--published<span class="w"> </span>DIR<span class="o">]</span>
 </code></pre></div>
 <p>For every model, the run, the primary value, the averages, the group averages and the scores of
 every dataset must be the same, and so must the interval and the rank group, which every row has unless
-the published board is of schema <code>board-results/1</code>. The script lists
+the published board is of schema <code>board-results/1</code>. The groups of a board published with an earlier
+rule (Section 4, item 13) are not compared, and a note says so. The script lists
 every difference and exits with 1 when there is one. The published board is read from its
 results dataset (<code>--revision</code>, default <code>main</code>) or from a folder (<code>--published</code>).</p>
 <h2 id="7-results-on-the-model-cards">7. Results on the model cards<a class="headerlink" href="#7-results-on-the-model-cards" title="Permanent link">&para;</a></h2>
 <p>After a snapshot is published, the scores of its rows are written into the <code>model-index</code> of
 the model cards on Hugging Face, so that the model pages show them:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>python<span class="w"> </span>scripts/board_cards.py<span class="w"> </span>tysirai/STR-Leaderboard-results<span class="w"> </span>--snapshot<span class="w"> </span><span class="m">2026</span>.2<span class="w"> </span><span class="o">[</span>--apply<span class="o">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>python<span class="w"> </span>scripts/board_cards.py<span class="w"> </span>tysirai/STR-Leaderboard-results<span class="w"> </span>--snapshot<span class="w"> </span><span class="m">2026</span>.2<span class="w"> </span><span class="o">[</span>--apply<span class="o">]</span>
 </code></pre></div>
 <p>The board is read from the results dataset at the snapshot tag. Each model gets one result per
 dataset and metric (2 decimals: an error metric such as MAE in its unit, any other metric in
@@ -3779,8 +3867,10 @@ board is built from Hugging Face.</p>
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

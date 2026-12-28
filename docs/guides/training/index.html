@@ -20,14 +20,14 @@
         <link rel="prev" href="../ui/">
       
       
-        <link rel="next" href="../adding-a-model/">
+        <link rel="next" href="../image-classification/">
       
       
         
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -717,6 +719,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#15-check-before-a-long-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.5 Check before a long run
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-adapters-lora" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.6 Adapters (LoRA)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-parameter-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.7 Parameter groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -795,6 +830,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#33-fields-on-the-command-line-and-sweeps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.3 Fields on the command line, and sweeps
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-evaluating-the-checkpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.4 Evaluating the checkpoints
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -848,6 +905,33 @@
   
 </nav>
       
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -3219,6 +3303,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#15-check-before-a-long-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.5 Check before a long run
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-adapters-lora" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.6 Adapters (LoRA)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-parameter-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.7 Parameter groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3291,6 +3408,28 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         3.2 Training curves in MLflow
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-fields-on-the-command-line-and-sweeps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.3 Fields on the command line, and sweeps
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-evaluating-the-checkpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.4 Evaluating the checkpoints
       </span>
     </span>
   </a>
@@ -3420,6 +3559,8 @@
       
         
       
+        
+      
     
     
     
@@ -3493,7 +3634,8 @@
 <ol>
 <li><code>loss.logits</code> names the graph output that the loss reads, as <code>node:port</code>: an inner output, not a public one. For a CTC model it is the input of its <code>str.CTCTokenizer</code> node; list the nodes with <code>tysirai.load(name).graph.nodes</code> and their bindings.</li>
 <li><code>ctc</code> encodes the labels with the alphabet of the CTC decoder that reads <code>loss.logits</code> (class 0 is the blank). As in DTR, a model without upper-case characters reads lower-case labels, and characters outside the alphabet are dropped.</li>
-<li><code>cross_entropy</code> reads class scores <code>(B, K)</code> and integer targets; <code>l1</code> and <code>mse</code> read one number per sample, scores <code>(B,)</code> or <code>(B, 1)</code>, and numeric targets (an age, for example); <code>bce</code> reads one logit per class <code>(B, K)</code> and, per sample, a list of K labels (multi-label, as the findings of a chest X-ray): 1 positive, 0 negative, -1 uncertain, <code>null</code> missing. A missing label is skipped; an uncertain one is skipped, or counted as 0 or 1, as <code>loss.uncertain</code> says (<code>ignore</code>, the default, <code>zeros</code> or <code>ones</code>). The loss is the binary cross-entropy averaged over the labels that count in the whole step, however the step is split over processes or <code>device_batch_size</code>.</li>
+<li><code>cross_entropy</code> reads class scores <code>(B, K)</code> and integer targets; <code>l1</code> and <code>mse</code> read one number per sample, scores <code>(B,)</code> or <code>(B, 1)</code>, and numeric targets (an age, for example); <code>bce</code> reads one logit per class <code>(B, K)</code> and, per sample, a list of K labels (multi-label, as the findings of a chest X-ray): 1 positive, 0 negative, -1 uncertain, <code>null</code> missing. A missing label is skipped; an uncertain one is skipped, or counted as 0 or 1, as <code>loss.uncertain</code> says (<code>ignore</code>, the default, <code>zeros</code> or <code>ones</code>). The loss is the binary cross-entropy averaged over the labels that count in the whole step, however the step is split over processes or <code>device_batch_size</code>.
+   These five are the losses of a recipe. A model is a <code>torch.nn.Module</code>, so another loss (a focal loss, or one from your own package) is trained in a plain PyTorch loop and the model saved with <code>save_pretrained</code>; the <a href="https://github.com/tysirai/examples/tree/main/plugin">plugin template</a> of the examples does this, with a node, a metric and a protocol of its own.</li>
 <li><code>schedule</code>: <code>constant</code>, <code>cosine</code> or <code>linear</code> decay to zero at the last step, after <code>warmup_steps</code> of linear warmup.</li>
 <li><code>resize</code> is applied when the batch is made. Without it, the images of a batch must have the same size, unless the graph input accepts images of different sizes.</li>
 <li><code>data.filter_targets: true</code> keeps only the samples whose label the CTC decoder can read: every character in its alphabet (case folded as the loss does), at most its <code>max_length</code> characters, and no more frames than the model gives (one per character, plus a blank between two equal characters). With <code>resize</code> the frames are measured on the first sample; without it, on each image size, which decodes every image. The clova STR training code filters on the first two. Without the filter, a label that cannot be aligned to the frames of the model stops the training.</li>
@@ -3514,6 +3656,7 @@
 <a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">  </span><span class="nt">cover</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">backbone</span><span class="p p-Indicator">]</span><span class="w">                 </span><span class="c1"># every backbone weight from the checkpoint</span>
 </code></pre></div>
 <p>The graph is drawn from the seed first; then the tensors that the map makes from the checkpoint replace those of the same name. Every tensor the map gives must be a weight of the graph, with its shape and dtype (drop the others with <code>drop</code> rules); the weights it does not give keep the draw of the seed, so each seed of <code>seeds</code> gets its own head. The file is fetched at its revision (<code>hub</code>) or address (<code>url</code>: https only, also after redirects, with no query, fragment or user part, since the recipe is published with the model), checked against its SHA-256, and read safely (a pickle checkpoint with <code>torch.load(weights_only=True)</code>). <code>cover</code> (optional) names nodes whose every weight must come from the map, for example <code>cover: [backbone]</code>: a weight of these nodes that the map misses is refused instead of being drawn from the seed. <code>train.json</code> records the <code>init</code> as given, and in <code>init_drawn</code> the number of weights of each node that the seed drew. A resumed run takes all its weights from its checkpoint and does not fetch the file again.</p>
+<p>Numbers are checked when the recipe is read: <code>true</code> or <code>false</code> for a number, <code>inf</code> and <code>nan</code>, a negative <code>weight_decay</code> or seed, a <code>momentum</code> outside [0, 1) and a <code>resize</code> that is not positive are refused.</p>
 <h3 id="11-reference-recipe-crnn-on-mjsynth-and-synthtext">1.1 Reference recipe: CRNN on MJSynth and SynthText<a class="headerlink" href="#11-reference-recipe-crnn-on-mjsynth-and-synthtext" title="Permanent link">&para;</a></h3>
 <p><code>src/tysirai/packs/str/recipes/crnn-mjst-v1.yaml</code> retrains <code>tysirai/CRNN-STR@v1</code> from scratch with the settings of the clova training code (Adadelta, batch 192, 300,000 iterations). It needs local copies of MJSynth and SynthText, recognized by <code>tysirai data scan</code>. The SynthText copy is described by the catalog from <code>tysirai/catalog@v4</code> on. The default setting pins a version from <code>tysirai/catalog@v9</code> on; with <code>catalog: tysirai/catalog</code> (no version), <code>tysirai catalog refresh</code> moves to the latest version (it needs network access: with <code>HF_HUB_OFFLINE=1</code> it keeps the cached version); a setting that pins an older version (<code>@v3</code>) or names an older local folder (<code>TYSIRAI_CATALOG</code>) must name <code>tysirai/catalog@v4</code> or later. <code>tysirai catalog status</code> shows the version in use. The file lists where it differs from the clova code. The commands run from the root of a clone of tysirai/tysirai; in an installed package, the recipe is <code>recipes/crnn-mjst-v1.yaml</code> under the folder of <code>tysirai.packs.str</code> (<code>python -c "from importlib.resources import files; print(files('tysirai.packs.str') / 'recipes' / 'crnn-mjst-v1.yaml')"</code>).</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>tysirai<span class="w"> </span>data<span class="w"> </span>scan<span class="w"> </span>/path/to/MJSynth_STR<span class="w"> </span>/path/to/SynthText_STR
@@ -3685,8 +3828,8 @@
 <li><strong>Epochs.</strong> <code>epochs</code> replaces <code>steps</code> (one of the two): <code>epochs</code> times the number of full batches of the training rows. The schedule decays to zero at the last step.</li>
 <li><strong>Validation.</strong> After every epoch, the validation rows are run without augmentation, and the argmax of <code>loss.logits</code> is scored against <code>target</code> with the binary metrics of the protocols (<a href="../../reference/protocols/">protocols</a>, Section 11): <code>accuracy</code>, <code>precision</code>, <code>recall</code>, <code>f1</code>, <code>specificity</code>. With more than two classes, <code>accuracy</code> and <code>f1_macro</code> (the mean F1 over the classes that are a label or a prediction). With an <code>l1</code> or <code>mse</code> loss, the values are scored with <code>mae</code>. With a <code>bce</code> loss (install the <code>cxr</code> extra, which brings scikit-learn: <code>pip install "tysirai[train,vision,cxr]"</code>), each class is scored with its AUROC (<code>auroc_0</code>, <code>auroc_1</code>, ... by class index, on the labels 0 and 1), and <code>auroc_mean</code> is their mean. A <code>ctc</code> loss has no validation. <code>select.metric</code> must fit the loss: <code>mae</code> for <code>l1</code> and <code>mse</code> (minimized unless <code>mode</code> is given), <code>auroc_mean</code> for <code>bce</code>, a class metric for <code>cross_entropy</code>; a metric that the validation of the model does not give (<code>f1_macro</code> with two classes, <code>f1</code> with more) stops the run at the first epoch.</li>
 <li><strong>Selection.</strong> With <code>select</code>, the model saved in <code>model/</code> is the one of the epoch with the best value of <code>metric</code> (<code>mode: max</code> or <code>min</code>); a tie keeps the earlier epoch, and an epoch whose metric is undefined is never chosen. <code>train.json</code> names the selected epoch and step.</li>
-<li><strong>Test parts.</strong> A <code>val</code> split that is the test part of a benchmark of the catalog, for example the <code>test</code> split of a card whose official benchmark tests on it, is refused, because <code>select</code> would choose the epoch on the test samples. <code>data.val_on_test: true</code> allows it; the recipe, recorded in <code>recipe.json</code>, marks the run. A probe recipe (section 7) has the same check and flag.</li>
-<li><strong>Seeds.</strong> With <code>seeds</code>, each seed runs as a recipe with that <code>seed</code> into its own folder <code>&lt;out&gt;/seed-&lt;seed&gt;/</code>. The seed fixes the order of the samples, the augmentation draws and the new weights.</li>
+<li><strong>Test parts.</strong> A <code>val</code> split that is the test part of a benchmark of the catalog, for example the <code>test</code> split of a card whose official benchmark tests on it, is refused, because <code>select</code> would choose the epoch on the test samples. So is a split that a protocol of the catalog scores, whatever its name: <code>valid</code> of COCO-Text is a test set of <code>str/benchmark@v1</code>. A split whose name starts with <code>test</code> is refused too, as some datasets have neither file. The rule cannot know which fold a model is for, so a fold of AgeDB or UTKFace that a cross-validation protocol tests on is refused as well, although it is a correct choice for the model of another fold. <code>data.val_on_test: true</code> allows all of these, and can be added to the recipe of a run that is resumed; the recipe, recorded in <code>recipe.json</code>, marks the run, and an evaluation on a split that chose the model has the <code>leak_check</code> <code>selected</code> (<a href="../evaluation/">evaluation</a>). A probe recipe (section 7) has the same check and flag.</li>
+<li><strong>Seeds.</strong> With <code>seeds</code>, each seed runs as a recipe with that <code>seed</code> into its own folder <code>&lt;out&gt;/seed-&lt;seed&gt;/</code>. The seed fixes the order of the samples, the augmentation draws and the new weights. The order of an epoch is drawn with the seed <code>seed + epoch</code> by default, so consecutive seeds share most of their orders (seed 42 at epoch 1 reads the order of seed 43 at epoch 0); <code>order: pair</code> draws it from the pair (seed, epoch) instead, so each seed and epoch get their own order. The default stays <code>seed + epoch</code> so that the runs of older recipes are trained again in the same order.</li>
 </ol>
 <h3 id="14-frozen-nodes-and-the-feature-cache">1.4 Frozen nodes and the feature cache<a class="headerlink" href="#14-frozen-nodes-and-the-feature-cache" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">freeze</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">backbone</span><span class="p p-Indicator">]</span><span class="w">                  </span><span class="c1"># graph nodes whose weights are not trained</span>
@@ -3698,6 +3841,61 @@
 <li><strong>When it is off.</strong> The cache is not used, and the run says <code>feature cache: off</code> with the reason, when the training rows are augmented (<code>augment</code>; the frozen nodes then run at every step on the augmented images), when the frozen nodes are not the first part of the graph, or when an output of the frozen nodes is not a tensor with one row per image of the same shape in every batch. The frozen nodes still keep their weights.</li>
 <li><strong>Results.</strong> Without mixed precision, a run gives the same losses with and without the cache (the cached outputs are computed in float32). On CPU, a head on a frozen 4-layer CNN with 256 images of 64 x 64 and 320 steps took 10.7 s without the cache, 2.0 s with the cache computed and 1.7 s with it read (4 threads). Tests: <code>tests/unit/test_trainer_cache.py</code>.</li>
 </ol>
+<h3 id="15-check-before-a-long-run">1.5 Check before a long run<a class="headerlink" href="#15-check-before-a-long-run" title="Permanent link">&para;</a></h3>
+<p><code>tysirai train recipe.yaml --out runs/crnn --check</code> finds the problems that would stop the run
+later, all in one call, and trains nothing. It checks the device, the recipe, the output folder,
+the batch size, the model and the local copies of the data. When these are there, it trains one
+step on the first rows and validates, in a temporary folder that is removed: a wrong
+<code>select.metric</code> or a loss that does not fit the targets is found there, and the disk space is
+compared with the size of a checkpoint. With the <code>cross_entropy</code> loss, every label of the
+training rows is then compared with the number of classes of the model (<code>targets</code>); a run does
+the same at its first step, and a wrong label stops it with the row and the value.</p>
+<ol>
+<li>Each check is <code>ok</code>, <code>warn</code>, <code>fail</code> or <code>not checked</code>. Exit code 1 when one failed. A check that
+   could not be made is counted at the end and does not change the exit code. <code>--json</code> gives the
+   list.</li>
+<li>Nothing is downloaded: weights that are not in the cache are <code>not checked</code>. The output folder is
+   not written. The rows are read as by the run, so a large dataset takes as long to open here, and
+   its cache is then used by the run.</li>
+<li>Run it without <code>accelerate launch</code>: it uses one process. The run also needs <code>batch_size</code> to be a
+   multiple of its number of processes.</li>
+<li>It does not predict the time or the memory of the run, and it reads <code>recipe/1</code> recipes only.</li>
+</ol>
+<h3 id="16-adapters-lora">1.6 Adapters (LoRA)<a class="headerlink" href="#16-adapters-lora" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">adapter</span><span class="p">:</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="nt">nodes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">encoder</span><span class="p p-Indicator">]</span><span class="w">                  </span><span class="c1"># graph nodes that get the adapters</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">qkv</span><span class="p p-Indicator">]</span><span class="w">             </span><span class="c1"># names or name endings of their layers</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span><span class="nt">r</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span><span class="w">                              </span><span class="c1"># rank (default 8)</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">  </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span><span class="w">                         </span><span class="c1"># scale alpha / r (default 16)</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">  </span><span class="nt">dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span><span class="w">                      </span><span class="c1"># dropout on the adapter input (default 0)</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">  </span><span class="nt">train</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">head</span><span class="p p-Indicator">]</span><span class="w">                     </span><span class="c1"># layers of these nodes trained in full (default none)</span>
+</code></pre></div>
+<ol>
+<li><strong>What is trained.</strong> The adapters come from <code>peft</code> (<code>pip install "tysirai[peft]"</code>): LoRA weights are added to the layers <code>target_modules</code> of each node in <code>adapter.nodes</code>, and the other weights of these nodes are not trained, except the layers named in <code>train</code> (the head inside a classifier node, such as <code>head</code> of a timm ViT or <code>fc</code> of a ResNet). The nodes that are neither adapted nor frozen are trained in full, such as a new head. The adapted nodes run in train mode, so a batch norm in them still updates its running statistics.</li>
+<li><strong>Checkpoints.</strong> A checkpoint holds the trained weights and the buffers only. A resume builds the model again from <code>init</code> and reads the adapters from the checkpoint, so it gives the same losses as a run without a stop. The SHA-256 of the base weights is kept in <code>adapter-base.sha256</code>: a resume with other base weights at the same <code>init</code> stops.</li>
+<li><strong>Saved model.</strong> The adapters are merged into their layers: <code>&lt;out&gt;/model</code> is a plain graph model of the same size as the base model, read by <code>tysirai evaluate file://&lt;out&gt;/model</code> like any other. <code>training.json</code> keeps <code>init</code>, so the leak check still knows where the weights started.</li>
+<li><strong>Errors.</strong> A node that is not in the graph or that no output reads, a node with no layer named in <code>target_modules</code> or in <code>train</code>, or a node in both <code>adapter.nodes</code> and <code>freeze</code> stops the run. Adapters do not run under FSDP2 yet; with DDP they are not checked yet.</li>
+</ol>
+<p>Tests: <code>tests/unit/test_trainer_adapter.py</code>.</p>
+<h3 id="17-parameter-groups">1.7 Parameter groups<a class="headerlink" href="#17-parameter-groups" title="Permanent link">&para;</a></h3>
+<p>To train a pretrained encoder with a smaller learning rate than its new head:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">optimizer</span><span class="p">:</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">adamw</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span><span class="nt">lr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0e-3</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span><span class="nt">weight_decay</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">  </span><span class="nt">no_decay</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">bias</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">norm</span><span class="p p-Indicator">]</span><span class="w">            </span><span class="c1"># no weight decay on these weights (default none)</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">  </span><span class="nt">groups</span><span class="p">:</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">nodes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">backbone</span><span class="p p-Indicator">],</span><span class="nt"> lr_scale</span><span class="p">:</span><span class="w"> </span><span class="nv">0.1</span><span class="p p-Indicator">,</span><span class="nt"> layer_decay</span><span class="p">:</span><span class="w"> </span><span class="nv">0.75</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<ol>
+<li><strong><code>groups</code>.</strong> The weights of the graph nodes in <code>nodes</code> get the rate <code>lr</code> times <code>lr_scale</code>; the other nodes keep <code>lr</code>. The warmup and the schedule apply to every group. A node is in one group at most.</li>
+<li><strong><code>layer_decay</code>.</strong> The rate shrinks by this factor from each layer to the one before it, so the first layers move least. timm gives the layer of each weight, so the node must hold one timm model (<code>cls.TimmBackbone@1</code>, <code>cls.TimmClassifier@1</code>); another node is refused.</li>
+<li><strong><code>no_decay</code>.</strong> <code>bias</code> is every weight named <code>bias</code>; <code>norm</code> is every other weight with at most one dimension, such as the scales of the normalization layers. This is the rule of timm.</li>
+<li><strong>Check the grouping.</strong> A wrong grouping does not stop a training, it only makes it worse. <code>train.json</code> gives, in <code>param_groups</code>, the node, the tensors, the weights, the rate and the weight decay of each group, and <code>--check</code> prints them.</li>
+<li><strong>Log.</strong> <code>lr</code> in <code>log.jsonl</code> is the rate of the recipe at that step, not the one of a group.</li>
+<li><strong>Errors.</strong> A node that is not in the graph, that no output reads, that is in <code>freeze</code> or that has no trained weight, or a name in <code>no_decay</code> that matches no weight stops the run. Groups do not run under FSDP2 yet.</li>
+</ol>
+<p>Without these two fields a recipe gives the same steps as before. Tests: <code>tests/unit/test_trainer_groups.py</code>.</p>
 <h2 id="2-output-folder">2. Output folder<a class="headerlink" href="#2-output-folder" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3710,6 +3908,10 @@
 <tr>
 <td><code>recipe.json</code></td>
 <td>the recipe as it was run</td>
+</tr>
+<tr>
+<td><code>graph.json</code></td>
+<td>the graph of the model, with the version of each node, written when the run starts; the checkpoints are read with it (Section 3.4)</td>
 </tr>
 <tr>
 <td><code>log.jsonl</code></td>
@@ -3725,7 +3927,15 @@
 </tr>
 <tr>
 <td><code>train.json</code></td>
-<td>model source, steps, framework version, environment; for a graph file, its git blob id (<code>graph_blob</code>)</td>
+<td>model source, steps, framework version, environment (with the full list of <code>packages</code>), the thread settings (<code>threads</code>, Section 3), the code (<code>code</code>: git commit and <code>dirty</code>, <code>null</code> for a wheel), the packages outside TysirAI that gave a node (<code>plugins</code>, as in <a href="../evaluation/"><code>run.json</code></a>, read when the last attempt started) and <code>attempts</code>: the start time, the code and the end of each attempt, with the type of an error and not its text; for a graph file, its git blob id (<code>graph_blob</code>)</td>
+</tr>
+<tr>
+<td><code>attempts.jsonl</code></td>
+<td>two lines per attempt: its start (<code>started</code>, <code>code</code>) and its end (<code>finished</code>, <code>state</code>, <code>from_step</code>, <code>step</code>). <code>state</code> is <code>done</code>, <code>stopped</code> (<code>--stop-after</code>), <code>cancelled</code> (Ctrl+C, SIGTERM, SIGHUP) or <code>failed</code>, with <code>error</code>: the type, the first line and the category of the exception (Section 3.3). An attempt without an end was killed (out of memory, power loss). <code>--resume</code> prints how the last attempt ended</td>
+</tr>
+<tr>
+<td><code>error.txt</code></td>
+<td>the traceback of each failed attempt; it can hold local paths, so do not publish it</td>
 </tr>
 <tr>
 <td><code>graph.blob</code></td>
@@ -3746,10 +3956,12 @@
 </tbody>
 </table>
 <h2 id="3-exact-resume">3. Exact resume<a class="headerlink" href="#3-exact-resume" title="Permanent link">&para;</a></h2>
-<p>The order of the samples depends only on the seed and the epoch, and a checkpoint keeps the random states, so a run stopped and resumed gives the same steps as a run that was never stopped. This holds where the computation itself is repeatable: on CPU it is tested, while on a GPU two runs with the same seed can already differ after the first steps (CUDA kernels that are not deterministic), so there a resumed run is as close to the uninterrupted one as a second uninterrupted run is. <code>--stop-after N</code> stops after N more steps with a checkpoint, counted from the step where the run starts or resumes, for jobs with a time limit (a resume with <code>--stop-after 50</code> runs 50 more steps); <code>--resume</code> continues from the last checkpoint and drops the log and validation lines written after it.</p>
+<p>The order of the samples depends only on the seed and the epoch, and a checkpoint keeps the random states, so a run stopped and resumed gives the same steps as a run that was never stopped. This holds where the computation itself is repeatable: on CPU it is tested, while on a GPU two runs with the same seed can already differ after the first steps (CUDA kernels that are not deterministic), so there a resumed run is as close to the uninterrupted one as a second uninterrupted run is. <code>--stop-after N</code> stops after N more steps with a checkpoint, counted from the step where the run starts or resumes, for jobs with a time limit (a resume with <code>--stop-after 50</code> runs 50 more steps); <code>--resume</code> continues from the last checkpoint and drops the log and validation lines written after it. A last checkpoint that is damaged (cut by a full disk, or a bad copy) is named, the run resumes from the one before, and the damaged one is renamed to <code>damaged-step-&lt;N&gt;</code>, so that no later resume takes it; nothing is deleted. An error of the disk or of the memory while a checkpoint is read is not damage: a failed read is tried once more, then the resume stops with that error and the checkpoints stay as they are, so the same command can be run again. On CPU, a run repeats exactly only with the same thread settings; <code>train.json</code> records them in <code>threads</code> (<code>torch.get_num_threads()</code>, <code>torch.get_num_interop_threads()</code>, <code>OMP_NUM_THREADS</code>, <code>MKL_NUM_THREADS</code>).</p>
+<p>A loss that is not finite stops the run before the optimizer step, so the weights stay as they were. The message names the first node of the graph that gave a value that is not finite on the last batch of the step (or says that every node gave finite values, so the loss itself is not finite), and the rows of that batch: their <code>data.id</code> values, else their row numbers in the training rows.</p>
+<p>A cluster that interrupts jobs sends SIGTERM first. <code>tysirai train</code> then finishes the current step (and a validation in progress), writes a checkpoint and exits with 143, so <code>--resume</code> loses no step; SIGHUP (a closed terminal) does the same, with 129. On several processes, all of them stop at the same step, also when only one gets the signal. A second signal, more than 2 seconds later, ends the run at once. The scheduler must leave enough time for a step and the checkpoint before it kills the process (<code>accelerate launch</code> passes the signal on to its processes and kills them after 30 seconds); a checkpoint that is cut leaves the one before. Ctrl+C, and the cancel of a job of the page or the HTTP API, write no checkpoint.</p>
 <h3 id="31-several-gpus">3.1 Several GPUs<a class="headerlink" href="#31-several-gpus" title="Permanent link">&para;</a></h3>
 <p>The same command runs on several GPUs under <code>accelerate launch</code> (data parallel, DDP):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>accelerate<span class="w"> </span>launch<span class="w"> </span>--multi_gpu<span class="w"> </span>--num_processes<span class="w"> </span><span class="m">4</span><span class="w"> </span>-m<span class="w"> </span>tysirai<span class="w"> </span>train<span class="w"> </span>recipe.yaml<span class="w"> </span>--out<span class="w"> </span>runs/crnn
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>accelerate<span class="w"> </span>launch<span class="w"> </span>--multi_gpu<span class="w"> </span>--num_processes<span class="w"> </span><span class="m">4</span><span class="w"> </span>-m<span class="w"> </span>tysirai<span class="w"> </span>train<span class="w"> </span>recipe.yaml<span class="w"> </span>--out<span class="w"> </span>runs/crnn
 </code></pre></div>
 <ol>
 <li>Each step takes the same <code>batch_size</code> rows of the permutation of the epoch as on one GPU. Each process takes its own slice of them, so no row is read twice in an epoch, and the gradients are averaged over the processes.</li>
@@ -3761,7 +3973,7 @@
 </ol>
 <h4 id="311-sharded-weights-fsdp2">3.1.1 Sharded weights (FSDP2)<a class="headerlink" href="#311-sharded-weights-fsdp2" title="Permanent link">&para;</a></h4>
 <p>A model whose weights, gradients and optimizer state do not fit on one GPU is sharded over the processes with FSDP2:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>accelerate<span class="w"> </span>launch<span class="w"> </span>--use_fsdp<span class="w"> </span>--fsdp_version<span class="w"> </span><span class="m">2</span><span class="w"> </span>--num_processes<span class="w"> </span><span class="m">4</span><span class="w"> </span>-m<span class="w"> </span>tysirai<span class="w"> </span>train<span class="w"> </span>recipe.yaml<span class="w"> </span>--out<span class="w"> </span>runs/crnn
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>accelerate<span class="w"> </span>launch<span class="w"> </span>--use_fsdp<span class="w"> </span>--fsdp_version<span class="w"> </span><span class="m">2</span><span class="w"> </span>--num_processes<span class="w"> </span><span class="m">4</span><span class="w"> </span>-m<span class="w"> </span>tysirai<span class="w"> </span>train<span class="w"> </span>recipe.yaml<span class="w"> </span>--out<span class="w"> </span>runs/crnn
 </code></pre></div>
 <ol>
 <li>The steps are those of DDP on the same GPUs, up to floating-point rounding: the same global batch, the same slices and the same averaged gradients. A run stopped and resumed gives the same steps as a run that was never stopped, as in Section 3. The default wrapping of accelerate (<code>--fsdp_auto_wrap_policy NO_WRAP</code>) shards the whole model as one unit; it is the only policy checked.</li>
@@ -3773,22 +3985,22 @@
 </ol>
 <h4 id="312-several-machines">3.1.2 Several machines<a class="headerlink" href="#312-several-machines" title="Permanent link">&para;</a></h4>
 <p>The same recipe runs on several machines with one <code>accelerate launch</code> per machine. With two machines of 4 GPUs each, run on the first one (<code>HOST</code> is the address of the first machine):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>accelerate<span class="w"> </span>launch<span class="w"> </span>--multi_gpu<span class="w"> </span>--num_machines<span class="w"> </span><span class="m">2</span><span class="w"> </span>--machine_rank<span class="w"> </span><span class="m">0</span><span class="w"> </span>--num_processes<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span>--main_process_ip<span class="w"> </span>HOST<span class="w"> </span>--main_process_port<span class="w"> </span><span class="m">29500</span><span class="w"> </span>-m<span class="w"> </span>tysirai<span class="w"> </span>train<span class="w"> </span>recipe.yaml<span class="w"> </span>--out<span class="w"> </span>runs/crnn
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>accelerate<span class="w"> </span>launch<span class="w"> </span>--multi_gpu<span class="w"> </span>--num_machines<span class="w"> </span><span class="m">2</span><span class="w"> </span>--machine_rank<span class="w"> </span><span class="m">0</span><span class="w"> </span>--num_processes<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span>--main_process_ip<span class="w"> </span>HOST<span class="w"> </span>--main_process_port<span class="w"> </span><span class="m">29500</span><span class="w"> </span>-m<span class="w"> </span>tysirai<span class="w"> </span>train<span class="w"> </span>recipe.yaml<span class="w"> </span>--out<span class="w"> </span>runs/crnn
 </code></pre></div>
 <p>and the same command with <code>--machine_rank 1</code> on the second. <code>--num_processes</code> counts the processes of all machines, and <code>batch_size</code> is still the global batch of a step.</p>
 <ol>
 <li>Only the main process (rank 0, on the first machine) writes the log, the checkpoints and the model. The other machines create the empty output folder and write nothing in it.</li>
 <li>Every process draws its random numbers from the seed plus its global rank, so no two processes of the run share a seed.</li>
 <li>Every machine reads the data itself: each needs the datasets of the recipe, from the Hub or as local copies found by <code>tysirai data scan</code> on that machine (<a href="../data/">datasets</a>), since the registry of local copies is per machine.</li>
-<li>A resume reads the checkpoint on every process and the run folder on every machine, so it needs one run folder shared by all machines (a network file system). Without one, run without interruption, or copy the run folder of the main process to every machine before <code>--resume</code>.</li>
+<li>A resume reads the checkpoint on every process and the run folder on every machine, so it needs one run folder shared by all machines (a network file system). Without one, run without interruption, or copy the run folder of the main process to every machine before <code>--resume</code>. The processes compare the names of their checkpoints first, and the resume stops when they differ. A checkpoint that is damaged for one process is passed over by all of them.</li>
 <li>A model to start from (<code>init</code> with a hosted model) is fetched by each machine into its own cache.</li>
 </ol>
 <h3 id="32-training-curves-in-mlflow">3.2 Training curves in MLflow<a class="headerlink" href="#32-training-curves-in-mlflow" title="Permanent link">&para;</a></h3>
 <p>With the <code>mlflow</code> extra, <code>--track mlflow</code> also logs the curves of a <code>recipe/1</code> run to <a href="https://mlflow.org/">MLflow</a>, which shows them in its own UI on a port (5000 by default):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'tysirai[train,mlflow]'</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>tysirai<span class="w"> </span>train<span class="w"> </span>recipe.yaml<span class="w"> </span>--out<span class="w"> </span>runs/crnn<span class="w"> </span>--track<span class="w"> </span>mlflow
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>mlflow<span class="w"> </span>ui<span class="w"> </span>--port<span class="w"> </span><span class="m">5000</span><span class="w"> </span>--backend-store-uri<span class="w"> </span>sqlite:///<span class="nv">$HOME</span>/.tysirai/mlflow.db<span class="w">   </span><span class="c1"># then open port 5000</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'tysirai[train,mlflow]'</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>tysirai<span class="w"> </span>train<span class="w"> </span>recipe.yaml<span class="w"> </span>--out<span class="w"> </span>runs/crnn<span class="w"> </span>--track<span class="w"> </span>mlflow
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>mlflow<span class="w"> </span>ui<span class="w"> </span>--port<span class="w"> </span><span class="m">5000</span><span class="w"> </span>--backend-store-uri<span class="w"> </span>sqlite:///<span class="nv">$HOME</span>/.tysirai/mlflow.db<span class="w">   </span><span class="c1"># then open port 5000</span>
 </code></pre></div>
 <ol>
 <li>Logged: the recipe as parameters (<code>optimizer.lr</code>, <code>steps</code>, ...), the loss and the learning rate at each step, and the validation scores of each epoch as <code>val/&lt;score&gt;</code>. The run is named after the output folder, in the experiment <code>tysirai</code> (<code>TYSIRAI_MLFLOW_EXPERIMENT</code> changes it); with <code>seeds</code>, each seed folder is its own MLflow run.</li>
@@ -3797,17 +4009,86 @@
 <li>Not logged: checkpoints, models, samples and images. The output folder keeps them, and the MLflow server gets only numbers and the recipe.</li>
 <li>The values are sent in batches, so a remote server does not slow each step. The curves are a side record: when MLflow fails (no server, a server that stops answering), the run warns once and trains on without them. In a run on several GPUs, only the main process logs. <code>pairs/1</code> and <code>probe/1</code> recipes have no curves to log: <code>--track</code> is refused for them.</li>
 </ol>
+<h3 id="33-fields-on-the-command-line-and-sweeps">3.3 Fields on the command line, and sweeps<a class="headerlink" href="#33-fields-on-the-command-line-and-sweeps" title="Permanent link">&para;</a></h3>
+<p><code>--set FIELD=VALUE</code> changes a field of a <code>recipe/1</code> recipe for one run, by its dotted name; a number in the name indexes a list, and the value is read as JSON, else as YAML (so <code>1e-05</code> is a number, as JSON reads it; YAML 1.1 reads it as a text). A key given twice in a recipe or a sweep file is refused. The recipe file is not changed, so the files it names are read next to it as before, and <code>recipe.json</code> of the run holds the values used:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>tysirai<span class="w"> </span>train<span class="w"> </span>recipe.yaml<span class="w"> </span>--out<span class="w"> </span>runs/lr-1e-3<span class="w"> </span>--set<span class="w"> </span>optimizer.lr<span class="o">=</span><span class="m">0</span>.001<span class="w"> </span>--set<span class="w"> </span>data.train.0.ids<span class="o">=</span>splits/2/train.txt
+</code></pre></div>
+<p>A sweep trains every combination of values of some fields. The sweep file names the recipe (relative to the sweep file) and the values:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nt">sweep</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sweep/1</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="nt">recipe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">recipe.yaml</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="nt">grid</span><span class="p">:</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">  </span><span class="nt">optimizer.lr</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.003</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.01</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">  </span><span class="nt">batch_size</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">16</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span><span class="w">        </span><span class="c1"># a failure that may pass is tried again this many times (default 1)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>tysirai<span class="w"> </span>sweep<span class="w"> </span>sweep.yaml<span class="w"> </span>--out<span class="w"> </span>runs/sweep<span class="w">                               </span><span class="c1"># one run at a time</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>tysirai<span class="w"> </span>sweep<span class="w"> </span>sweep.yaml<span class="w"> </span>--out<span class="w"> </span>runs/sweep<span class="w"> </span>--device<span class="w"> </span>cuda:0<span class="w"> </span>--device<span class="w"> </span>cuda:1<span class="w">   </span><span class="c1"># one run per GPU</span>
+</code></pre></div>
+<ol>
+<li>Each configuration is a <code>tysirai train RECIPE --set ...</code> in a process of its own, into <code>OUT/cfg-&lt;hash&gt;/</code>, the hash of its values; its output goes to <code>OUT/logs/cfg-&lt;hash&gt;.log</code>.</li>
+<li>A configuration whose run is complete (<code>train.json</code>, or one in each <code>seed-&lt;seed&gt;/</code> with <code>seeds</code>) is skipped, so the same command continues a stopped sweep. A run that stopped in the middle resumes from its last checkpoint. When the recipe changed since a run was made, the run is kept and its configuration is reported as <code>failed</code> with the fields that differ: give the changed sweep another <code>--out</code>. Only the recipe is compared, not the files it names (the graph, the <code>ids</code>). On SIGTERM or SIGHUP, the sweep passes the signal to the trainings that run, waits for their checkpoints and starts nothing more (on Windows, they end without a checkpoint).</li>
+<li>A configuration that fails is tried again <code>retries</code> times, from its last checkpoint, then reported as <code>failed</code>. The others go on. The <code>category</code> of the failure decides:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Failures</th>
+<th>Tried again</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>invalid</code></td>
+<td>a wrong recipe or option (exit code 2), an unknown dataset, missing data, code that is not trusted, a loss or weights that are not finite</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>transient</code></td>
+<td>a host or the catalog cannot be reached</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>unexpected</code></td>
+<td>every other error, also an out-of-memory error, and a process that was killed</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p><code>OUT/sweep.json</code> lists every configuration with its values, its status (<code>done</code>, <code>skipped</code>, <code>failed</code>), its attempts, its log, for a failure its category and error and, for a run with <code>select</code>, <code>selected</code>: the metric, its value, the epoch and the step of the model kept (one entry per seed with <code>seeds</code>); the command exits with 1 when one failed. A new call of the same sweep tries the failed configurations again.
+4. With several <code>--device</code>, as many runs go at once, each on its device. Recipes of other kinds (<code>pairs/1</code>, <code>probe/1</code>) have no resume and are not swept in this version. For a scheduler such as SLURM, write one job per configuration with <code>tysirai train --set</code>.
+5. Checked on CPU: four configurations of a small CNN (two learning rates, two batch sizes, 20 steps each) gave four complete runs in 39 s, and a second call skipped all four. Tests: <code>tests/unit/test_sweep.py</code>.</p>
+<h3 id="34-evaluating-the-checkpoints">3.4 Evaluating the checkpoints<a class="headerlink" href="#34-evaluating-the-checkpoints" title="Permanent link">&para;</a></h3>
+<p>The validation of Section 1.3 scores classes and single values. For the curve of any other metric (word accuracy, AP), evaluate the checkpoints with the evaluator, also while the training goes on:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># one checkpoint, as any model</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>tysirai<span class="w"> </span>evaluate<span class="w"> </span>file://runs/crnn/checkpoints/step-000020000<span class="w"> </span>--protocol<span class="w"> </span>lab/str-val@v1
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c1"># all of them, one row each: step, metric, run id</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>tysirai<span class="w"> </span>evaluate-checkpoints<span class="w"> </span>runs/crnn<span class="w"> </span>--protocol<span class="w"> </span>lab/str-val@v1<span class="w"> </span>--every<span class="w"> </span><span class="m">2</span><span class="w"> </span>--device<span class="w"> </span>cuda:1
+</code></pre></div>
+<ol>
+<li><code>lab/str-val@v1</code> stands for a protocol of your own on a validation split, in a catalog of the <a href="../evaluation/">configuration</a>. <code>--every N</code> takes every Nth checkpoint; the last one is always taken.</li>
+<li>The runs go to the run store, so a second call evaluates only the checkpoints that are new. The weights of the last checkpoint are those of <code>model/</code> when the recipe has no <code>select</code>, so both give the same run.</li>
+<li>The command runs on its own: the trainer does not wait for it, and it reads only checkpoints that are whole. Give it another device than the training.</li>
+<li>The leak check knows the training splits of the recipe, as for <code>model/</code>.</li>
+<li><strong>Test parts.</strong> A curve on test samples would choose the step on them. The command refuses a protocol unless every split is named as a validation split (<code>val...</code>, <code>dev...</code>) and is not the test part of a benchmark of the catalog. A training split or a split with another name is refused as well, since most datasets do not say which part is the test. <code>--allow-test</code> allows them, and each run it makes records it (<code>model.checkpoint</code> in <code>run.json</code>: <code>step</code> and <code>curve_on_test</code>). An evaluation of one checkpoint with <code>tysirai evaluate</code> records the step only.</li>
+<li>No checkpoint is chosen, and the training does not stop early on these values.</li>
+<li>A run started before <code>graph.json</code> existed is read with the graph of <code>model/</code>, once its training is done or resumed. The folder of a run with <code>seeds</code> is given one <code>seed-&lt;seed&gt;/</code> at a time.</li>
+<li><code>pairs/1</code> and <code>probe/1</code> recipes have no checkpoints.</li>
+<li>A checkpoint of a run with adapters (Section 1.6) holds only the trained weights: the base is built again from <code>init</code>, as in a resume, checked against <code>adapter-base.sha256</code>, and the adapters are merged. A merge on another device than that of the training may round differently, so the last checkpoint and <code>model/</code> may then be two runs.</li>
+<li>A checkpoint of an FSDP2 run has the same files and names (Section 3.1.1) and is read by the same code; this was not checked on a run with several GPUs. Tests: <code>tests/unit/test_train_progress.py</code>.</li>
+</ol>
 <h2 id="4-limits-of-this-version">4. Limits of this version<a class="headerlink" href="#4-limits-of-this-version" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Several GPUs run data parallel (DDP) or sharded with FSDP2 (Section 3.1.1). Several machines were checked only as two accelerate nodes on one machine (Section 3.1.2): runs on separate hosts are untested.</li>
 <li>Augmentation in the recipe changes the image only: the transforms get no boxes, masks or keypoints, since the trainer reads none.</li>
-<li>Validation during training scores classes and single values only; evaluate other tasks (text, detection) with <code>tysirai evaluate file://&lt;out&gt;/model --protocol ...</code>.</li>
+<li>Validation during training scores classes and single values only; for other tasks (text, detection), evaluate the checkpoints (Section 3.4) or the final model (<code>file://&lt;out&gt;/model</code>).</li>
+<li>The images of the next batch are read, decoded, resized and augmented in one thread while the step runs, and the run says <code>data: the next batch is read ahead</code>. The order of the rows and the augmentation of a row depend on the seed, the row and the epoch only, so the result is the same as a reading in the loop, and a part read ahead before a stop is read again at the resume. The reading stays in the loop, and the run says <code>data: read in the loop</code> with the reason, with <code>augment.transforms</code> (they draw from the generator of torch, which the step also uses), with a transform of the dataset (<code>with_transform</code>), and with the feature cache. There are no worker processes yet: when one thread cannot read a batch in the time of a step, the GPU still waits.</li>
 </ol>
 <h2 id="5-training-record-on-the-hub">5. Training record on the Hub<a class="headerlink" href="#5-training-record-on-the-hub" title="Permanent link">&para;</a></h2>
 <p>A model trained with <code>tysirai train</code> and published on Hugging Face can show how it was trained
 on its page:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>python<span class="w"> </span>scripts/training_cards.py<span class="w"> </span>tysirai/CRNN-MJST-STR<span class="w"> </span>--version<span class="w"> </span>v1<span class="w"> </span>--run<span class="w"> </span>&lt;out&gt;<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span>--recipe-file<span class="w"> </span>src/tysirai/packs/str/recipes/crnn-mjst-v1.yaml<span class="w"> </span>--commit<span class="w"> </span>&lt;full<span class="w"> </span>sha&gt;<span class="w"> </span><span class="o">[</span>--apply<span class="o">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>python<span class="w"> </span>scripts/training_cards.py<span class="w"> </span>tysirai/CRNN-MJST-STR<span class="w"> </span>--version<span class="w"> </span>v1<span class="w"> </span>--run<span class="w"> </span>&lt;out&gt;<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span>--recipe-file<span class="w"> </span>src/tysirai/packs/str/recipes/crnn-mjst-v1.yaml<span class="w"> </span>--commit<span class="w"> </span>&lt;full<span class="w"> </span>sha&gt;<span class="w"> </span><span class="o">[</span>--apply<span class="o">]</span>
 </code></pre></div>
 <ol>
 <li>The script checks that the head is the version given and that the run trained it (the
@@ -3834,21 +4115,21 @@ speaker model, with training triplets: a parent, its child and the child of anot
 with the gender and language codes of the parent and the child. The model is a graph (often a
 stack with the speaker model as a component) that gives <code>embedding</code> and the outputs <code>left</code> and
 <code>right</code> of a head of <code>tysirai.packs.voice.kinship</code> (<a href="../../packs/voice/">Voice models</a>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">recipe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pairs/1</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">graphs/affine.json</span><span class="w">             </span><span class="c1"># a graph file (relative to the recipe) or a model name</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="nt">slots</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">speaker</span><span class="p">:</span><span class="w"> </span><span class="nv">tysirai/ECAPA-Speaker@v1</span><span class="p p-Indicator">}</span>
-<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">voice/kinship-matched@v1</span><span class="w">    </span><span class="c1"># its dataset, key layer and clips name the clips</span>
-<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="nt">split</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">train</span>
-<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="nt">triplets</span><span class="p">:</span><span class="w">                             </span><span class="c1"># in the folder of the protocol</span>
-<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">  </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">train/kinshipvoice-matched-train-seed0.csv</span>
-<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">  </span><span class="nt">sha256</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">...</span>
-<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="nt">head</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">head</span><span class="w">                            </span><span class="c1"># the node trained by its `fit`</span>
-<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
-<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="nt">threads</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span><span class="w">                            </span><span class="c1"># CPU threads of torch during `fit` (default 8)</span>
-<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="nt">settings</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">epochs</span><span class="p">:</span><span class="w"> </span><span class="nv">15</span><span class="p p-Indicator">,</span><span class="nt"> lr</span><span class="p">:</span><span class="w"> </span><span class="nv">0.001</span><span class="p p-Indicator">}</span><span class="w">     </span><span class="c1"># passed to `fit`</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="nt">recipe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pairs/1</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">graphs/affine.json</span><span class="w">             </span><span class="c1"># a graph file (relative to the recipe) or a model name</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="nt">slots</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">speaker</span><span class="p">:</span><span class="w"> </span><span class="nv">tysirai/ECAPA-Speaker@v1</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">voice/kinship-matched@v1</span><span class="w">    </span><span class="c1"># its dataset, key layer and clips name the clips</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="nt">split</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">train</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="nt">triplets</span><span class="p">:</span><span class="w">                             </span><span class="c1"># in the folder of the protocol</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="w">  </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">train/kinshipvoice-matched-train-seed0.csv</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w">  </span><span class="nt">sha256</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">...</span>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="nt">head</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">head</span><span class="w">                            </span><span class="c1"># the node trained by its `fit`</span>
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="nt">threads</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span><span class="w">                            </span><span class="c1"># CPU threads of torch during `fit` (default 8)</span>
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="nt">settings</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">epochs</span><span class="p">:</span><span class="w"> </span><span class="nv">15</span><span class="p p-Indicator">,</span><span class="nt"> lr</span><span class="p">:</span><span class="w"> </span><span class="nv">0.001</span><span class="p p-Indicator">}</span><span class="w">     </span><span class="c1"># passed to `fit`</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>tysirai<span class="w"> </span>train<span class="w"> </span>recipe.yaml<span class="w"> </span>--out<span class="w"> </span>runs/affine<span class="w">          </span><span class="c1"># CPU</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>tysirai<span class="w"> </span>evaluate<span class="w"> </span>file://runs/affine/model<span class="w"> </span>--protocol<span class="w"> </span>voice/kinship-matched@v1
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>tysirai<span class="w"> </span>train<span class="w"> </span>recipe.yaml<span class="w"> </span>--out<span class="w"> </span>runs/affine<span class="w">          </span><span class="c1"># CPU</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>tysirai<span class="w"> </span>evaluate<span class="w"> </span>file://runs/affine/model<span class="w"> </span>--protocol<span class="w"> </span>voice/kinship-matched@v1
 </code></pre></div>
 <ol>
 <li>The triplets file has the columns <code>left</code>, <code>right</code>, <code>negative</code> (clip names <code>&lt;key&gt;/&lt;role&gt;</code>, as
@@ -3864,40 +4145,52 @@ stack with the speaker model as a component) that gives <code>embedding</code> a
    TripletNet, which standardizes test negatives differently (<a href="../../packs/voice/">Voice models</a>,
    Section 4: up to 0.006 EER).</li>
 <li>The output folder holds <code>recipe.json</code>, <code>train.json</code> (the model, the slots, the seed, the
-   triplets file, the framework version, the environment and what <code>fit</code> returned) and
+   triplets file, the framework version, the environment, the code and what <code>fit</code> returned) and
    <code>model/</code>. There is no resume: a head trains in seconds to minutes.</li>
 <li><code>tysirai.train.pairs.train_pairs</code> takes <code>seed</code> and <code>slots</code> to override the recipe, and
    <code>embeddings</code> (clip name to embedding) to train on embeddings computed elsewhere.</li>
 </ol>
 <h2 id="7-linear-probe-probe1">7. Linear probe (<code>probe/1</code>)<a class="headerlink" href="#7-linear-probe-probe1" title="Permanent link">&para;</a></h2>
-<p>A <code>probe/1</code> recipe fits a logistic regression on the features of a frozen encoder, the
+<p>A <code>probe/1</code> recipe fits a logistic regression, or a linear support vector regression for numbers, on the features of a frozen encoder, the
 evaluation of pathology foundation models (<a href="../../reference/protocols/">protocols</a>, Section 15). It needs
 scikit-learn (<code>pip install "tysirai[train,report]"</code>) and runs with <code>tysirai train</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nt">recipe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">probe/1</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tysirai/&lt;encoder&gt;@v1</span><span class="w">          </span><span class="c1"># a model name, a file:// folder, or a graph file</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="nt">features</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">encoder:features</span><span class="w">           </span><span class="c1"># the node:port read as features, (B, D)</span>
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="nt">data</span><span class="p">:</span>
-<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">  </span><span class="nt">train</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt">dataset</span><span class="p">:</span><span class="w"> </span><span class="nv">tysirai/NCT-CRC-HE-Cls@v1</span><span class="p p-Indicator">,</span><span class="nt"> split</span><span class="p">:</span><span class="w"> </span><span class="nv">train</span><span class="p p-Indicator">}]</span>
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">  </span><span class="nt">val</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span><span class="w">                            </span><span class="c1"># empty: `holdout` of the training rows choose C</span>
-<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">  </span><span class="nt">media</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image</span>
-<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">  </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tissue</span>
-<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="nt">classes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9</span><span class="w">                           </span><span class="c1"># the targets are the class numbers 0 to classes - 1</span>
-<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="nt">labels</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">multiclass</span><span class="w">                   </span><span class="c1"># or multilabel: each target is a list of classes 0/1</span>
-<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="nt">C</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.001</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.01</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">10.0</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="nt">select</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">balanced_accuracy</span><span class="w">            </span><span class="c1"># or accuracy, f1_macro, quadratic_kappa, auroc; auroc_mean for multilabel</span>
-<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="nt">holdout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
-<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="nt">holdout_group</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">                  </span><span class="c1"># or a regex on the sample id, for example '(\d{8})_'</span>
-<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="nt">max_iter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a><span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
-<a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">medical/classification/multiclass</span><span class="w">  </span><span class="c1"># of the saved graph; default: the encoder's</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nt">recipe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">probe/1</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tysirai/&lt;encoder&gt;@v1</span><span class="w">          </span><span class="c1"># a model name, a file:// folder, or a graph file</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="nt">features</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">encoder:features</span><span class="w">           </span><span class="c1"># the node:port read as features, (B, D)</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">  </span><span class="nt">train</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt">dataset</span><span class="p">:</span><span class="w"> </span><span class="nv">tysirai/NCT-CRC-HE@v1</span><span class="p p-Indicator">,</span><span class="nt"> split</span><span class="p">:</span><span class="w"> </span><span class="nv">train</span><span class="p p-Indicator">}]</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="w">  </span><span class="nt">val</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span><span class="w">                            </span><span class="c1"># empty: `holdout` of the training rows choose C</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w">  </span><span class="nt">media</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">  </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tissue</span>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="nt">classes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9</span><span class="w">                           </span><span class="c1"># the targets are the class numbers 0 to classes - 1</span>
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="nt">labels</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">multiclass</span><span class="w">                   </span><span class="c1"># or multilabel: each target is a list of classes 0/1</span>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="nt">C</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.001</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.01</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">10.0</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a><span class="nt">select</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">balanced_accuracy</span><span class="w">            </span><span class="c1"># or accuracy, f1_macro, quadratic_kappa, auroc; auroc_mean for multilabel</span>
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a><span class="nt">holdout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
+<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="nt">holdout_group</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">                  </span><span class="c1"># or a regex on the sample id, for example '(\d{8})_'</span>
+<a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a><span class="nt">max_iter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a><span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">medical/classification/multiclass</span><span class="w">  </span><span class="c1"># of the saved graph; default: the encoder's</span>
 </code></pre></div>
 <ol>
 <li>Features. The encoder runs once on each split, frozen, and its output is cached in <code>TYSIRAI_CACHE/features/&lt;key&gt;.npz</code> (<code>tysirai.train.features</code>). The key is the SHA-256 of the graph and weights of the encoder, its node types as resolved (with their versions), the output read, the card and files of the split, and the media and target read; a change of any of them gives a new file. The split is read on every call, so the copy is checked and the labels are those the reader gives now; only the features come from the cache, and only when their sample ids match. The output must come from nodes the model runs (the public graph); a node outside it would get state that was not loaded, and is refused. A batch with images of different sizes runs once per size, as in the evaluator, unless the graph input accepts images of different sizes (RFMiD has photographs of three sizes).</li>
 <li>Fit. The features are standardized with the mean and standard deviation of the training rows, then scikit-learn <code>LogisticRegression</code> (L-BFGS) is fitted for each <code>C</code> on the training rows without the validation rows: the <code>val</code> splits, or <code>holdout</code> of the training rows drawn with <code>seed</code>. With <code>holdout_group</code>, a regex on the sample id, the holdout takes whole groups (the first group of the regex names the group of a row; <code>(\d{8})_</code> gives the patient of an NIH ChestX-ray14 image), drawn until they hold <code>holdout</code> of the rows, so no group is on both sides; a sample id without a match stops the fit. A <code>val</code> row that is also a training row (same card and version, split and sample id), or a row read twice, stops the fit. The <code>C</code> with the best <code>select</code> on the validation rows is kept (the first on ties), and the head is fitted again with it on all training rows. <code>select</code> is scored as the multiclass protocols score it (<a href="../../reference/protocols/">protocols</a>): <code>quadratic_kappa</code> is Cohen's kappa with quadratic weights of the class of highest probability, for ordered grades; <code>auroc</code> is, with two classes, the AUROC of the probability of class 1, and with more the mean of the AUROCs of the classes.</li>
-<li>Model. The standardization is folded into the linear layer, so <code>OUT/model</code> is the encoder graph and one <code>cls.LinearHead@1</code> node (<code>probe</code>) reading the raw features, with the outputs <code>cls:logits</code>, <code>cls:probs</code> and <code>cls:label</code>, and the task <code>task</code> when the recipe gives one (an encoder graph usually has an embedding task); it is evaluated and published as any graph model. <code>OUT/probe.json</code> records the recipe, the score of each <code>C</code>, the <code>C</code> kept, the cache keys of the features and the environment. Both are written in a staging folder next to <code>OUT</code>, which is then renamed to <code>OUT</code>, so a stopped fit leaves no model without its record. An unreadable cache file is computed again.</li>
+<li>Model. The standardization is folded into the linear layer, so <code>OUT/model</code> is the encoder graph and one <code>cls.LinearHead@1</code> node (<code>probe</code>) reading the raw features, with the outputs <code>cls:logits</code>, <code>cls:probs</code> and <code>cls:label</code>, and the task <code>task</code> when the recipe gives one (an encoder graph usually has an embedding task); it is evaluated and published as any graph model. <code>OUT/probe.json</code> records the recipe, the score of each <code>C</code>, the <code>C</code> kept, the cache keys of the features and the environment, and <code>OUT/model/training.json</code> the splits, for the leak check of an evaluation. They are written in a staging folder next to <code>OUT</code>, which is then renamed to <code>OUT</code>, so a stopped fit leaves no model without its record. An unreadable cache file is computed again.</li>
 <li>Multi-label targets (<code>labels: multilabel</code>, for example the 14 findings of NIH ChestX-ray14). Each target is a list of <code>classes</code> values 0 or 1. One binary <code>LogisticRegression</code> per class is fitted on the same standardized features (a class with one value in the training rows gets the constant logit of that value), <code>C</code> is chosen by <code>auroc_mean</code>, the mean of the per-class AUROCs on the validation rows (<code>select: auroc_mean</code> is required, and allowed only here), and the head is <code>cls.MultiLabelHead@1</code>, with the outputs <code>multilabel:logits</code> and <code>multilabel:probs</code> (the sigmoid of each logit).</li>
-<li>There is no augmentation and no resume: the features are those of the images as stored. Tests: <code>tests/unit/test_probe.py</code>.</li>
+<li>Number targets (<code>labels: number</code>, for example an age). The head is a linear support vector regression (scikit-learn <code>LinearSVR</code> with the squared epsilon-insensitive loss), saved as <code>reg.LinearSVR@1</code> with one output. <code>classes</code> is not given, <code>select: mae</code> is required and allowed only here (the lowest error is kept), and these fields are added:</li>
 </ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nt">labels</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">number</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">age:years</span><span class="w">         </span><span class="c1"># the output of the saved graph</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="nt">semantic</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">age.real</span><span class="w">        </span><span class="c1"># and its tag</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="nt">epsilon</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span><span class="w">              </span><span class="c1"># errors below it cost nothing, in units of the target</span>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="nt">keep</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span><span class="w">                </span><span class="c1"># share of the features kept, by their Fisher score; default 1.0, all</span>
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span><span class="w">               </span><span class="c1"># width of the classes of the Fisher score</span>
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="nt">select</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mae</span>
+</code></pre></div>
+<p>The features kept are chosen and scaled to [0, 1] on the rows of each fit, so the validation rows have no part in it. Both steps are folded into the linear layer: a feature left out has the weight 0, and the model stores no training row, as a kernel machine would.
+6. Prefix of a protocol (<code>data.prefix: age/utkface@v2</code>, for any kind of labels). The prefix graph of that protocol, for example the face detector and the alignment, runs on the images first, and the encoder reads its output, as in an evaluation. The prefix is part of the cache key. A row where the prefix finds nothing is left out of the fit, and <code>OUT/probe.json</code> records their number (<code>rows_without_prefix_output</code>).
+7. Handcrafted encoders. The encoder can be a graph without weights to learn: <code>texture.Histograms@1</code> gives histograms of LBP, LPQ and BSIF codes in the blocks of an image pyramid. The recipes <code>lbp-bsif-svr.yaml</code> and <code>pml-svr.yaml</code> of the age pack use it. <code>model</code> can be a graph file given relative to the recipe.
+8. There is no augmentation and no resume: the features are those of the images as stored. Tests: <code>tests/unit/test_probe.py</code> and <code>tests/unit/test_texture.py</code>.</p>
 
 
 
@@ -3952,13 +4245,13 @@ scikit-learn (<code>pip install "tysirai[train,report]"</code>) and runs with <c
         
         
           
-          <a href="../adding-a-model/" class="md-footer__link md-footer__link--next" aria-label="Next: Adding a model">
+          <a href="../image-classification/" class="md-footer__link md-footer__link--next" aria-label="Next: Image classification">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Adding a model
+                Image classification
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -4008,8 +4301,10 @@ scikit-learn (<code>pip install "tysirai[train,report]"</code>) and runs with <c
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

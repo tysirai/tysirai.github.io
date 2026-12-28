@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -442,6 +442,8 @@
       
         
       
+        
+      
     
     
     
@@ -609,6 +611,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3417,7 +3446,7 @@
 <tbody>
 <tr>
 <td>FG-NET</td>
-<td><code>tysirai/FG-NET-Age@v1</code></td>
+<td><code>tysirai/FG-NET@v1</code></td>
 <td><code>age/fg-net@v1</code>, <code>age/fg-net-groups@v1</code></td>
 <td>real age</td>
 <td>all 1,002 images</td>
@@ -3425,7 +3454,7 @@
 </tr>
 <tr>
 <td>UTKFace</td>
-<td><code>tysirai/UTKFace-Age@v1</code></td>
+<td><code>tysirai/UTKFace@v1</code></td>
 <td><code>age/utkface@v1</code>, <code>@v2</code>, <code>age/utkface-groups@v1</code></td>
 <td>real age</td>
 <td>5 splits of 10 folders (24,107 images)</td>
@@ -3433,7 +3462,7 @@
 </tr>
 <tr>
 <td>AgeDB</td>
-<td><code>tysirai/AgeDB-Age@v1</code></td>
+<td><code>tysirai/AgeDB@v1</code></td>
 <td><code>age/agedb@v1</code>, <code>@v2</code>, <code>age/agedb-groups@v1</code></td>
 <td>real age</td>
 <td>5 subject-exclusive splits of 10 folders</td>
@@ -3441,7 +3470,7 @@
 </tr>
 <tr>
 <td>CACD</td>
-<td><code>tysirai/CACD-Age@v1</code></td>
+<td><code>tysirai/CACD@v1</code></td>
 <td><code>age/cacd@v1</code>, <code>age/cacd-groups@v1</code></td>
 <td>real age</td>
 <td>test folder, 10,571 images</td>
@@ -3449,7 +3478,7 @@
 </tr>
 <tr>
 <td>APPA-REAL</td>
-<td><code>tysirai/APPA-REAL-Age@v1</code></td>
+<td><code>tysirai/APPA-REAL@v1</code></td>
 <td><code>age/appa-real@v1</code>, <code>@v2</code></td>
 <td>apparent age</td>
 <td>official test split, 1,978 images</td>
@@ -3457,7 +3486,7 @@
 </tr>
 <tr>
 <td>IMDB-Clean</td>
-<td><code>tysirai/IMDB-Clean-Age@v1</code></td>
+<td><code>tysirai/IMDB-Clean@v1</code></td>
 <td><code>age/imdb-clean@v1</code></td>
 <td>real age</td>
 <td>official test split</td>
@@ -3465,7 +3494,7 @@
 </tr>
 <tr>
 <td>FACES</td>
-<td><code>tysirai/FACES-Age@v1</code></td>
+<td><code>tysirai/FACES@v1</code></td>
 <td>none yet</td>
 <td>age groups</td>
 <td>none yet</td>
@@ -3484,7 +3513,7 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tysirai</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">fgnet</span> <span class="o">=</span> <span class="n">tysirai</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"tysirai/FG-NET-Age@v1"</span><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">fgnet</span> <span class="o">=</span> <span class="n">tysirai</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"tysirai/FG-NET@v1"</span><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">fgnet</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># {"sample_id": ..., "image": &lt;PIL image&gt;, "age": ...}</span>
 </code></pre></div>
 <p>All these datasets hold faces of real people. Keep them on your own machines, and publish no image of them.</p>
@@ -3613,9 +3642,9 @@
 <a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>tysirai<span class="w"> </span>evaluate<span class="w"> </span><span class="nv">$MODEL</span><span class="w"> </span>--protocol<span class="w"> </span>age/appa-real@v2
 <a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>tysirai<span class="w"> </span>leaderboard<span class="w"> </span>build<span class="w"> </span>age<span class="w"> </span>--out<span class="w"> </span>board/
 </code></pre></div>
-<p><code>leaderboard build</code> reads the runs of your store and writes the rows with their confidence intervals (<a href="../../../reference/leaderboards/">leaderboards</a>). It needs one run per protocol of every model of the board, six for <code>age</code>, and stops with the list of the missing ones. For a board of your own models, copy <a href="https://github.com/tysirai/catalog/blob/main/boards/age.yaml">boards/age.yaml</a>, keep the models you ran under <code>models</code>, and give the file in place of <code>age</code>. The data is part of the run id: a copy with other files than the official release gives another run, which the board does not take.</p>
+<p><code>leaderboard build</code> reads the runs of your store and writes the rows with their confidence intervals (<a href="../../../reference/leaderboards/">leaderboards</a>). It needs one run per protocol of every model of the board, eight for <code>age</code>, and stops with the list of the missing ones. For a board of your own models, copy <a href="https://github.com/tysirai/catalog/blob/main/boards/age.yaml">boards/age.yaml</a>, keep the models you ran under <code>models</code>, and give the file in place of <code>age</code>. The data is part of the run id: a copy with other files than the official release gives another run, which the board does not take.</p>
 <h2 id="5-results">5. Results<a class="headerlink" href="#5-results" title="Permanent link">&para;</a></h2>
-<p>Snapshot <code>2026.2</code> of the board, on the official releases. MAE in years, lower is better; the interval is the 95% bootstrap interval of the mean MAE.</p>
+<p>Snapshot <code>2026.3</code> of the board, on the official releases. MAE in years, lower is better; the interval is the 95% bootstrap interval of the mean MAE.</p>
 <table>
 <thead>
 <tr>
@@ -3697,15 +3726,38 @@
 <td style="text-align: right;">5.68</td>
 <td style="text-align: right;">4.35</td>
 </tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>PML-SVR-Age</td>
+<td style="text-align: right;">9.28</td>
+<td>9.00 to 9.56</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">11.96</td>
+<td style="text-align: right;">8.76</td>
+<td style="text-align: right;">7.13</td>
+<td style="text-align: right;">9.82</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>LBP-BSIF-SVR-Age</td>
+<td style="text-align: right;">9.37</td>
+<td>9.05 to 9.69</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">11.74</td>
+<td style="text-align: right;">8.95</td>
+<td style="text-align: right;">7.43</td>
+<td style="text-align: right;">10.27</td>
+</tr>
 </tbody>
 </table>
 <p>How to read it:</p>
 <ol>
-<li><strong>Rank groups.</strong> Rows of the same rank group are not significantly different: the three last models share group 4, so their order among themselves says little.</li>
+<li><strong>Rank groups.</strong> Rows of the same rank group are not significantly different: Qwen3-VL-2B, Qwen3-VL-8B and Qwen2.5-VL share group 4, and the two classical models group 5, so their order within a group says little.</li>
 <li><strong>One dataset is not the board.</strong> LLaVA-NeXT has the lowest MAE on FG-NET (3.06), and MiVOLO v2 the lowest on UTKFace, CACD and APPA-REAL. A claim on one dataset does not carry to the others.</li>
 <li><strong>VLMs and seen images.</strong> The five VLMs are zero-shot, and their pretraining data is not listed, so it is not known whether they have seen the test images of these public datasets. A low error of a VLM may come in part from that.</li>
-<li><strong>Published values.</strong> The models are not trained on the training folders of each split here, and the face crops are ours, so these numbers are not those of the papers. The comparison, dataset by dataset, is in <a href="../results/">age results</a>, Section 3.</li>
-<li><strong>License of the rows.</strong> The weights of MiVOLO v2 are CC BY-NC 4.0, and most datasets forbid commercial use: the board is a research comparison.</li>
+<li><strong>Classical models.</strong> <code>PML-SVR-Age</code> and <code>LBP-BSIF-SVR-Age</code> (Section 6) have about 2.5 times the error of MiVOLO v2. They show what texture features and a linear model reach with 12,413 training faces.</li>
+<li><strong>Published values.</strong> The deep models are not trained on the training folders of each split here, and the face crops are ours, so these numbers are not those of the papers. The comparison, dataset by dataset, is in <a href="../results/">age results</a>, Section 3.</li>
+<li><strong>License of the rows.</strong> The weights of MiVOLO v2 and of the classical models are CC BY-NC 4.0, and most datasets forbid commercial use: the board is a research comparison.</li>
 </ol>
 <p>Where the rest is:</p>
 <table>
@@ -3735,11 +3787,37 @@
 </tbody>
 </table>
 <h2 id="6-train-a-model">6. Train a model<a class="headerlink" href="#6-train-a-model" title="Permanent link">&para;</a></h2>
-<p>No age model is trained with TysirAI yet: the models above are existing models, evaluated only, and the pack ships no recipe. This section says what the trainer already gives for this task and what is missing, so that the first recipe can be written against it.</p>
+<p>Two recipes of the pack train a classical model, handcrafted texture features and a linear support vector regression, with the face crops of the protocols (<a href="../../../guides/training/">linear probe</a>, Section 7):</p>
+<table>
+<thead>
+<tr>
+<th>Recipe</th>
+<th>Features</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lbp-bsif-svr.yaml</code></td>
+<td>LBP and BSIF histograms, whole face and 4 x 3 blocks (6,656 values)</td>
+<td>features of Bekhouche et al. (2014, arXiv:1601.01876)</td>
+</tr>
+<tr>
+<td><code>pml-svr.yaml</code></td>
+<td>BSIF and LPQ histograms, pyramid of 7 levels (71,680 values, the best 5% kept)</td>
+<td>Bekhouche et al. (2017, doi:10.1016/j.eswa.2017.03.030), without its ethnicity and gender stages</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>tysirai<span class="w"> </span>train<span class="w"> </span>src/tysirai/packs/age/recipes/pml-svr.yaml<span class="w"> </span>--out<span class="w"> </span>runs/pml-svr
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>tysirai<span class="w"> </span>evaluate<span class="w"> </span>runs/pml-svr/model<span class="w"> </span>--protocol<span class="w"> </span>age/utkface@v2
+</code></pre></div>
+<p>The fitted models are published as <code>tysirai/LBP-BSIF-SVR-Age</code> and <code>tysirai/PML-SVR-Age</code> (CC BY-NC 4.0, academic research only; they need a TysirAI after v0.1.7). They are not reproductions of the papers: the BSIF filters are our own (<code>scripts/texture_bsif_filters.py</code>), and the training faces are other ones. They train on folders 6 and 7 of UTKFace, which no test set of <code>age/utkface@v2</code> uses, and on the validation part of CACD. Both datasets hold some photographs twice under different names: 116 of the 19,288 test images of UTKFace and 2 of the 10,571 of CACD have the same pixels as a training image.</p>
+<p>No deep age model is trained with TysirAI yet: the models above are existing models, evaluated only. The rest of this section says what the trainer already gives for this task and what is missing.</p>
 <p>What exists (<a href="../../../guides/training/">training</a>):</p>
 <ol>
 <li>The losses <code>l1</code> and <code>mse</code> read one number per sample and a numeric target such as an age; <code>cross_entropy</code> reads class scores, for a model of age classes.</li>
-<li>With these losses, the validation after each epoch scores the MAE, and <code>select: {metric: mae}</code> keeps the best epoch.</li>
+<li>With <code>l1</code> or <code>mse</code>, the validation after each epoch scores the MAE, and <code>select: {metric: mae}</code> keeps the best epoch. With <code>cross_entropy</code> it scores the class metrics, so a model of age classes selects by one of them, for example <code>select: {metric: accuracy}</code>; a recipe that pairs <code>mae</code> with <code>cross_entropy</code> is refused.</li>
 <li>The folders of a card are splits, so a recipe can name the training folders of one split of Paplham and Franc under <code>data.train</code> and a part of them under <code>data.val</code>.</li>
 <li>A validation split that is the test part of a benchmark is refused unless the recipe says <code>data.val_on_test: true</code>, so the epoch is not chosen on the test faces by mistake.</li>
 <li>The evaluator refuses a run whose test samples are in the training data named by the model card. With 5 splits, a model trained on the training folders of split <code>k</code> must be evaluated on the test set of split <code>k</code> only.</li>
@@ -3747,10 +3825,10 @@
 <p>What is missing:</p>
 <ol>
 <li>A trainable age graph in the catalog (a backbone and a regression head on the face crop). MiVOLO v2 and the FairFace model load their weights from their own repositories and are not trained here.</li>
-<li>The face crop in training. The trainer feeds the stored images to the graph; it does not run the prefix of the protocols. A recipe therefore needs crops made beforehand with the same detector and alignment, or a graph that starts with them.</li>
+<li>The face crop in training. A <code>recipe/1</code> recipe feeds the stored images to the graph; only <code>probe/1</code> runs the prefix of a protocol (<code>data.prefix</code>). A <code>recipe/1</code> recipe therefore needs crops made beforehand with the same detector and alignment, or a graph that starts with them.</li>
 <li>A board for models trained per split. <code>--datasets split0</code> evaluates one test set of a protocol, but it gives a run of its own that a board refuses.</li>
 </ol>
-<p>Until a recipe is added, a model trained elsewhere can be ported as a node (<a href="../../../guides/adding-a-model/">adding a model</a>) and evaluated as in Section 4.</p>
+<p>A model trained elsewhere can be ported as a node (<a href="../../../guides/adding-a-model/">adding a model</a>) and evaluated as in Section 4.</p>
 
 
 
@@ -3861,8 +3939,10 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../../redirect.json","search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../../assets/math.js"></script>
       
     
   </body>

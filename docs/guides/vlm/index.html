@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -611,6 +613,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3208,6 +3237,8 @@
       
         
       
+        
+      
     
     
     
@@ -3301,6 +3332,12 @@
 <td><code>model</code> (repository id), <code>revision</code> (full commit SHA), <code>engine</code> (<code>transformers</code>), <code>max_new_tokens</code> (32), <code>dtype</code> (<code>float32</code>, <code>bfloat16</code>, <code>float16</code>; default <code>float32</code>), <code>padding_side</code> (<code>left</code>), <code>input_mode</code> (<code>chat</code>, <code>prompt</code>, <code>image_only</code>; default <code>chat</code>), <code>stop_strings</code> (optional), <code>max_batch</code> (optional), <code>device_map</code> (optional: <code>auto</code>, <code>balanced</code>, <code>balanced_low_0</code>, <code>sequential</code>)</td>
 </tr>
 <tr>
+<td><code>vlm.External@2</code> (kind <code>external</code>)</td>
+<td>as <code>vlm.External@1</code></td>
+<td><code>text</code> [text], <code>cut (B)</code> bool [text.cut]</td>
+<td>as <code>vlm.External@1</code></td>
+</tr>
+<tr>
 <td><code>vlm.YesNoScore@1</code> (kind <code>external</code>)</td>
 <td><code>images (B, C, H, W)</code>, or a list of images of different sizes</td>
 <td><code>probs (B, K)</code> [multilabel.probs]</td>
@@ -3339,7 +3376,8 @@
 <li><code>strip</code>: the answer without the surrounding white space; the protocol's normalization does the rest.</li>
 <li><code>trim</code>: the answer without the surrounding white space, then without the characters of <code>chars</code> at both ends (the post-processing of the DTR study).</li>
 <li><code>extract</code>: the first non-empty line; in it, the first quoted span (<code>"..."</code>, curly double quotes, <code>`...`</code>, <code>**...**</code>, <code>'...'</code>) if there is one, else the text after the last colon; then without the punctuation at both ends.</li>
-<li><code>clean</code> is true when the answer, without the surrounding white space, is one non-empty token without quotes or punctuation at its ends. The rate of false values over a dataset is the rate of answers that did not follow the prompt.</li>
+<li><code>clean</code> is true when the answer, without the surrounding white space, is one non-empty token without quotes or punctuation at its ends. The rate of false values over a dataset is the rate of answers that did not follow the prompt.
+   <code>clean</code> does not say that the answer is complete: it is about the format of the answer, and a sentence cut in the middle can be one clean line. <code>vlm.External@2</code> gives the same answers as <code>@1</code> and <code>cut</code>, true for an answer that reached <code>max_new_tokens</code> before an end token or its stop string. A cut answer can still parse: "The person looks to be about 35", cut after the 3, gives the age 3. Publish it as the graph output <code>text:cut</code> (<code>"text:cut": "generate:cut"</code>) and the evaluator writes <code>"cut": true</code> in the record of the sample, gives the number of cut answers per dataset under <code>cut</code> in <code>metrics.json</code>, and prints it when it is not 0. The scores do not change. A high count means that <code>max_new_tokens</code> is too low for the model. A model whose generation configuration forces an end token at the limit (Florence-2) is cut whenever it reaches the limit.</li>
 <li><code>vlm.YesNoScore</code> scores a multi-label task without generation: each image is asked every question of <code>questions</code> (one conversation per pair, through the chat template), the model is run once on each conversation, and the score of a class is <code>sigmoid(log P(yes) - log P(no))</code> at the first answer token, each side summing its spellings that are one token (<code>Yes</code>, <code>yes</code>, ...). A ranking metric such as AUROC needs such a score; a generated yes or no gives only two values. <code>image_size</code> resizes each image to a square first, which bounds the image tokens of models with a dynamic resolution. The chest X-ray pack gives its questions (<code>tysirai.packs.cxr.vlm.yesno_questions</code>, prompt <code>cxr_yesno_v1</code>).</li>
 <li><code>vlm.QuestionPrompt</code> asks each image its own question (visual question answering): the user message holds the image, then the question, then the instruction on a new line when there is one. The protocol feeds the questions from a <code>text</code> media of the card (<a href="../../reference/protocols/">protocols</a>, Section 14). The medical VQA pack gives the instruction <code>medvqa_short_v1</code> (<code>Answer with one word or a short phrase.</code>, <code>tysirai.packs.medvqa.MEDVQA_SHORT_V1</code>) and <code>medvqa.AnswerParser</code>, which keeps the first non-empty line of the answer, trimmed; <code>clean</code> is false when the answer had more lines.</li>
 <li><code>vlm.ChoiceScore</code> scores a multiclass task without generation: <code>{options}</code> in <code>question</code> is replaced by one line per class, <code>A. &lt;choice&gt;</code>, in the order of <code>choices</code> (the order of the task), each image is asked that one question, and the probability of a class is the softmax over the options of <code>log P(letter)</code> at the first answer token, each letter summing its spellings that are one token (<code>A</code>, <code>A</code>). The probabilities sum to 1 over the classes. A letter that is not one token, or two letters that share a token, are refused. Since the scores can depend on the position of an option, a model is best also scored with the options in another order; the brain pack does so for MedGemma (<code>scripts/brain_medgemma.py order</code>).</li>
@@ -3611,8 +3649,10 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

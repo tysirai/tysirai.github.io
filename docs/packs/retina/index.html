@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -442,6 +442,8 @@
       
         
       
+        
+      
     
     
     
@@ -609,6 +611,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3254,14 +3283,14 @@
 </thead>
 <tbody>
 <tr>
-<td><code>tysirai/IDRiD-Cls@v1</code></td>
+<td><code>tysirai/IDRiD-Grading@v1</code></td>
 <td>"B. Disease Grading" of IDRiD</td>
 <td>train 413, test 103</td>
 <td><code>dr_grade</code> (0 to 4), <code>dme_grade</code> (0 to 2)</td>
 <td><code>retina.idrid</code></td>
 </tr>
 <tr>
-<td><code>tysirai/RFMiD-Cls@v1</code></td>
+<td><code>tysirai/RFMiD@v1</code></td>
 <td>"B. RFMiD_Challenge_Dataset" of RFMiD</td>
 <td>train 1,920, valid 640, test 640</td>
 <td><code>diseases</code> (28 labels), <code>disease_risk</code> (0 or 1)</td>
@@ -3392,7 +3421,7 @@
 </tbody>
 </table>
 <ol>
-<li>Test overlap. FLAIR and UrFound were pretrained on the images of RFMiD, test split included, so their RFMiD scores are not those of models that never saw the test images. FLAIR: <code>local_data/prepare_partitions.py</code> of github.com/jusiro/FLAIR (the same file at the commit of section 2) reads the training, validation and test splits of RFMiD, with their labels written as text. UrFound: table 1 of its README lists RFMiD (3,170 images) among its pretraining data. The cards of their RFMiD probes name <code>tysirai/RFMiD-Cls</code> among the training data, so the boards mark these rows (<code>test_overlap</code>).</li>
+<li>Test overlap. FLAIR and UrFound were pretrained on the images of RFMiD, test split included, so their RFMiD scores are not those of models that never saw the test images. FLAIR: <code>local_data/prepare_partitions.py</code> of github.com/jusiro/FLAIR (the same file at the commit of section 2) reads the training, validation and test splits of RFMiD, with their labels written as text. UrFound: table 1 of its README lists RFMiD (3,170 images) among its pretraining data. The cards of their RFMiD probes name <code>tysirai/RFMiD</code> among the training data, so the boards mark these rows (<code>test_overlap</code>).</li>
 <li>IDRiD. FLAIR read the training images of the disease grading set (with their grades) and of the segmentation set, not the test images of the grading set; none of the 54 training images of the segmentation set is byte-identical to one of the 103 grading test images. UrFound lists no IDRiD set. The model cards of the two RETFound checkpoints name no IDRiD or RFMiD set (the card of the DINOv2 checkpoint names a part of the AlzEye data). These rows are not marked.</li>
 <li>The edges of the grid. Two fits kept an end of the grid of <code>C</code>: <code>RETFound-MAE-CFP</code> on the DR grade (10; the holdout kappa was 0.81 to 0.84 for every <code>C</code> of 0.01 to 10) and <code>FLAIR</code> on the disease risk (0.00001; the validation AUROC was 0.960 to 0.965 for every <code>C</code>). The scores are flat there, so the grid was not widened.</li>
 <li>The intervals are wide on IDRiD (103 test images, 5 of DR grade 1), and <code>C</code> is chosen on 41 images, so the IDRiD ranking is uncertain. 506 of the 640 RFMiD test images are abnormal, and four labels have 2 or 3 test positives (section 3).</li>
@@ -3508,8 +3537,10 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

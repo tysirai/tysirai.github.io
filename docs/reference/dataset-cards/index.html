@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -442,6 +442,8 @@
       
         
       
+        
+      
     
     
     
@@ -609,6 +611,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -1215,6 +1244,50 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         6. The age catalog
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-evidence-of-the-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Evidence of the terms
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-clusters-that-the-sample-id-does-not-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. Clusters that the sample id does not name
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-makers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9. Makers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10. Names
       </span>
     </span>
   </a>
@@ -3112,6 +3185,50 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#7-evidence-of-the-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Evidence of the terms
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-clusters-that-the-sample-id-does-not-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. Clusters that the sample id does not name
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-makers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9. Makers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10. Names
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3224,7 +3341,7 @@
 
 
 <h1 id="dataset-cards">Dataset cards<a class="headerlink" href="#dataset-cards" title="Permanent link">&para;</a></h1>
-<p>Every dataset of a catalog has a card, <code>card.yaml</code>. The project hosts no data: a card says
+<p>Every dataset of a catalog has a card, <code>card.yaml</code>. The project hosts no data, but for PatchCamelyon (CC0): a card says
 where the data comes from, under which terms, what a sample and its labels are, which splits
 exist with their sizes, and which copies of the data are known (variants), with the SHA-256 of
 every file. The data scanner recognizes a local copy from its variant.</p>
@@ -3273,7 +3390,7 @@ every file. The data scanner recognizes a local copy from its variant.</p>
 </tr>
 <tr>
 <td><code>samples</code></td>
-<td><code>id</code>, the rule of the stable <code>sample_id</code> (for example <code>{split}/{row}</code>), <code>media</code>, the media names and their data types, and an optional <code>cluster</code>: the <code>unit</code> whose samples are not independent (<code>patient</code>, <code>subject</code>, <code>slide</code>, <code>image</code>) and a <code>pattern</code>, a regular expression searched in the <code>sample_id</code> whose first group (or whole match) is the cluster id, for example <code>([0-9]+)_[0-9]+\.png$</code> for the patient of an NIH image. Board intervals resample whole clusters (<a href="../leaderboards/">leaderboards</a>, Section 4).</td>
+<td><code>id</code>, the rule of the stable <code>sample_id</code> (for example <code>{split}/{row}</code>), <code>media</code>, the media names and their data types, and an optional <code>cluster</code>: the <code>unit</code> whose samples are not independent (<code>patient</code>, <code>subject</code>, <code>slide</code>, <code>image</code>) and a <code>pattern</code>, a regular expression searched in the <code>sample_id</code> whose first group (or whole match) is the cluster id, for example <code>([0-9]+)_[0-9]+\.png$</code> for the patient of an NIH image; when the <code>sample_id</code> does not name the unit, the file <code>clusters.tsv</code> gives it (Section 8). Board intervals resample whole clusters (<a href="../leaderboards/">leaderboards</a>, Section 4).</td>
 </tr>
 <tr>
 <td><code>layers</code></td>
@@ -3285,7 +3402,7 @@ every file. The data scanner recognizes a local copy from its variant.</p>
 </tr>
 <tr>
 <td><code>variants</code></td>
-<td>Known copies of the data. Each has <code>host</code> (kind of host backend), <code>repo</code>, <code>revision</code>, <code>format</code> (<code>parquet</code>, <code>image-folder</code>, <code>records</code>), <code>columns</code> (media and layers to columns), <code>splits</code> (the files of each split, in reading order) and <code>files</code> (SHA-256 of each file), or a <code>manifest</code> that lists them (Section 5).</td>
+<td>Known copies of the data. Each has <code>host</code> (kind of host backend), <code>repo</code>, <code>revision</code>, <code>format</code> (<code>parquet</code>, <code>image-folder</code>, <code>records</code>), <code>columns</code> (media and layers to columns), <code>splits</code> (the files of each split, in reading order) and <code>files</code> (SHA-256 of each file), or a <code>manifest</code> that lists them (Section 5). An optional <code>maker</code> writes these files from the official release (Section 9).</td>
 </tr>
 <tr>
 <td><code>notes</code></td>
@@ -3423,6 +3540,111 @@ manifest and its notes. The maintainer's results labelled <code>crops-2021</code
 and UTKFace were made this way, on face crops following the protocol of Bekhouche et al. (Expert
 Systems with Applications 80, 297-310, 2017); the public cards say so in a note. The crops and
 their manifests are not distributed.</p>
+<h2 id="7-evidence-of-the-terms">7. Evidence of the terms<a class="headerlink" href="#7-evidence-of-the-terms" title="Permanent link">&para;</a></h2>
+<p>The page of a dataset can change or disappear. An optional <code>evidence.yaml</code> beside the card records
+what was read:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">evidence</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">evidence/1</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nt">card</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tysirai/PatchCamelyon@v1</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nt">licenses</span><span class="p">:</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">of</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data</span><span class="w">                </span><span class="c1"># data for a dataset; code, weights or training_data for a model</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">license_file</span><span class="w">      </span><span class="c1"># license_file, web_page, agreement or email</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://raw.githubusercontent.com/basveeling/pcam/521af5fc74c20cc6df83974f20abb1d394797612/README.md</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="nt">checked</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2026-12-27</span><span class="w">     </span><span class="c1"># the date it was read</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="nt">sha256</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">...</span><span class="w">             </span><span class="c1"># of the saved copy</span>
+</code></pre></div>
+<ol>
+<li>It is a separate file, since the hash of a card is in the id of every run: adding evidence changes
+   no run id.</li>
+<li>The copy is not published, because it can be under copyright or hold personal data. The
+   maintainers keep it in a private folder, named by its SHA-256.</li>
+<li><code>python scripts/license_evidence.py save ADDRESS --to FOLDER --of data --kind web_page</code> saves the
+   copy and prints the entry. It refuses a folder inside a git repository. A person reads the text
+   and decides the license.</li>
+<li><code>python scripts/license_evidence.py verify</code> downloads the addresses again and says for each one
+   whether it is the same, changed, missing or not reached. A changed page must be read again; it is an
+   error only for a license file at a full commit SHA.</li>
+</ol>
+<h2 id="8-clusters-that-the-sample-id-does-not-name">8. Clusters that the sample id does not name<a class="headerlink" href="#8-clusters-that-the-sample-id-does-not-name" title="Permanent link">&para;</a></h2>
+<p>The <code>sample_id</code> of a parquet or records copy is a row number (<code>test/17</code>), so no pattern finds the
+slide or the image of the sample. An optional <code>clusters.tsv</code> beside the card lists it: a header with
+<code>sample_id</code> and the unit, then one row per sample.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sample_id   slide
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>test/0  camelyon16_test_032
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>test/1  camelyon16_test_029
+</code></pre></div>
+<ol>
+<li>It is a separate file, since the hash of a card is in the id of every run: runs made before and
+   after it was added stay on one board.</li>
+<li>It lists every sample of the splits that a board resamples; a build stops at a sample that is not
+   listed. The other splits can be left out.</li>
+<li>A card has <code>samples.cluster</code> or <code>clusters.tsv</code>, not both.</li>
+</ol>
+<h2 id="9-makers">9. Makers<a class="headerlink" href="#9-makers" title="Permanent link">&para;</a></h2>
+<p>Some datasets are released in a form that the loaders do not read, for example an archive of raw
+records. The variant then names a maker, which writes its files from the official release:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">variants</span><span class="p">:</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">release</span><span class="p">:</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image-folder</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="nt">labels</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cifar.name</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="nt">columns</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="nv">path</span><span class="p p-Indicator">,</span><span class="nt"> label</span><span class="p">:</span><span class="w"> </span><span class="nv">label</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span><span class="nt">manifest</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">manifests/release.tsv</span><span class="p p-Indicator">,</span><span class="nt"> sha256</span><span class="p">:</span><span class="w"> </span><span class="nv">&lt;SHA-256 of the manifest&gt;</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">    </span><span class="nt">maker</span><span class="p">:</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cifar.binary</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">      </span><span class="nt">settings</span><span class="p">:</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">        </span><span class="nt">archive</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cifar-10-binary.tar.gz</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">        </span><span class="nt">parts</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">data_batch_1.bin</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">...</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">test_batch.bin</span><span class="p p-Indicator">]</span><span class="w">   </span><span class="c1"># in the order of the samples</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">      </span><span class="nt">sources</span><span class="p">:</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">        </span><span class="nt">cifar-10-binary.tar.gz</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;SHA-256 of the official file&gt;</span>
+</code></pre></div>
+<ol>
+<li>It is optional. A dataset that loads in its official form has none.</li>
+<li>The maker is a function that TysirAI or a pack registers with
+   <code>tysirai.data.makers.register_maker</code>. A card names it and never carries code.</li>
+<li>The user downloads the official files, under their terms. A maker downloads nothing. The files
+   are checked against <code>sources</code> before they are read.</li>
+<li>A maker writes the same bytes on every machine, so its files are checked against the SHA-256 of
+   the variant like any other copy. It writes raw pixels or copies files; the output of a compressor
+   changes with its version.</li>
+<li>A <code>sample_id</code> names one sample, so the samples come in the same order as in the other variants of
+   the card. A variant in another order belongs to a new version of the card.</li>
+<li>It starts from the official release, not from a copy of another pipeline, and it does not crop
+   faces, which is a node of the graph.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>tysirai<span class="w"> </span>data<span class="w"> </span>make<span class="w"> </span>org/name@v1<span class="w"> </span>--from<span class="w"> </span>downloads<span class="w"> </span>--out<span class="w"> </span>data/name
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tysirai.data.makers</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_variant</span>  <span class="c1"># the same in Python</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">make_variant</span><span class="p">(</span><span class="s2">"org/name@v1"</span><span class="p">,</span> <span class="s2">"release"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s2">"downloads"</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="s2">"data/name"</span><span class="p">)</span>
+</code></pre></div>
+<p><code>--variant</code> names the variant when several have a maker. The folder <code>out</code> must be new. The copy is added to the local registry, and nothing is left in <code>out</code>
+after an error. A card without a maker keeps the hash that it had before the field existed, so the
+ids of its runs do not change.</p>
+<h2 id="10-names">10. Names<a class="headerlink" href="#10-names" title="Permanent link">&para;</a></h2>
+<p>A card has the name of its dataset, without a task or a domain: <code>UTKFace</code>, not <code>UTKFace-Age</code>.</p>
+<ol>
+<li>Same samples, same card. Each kind of label is a layer of the card (age, gender, ethnicity) and
+   each sensor is a medium with its own name (<code>camera_front</code>, <code>lidar</code>). The protocol or the recipe
+   chooses the layers and the media.</li>
+<li>A dataset does not belong to one task: several protocols, of different tasks, can name the same
+   card. <code>retina/rfmid@v1</code> (multi-label) and <code>retina/rfmid-risk@v1</code> (multiclass) both use
+   <code>tysirai/RFMiD@v1</code>. The <code>tasks</code> of a card say what it is known to serve and limit nothing.
+   <code>tysirai search RFMiD --kind dataset</code> gives the protocols of the dataset and the boards that rank
+   on each. The list is made from the protocol files; a card does not name its protocols.</li>
+<li>Other samples are another card, for example the word crops of a photo dataset.</li>
+<li>A new kind of label is a new version of the card. The splits and the sample ids stay the same.</li>
+</ol>
+<p><code>names.yaml</code>, at the root of the catalog, keeps what the cards cannot say about each other:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">names</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">names/1</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nt">renamed</span><span class="p">:</span><span class="w">                             </span><span class="c1"># old name: the name of the card</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="nt">org/Faces-Age</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">org/Faces</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="nt">same_samples</span><span class="p">:</span><span class="w">                        </span><span class="c1"># versions of a card that differ in their labels only</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="nt">org/Faces</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[[</span><span class="nv">v1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">v2</span><span class="p p-Indicator">]]</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="nt">derived_from</span><span class="p">:</span><span class="w">                        </span><span class="c1"># other samples, made from those of these datasets</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">  </span><span class="nt">org/Faces-Crops</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">org/Faces</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<p>An old name still finds its card, in the code, the command line and the recipes. A local copy that
+was scanned under the old name is found too, and a run made under it stays on its boards. The file
+is optional, and it is separate because the hash of a card is in the id of every run.</p>
 
 
 
@@ -3533,8 +3755,10 @@ their manifests are not distributed.</p>
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

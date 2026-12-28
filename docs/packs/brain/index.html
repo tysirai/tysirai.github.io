@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -442,6 +442,8 @@
       
         
       
+        
+      
     
     
     
@@ -609,6 +611,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -2991,6 +3020,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#42-seeds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.2 Seeds
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3209,7 +3249,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>tysirai/Figshare-Brain-Tumor-Cls@v1</code></td>
+<td><code>tysirai/Figshare-Brain-Tumor@v1</code></td>
 <td>3,064</td>
 <td>233</td>
 <td>meningioma 708, glioma 1,426, pituitary tumor 930</td>
@@ -3217,7 +3257,7 @@
 <td>CC BY 4.0</td>
 </tr>
 <tr>
-<td><code>tysirai/BDNeuro-Brain-Tumor-Cls@v1</code>, variant <code>without-figshare</code></td>
+<td><code>tysirai/BDNeuro-Brain-Tumor@v1</code>, variant <code>without-figshare</code></td>
 <td>412 images</td>
 <td>not known</td>
 <td>meningioma 167, glioma 121, pituitary tumor 124</td>
@@ -3341,7 +3381,7 @@
 <ol>
 <li>No fit kept an end of the grid of <code>C</code>.</li>
 <li>The intervals of the first two rows overlap, and so do those of the next two, so these pairs are not ranked. The interval of MedSigLIP overlaps those of ViT-L-IN21k and BiomedCLIP at their upper ends, and that of RadImageNet overlaps those of RAD-DINO and DINOv2. The board resamples patients and decides the groups.</li>
-<li>Staging. <code>scripts/brain_models.py encoder STAGING_DIR</code> writes the BiomedCLIP encoder folder, its fidelity set and its card. <code>scripts/brain_models.py probe FIT_DIR EVAL_JSON STAGING_DIR</code> writes the probe folder <code>&lt;encoder&gt;-Figshare</code>, its fidelity set and its card, after it checks that the fit is of a brain recipe (folds, holdout by patient, target, classes) and that the run scored that model on <code>brain/figshare@v1</code> (its content hash). A fit of the staged BiomedCLIP encoder gives its card with <code>--encoder-card</code>. <code>scripts/brain_models.py encoder STAGING_DIR --radimagenet RESNET50_PT</code> writes the RadImageNet encoder after it checks the SHA-256 of the file; <code>scripts/brain_medsiglip.py encoder STAGING_DIR</code> writes the MedSigLIP encoder from the files of the Hub cache. The card names the four benchmark folds the probe was trained on. A fit of a staged encoder copies its recipe with <code>model</code> set to the <code>file://</code> folder of that encoder, and <code>probe</code> takes its card with <code>--encoder-card</code>.</li>
+<li>Staging. <code>scripts/brain_models.py encoder STAGING_DIR</code> writes the BiomedCLIP encoder folder, its fidelity set and its card. <code>scripts/brain_models.py probe FIT_DIR EVAL_JSON STAGING_DIR</code> writes the probe folder <code>&lt;encoder&gt;-Figshare</code>, its fidelity set and its card, after it checks that the fit is of a brain recipe (folds, holdout by patient, target, classes) and that the run scored that model on <code>brain/figshare@v1</code> (its content hash). A fit on the folds other than fold k gives <code>&lt;encoder&gt;-Figshare-fold&lt;k&gt;</code>, scored on <code>brain/figshare-fold&lt;k&gt;@v1</code>. The folder holds the linear head and not the weights of the encoder, which come from its own repository. A fit of the staged BiomedCLIP encoder gives its card with <code>--encoder-card</code>. <code>scripts/brain_models.py encoder STAGING_DIR --radimagenet RESNET50_PT</code> writes the RadImageNet encoder after it checks the SHA-256 of the file; <code>scripts/brain_medsiglip.py encoder STAGING_DIR</code> writes the MedSigLIP encoder from the files of the Hub cache. The card names the four benchmark folds the probe was trained on. A fit of a staged encoder copies its recipe with <code>model</code> set to the <code>file://</code> folder of that encoder, and <code>probe</code> takes its card with <code>--encoder-card</code>.</li>
 <li>Published. The encoders <code>tysirai/BiomedCLIP@v1</code>, <code>tysirai/RadImageNet-ResNet50@v1</code> and <code>tysirai/MedSigLIP-448@v1</code> and the probes <code>tysirai/&lt;encoder&gt;-Figshare@v1</code> (<code>DINOv2-ViT-L</code>, <code>ViT-L-IN21k</code>, <code>RAD-DINO</code>, <code>BiomedCLIP</code>, <code>RadImageNet-ResNet50</code>, <code>MedSigLIP-448</code>) are on the Hub; each passed <code>tysirai models check</code> once loaded from there.</li>
 </ol>
 <h3 id="41-five-folds">4.1 Five folds<a class="headerlink" href="#41-five-folds" title="Permanent link">&para;</a></h3>
@@ -3408,6 +3448,69 @@
 <li>MedSigLIP is first on every fold. BiomedCLIP and ViT-L-IN21k differ by 0.001 in the mean, and RAD-DINO and RadImageNet have the same mean to three decimals.</li>
 <li>The papers report accuracy over 5 folds of fine-tuned or masked models (97.3 and 96.82 for Díaz-Pernas et al. 2021 and Akter et al. 2026, see the <a href="https://tysirai.com/literature/">literature tables</a>); these are frozen encoders with a linear probe and no tumor mask.</li>
 </ol>
+<h3 id="42-seeds">4.2 Seeds<a class="headerlink" href="#42-seeds" title="Permanent link">&para;</a></h3>
+<p>The seed of a <code>probe/1</code> recipe draws the patients that choose <code>C</code> (item 1 above); the published probes use seed 0. The six recipes were fitted again with seeds 0 to 4 and scored on fold 1 with <code>brain/figshare@v1</code> (<a href="https://github.com/tysirai/tysirai/issues/784">#784</a>). These runs are not on the board.</p>
+<table>
+<thead>
+<tr>
+<th>Encoder</th>
+<th>Balanced accuracy, seeds 0 to 4</th>
+<th>Mean (SD)</th>
+<th>Max - min</th>
+<th><code>C</code>, seeds 0 to 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MedSigLIP-448</code></td>
+<td>0.961, 0.969, 0.961, 0.969, 0.959</td>
+<td>0.964 (0.005)</td>
+<td>0.010</td>
+<td>1, 0.001, 1, 0.001, 0.0001</td>
+</tr>
+<tr>
+<td><code>ViT-L-IN21k</code></td>
+<td>0.935, 0.940, 0.935, 0.932, 0.925</td>
+<td>0.933 (0.005)</td>
+<td>0.015</td>
+<td>0.01, 0.001, 0.01, 0.1, 1</td>
+</tr>
+<tr>
+<td><code>BiomedCLIP</code></td>
+<td>0.929, 0.929, 0.910, 0.929, 0.929</td>
+<td>0.925 (0.008)</td>
+<td>0.018</td>
+<td>0.01, 0.01, 0.001, 0.01, 0.01</td>
+</tr>
+<tr>
+<td><code>RadImageNet-ResNet50</code></td>
+<td>0.896, 0.891, 0.896, 0.891, 0.888</td>
+<td>0.893 (0.004)</td>
+<td>0.009</td>
+<td>0.01, 0.001, 0.01, 0.001, 1</td>
+</tr>
+<tr>
+<td><code>RAD-DINO</code></td>
+<td>0.900, 0.900, 0.888, 0.906, 0.869</td>
+<td>0.892 (0.015)</td>
+<td>0.037</td>
+<td>0.01, 0.01, 0.1, 0.001, 1</td>
+</tr>
+<tr>
+<td><code>DINOv2-ViT-L</code></td>
+<td>0.891, 0.890, 0.891, 0.891, 0.891</td>
+<td>0.891 (0.001)</td>
+<td>0.001</td>
+<td>1, 10, 1, 1, 1</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Seed 0 gives the published value of each probe.</li>
+<li>The spread comes from the choice of <code>C</code> only: two seeds that choose the same <code>C</code> give the same score.</li>
+<li>The spread over the seeds is as large as the gaps between neighbours. RAD-DINO, RadImageNet and DINOv2 differ by at most 0.002 in the mean, while RAD-DINO alone moves by 0.037. Its five-seed mean is below that of RadImageNet, which the board puts in the next group (section 6), so the order of these three rows depends on the seed.</li>
+<li>MedSigLIP is first with every seed, and the lowest score of the next two (0.910) stays above the highest of the last three (0.906).</li>
+</ol>
 <h2 id="5-zero-shot">5. Zero-shot<a class="headerlink" href="#5-zero-shot" title="Permanent link">&para;</a></h2>
 <p><code>tysirai/BiomedCLIP-ZeroShot-Brain@v1</code> scores each slice against one prompt per class, "this is a photo of " (the template of the BiomedCLIP README) followed by <code>meningioma</code>, <code>glioma</code> or <code>pituitary tumor</code>, with the image encoder of <code>tysirai/BiomedCLIP@v1</code> and the prompt embeddings of the original text encoder. The prompts are ours and were fixed before any score on Figshare was seen. <code>scripts/brain_biomedclip.py</code> exports the prompt embeddings with open_clip, stages the model and checks it against the original model (largest difference of the probabilities on the 8 fidelity images: 2.5e-6).</p>
 <table>
@@ -3445,7 +3548,7 @@
 <p><code>MedGemma-4B-ZeroShot-Brain</code> asks <code>google/medgemma-4b-it</code> (commit <code>290cda5eecc</code>, bfloat16) one question per slice through <code>vlm.ChoiceScore@1</code> (<a href="../../guides/vlm/">VLMs</a>): the system message "You are an expert radiologist." of the examples of the MedGemma README, then "What type of brain tumor does this MRI slice show?" with the options A. meningioma, B. glioma, C. pituitary tumor and "Answer with the letter of the correct option only.". The probability of a class is the softmax over the three letters at the first answer token; no text is generated. The prompt is ours and was fixed before any score on Figshare was seen. <code>scripts/brain_medgemma.py</code> stages the model; on the 8 fidelity images the letter generated by transformers is the class of highest probability for all 8.</p>
 <p>Notes:</p>
 <ol>
-<li>Two other orders of the options (<code>scripts/brain_medgemma.py stage --order</code> and <code>order</code>), on the same 542 slices:</li>
+<li>All six orders of the options (<code>scripts/brain_medgemma.py stage --order</code> and <code>order</code>), on the same 542 slices, run together on one NVIDIA A100 (#786):</li>
 </ol>
 <table>
 <thead>
@@ -3459,32 +3562,50 @@
 <tbody>
 <tr>
 <td>A. meningioma, B. glioma, C. pituitary tumor (protocol)</td>
-<td>0.460</td>
+<td>0.455</td>
 <td></td>
-<td>113, 330, 99</td>
+<td>117, 329, 96</td>
+</tr>
+<tr>
+<td>A. meningioma, B. pituitary tumor, C. glioma</td>
+<td>0.400</td>
+<td>89.9%</td>
+<td>117, 362, 63</td>
+</tr>
+<tr>
+<td>A. glioma, B. meningioma, C. pituitary tumor</td>
+<td>0.427</td>
+<td>83.9%</td>
+<td>176, 269, 97</td>
+</tr>
+<tr>
+<td>A. glioma, B. pituitary tumor, C. meningioma</td>
+<td>0.514</td>
+<td>83.0%</td>
+<td>77, 333, 132</td>
+</tr>
+<tr>
+<td>A. pituitary tumor, B. meningioma, C. glioma</td>
+<td>0.499</td>
+<td>84.9%</td>
+<td>64, 365, 113</td>
 </tr>
 <tr>
 <td>A. pituitary tumor, B. glioma, C. meningioma</td>
 <td>0.522</td>
-<td>472 (87.1%)</td>
-<td>83, 344, 115</td>
-</tr>
-<tr>
-<td>A. glioma, B. pituitary tumor, C. meningioma</td>
-<td>0.512</td>
-<td>454 (83.8%)</td>
-<td>74, 337, 131</td>
+<td>85.8%</td>
+<td>79, 345, 118</td>
 </tr>
 </tbody>
 </table>
-<p>The scores depend on the position of an option, not only on its name. The board keeps the protocol order, fixed before the scores were seen.
-2. Fold 1 holds 112 meningioma, 245 glioma and 185 pituitary tumor slices. The model answers glioma for 330 to 344 slices whether glioma is option A or B, so the excess of glioma is a preference for that class, not for the middle letter.
+<p>The mean of the six is 0.470, and 65.5% of the slices get the same class in all six. The 95% bootstrap interval of the mean over the orders and the patients is [0.397, 0.539]. The scores depend on the position of an option, not only on its name. The row above (0.460) is an earlier run of the protocol order on an NVIDIA L4; two of the other orders gave 0.522 and 0.512 there. The board keeps the protocol order, fixed before the scores were seen.
+2. Fold 1 holds 112 meningioma, 245 glioma and 185 pituitary tumor slices. The model answers glioma for 269 to 365 slices, more than there are in every order, so the excess of glioma is a preference for that class, not for one letter.
 3. The README of MedGemma lists no brain MRI dataset among its training data, and part of the data is not published, so whether Figshare slices are among it is not known.</p>
 <h2 id="6-board">6. Board<a class="headerlink" href="#6-board" title="Permanent link">&para;</a></h2>
 <p><code>boards/brain-figshare.yaml</code> of the catalog ranks the nine published models on <code>brain/figshare@v1</code> by balanced accuracy, from runs that read the variant <code>by-patient</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>tysirai<span class="w"> </span>leaderboard<span class="w"> </span>build<span class="w"> </span>brain-figshare<span class="w"> </span>--out<span class="w"> </span>BOARD_DIR
 </code></pre></div>
-<p>The board resamples patients for its intervals, so they are wider than those of <code>tysirai evaluate</code> (sections 4 and 5). Its groups in snapshot <code>2026.3</code>: the six probes (1) and the three zero-shot models (2). The Space <a href="https://huggingface.co/spaces/tysirai/Brain-Leaderboard">tysirai/Brain-Leaderboard</a> shows it; the snapshot is in <a href="results/">brain results</a>.</p>
+<p>The board resamples patients for its intervals, so they are wider than those of <code>tysirai evaluate</code> (sections 4 and 5). Its groups in snapshot <code>2026.4</code>: MedSigLIP, ViT-L-IN21k, BiomedCLIP and RAD-DINO (1), RadImageNet and DINOv2 (2), the two zero-shot CLIP models (3) and MedGemma 4B (4). The Space <a href="https://huggingface.co/spaces/tysirai/Brain-Leaderboard">tysirai/Brain-Leaderboard</a> shows it; the snapshot is in <a href="results/">brain results</a>. The board <code>brain-figshare-5fold</code> ranks the same models over the five folds, with one probe per fold (<code>tysirai/&lt;encoder&gt;-Figshare-fold&lt;k&gt;@v1</code> for folds 2 to 5).</p>
 <h2 id="7-external-test-bdneuro-mri">7. External test: BDNeuro-MRI<a class="headerlink" href="#7-external-test-bdneuro-mri" title="Permanent link">&para;</a></h2>
 <p>The published models, by their Hub names, on <code>brain/bdneuro@v1</code>: the 412 tumor images of BDNeuro-MRI that are no Figshare slice (section 2). No model was trained or tuned on BDNeuro. The interval is the 95% bootstrap interval of <code>tysirai evaluate</code>, which resamples images (the release has no patient ids).</p>
 <table>
@@ -3567,7 +3688,7 @@
 <li>Every probe loses 0.20 to 0.45 of balanced accuracy from fold 1 of Figshare to BDNeuro. The two zero-shot CLIP models, which never saw Figshare labels, score higher on BDNeuro than on Figshare; BiomedCLIP zero-shot is level with the MedSigLIP probe (0.669 against 0.666) and above the other four probes.</li>
 <li>The probes of the two encoders pretrained on image and text pairs of medical papers (BiomedCLIP, MedSigLIP) hold up best; the probes of the encoders pretrained on images alone (ViT-L-IN21k, RadImageNet, RAD-DINO, DINOv2) fall to 0.44 to 0.53 (chance is 0.333).</li>
 <li>BDNeuro mixes sources, sequences and sizes (the card), while Figshare holds T1-weighted contrast-enhanced slices of two hospitals; the drop measures the shift between the two, not a single cause.</li>
-<li>The board <code>brain-bdneuro</code> of the catalog ranks the same nine models from runs of the models read from the Hub; the Space shows it beside <code>brain-figshare</code>, and its snapshot <code>2026.1</code> is in <a href="results/">brain results</a>, section 2.</li>
+<li>The board <code>brain-bdneuro</code> of the catalog ranks the same nine models from runs of the models read from the Hub; the Space shows it beside <code>brain-figshare</code>, and its snapshot <code>2026.2</code> is in <a href="results/">brain results</a>, section 3.</li>
 </ol>
 
 
@@ -3679,8 +3800,10 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

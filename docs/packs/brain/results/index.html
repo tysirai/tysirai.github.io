@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -442,6 +442,8 @@
       
         
       
+        
+      
     
     
     
@@ -609,6 +611,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -2609,10 +2638,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-bdneuro-mri-external-test" class="md-nav__link">
+  <a href="#2-figshare-five-folds" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. BDNeuro-MRI, external test
+        2. Figshare, five folds
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-bdneuro-mri-external-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. BDNeuro-MRI, external test
       </span>
     </span>
   </a>
@@ -3016,10 +3056,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-bdneuro-mri-external-test" class="md-nav__link">
+  <a href="#2-figshare-five-folds" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. BDNeuro-MRI, external test
+        2. Figshare, five folds
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-bdneuro-mri-external-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. BDNeuro-MRI, external test
       </span>
     </span>
   </a>
@@ -3188,7 +3239,7 @@
 
 <h1 id="brain-mri-results">Brain MRI results<a class="headerlink" href="#brain-mri-results" title="Permanent link">&para;</a></h1>
 <h2 id="1-figshare">1. Figshare<a class="headerlink" href="#1-figshare" title="Permanent link">&para;</a></h2>
-<p>The board <code>brain-figshare</code> of the catalog (<a href="../../../reference/leaderboards/">leaderboards</a>, section 5) ranks the nine brain models (<a href="../">brain MRI</a>, sections 4 and 5) on <code>brain/figshare@v1</code>, fold 1 of Figshare (542 slices of 45 patients). The Space <a href="https://huggingface.co/spaces/tysirai/Brain-Leaderboard">tysirai/Brain-Leaderboard</a> shows it, and the collection <a href="https://huggingface.co/collections/tysirai/tysirai-brain-6b2d7ba950d3a314fea1bd3d">TysirAI brain</a> lists the Space, the results, the encoders and the models. The table gives snapshot <code>2026.3</code>: balanced accuracy in percent, with its 95% bootstrap interval, from the runs of the models read from the Hub. The results are in <a href="https://huggingface.co/datasets/tysirai/Brain-Figshare-Leaderboard-results">Brain-Figshare-Leaderboard-results</a>.</p>
+<p>The board <code>brain-figshare</code> of the catalog (<a href="../../../reference/leaderboards/">leaderboards</a>, section 5) ranks the nine brain models (<a href="../">brain MRI</a>, sections 4 and 5) on <code>brain/figshare@v1</code>, fold 1 of Figshare (542 slices of 45 patients). The Space <a href="https://huggingface.co/spaces/tysirai/Brain-Leaderboard">tysirai/Brain-Leaderboard</a> shows it, and the collection <a href="https://huggingface.co/collections/tysirai/tysirai-brain-6b2d7ba950d3a314fea1bd3d">TysirAI brain</a> lists the Space, the results, the encoders and the models. The table gives snapshot <code>2026.4</code>: balanced accuracy in percent, with its 95% bootstrap interval, from the runs of the models read from the Hub. The results are in <a href="https://huggingface.co/datasets/tysirai/Brain-Figshare-Leaderboard-results">Brain-Figshare-Leaderboard-results</a>.</p>
 <table>
 <thead>
 <tr>
@@ -3225,31 +3276,31 @@
 </tr>
 <tr>
 <td>5</td>
-<td>1</td>
+<td>2</td>
 <td>RadImageNet-ResNet50 probe</td>
 <td>89.65 (85.26 to 93.22)</td>
 </tr>
 <tr>
 <td>6</td>
-<td>1</td>
+<td>2</td>
 <td>DINOv2-ViT-L probe</td>
 <td>89.10 (82.13 to 93.99)</td>
 </tr>
 <tr>
 <td>7</td>
-<td>2</td>
+<td>3</td>
 <td>BiomedCLIP zero-shot</td>
 <td>59.93 (54.21 to 64.36)</td>
 </tr>
 <tr>
 <td>8</td>
-<td>2</td>
+<td>3</td>
 <td>MedSigLIP zero-shot</td>
 <td>54.28 (50.54 to 57.21)</td>
 </tr>
 <tr>
 <td>9</td>
-<td>2</td>
+<td>4</td>
 <td>MedGemma 4B zero-shot</td>
 <td>46.04 (40.24 to 52.17)</td>
 </tr>
@@ -3257,13 +3308,97 @@
 </table>
 <ol>
 <li>The intervals resample whole patients (1,000 resamples, seed 0), since the slices of a patient are not independent; they are wider than those of <code>tysirai evaluate</code> in <a href="../">brain MRI</a>, sections 4 and 5, which resamples slices.</li>
-<li>Rank groups. The six probes form the first group and the three zero-shot models the second. Snapshot <code>2026.1</code> had five rows in three groups.</li>
-<li>MedGemma 4B is scored by its option letters (<code>vlm.ChoiceScore@1</code>). With the options in two other orders its balanced accuracy is 0.522 and 0.512 instead of 0.460, and it answers glioma for 330 to 344 of the 542 slices in all three (<a href="../">brain MRI</a>, section 5); the row keeps the protocol order.</li>
+<li>Rank groups, from the test over all pairs of rows (<a href="../../../reference/leaderboards/">leaderboards</a>, Section 4, item 13). The six probes are in two groups, the zero-shot CLIP models form the third and MedGemma 4B the fourth. Snapshot <code>2026.3</code>, made with the earlier rule, had two groups: the probes and the zero-shot models.</li>
+<li>MedGemma 4B is scored by its option letters (<code>vlm.ChoiceScore@1</code>). Over the six orders of the options its balanced accuracy goes from 0.400 to 0.522, with a mean of 0.470 (<a href="../">brain MRI</a>, section 5), so the interval of the row does not cover the choice of the order; the row keeps the protocol order.</li>
 <li><code>test_overlap</code> is unknown for every row: the encoders name their pretraining data in words. No patient of fold 1 is in the training folds of the probes.</li>
-<li>Snapshots: <code>2026.1</code> (five rows), <code>2026.2</code> (eight: MedSigLIP and RadImageNet added), <code>2026.3</code> (nine: MedGemma 4B added).</li>
+<li>Snapshots: <code>2026.1</code> (five rows), <code>2026.2</code> (eight: MedSigLIP and RadImageNet added), <code>2026.3</code> (nine: MedGemma 4B added), <code>2026.4</code> (the same rows and scores, new rank groups).</li>
 </ol>
-<h2 id="2-bdneuro-mri-external-test">2. BDNeuro-MRI, external test<a class="headerlink" href="#2-bdneuro-mri-external-test" title="Permanent link">&para;</a></h2>
-<p>The board <code>brain-bdneuro</code> ranks the same nine models on <code>brain/bdneuro@v1</code>, the 412 tumor images of BDNeuro-MRI that are no Figshare slice (<a href="../">brain MRI</a>, sections 2 and 7). No model was trained or tuned on BDNeuro. The Space shows it as its second board. The table gives snapshot <code>2026.1</code>; the results are in <a href="https://huggingface.co/datasets/tysirai/Brain-BDNeuro-Leaderboard-results">Brain-BDNeuro-Leaderboard-results</a>.</p>
+<h2 id="2-figshare-five-folds">2. Figshare, five folds<a class="headerlink" href="#2-figshare-five-folds" title="Permanent link">&para;</a></h2>
+<p>The board <a href="https://github.com/tysirai/catalog/blob/main/boards/brain-figshare-5fold.yaml"><code>brain-figshare-5fold</code></a> ranks the same nine models by the mean of the balanced accuracy over the five folds of Figshare: 3,064 slices of 233 patients (<a href="https://github.com/tysirai/tysirai/issues/785">#785</a>). The row of a probe is five models, <code>&lt;encoder&gt;-Figshare</code> for fold 1 and <code>&lt;encoder&gt;-Figshare-fold&lt;k&gt;</code> for folds 2 to 5, each trained on the four other folds. A zero-shot model is the same on every fold. The Space shows it as its second board. The table gives snapshot <code>2026.1</code>; the results are in <a href="https://huggingface.co/datasets/tysirai/Brain-Figshare-5fold-Leaderboard-results">Brain-Figshare-5fold-Leaderboard-results</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Group</th>
+<th>Model</th>
+<th>Mean of the five folds</th>
+<th>Fold 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>MedSigLIP-448 probe</td>
+<td>94.52 (92.35 to 96.28)</td>
+<td>96.14</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>BiomedCLIP probe</td>
+<td>90.77 (88.29 to 92.80)</td>
+<td>92.86</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>ViT-L-IN21k probe</td>
+<td>90.72 (88.01 to 92.90)</td>
+<td>93.47</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>DINOv2-ViT-L probe</td>
+<td>89.22 (86.45 to 91.32)</td>
+<td>89.10</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3</td>
+<td>RadImageNet-ResNet50 probe</td>
+<td>87.02 (84.81 to 89.02)</td>
+<td>89.65</td>
+</tr>
+<tr>
+<td>6</td>
+<td>3</td>
+<td>RAD-DINO probe</td>
+<td>87.01 (84.11 to 89.13)</td>
+<td>89.97</td>
+</tr>
+<tr>
+<td>7</td>
+<td>4</td>
+<td>MedSigLIP zero-shot</td>
+<td>54.19 (52.00 to 56.15)</td>
+<td>54.28</td>
+</tr>
+<tr>
+<td>8</td>
+<td>4</td>
+<td>BiomedCLIP zero-shot</td>
+<td>53.76 (50.35 to 56.97)</td>
+<td>59.93</td>
+</tr>
+<tr>
+<td>9</td>
+<td>5</td>
+<td>MedGemma 4B zero-shot</td>
+<td>42.60 (40.12 to 45.20)</td>
+<td>46.04</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Fold 1 is the easiest fold for five of the six probes, and the order changes: RAD-DINO is fourth on fold 1 and last of the probes on five folds.</li>
+<li>The intervals resample the patients of each fold (1,000 resamples, seed 0). They cover the choice of the test patients, not the variation between trainings: the training sets of the folds share patients.</li>
+<li>Rank groups. The groups use the test over all pairs of rows (<a href="../../../reference/leaderboards/">leaderboards</a>, Section 4, item 13), as those of fold 1 from snapshot <code>2026.4</code> (section 1).</li>
+<li>The file of the board has rows of several models, which TysirAI reads after v0.1.7.</li>
+</ol>
+<h2 id="3-bdneuro-mri-external-test">3. BDNeuro-MRI, external test<a class="headerlink" href="#3-bdneuro-mri-external-test" title="Permanent link">&para;</a></h2>
+<p>The board <code>brain-bdneuro</code> ranks the same nine models on <code>brain/bdneuro@v1</code>, the 412 tumor images of BDNeuro-MRI that are no Figshare slice (<a href="../">brain MRI</a>, sections 2 and 7). No model was trained or tuned on BDNeuro. The Space shows it as its third board. The table gives snapshot <code>2026.2</code>; the results are in <a href="https://huggingface.co/datasets/tysirai/Brain-BDNeuro-Leaderboard-results">Brain-BDNeuro-Leaderboard-results</a>.</p>
 <table>
 <thead>
 <tr>
@@ -3312,7 +3447,7 @@
 </tr>
 <tr>
 <td>7</td>
-<td>4</td>
+<td>3</td>
 <td>RAD-DINO probe</td>
 <td>46.47 (42.85 to 50.33)</td>
 </tr>
@@ -3324,7 +3459,7 @@
 </tr>
 <tr>
 <td>9</td>
-<td>5</td>
+<td>4</td>
 <td>MedGemma 4B zero-shot</td>
 <td>39.46 (36.57 to 42.66)</td>
 </tr>
@@ -3332,7 +3467,7 @@
 </table>
 <ol>
 <li>The release has no patient ids, so the intervals resample images (1,000 resamples, seed 0); several images may be of one patient, and the intervals may be too narrow.</li>
-<li>Rank groups. Five groups, against two on Figshare: the BiomedCLIP probe, BiomedCLIP zero-shot and the MedSigLIP probe are not ranked apart, and the four probes of encoders pretrained on images alone fall below both zero-shot CLIP models.</li>
+<li>Rank groups. Four groups: the BiomedCLIP probe, BiomedCLIP zero-shot and the MedSigLIP probe are not ranked apart, and the four probes of encoders pretrained on images alone fall below both zero-shot CLIP models. Snapshot <code>2026.1</code>, made with the earlier rule, had five groups.</li>
 <li>The kept images are those whose four matching scores stay below 0.93 of the highest score of a <code>no_tumor</code> image; copies with heavier changes may remain.</li>
 </ol>
 
@@ -3445,8 +3580,10 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../../redirect.json","search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../../assets/math.js"></script>
       
     
   </body>

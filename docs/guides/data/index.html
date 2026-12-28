@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -619,6 +621,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#7-the-same-images-in-two-datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. The same images in two datasets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -724,6 +737,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3112,6 +3152,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#7-the-same-images-in-two-datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. The same images in two datasets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3186,6 +3237,8 @@
       
         
       
+        
+      
     
     
     
@@ -3226,7 +3279,7 @@
 
 
 <h1 id="datasets-local-copies-scan-and-load">Datasets: local copies, scan and load<a class="headerlink" href="#datasets-local-copies-scan-and-load" title="Permanent link">&para;</a></h1>
-<p>TysirAI hosts no data. You obtain each dataset from its official source (its card says where,
+<p>TysirAI hosts no data, but for PatchCamelyon (CC0). You obtain each dataset from its official source (its card says where,
 under which terms), put it in a folder, and TysirAI recognizes your copy from the card.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tysirai[data]"</span>
 </code></pre></div>
@@ -3270,6 +3323,12 @@ exits with 1. With <code>--json</code>, the output has <code>copies</code>, <cod
 <p>The copies are recorded in the local registry <code>~/.tysirai/data.json</code> (<code>TYSIRAI_HOME</code> replaces
 <code>~/.tysirai</code>), with the size, time and SHA-256 of each file, so an unchanged file is not hashed
 again. The registry holds paths of your machine and is never published.</p>
+<p>A file is taken as unchanged when its size and modification time are those of its record. A file
+whose content changed with the same size and time (a damaged disk, a copy tool that keeps the
+times) is then not seen. <code>tysirai data scan --verify</code> hashes every file again, for example before
+the runs of a board snapshot; it takes as long as the first scan.</p>
+<p>A copy whose folder is not there, for example on a disconnected disk, stays in the registry, but
+<code>tysirai data list</code> does not count its splits as local and it is not loaded.</p>
 <h2 id="2-load">2. Load<a class="headerlink" href="#2-load" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tysirai</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
@@ -3288,6 +3347,12 @@ hashed, and a mismatch raises <code>ScanError</code>; <code>rehash=True</code> h
 checks detect changes of your own copy; they do not protect files that another party can modify
 while they are read. A name without a version gives a warning. Loading uses no network
 once the core catalog is in the cache, so it works offline.</p>
+<p>Image files are read with Pillow. An evaluation, a training and <code>run</code> turn them as their EXIF
+orientation says and give the model 8-bit RGB: gray, palette and CMYK files are converted, and the
+alpha channel is dropped. A file with 16-bit, 32-bit or float values (an X-ray exported from DICOM,
+for example) is refused with its range of values, since the right window depends on the data:
+convert such files to 8 bits first. A label mask has its foreground at 255 (above 127); a mask with
+the values 0 and 1 is refused too.</p>
 <p>The <code>governance</code> of a card is acted on in three ways:</p>
 <ol>
 <li><code>status: withdrawn</code>: reading the dataset raises <code>WithdrawnDatasetError</code>. To read it anyway, for
@@ -3301,9 +3366,10 @@ once the core catalog is in the cache, so it works offline.</p>
 of TysirAI uploads the samples of a dataset.</p>
 <h2 id="3-configuration">3. Configuration<a class="headerlink" href="#3-configuration" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># ~/.tysirai/config.yaml</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">catalog</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tysirai/catalog</span><span class="w">          </span><span class="c1"># the core catalog (default); @v3 pins a version</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1"># catalog: tysirai/catalog@v12    # pins the core catalog; without it, the version the release was built for</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nt">catalogs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">~/my_catalog</span><span class="p p-Indicator">]</span><span class="w">          </span><span class="c1"># searched before the core catalog (cards and protocols)</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nt">data_roots</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">/data/datasets</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">~/datasets</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nt">publishers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">tysirai</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">my-lab</span><span class="p p-Indicator">]</span><span class="w">     </span><span class="c1"># hf:// addresses of other organizations are refused</span>
 </code></pre></div>
 <p>A catalog is a folder of cards (<code>&lt;name&gt;/card.yaml</code>, see <a href="../../reference/dataset-cards/">Dataset cards</a>). A
 catalog of <code>catalogs</code> can also hold protocols (<code>protocols/&lt;pack&gt;/&lt;name&gt;-&lt;version&gt;.yaml</code>), which
@@ -3312,16 +3378,21 @@ records the catalog as <code>local folder</code>. The
 core catalog is not part of the package: it is the published item <code>tysirai/catalog</code> (dataset
 cards, protocols, boards and the graph configurations of the zoo), fetched through the hosts at
 the first use and kept in the cache. Each release reads by default the catalog version published
-with it (<code>tysirai/catalog@v11</code> for this one), so a newer catalog with fields the release does not
+with it (<code>tysirai/catalog@v12</code> for this one), so a newer catalog with fields the release does not
 read never breaks it; <code>catalog: tysirai/catalog</code> follows the latest version instead. <code>catalog: file:///path/to/catalog</code> (or <code>TYSIRAI_CATALOG</code>)
 uses a local folder instead, for example a clone of
 <a href="https://github.com/tysirai/catalog">github.com/tysirai/catalog</a>. A file without <code>hosts</code> uses the
 default hosts (a local store, then Hugging Face); <code>hosts: []</code> uses none.</p>
+<p><code>publishers</code> limits the organizations that an <code>hf://</code> address may load a model from, for a shared server or for the HTTP API and the MCP server, which load models by name for other programs. Without it, any organization is allowed. <code>TYSIRAI_PUBLISHERS</code> (names separated by commas) replaces it, so a server can set it without a file. Names are compared without case, as on the Hub. The list covers <code>hf://</code> addresses only: the hosts of <code>hosts</code> are yours, and the repositories that a graph names for its weights (pinned to a commit) are not checked.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>tysirai<span class="w"> </span>catalog<span class="w"> </span>status<span class="w">            </span><span class="c1"># the setting, the version in use and the latest version</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>tysirai<span class="w"> </span>catalog<span class="w"> </span>refresh<span class="w">           </span><span class="c1"># fetch the setting again (the latest version if unpinned)</span>
 </code></pre></div>
 <p>A run records the catalog version it used (<code>catalog</code> in <code>run.json</code>; <code>local folder</code> for a
-folder).</p>
+folder) and the commit of the host behind it (<code>catalog_revision</code>). The files of a fetched catalog
+are checked against their SHA-256 in every session, as those of a model; a copy that changed is
+fetched again with a warning, or refused without the network. To edit a catalog, use a folder.
+The checksums are recorded when a catalog is fetched: for one fetched by v0.1.7 or earlier, run
+<code>tysirai catalog refresh</code> once.</p>
 <h2 id="4-str-datasets">4. STR datasets<a class="headerlink" href="#4-str-datasets" title="Permanent link">&para;</a></h2>
 <p>The cards of the STR catalog describe the parquet copies used in the DTR study: a folder with
 <code>data/&lt;split&gt;-00000-of-00001*.parquet</code> files. Their terms are in
@@ -3353,6 +3424,74 @@ needs a new version. Only the README on the main branch is written again when it
 <a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="n">tv_tensors</span><span class="o">.</span><span class="n">KeyPoints</span><span class="p">(</span><span class="n">landmarks</span><span class="p">,</span> <span class="n">canvas_size</span><span class="o">=</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">)),</span>
 <a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="p">)</span>
 </code></pre></div>
+<h2 id="7-the-same-images-in-two-datasets">7. The same images in two datasets<a class="headerlink" href="#7-the-same-images-in-two-datasets" title="Permanent link">&para;</a></h2>
+<p>Public datasets contain each other's images under other names, and the leak check of an
+evaluation compares names only. <code>tysirai data overlap</code> compares the images of two splits that are on
+this machine (needs the <code>data</code> extra) and writes a report. An existing report is not replaced:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>tysirai<span class="w"> </span>data<span class="w"> </span>overlap<span class="w"> </span>tysirai/IC03-STR@v1:test<span class="w"> </span>tysirai/IC13-STR@v1:test<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span>--control<span class="w"> </span>tysirai/SVT-STR@v1:test<span class="w"> </span>--out<span class="w"> </span>overlap.json
+</code></pre></div>
+<p>The same in Python:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tysirai.data.overlap</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare_splits</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">report</span> <span class="o">=</span> <span class="n">compare_splits</span><span class="p">(</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="s2">"tysirai/IC03-STR@v1"</span><span class="p">,</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="s2">"test"</span><span class="p">,</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="s2">"tysirai/IC13-STR@v1"</span><span class="p">,</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="s2">"test"</span><span class="p">,</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="n">control</span><span class="o">=</span><span class="p">(</span><span class="s2">"tysirai/SVT-STR@v1"</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">),</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="p">)</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="n">report</span><span class="p">[</span><span class="s2">"pairs"</span><span class="p">]</span>  <span class="c1"># [{"left": ..., "right": ..., "level": 2, "distance": 3}, ...]</span>
+</code></pre></div>
+<ol>
+<li>Level 1 is certain: the same decoded pixels, also in another file format.</li>
+<li>Level 2 is a candidate to look at: a perceptual hash (pHash, 64 bits) that differs in at most
+   <code>max_distance</code> bits (default 4), the best over the 8 flips and rotations. It finds copies that
+   are resized, compressed, mirrored or turned. It does not find crops.</li>
+<li><code>nearest</code> counts the samples by the distance to their closest image in the other split.
+   <code>control</code> names a split known to hold no copy: choose <code>max_distance</code> below what it reaches.
+   X-rays and brain slices of different patients can be close, so a control matters most there.</li>
+<li>The report has ids and distances and no pixels. No pair found is not a proof that there is none.</li>
+</ol>
+<p>An evaluation reads the report when it is in the folder <code>overlaps</code> beside the card of the test
+dataset, <code>&lt;catalog&gt;/datasets/&lt;name&gt;/overlaps/&lt;any name&gt;.json</code>:</p>
+<ol>
+<li>Give the test split as the left one and the training split as the right one.</li>
+<li>Look at the pairs, remove the wrong ones from <code>pairs</code>, then set <code>reviewed</code> to <code>true</code>. A report
+   that is not reviewed is named in the output and changes nothing.</li>
+<li>A report made for another version of one of the two datasets is refused: it is named and not used.</li>
+<li>What the run then records is in the <a href="../evaluation/">evaluation guide</a>, section 1.</li>
+</ol>
+<p>Measured with the default of 4 bits:</p>
+<table>
+<thead>
+<tr>
+<th>Compared</th>
+<th>Pairs</th>
+<th>Checked by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,500 x 1,500 different synthetic images</td>
+<td>0 (the closest at 12 bits)</td>
+<td>made different</td>
+</tr>
+<tr>
+<td>IC03 (1,110) x IC13 (1,095)</td>
+<td>103, all of level 2</td>
+<td>the text is the same in all 103</td>
+</tr>
+<tr>
+<td>IC13 x IC15 (2,077), SVT (647) x IC15, CUTE80 (288) x IC13</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>At 10 bits, IC03 x IC13 gives 405 pairs, 12 of them with different texts, so 4 bits misses copies.
+Two splits of 100,000 images keep about 51 MB of hashes each, and their comparison takes about
+4 minutes on a desktop CPU, after the images are decoded.</p>
 
 
 
@@ -3463,8 +3602,10 @@ needs a new version. Only the README on the main branch is written again when it
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

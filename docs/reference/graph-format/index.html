@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -442,6 +442,8 @@
       
         
       
+        
+      
     
     
     
@@ -609,6 +611,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3536,7 +3565,7 @@ is accepted for writing graphs by hand. The full JSON Schema is
      the default signature: one input <code>x</code>, one output <code>out</code>;</li>
 <li><code>graph</code>, with a <code>source</code>, for a published component (Section 9) or a
      module of this machine (Section 9.2).</li>
-<li><code>args</code> are the constructor arguments.</li>
+<li><code>args</code> are the constructor arguments. Their names must be parameters of the constructor, and a value must have the type of its parameter when the type is a plain one (<code>int</code>, <code>float</code>, <code>bool</code>, <code>str</code>, or one of them or <code>null</code>): <code>"16"</code>, <code>3.5</code> and <code>true</code> are refused for an <code>int</code>, and an integer is taken for a <code>float</code>. A value that the constructor still refuses stops the build with the name of the node (<code>nodes.drop (torch.nn.Dropout): cannot be built: ...</code>).</li>
 <li><code>inputs</code> binds each input port of the node to a graph input name or to <code>node:port</code>.</li>
 <li>The execution order is derived from the bindings; there is no <code>order</code> field.</li>
 </ol>
@@ -3668,6 +3697,8 @@ frames of a video or a camera.</p>
 <li><strong>Batches.</strong> An executor that reads a <code>BATCH</code> key concatenates the values of the items of a
    batch along their first dimension (tensors, or lists), runs its nodes once, and splits each
    output back per item by the sizes of the inputs; each item goes on with its own number.
+   When the items of a batch have several shapes after the first dimension (images of two sizes,
+   for example), the nodes run once per shape, and the items still go on in their order.
    This is right only for nodes whose row i depends on row i of the inputs alone, with as
    many rows (<code>Node.rowwise</code>), so every node of a batching executor must be rowwise: a node
    that pads to the largest item (such as a detector that pads its boxes) or that turns images
@@ -3675,12 +3706,16 @@ frames of a video or a camera.</p>
    reference executor, up to the numerics of a larger batch. A batching executor batches one
    key. Its other streaming keys are joined to the items of the batch by their number and
    merged in the same way; each must have the rows of the batch key, item by item, and an item
-   that one of them dropped (a <code>LIFO</code> path) is left out of the batch. A <code>CONSTANT</code> key it reads
+   that one of them dropped (a <code>LIFO</code> path) is left out of the batch. A joined key without a <code>max</code>
+   of its own holds two batches, as the <code>BATCH</code> key does; with a <code>max</code> smaller than the batch it
+   can fill first and stop their common producer, so each batch waits for its timeout, and a
+   warning says so when the executor is built. A <code>CONSTANT</code> key it reads
    gives one value per batch, as is, which its rowwise nodes apply to every row. The graph
    outputs cannot read a <code>BATCH</code> key; items of
-   other shapes, dtypes or devices, or an output whose first dimension is not the batch's, stop
+   several dtypes or devices, or an output whose first dimension is not the batch's, stop
    the run. With gradients on, the items of a batch share one forward graph. <code>stream.batched()</code> gives, per key, the number of
-   batches, their items, the largest batch and the time they waited.</li>
+   batches, their items, the largest batch, the time they waited and the groups of one shape
+   that ran: many more groups than batches means that mixed shapes keep the runs small.</li>
 </ol>
 <h3 id="72-placement">7.2 Placement<a class="headerlink" href="#72-placement" title="Permanent link">&para;</a></h3>
 <p><code>runtime.placement</code> puts nodes on devices, for example the age model on one GPU and the
@@ -3720,7 +3755,8 @@ runs it once and gives each request its own rows back:</p>
 <ol>
 <li><code>submit(inputs)</code> returns a future with the outputs of that request; <code>infer</code> waits for them.
    On lossless links, each request gets the outputs of the reference executor on its inputs,
-   up to the numerics of a larger batch.</li>
+   up to the numerics of a larger batch. Requests of different sizes can share a batch; the
+   nodes then run once per size.</li>
 <li>Placement: <code>runtime.placement</code> of the graph, with <code>place</code> on top, as <code>tysirai run</code> does
    (Section 7.2); without a placement, <code>device</code> moves the whole model.
    The server puts the model in evaluation mode (<code>eval</code>), as <code>tysirai run</code> does: dropout is
@@ -3954,8 +3990,10 @@ classes unless <code>trust_code=True</code>.</p>
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

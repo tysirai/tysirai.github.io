@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -442,6 +442,8 @@
       
         
       
+        
+      
     
     
     
@@ -609,6 +611,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3093,74 +3122,96 @@
 
 
 <h1 id="chest-x-ray-results">Chest X-ray results<a class="headerlink" href="#chest-x-ray-results" title="Permanent link">&para;</a></h1>
-<p>The board <code>cxr</code> of the catalog (<a href="../../../reference/leaderboards/">leaderboards</a>, section 5) ranks the chest X-ray models (<a href="../">chest X-ray</a>) on <code>cxr/nih14@v1</code>, the official test split of NIH ChestX-ray14 (25,596 images). The Space <a href="https://huggingface.co/spaces/tysirai/Chest-X-ray-Leaderboard">tysirai/Chest-X-ray-Leaderboard</a> shows it, from the results in <a href="https://huggingface.co/datasets/tysirai/Chest-X-ray-Leaderboard-results">tysirai/Chest-X-ray-Leaderboard-results</a>. The table gives snapshot <code>2026.3</code>: the mean AUROC over the 14 findings, in percent, with its 95% bootstrap interval, which resamples whole patients (the <code>cluster</code> of the card, <a href="../../../reference/leaderboards/">leaderboards</a>, Section 4, item 12). Snapshot <code>2026.1</code> had the first six models; <code>2026.2</code> adds <code>RAD-DINO-NIH-CXR@v2</code>; <code>2026.3</code> resamples patients in place of single images, which makes the intervals 1.35 to 1.97 times wider and leaves the ranks and the rank groups as they were.</p>
+<p>The board <code>cxr</code> of the catalog (<a href="../../../reference/leaderboards/">leaderboards</a>, section 5) ranks the chest X-ray models (<a href="../">chest X-ray</a>) on <code>cxr/nih14@v1</code>, the official test split of NIH ChestX-ray14 (25,596 images). The Space <a href="https://huggingface.co/spaces/tysirai/Chest-X-ray-Leaderboard">tysirai/Chest-X-ray-Leaderboard</a> shows it, from the results in <a href="https://huggingface.co/datasets/tysirai/Chest-X-ray-Leaderboard-results">tysirai/Chest-X-ray-Leaderboard-results</a>. The table gives snapshot <code>2026.4</code>: the mean AUROC over the 14 findings, in percent, with its 95% bootstrap interval, which resamples whole patients (the <code>cluster</code> of the card, <a href="../../../reference/leaderboards/">leaderboards</a>, Section 4, item 12). Snapshot <code>2026.1</code> had the first six models; <code>2026.2</code> adds <code>RAD-DINO-NIH-CXR@v2</code>; <code>2026.3</code> resamples patients in place of single images, which makes the intervals 1.35 to 1.97 times wider; <code>2026.4</code> adds the three probes of <a href="../">chest X-ray</a>, section 9, and no longer ranks a model that may have seen the test images. The seven older models were run again for it, with the same scores.</p>
 <table>
 <thead>
 <tr>
 <th>Rank</th>
+<th>Group</th>
 <th>Model</th>
 <th>Mean AUROC (%)</th>
 <th>95% interval</th>
-<th>Test images possibly seen in training</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>CheXNet DenseNet-121</td>
-<td>85.05</td>
-<td>84.58 to 85.47</td>
-<td>yes</td>
+<td>1</td>
+<td>BiomedCLIP, linear probe</td>
+<td>75.23</td>
+<td>74.39 to 75.96</td>
 </tr>
 <tr>
 <td>2</td>
-<td>TorchXRayVision ResNet-50 (all)</td>
-<td>81.72</td>
-<td>81.08 to 82.23</td>
-<td>yes</td>
+<td>1</td>
+<td>DINOv2 ViT-L, linear probe</td>
+<td>75.14</td>
+<td>74.41 to 75.79</td>
 </tr>
 <tr>
 <td>3</td>
-<td>RAD-DINO, linear probe</td>
-<td>80.91</td>
-<td>80.20 to 81.53</td>
-<td>yes</td>
+<td>1</td>
+<td>ViT-L (ImageNet), linear probe</td>
+<td>74.64</td>
+<td>73.87 to 75.27</td>
 </tr>
 <tr>
 <td>4</td>
-<td>TorchXRayVision DenseNet-121 (all)</td>
-<td>71.66</td>
-<td>70.75 to 72.46</td>
-<td>yes</td>
-</tr>
-<tr>
-<td>5</td>
+<td>2</td>
 <td>CheXzero ensemble, zero-shot</td>
 <td>69.57</td>
 <td>68.56 to 70.45</td>
-<td>unknown</td>
 </tr>
 <tr>
-<td>6</td>
-<td>TorchXRayVision DenseNet-121 (NIH)</td>
-<td>67.18</td>
-<td>66.11 to 68.18</td>
-<td>yes</td>
-</tr>
-<tr>
-<td>7</td>
+<td>5</td>
+<td>3</td>
 <td>BiomedCLIP, zero-shot</td>
 <td>60.54</td>
 <td>59.23 to 61.68</td>
-<td>unknown</td>
+</tr>
+<tr>
+<td>unranked</td>
+<td></td>
+<td>CheXNet DenseNet-121 &dagger;</td>
+<td>85.05</td>
+<td>84.58 to 85.47</td>
+</tr>
+<tr>
+<td>unranked</td>
+<td></td>
+<td>TorchXRayVision ResNet-50 (all) &dagger;</td>
+<td>81.72</td>
+<td>81.08 to 82.23</td>
+</tr>
+<tr>
+<td>unranked</td>
+<td></td>
+<td>RAD-DINO, linear probe &dagger;</td>
+<td>80.91</td>
+<td>80.20 to 81.53</td>
+</tr>
+<tr>
+<td>unranked</td>
+<td></td>
+<td>TorchXRayVision DenseNet-121 (all) &dagger;</td>
+<td>71.66</td>
+<td>70.75 to 72.46</td>
+</tr>
+<tr>
+<td>unranked</td>
+<td></td>
+<td>TorchXRayVision DenseNet-121 (NIH) &dagger;</td>
+<td>67.18</td>
+<td>66.11 to 68.18</td>
 </tr>
 </tbody>
 </table>
 <ol>
-<li>Every rank is its own rank group: the paired bootstrap of the difference with the row above excludes 0 for each pair (<a href="../../../reference/leaderboards/">leaderboards</a>, Section 4).</li>
-<li>The last column is <code>test_overlap</code> of the board, marked with a dagger on the Space. CheXNet and the three TorchXRayVision models were trained on random splits of all the NIH images, not on the official split (<a href="../">chest X-ray</a>, sections 3 and 4). RAD-DINO was pretrained without labels on all 112,120 NIH images; its probe was fitted on the official train_val split only (<a href="../">chest X-ray</a>, section 8). Their scores are therefore not those of models that never saw the test images.</li>
-<li>CheXzero and BiomedCLIP are zero-shot and were not trained on NIH ChestX-ray14: CheXzero on MIMIC-CXR, BiomedCLIP on PMC-15M. These datasets have other names than the test set, so <code>test_overlap</code> is unknown for them from snapshot <code>2026.3</code> (the rule of <a href="../../../reference/leaderboards/">leaderboards</a>, Section 3); up to <code>2026.2</code> it was false.</li>
+<li>Rows of one group do not differ significantly (one paired bootstrap test over all pairs of rows, <a href="../../../reference/leaderboards/">leaderboards</a>, Section 4). The three probes fitted on the official train_val split form the first group: the board finds no difference between the medical encoder and the two encoders of natural images. They are above the two zero-shot models.</li>
+<li>&dagger; is <code>test_overlap</code> of the board: such a row is shown and not ranked. CheXNet and the three TorchXRayVision models were trained on random splits of all the NIH images, not on the official split (<a href="../">chest X-ray</a>, sections 3 and 4). RAD-DINO was pretrained without labels on all 112,120 NIH images; its probe was fitted on the official train_val split only (<a href="../">chest X-ray</a>, section 8). Their scores are therefore not those of models that never saw the test images, and the higher values of three of them do not show that they are better.</li>
+<li>For the five ranked rows, the overlap is unknown: their training data have other names than the test set, or are the official train_val split (the rule of <a href="../../../reference/leaderboards/">leaderboards</a>, Section 3). CheXzero was trained on MIMIC-CXR, BiomedCLIP on PMC-15M, DINOv2 on LVD-142M and the ViT-L on ImageNet. Three images of the official test split have pixel-identical copies in train_val, on which the probes were fitted.</li>
 <li>The VLMs of <a href="../">chest X-ray</a>, section 7, are not on the board; their mean AUROC is at most 0.675.</li>
+<li>The ten rows were run with the main branch of 2026-12-28, after v0.1.7. The board shows TysirAI 0.1.6, the version of the package installed on the machine.</li>
 </ol>
 
 
@@ -3272,8 +3323,10 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../../redirect.json","search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../../assets/math.js"></script>
       
     
   </body>
