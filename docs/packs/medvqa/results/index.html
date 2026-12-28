@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -442,6 +442,8 @@
       
         
       
+        
+      
     
     
     
@@ -609,6 +611,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3209,7 +3238,7 @@
 
 
 <h1 id="medical-vqa-results">Medical VQA results<a class="headerlink" href="#medical-vqa-results" title="Permanent link">&para;</a></h1>
-<p>The five medical VQA models (<a href="../">medical VQA</a>) on the boards <code>medvqa-vqa-rad</code> and <code>medvqa-slake</code> of the catalog (<a href="../../../reference/leaderboards/">leaderboards</a>). The Space <a href="https://huggingface.co/spaces/tysirai/Medical-VQA-Leaderboard">tysirai/Medical-VQA-Leaderboard</a> shows them, from the results in <a href="https://huggingface.co/datasets/tysirai/Medical-VQA-RAD-Leaderboard-results">tysirai/Medical-VQA-RAD-Leaderboard-results</a> and <a href="https://huggingface.co/datasets/tysirai/Medical-VQA-SLAKE-Leaderboard-results">tysirai/Medical-VQA-SLAKE-Leaderboard-results</a>. The tables give snapshot <code>2026.1</code>: exact match after normalization, in percent, with its 95% bootstrap interval over the questions; the rank is the rank group: a row joins the group of the first row of that group when the paired bootstrap interval of their difference, question by question, contains 0 (<a href="../../../reference/leaderboards/">leaderboards</a>, Section 4). One run per model, on an NVIDIA L4, with TysirAI 0.1.4.</p>
+<p>The five medical VQA models (<a href="../">medical VQA</a>) on the boards <code>medvqa-vqa-rad</code> and <code>medvqa-slake</code> of the catalog (<a href="../../../reference/leaderboards/">leaderboards</a>). The Space <a href="https://huggingface.co/spaces/tysirai/Medical-VQA-Leaderboard">tysirai/Medical-VQA-Leaderboard</a> shows them, from the results in <a href="https://huggingface.co/datasets/tysirai/Medical-VQA-RAD-Leaderboard-results">tysirai/Medical-VQA-RAD-Leaderboard-results</a> and <a href="https://huggingface.co/datasets/tysirai/Medical-VQA-SLAKE-Leaderboard-results">tysirai/Medical-VQA-SLAKE-Leaderboard-results</a>. The tables give snapshot <code>2026.2</code>: exact match after normalization, in percent, with its 95% bootstrap interval, which resamples whole images, since the questions on one image are not independent; the rank is the rank group, from one test over all pairs of rows (<a href="../../../reference/leaderboards/">leaderboards</a>, Section 4, item 13). Snapshot <code>2026.1</code> has the same runs, with intervals over the questions. One run per model, on an NVIDIA L4, with TysirAI 0.1.4.</p>
 <h2 id="1-vqa-rad">1. VQA-RAD<a class="headerlink" href="#1-vqa-rad" title="Permanent link">&para;</a></h2>
 <p><code>medvqa/vqa-rad@v1</code>, the official test split: 451 questions on radiology images, 251 closed and 200 open.</p>
 <table>
@@ -3229,7 +3258,7 @@
 <td>1</td>
 <td>Qwen2.5-VL-7B</td>
 <td>54.55</td>
-<td>49.89 to 59.20</td>
+<td>48.88 to 60.26</td>
 <td>73.31</td>
 <td>31.00</td>
 <td>57.77</td>
@@ -3238,7 +3267,7 @@
 <td>1</td>
 <td>InternVL3-8B</td>
 <td>54.10</td>
-<td>49.89 to 58.31</td>
+<td>49.18 to 58.94</td>
 <td>77.69</td>
 <td>24.50</td>
 <td>59.20</td>
@@ -3247,7 +3276,7 @@
 <td>1</td>
 <td>Qwen3-VL-8B</td>
 <td>50.33</td>
-<td>45.90 to 54.77</td>
+<td>45.07 to 56.04</td>
 <td>73.71</td>
 <td>21.00</td>
 <td>55.06</td>
@@ -3256,7 +3285,7 @@
 <td>1</td>
 <td>Qwen3-VL-2B</td>
 <td>49.89</td>
-<td>45.90 to 54.55</td>
+<td>44.05 to 55.34</td>
 <td>72.51</td>
 <td>21.50</td>
 <td>53.20</td>
@@ -3265,7 +3294,7 @@
 <td>2</td>
 <td>LLaVA-NeXT (Mistral 7B)</td>
 <td>41.69</td>
-<td>37.03 to 45.90</td>
+<td>36.24 to 46.93</td>
 <td>62.55</td>
 <td>15.50</td>
 <td>43.50</td>
@@ -3291,7 +3320,7 @@
 <td>1</td>
 <td>InternVL3-8B</td>
 <td>66.16</td>
-<td>63.34 to 68.99</td>
+<td>63.52 to 68.61</td>
 <td>82.93</td>
 <td>55.35</td>
 <td>70.07</td>
@@ -3300,7 +3329,7 @@
 <td>2</td>
 <td>Qwen3-VL-8B</td>
 <td>54.95</td>
-<td>51.93 to 57.78</td>
+<td>51.62 to 58.08</td>
 <td>76.20</td>
 <td>41.24</td>
 <td>60.83</td>
@@ -3309,7 +3338,7 @@
 <td>3</td>
 <td>Qwen2.5-VL-7B</td>
 <td>48.92</td>
-<td>45.99 to 51.84</td>
+<td>46.19 to 51.75</td>
 <td>72.84</td>
 <td>33.49</td>
 <td>51.16</td>
@@ -3318,7 +3347,7 @@
 <td>3</td>
 <td>Qwen3-VL-2B</td>
 <td>48.44</td>
-<td>45.62 to 51.56</td>
+<td>45.49 to 51.23</td>
 <td>75.00</td>
 <td>31.32</td>
 <td>53.95</td>
@@ -3327,7 +3356,7 @@
 <td>4</td>
 <td>LLaVA-NeXT (Mistral 7B)</td>
 <td>38.08</td>
-<td>35.25 to 40.90</td>
+<td>35.26 to 40.63</td>
 <td>56.73</td>
 <td>26.05</td>
 <td>41.85</td>
@@ -3338,7 +3367,7 @@
 <ol>
 <li>The models are used zero-shot with the prompt <code>medvqa_short_v1</code>, greedy decoding and <code>bfloat16</code> weights (<a href="../../../guides/vlm/">VLMs</a>, Section 5, items 2 and 3). Their cards state the training data as undisclosed, so whether VQA-RAD (public since 2018) or SLAKE (since 2021) was in it is not known, and the boards do not mark an overlap.</li>
 <li>We can observe that closed questions are answered far better than open ones by every model. Exact match is strict for open answers: a correct answer worded differently counts as wrong, which the token recall shows in part.</li>
-<li>On VQA-RAD the first four models share one rank group: the paired difference of each with Qwen2.5-VL-7B is not significant, and only LLaVA-NeXT is significantly lower. On SLAKE, InternVL3-8B is ahead of every other model.</li>
+<li>On VQA-RAD the first four models share one rank group: only LLaVA-NeXT is significantly lower than the first model. On SLAKE, InternVL3-8B is ahead of every other model.</li>
 <li>The first runs of these models, on another GPU (<a href="../../../guides/vlm/">VLMs</a>, Section 5, item 6), differ from the board runs by at most 3 answers of VQA-RAD and 2 of SLAKE per model, for example Qwen2.5-VL-7B 53.88 against 54.55 on VQA-RAD. Greedy decoding in <code>bfloat16</code> can change a few borderline answers from one GPU type to another; the differences are well inside the intervals. The board numbers are the reference.</li>
 <li>Larger VLMs (up to 72B parameters) were run on the same protocols but are not published as models, so they have no board row; their scores are in <a href="../../../guides/vlm/">VLMs</a>, Section 5.</li>
 </ol>
@@ -3452,8 +3481,10 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../../redirect.json","search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../../assets/math.js"></script>
       
     
   </body>

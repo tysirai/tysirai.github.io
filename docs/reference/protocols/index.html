@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -442,6 +442,8 @@
       
         
       
+        
+      
     
     
     
@@ -609,6 +611,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3548,7 +3577,9 @@ records the protocol it used, and any change of a choice is a new version.</p>
 </ol>
 <p>The average of a group is the unweighted mean over its datasets, as in the DTR study;
 <code>&lt;metric&gt;_weighted</code> gives the mean weighted by the number of samples. Both are fractions in
-[0, 1].</p>
+[0, 1]. In every family, a metric whose card scores a missing answer (<code>missing: wrong</code>,
+<code>worst</code> or <code>lowest</code>, <a href="../metrics/">metrics</a>) weights each dataset by all its samples, and a metric that
+leaves missing answers out (<code>excluded</code>) by the samples it scored.</p>
 <p>The values are equal to those of the DTR study (<code>alnum</code> and <code>ned</code> of its <code>scripts/paper_data.py</code>)
 on 48 fixed pairs, in <code>tests/fixtures/str/metrics.json</code>, made by <code>scripts/str_metrics_reference.py</code>.</p>
 <h2 id="3-strbenchmarkv1">3. <code>str/benchmark@v1</code><a class="headerlink" href="#3-strbenchmarkv1" title="Permanent link">&para;</a></h2>
@@ -3710,7 +3741,7 @@ validation set, YuNet (<code>face_detection_yunet_2026may.onnx</code>) at the se
 Hard), against 0.8844, 0.8656 and 0.7503 in the YuNet README of opencv_zoo at commit
 <code>eb9f4f2d</code>, evaluated with its <code>tools/eval</code>.</p>
 <h2 id="8-facewiderv1">8. <code>face/wider@v1</code><a class="headerlink" href="#8-facewiderv1" title="Permanent link">&para;</a></h2>
-<p>The 3,226 images of the WIDER FACE validation set (<code>tysirai/WIDER-FACE-Detection@v1</code>), each
+<p>The 3,226 images of the WIDER FACE validation set (<code>tysirai/WIDER-FACE@v1</code>), each
 image at its own size; the metrics are AP on the Easy, Medium and Hard subsets of the official
 evaluation (<code>ap@easy</code>, <code>ap@medium</code>, <code>ap@hard</code>; primary <code>ap@hard</code>). The boxes and the subsets
 come from the ground-truth files of the evaluation tools, read by the face pack (label reader
@@ -3720,7 +3751,9 @@ setting of each model.</p>
 <p>A segmentation model gives one binary mask per image, at the size of the image (<code>(B, H, W)</code> or
 <code>(B, 1, H, W)</code>; values above 0.5 are foreground): resizing to its input size and back is part
 of the model. The label is a mask file, read by the label reader of the card (<code>seg.isic</code> gives
-<code>&lt;image name&gt;_segmentation.png</code>); pixels above 127 are foreground. The run records, per image,
+<code>&lt;image name&gt;_segmentation.png</code>); pixels above 127 are foreground. A
+mask that has other values above 0 only, for example 0 and 1, is refused with its values; a mask
+of zeros is an empty mask. The run records, per image,
 the pixel counts <code>[TP, FP, FN, TN]</code> and the HD95, not the masks
 (<code>tysirai.eval.metrics.segmentation</code>):</p>
 <table>
@@ -3844,7 +3877,7 @@ other than 0 or 1 (0.9, for example) is refused, never rounded:</p>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nt">by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eye</span>
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="nt">values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">zuo</span><span class="p">:</span><span class="w"> </span><span class="nv">left</span><span class="p p-Indicator">,</span><span class="nt"> you</span><span class="p">:</span><span class="w"> </span><span class="nv">right</span><span class="p p-Indicator">}</span>
 </code></pre></div>
-<p>A sample without a prediction is counted in <code>failures</code> and not scored. <code>by</code> names a layer of the dataset card, and every scored sample needs a value of it. Leaderboards do not rank binary metrics yet: a binary protocol gives runs, not a ranked board. Hand-computed cases and
+<p>A sample without a prediction is counted in <code>failures</code> and scored as the <a href="../metrics/">metric cards</a> say (<code>missing</code>): as an error. <code>by</code> names a layer of the dataset card, and every scored sample needs a value of it. Leaderboards do not rank binary metrics yet: a binary protocol gives runs, not a ranked board. Hand-computed cases and
 scikit-learn as the oracle are in <code>tests/unit/test_binary_metrics.py</code>.</p>
 <h2 id="12-multi-label-metrics">12. Multi-label metrics<a class="headerlink" href="#12-multi-label-metrics" title="Permanent link">&para;</a></h2>
 <p>A protocol with a <code>multilabel</code> section scores one score per class (for example
@@ -3876,9 +3909,9 @@ and 1 are scored (<code>tysirai.eval.metrics.multilabel</code>, scikit-learn <co
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nt">multilabel</span><span class="p">:</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="nt">classes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">Atelectasis</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Cardiomegaly</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Effusion</span><span class="p p-Indicator">]</span>
 </code></pre></div>
-<p>A score is a probability or a logit: the AUROC depends only on the order of the scores. A sample whose scores are not all finite is counted in <code>failures</code> and not scored. A multi-label protocol takes no prefix. Leaderboards do not rank multi-label metrics yet. Tests: <code>tests/unit/test_multilabel_protocol.py</code>.</p>
+<p>A score is a probability or a logit: the AUROC depends only on the order of the scores. A sample whose scores are not all finite is counted in <code>failures</code>; the AUROC gives it the worst scores for its labels, and the calibration metrics leave it out (<code>missing</code> of the <a href="../metrics/">metric cards</a>). A multi-label protocol takes no prefix. Leaderboards do not rank multi-label metrics yet. Tests: <code>tests/unit/test_multilabel_protocol.py</code>.</p>
 <h2 id="13-voicekinship-matchedv1-and-voicekinship-legacyv1">13. <code>voice/kinship-matched@v1</code> and <code>voice/kinship-legacy@v1</code><a class="headerlink" href="#13-voicekinship-matchedv1-and-voicekinship-legacyv1" title="Permanent link">&para;</a></h2>
-<p>Parent-child trials of the test split of KinshipVoice (<code>tysirai/KinshipVoice-Kinship@v1</code>,
+<p>Parent-child trials of the test split of KinshipVoice (<code>tysirai/KinshipVoice@v1</code>,
 Bekhouche et al.), clips named <code>&lt;pair_id&gt;/parent</code> and <code>&lt;pair_id&gt;/child</code>.</p>
 <ol>
 <li><code>voice/kinship-matched@v1</code> (the primary protocol of the paper): 315 positives, each genuine
@@ -3934,10 +3967,10 @@ card. Every question is scored: an empty answer is wrong. A VQA protocol takes n
 its runs have no complexity report yet (the model has two inputs). A board can rank by a VQA
 metric (<a href="../leaderboards/">leaderboards</a>, Section 4), as the medical VQA boards rank by exact match. Tests: <code>tests/unit/test_vqa.py</code>.</p>
 <p>The protocol <code>medvqa/vqa-rad@v1</code> scores the 451 questions of the official test split of
-VQA-RAD (<code>tysirai/VQA-RAD-VQA@v1</code>). Its mirror has no answer type, so a question is closed
+VQA-RAD (<code>tysirai/VQA-RAD@v1</code>). Its mirror has no answer type, so a question is closed
 when its answer is yes or no (251 of the 451); the original answer type differs.</p>
 <p>The protocol <code>medvqa/slake@v1</code> scores the 1,061 English questions of the official test split
-of SLAKE (<code>tysirai/SLAKE-VQA@v1</code>, a <code>records</code> copy read by <code>medvqa.slake</code>), with the answer
+of SLAKE (<code>tysirai/SLAKE@v1</code>, a <code>records</code> copy read by <code>medvqa.slake</code>), with the answer
 type of the release (<code>vqa: {kind: answer_type, values: {CLOSED: closed, OPEN: open}}</code>): 416
 closed and 645 open questions.</p>
 <h2 id="15-single-label-metrics">15. Single-label metrics<a class="headerlink" href="#15-single-label-metrics" title="Permanent link">&para;</a></h2>
@@ -3985,7 +4018,7 @@ interval (2,000 resamples of the samples with replacement, NumPy <code>default_r
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nt">multiclass</span><span class="p">:</span>
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">classes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ADI</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">BACK</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">DEB</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">LYM</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">MUC</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">MUS</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">NORM</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">STR</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">TUM</span><span class="p p-Indicator">]</span>
 </code></pre></div>
-<p>The scores must be probabilities: each in [0, 1], summing to 1 per sample (within 0.001). Logits are refused, never turned into probabilities, since the one-vs-rest AUROC of logits is not the AUROC of their softmax; a model that gives logits ends with a softmax node. A sample whose scores are not all finite is counted in <code>failures</code> and not scored. With the <code>multiclass</code> section, <code>accuracy</code> is a single-label metric, not the segmentation metric of the same name. A single-label protocol takes no prefix. A leaderboard ranks by <code>accuracy</code>, <code>balanced_accuracy</code>, <code>auroc</code> or <code>quadratic_kappa</code> (<a href="../leaderboards/">leaderboards</a>, section 4, item 11). Tests: <code>tests/unit/test_multiclass_protocol.py</code>.</p>
+<p>The scores must be probabilities: each in [0, 1], summing to 1 per sample (within 0.001). Logits are refused, never turned into probabilities, since the one-vs-rest AUROC of logits is not the AUROC of their softmax; a model that gives logits ends with a softmax node. A sample whose scores are not all finite is counted in <code>failures</code> and scored as the <a href="../metrics/">metric cards</a> say (<code>missing</code>): a wrong class, or the worst answer for <code>quadratic_kappa</code> and <code>auroc</code>. With the <code>multiclass</code> section, <code>accuracy</code> is a single-label metric, not the segmentation metric of the same name. A single-label protocol takes no prefix. A leaderboard ranks by <code>accuracy</code>, <code>balanced_accuracy</code>, <code>auroc</code> or <code>quadratic_kappa</code> (<a href="../leaderboards/">leaderboards</a>, section 4, item 11). Tests: <code>tests/unit/test_multiclass_protocol.py</code>.</p>
 
 
 
@@ -4096,8 +4129,10 @@ interval (2,000 resamples of the samples with replacement, NumPy <code>default_r
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

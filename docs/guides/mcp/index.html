@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -611,6 +613,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3220,6 +3249,8 @@
       
         
       
+        
+      
     
     
     
@@ -3279,7 +3310,7 @@
 <tr>
 <td><code>search</code></td>
 <td><code>query</code> (words that must all appear), <code>kind</code> (<code>model</code>, <code>dataset</code>, <code>protocol</code>, <code>board</code>), <code>license</code></td>
-<td>records of the catalogs: datasets with their tasks and license, protocols with their task, boards with their models, and the models of the boards (with <code>license</code>, their licenses)</td>
+<td>records of the catalogs: datasets with their tasks, license and protocols, protocols with their task, datasets and boards, boards with their models, and the models of the boards (with <code>license</code>, their licenses)</td>
 </tr>
 <tr>
 <td><code>describe</code></td>
@@ -3304,7 +3335,7 @@
 <tr>
 <td><code>literature</code></td>
 <td><code>topic</code> (the id of a task, for example <code>facial-age-estimation</code>; without it, the list of topics, and a filter is refused), <code>dataset</code>, <code>metric</code> (<code>mae</code>, <code>cs@5</code>, <code>accuracy</code>), <code>year</code>, <code>status</code> (one of the six statuses of the tables; another value is refused), <code>query</code> (words that must all appear in the result or its paper), <code>limit</code> (50 by default, up to 200)</td>
-<td>the results that papers report on the topic (<a href="https://tysirai.com/literature/">literature tables</a>): <code>total</code>, the results (value, dataset, protocol as the paper states it, <code>source</code>, <code>checked</code>, and <code>ours</code> with a <code>status</code> when a board has the model), the <code>papers</code> of these results and the <code>coverage</code> of the topic; when the topic does not have the asked <code>dataset</code>, a <code>hint</code> with the datasets of the topic and the topics that have this dataset</td>
+<td>the results that papers report on the topic (<a href="https://tysirai.com/literature/">literature tables</a>): the <code>version</code> of the tables, <code>total</code>, the results (value, dataset, protocol as the paper states it, <code>source</code>, <code>checked</code>, and <code>ours</code> with a <code>status</code> when a board has the model), the <code>papers</code> of these results and the <code>coverage</code> of the topic; when the topic does not have the asked <code>dataset</code>, a <code>hint</code> with the datasets of the topic and the topics that have this dataset</td>
 </tr>
 <tr>
 <td><code>evaluate</code></td>
@@ -3384,9 +3415,9 @@
 <h2 id="4-limits-of-this-version">4. Limits of this version<a class="headerlink" href="#4-limits-of-this-version" title="Permanent link">&para;</a></h2>
 <ol>
 <li><code>search</code> lists the models of the boards. With <code>license</code>, it keeps the models whose weights have that license and adds their licenses (code, weights, training data) to each record. It reads only the card of each model that matches the query, from the current hosts, not the weights. A model without a card matches no license. A model whose card cannot be read (not found on the hosts, a host that reads whole versions only, a damaged file) is listed with <code>licenses: null</code> and the reason in <code>licenses_unknown</code>, so an unchecked model is not taken for a model of another license.</li>
-<li><code>describe</code> and <code>run</code> download a model on first use, then read it from the cache. A loaded model is kept for the next calls of the session; calls on one model run one at a time.</li>
+<li><code>describe</code> and <code>run</code> download a model on first use, then read it from the cache. The last 8 models used are kept loaded, and so are the models of <code>--expose</code>; an older one is loaded again at its next use. A local folder (<code>file://</code>) is read again when its files change, so <code>run</code> answers with the model as it was last saved; a folder in the middle of a save gives an error. The provenance of a local model has <code>metadata_sha256</code>, the SHA-256 of its <code>tysirai.json</code>, which tells two saves apart. A stack keeps the components it was built with. Calls on one model run one at a time.</li>
 <li><code>compose</code> fetches and loads the components (<code>trust_code</code> stays false), since the ports of a slot are known only from its graph. The last 8 stacks are kept for <code>run</code>; an older <code>stack:&lt;server&gt;-N</code> is dropped. The <code>&lt;server&gt;</code> part changes with each start of the server, so a name kept from an earlier server is unknown, never another stack. Every component the stack opens (slots, their defaults, literal sources) is checked before any fetch, and a node that fetches files by itself (<code>vlm.External</code>, <code>face.YuNetDetector</code>, <code>age.ImageClassifier</code>, <code>age.MiVOLO</code>, the tokenizers of CLIP4STR and MGP-STR) must come inside a model with a card, which states its licenses; a component folder with such a node and no card is refused. The nodes of a stack document follow the rule of a loaded model: registered node types and plain <code>torch.nn</code> classes, nothing else imported.</li>
-<li><code>literature</code> reads the tables published at <code>https://tysirai.com/literature/</code> at each call, so it needs network access; <code>TYSIRAI_LITERATURE</code> names another address or a local build of <code>tysirai/literature</code> (<code>file:///path/to/build</code>). Its values are copied from papers and are not run by TysirAI: a value with <code>checked: false</code> was not yet compared with the paper by a person, and values under different stated protocols are not comparable. A paper without a recorded value (a review, for example) appears in the coverage counts only.</li>
+<li><code>literature</code> reads the version of the tables that the release pins (<code>tysirai/literature@v2</code>), named by <code>version</code> in the answer. It is downloaded once (about 25 MB), checked against its SHA-256 and then read without network. <code>TYSIRAI_LITERATURE</code> names another version, <code>tysirai/literature</code> for the latest, or an address that is read at each call and has no version: the site (<code>https://tysirai.com/literature</code>) or a local build (<code>file:///path/to/build</code>). Its values are copied from papers and are not run by TysirAI: a value with <code>checked: false</code> was not yet compared with the paper by a person, and values under different stated protocols are not comparable. A paper without a recorded value (a review, for example) appears in the coverage counts only.</li>
 <li>Every planned tool is here, composition and stream sessions included.</li>
 </ol>
 <h2 id="5-example-with-the-sdk-client">5. Example with the SDK client<a class="headerlink" href="#5-example-with-the-sdk-client" title="Permanent link">&para;</a></h2>
@@ -3528,8 +3559,10 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

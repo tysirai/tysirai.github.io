@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -442,6 +442,8 @@
       
         
       
+        
+      
     
     
     
@@ -609,6 +611,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3042,7 +3071,7 @@
 
 
 <h1 id="environment-variables">Environment variables<a class="headerlink" href="#environment-variables" title="Permanent link">&para;</a></h1>
-<p>TysirAI reads six environment variables. Each one replaces a default or a setting of
+<p>TysirAI reads seven environment variables. Each one replaces a default or a setting of
 <code>config.yaml</code>; none is needed for a normal use.</p>
 <table>
 <thead>
@@ -3075,13 +3104,19 @@
 <tr>
 <td><code>TYSIRAI_CATALOG</code></td>
 <td>The catalog in use; it replaces <code>catalog</code> of <code>config.yaml</code>. A Hub repository (<code>tysirai/catalog@v4</code>) or a local folder (<code>file:///path/to/catalog</code>).</td>
-<td><code>tysirai/catalog</code></td>
+<td><code>tysirai/catalog</code> at the version the release was built for (<code>tysirai catalog status</code> shows it)</td>
+<td><a href="../../guides/data/">Datasets</a></td>
+</tr>
+<tr>
+<td><code>TYSIRAI_PUBLISHERS</code></td>
+<td>The organizations that <code>hf://</code> addresses may load from, separated by commas (<code>tysirai,my-lab</code>); it replaces <code>publishers</code> of <code>config.yaml</code>.</td>
+<td>any organization</td>
 <td><a href="../../guides/data/">Datasets</a></td>
 </tr>
 <tr>
 <td><code>TYSIRAI_LITERATURE</code></td>
-<td>The address of the literature tables, or a local build (<code>file:///path/to/build</code>).</td>
-<td><code>https://tysirai.com/literature</code></td>
+<td>The version of the literature tables (<code>tysirai/literature</code> for the latest), or an address that is read at each call and has no version: the site (<code>https://tysirai.com/literature</code>) or a local build (<code>file:///path/to/build</code>).</td>
+<td>the version of the release, <code>tysirai/literature@v2</code></td>
 <td><a href="../../guides/mcp/">MCP server</a></td>
 </tr>
 <tr>
@@ -3207,8 +3242,10 @@ read token is enough).</p>
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

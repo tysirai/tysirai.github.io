@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -614,10 +616,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-latency-and-peak-memory" class="md-nav__link">
+  <a href="#4-latency-throughput-and-peak-memory" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        4. Latency and peak memory
+        4. Latency, throughput and peak memory
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-comparing-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Comparing runs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-scoring-a-prediction-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Scoring a prediction file
       </span>
     </span>
   </a>
@@ -702,6 +726,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3058,10 +3109,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-latency-and-peak-memory" class="md-nav__link">
+  <a href="#4-latency-throughput-and-peak-memory" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        4. Latency and peak memory
+        4. Latency, throughput and peak memory
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-comparing-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Comparing runs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-scoring-a-prediction-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Scoring a prediction file
       </span>
     </span>
   </a>
@@ -3111,6 +3184,8 @@
   
     
     
+      
+        
       
         
       
@@ -3211,30 +3286,53 @@ run: every prediction, the scores, and what was evaluated.</p>
 graph, so their runs are never taken for runs of the published model on the whole protocol (a
 board refuses them). The run record keeps the published name and lists the overrides
 (<code>model.overrides</code>).</p>
+<p>With <code>--check</code>, <code>evaluate</code> finds before a long run what would stop it, and writes no run: the
+device, the protocol against its dataset cards, the local copies, the model, whether the store
+already has the run, the training data of the model against the test samples, and one batch of each
+dataset, predicted and scored in a temporary folder. Nothing is downloaded, so a model that is not
+in the cache is <code>not checked</code> (fetch it with <code>tysirai models get</code>). Exit code 1 when a check
+failed; the <a href="../training/">training guide</a> describes the statuses.</p>
 <h2 id="1-the-run-and-its-id">1. The run and its id<a class="headerlink" href="#1-the-run-and-its-id" title="Permanent link">&para;</a></h2>
 <p>A run is identified by a hash of:</p>
 <ol>
 <li>the model: the hash of its graph and of the bytes of its weights, so a changed weight gives a
-   new run, whatever name it was loaded under;</li>
+   new run, whatever name it was loaded under; for an exported file, its SHA-256 too
+   (<a href="../export/">Exporting a model</a>, Section 6);</li>
 <li>the protocol: its name, version and content;</li>
 <li>the data: for each dataset of the protocol, the SHA-256 of its card, its version, its split,
    the variant that was read (a derived copy such as <code>crops-2021</code> is named in the run), and the
    SHA-256 of the files of the split;</li>
-<li>the limit, and the version of TysirAI.</li>
+<li>the limit, and the version of TysirAI. Between two releases <code>main</code> has a development version
+   (<code>0.1.8.dev0</code>), so its runs never carry the version of a release. The runs of v0.1.7 and the
+   ones made from <code>main</code> right after it both say <code>0.1.7</code>: the commit in <code>run.json</code> (<code>code</code>) tells
+   them apart.</li>
 </ol>
 <p>The device, the batch size and the machine are recorded but not hashed: the same evaluation
 made on another machine has the same id. When the store already has a run with that id,
 <code>evaluate</code> returns it without running the model again, and says so when the device or the
-batch size asked differ from those of the run. A run made in shards lists the settings, the
+batch size asked differ from those of the run, or the <code>torch.autocast</code> around the call. The
+settings also record the precision: <code>dtype</code>, the dtypes of the weights, and <code>autocast</code>, the dtype
+of the autocast or <code>null</code>; on a GPU <code>bfloat16</code> can change some predictions. A run made in shards lists the settings, the
 environment and the code of each shard in <code>shards</code>. A run that was interrupted and resumed
 lists the start, the settings, the environment and the code of each attempt in <code>attempts</code>,
 and <code>evaluate</code> prints a warning when the attempts used different settings (a model whose
 output depends on the batch then gives predictions of mixed settings).</p>
 <p>The code is not hashed either. <code>run.json</code> records it as <code>code</code>: the git commit and whether the
 source files of the package were changed (<code>dirty</code>), when TysirAI runs from a git checkout, and
-<code>null</code> for both from an installed package. A reused run made by another commit, or a reuse from
+<code>null</code> for both from an installed package, and <code>sources</code>, the SHA-256 of its Python files. A reused run made by another commit, or a reuse from
 a changed checkout, prints a warning: remove the run from the store to evaluate the new code. A
-leaderboard does not take a run made from a changed checkout.</p>
+leaderboard does not take a run made from a changed checkout, in any of its shards or attempts.</p>
+<p>A node or a metric can come from a package outside TysirAI (a plugin, or a class named by its
+import path with <code>--trust-code</code>). <code>run.json</code> then has <code>plugins</code>, one entry per such package that
+the run used: its <code>nodes</code> and <code>metrics</code>, the <code>version</code> of its distribution (<code>null</code> for a module
+without one) and the <code>sha256</code> of its Python files. When these files changed since the stored run
+was made, a reuse prints a warning, also with TysirAI installed from PyPI. Three limits:</p>
+<ol>
+<li>The name of the package is not recorded, as a run folder is published as it is and the name
+   may be private. The names of the registered node types and of the metrics are recorded.</li>
+<li>The hash covers the package that gives the node, not the other packages that it imports.</li>
+<li>A run made before this field existed has nothing to compare, so its reuse prints nothing.</li>
+</ol>
 <p>Before any model or sample is read, <code>evaluate</code> checks the protocol against the cards of its
 datasets (the card, the splits, the benchmark and part, the layers and the media) and stops with
 the list of problems.</p>
@@ -3248,14 +3346,36 @@ card yet: the evaluator reads <code>training.json</code> in its folder, which na
 of the recipe. A run that scores a whole training split is refused; a split of the same card
 that is not scored shares no sample with the test; a part of the scored split chosen by an ids
 file is <code>unknown</code>, as its ids are not in the record, and so is a training that started from
-other weights (<code>init</code> is not <code>scratch</code>) or names a dataset without its version.</p>
+other weights (<code>init</code> is not <code>scratch</code>) or names a dataset without its version. When a scored split
+chose the model (<code>selected_on</code> of the record: the validation splits of a recipe with <code>select</code>, or
+the <code>val</code> splits of a probe), <code>leak_check</code> is <code>selected</code>: the score is not a test score, and a
+board shows the overlap of such a run as unknown. A record written by v0.1.7 or earlier does not
+name these splits.</p>
+<p>When the model was trained on another dataset, a reviewed overlap report
+(<a href="../data/">data</a>, section 7) says which test images are also in its training data. <code>leak_check</code>
+then has an <code>overlap</code>: <code>samples</code>, the scored samples that are in the training data, <code>of</code>, the
+scored samples, <code>without</code>, the scores without them, and <code>reports</code>, the files used with their
+SHA-256. The status stays <code>unknown</code>, as a search that finds nothing is not a proof. The scores of
+the run, its id and its place on a board do not change. A run that is already in the store keeps
+its record: a report added later counts in new runs only. A model card needs the benchmark and
+part of its training data, and a part of a split chosen by an ids file is not compared.</p>
+<p>During an evaluation, each tensor that goes into or out of a node is checked against the port
+the node declares: its rank (a <code>...</code> stands for any number of dimensions) and the family of its
+dtype (float, integer, bool), not its width, so a half precision run fits a <code>float32</code> port. A
+tensor that does not fit stops the run with the node and the port named, for example <code>node
+'head' (cls.LinearHead@1): input 'features' is declared Tensor(B, D), got shape (4, 5, 8),
+float32</code>. Other values (lists of clips, texts) are not checked. Outside an evaluation the check
+is off; turn it on with <code>model.executor.check_ports = True</code>. A prediction that is NaN or
+infinite (a number or a class score) is a failure of its sample, counted in <code>failures</code>, and
+never a score.</p>
 <h2 id="2-the-run-folder">2. The run folder<a class="headerlink" href="#2-the-run-folder" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>&lt;store&gt;/&lt;id&gt;/run.json                  identity, model name and provenance, taxonomy
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>                                       record, settings, environment, complexity,
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>                                       times, SHA-256 of every file
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>&lt;store&gt;/&lt;id&gt;/metrics.json              scores per dataset and averages per group
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>&lt;store&gt;/&lt;id&gt;/predictions/&lt;name&gt;.jsonl  sample_id, prediction, label
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>&lt;store&gt;/&lt;id&gt;/models/&lt;hash&gt;.json        another model that reused the run: name, provenance
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>&lt;store&gt;/&lt;id&gt;/metrics.json              scores per dataset and averages per group; `cut`, the cut answers
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>                                       per dataset, for a VLM that marks them
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>&lt;store&gt;/&lt;id&gt;/predictions/&lt;name&gt;.jsonl  sample_id, prediction, label; `cut` when the answer was cut
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>&lt;store&gt;/&lt;id&gt;/models/&lt;hash&gt;.json        another model that reused the run: name, provenance
 </code></pre></div>
 <p>The model name and its card are not part of the identity, so the same weights published under
 another name or version (a new card version, or a staging folder evaluated before publication)
@@ -3268,19 +3388,39 @@ too.</p>
 and moved in place when complete, under a lock per run id. Each batch of predictions is appended to
 <code>predictions/&lt;dataset&gt;.jsonl.part</code> as it is made, so an interrupted run, run again with the same command,
 resumes after the last saved batch (the saved samples must be the first ones of the dataset, in order;
-else the dataset starts again). A line cut by the interruption is dropped. While it runs, the command prints
+else the dataset starts again). Predictions are kept only when the same code made them: the attempt
+records the SHA-256 of the Python files of TysirAI and of the packages that give a node or a metric,
+and whether the checkout had changes. If one of them differs, <code>evaluate</code> prints <code>the code changed
+since the interrupted attempt: its predictions are made again</code> and starts the run, or the shard,
+again. Another commit with the same source files is the same code. A line cut by the interruption is dropped. While it runs, the command prints
 <code>&lt;dataset&gt;: &lt;done&gt; of &lt;total&gt; samples, &lt;rate&gt;/s, about &lt;time&gt; left</code> at the first batch, then at most once a
 minute, and at the end of the dataset. Verification protocols (trials) keep the older rule: a dataset is
 kept only when it is complete. Runs hold no local path or machine name: the environment lists
 the Python and library versions, the operating system, the processor and the GPU. Its field
 <code>dependencies</code> gives the version of every installed direct dependency of TysirAI, core and
-extras (<code>transformers</code>, <code>opencv-python-headless</code>, <code>scikit-learn</code>, ...); it is not part of the run id.</p>
+extras (<code>transformers</code>, <code>opencv-python-headless</code>, <code>scikit-learn</code>, ...), and <code>packages</code> the
+version of every installed package that TysirAI depends on, directly or not (<code>numpy</code>,
+<code>safetensors</code>, ...). A package that TysirAI does not depend on, a package of your own for
+example, is not named. Neither field is part of the run id.</p>
 <p>Complexity is measured once per model and kept in <code>&lt;store&gt;/.complexity/</code>: parameters, bytes of
 the weights, and the FLOPs of one forward pass on the first sample of the protocol, kept per
 model and input shape (later runs with the same shape reuse it; the protocol is recorded), counted by
 <code>torch.utils.flop_counter</code> (operations outside PyTorch, such as Pillow resizing, are not
 counted). The count depends on the PyTorch version, which is recorded with it
 (<code>flops_counter</code>).</p>
+<p><code>tysirai runs list</code> lists the runs of the store. To find the runs that used something:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>tysirai<span class="w"> </span>runs<span class="w"> </span>list<span class="w"> </span>--dataset<span class="w"> </span>tysirai/IIIT5K-STR<span class="w">           </span><span class="c1"># every version of the dataset</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>tysirai<span class="w"> </span>runs<span class="w"> </span>list<span class="w"> </span>--model<span class="w"> </span>tysirai/CRNN-STR@v1<span class="w"> </span>--protocol<span class="w"> </span>str/benchmark
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>tysirai<span class="w"> </span>runs<span class="w"> </span>list<span class="w"> </span>--outdated<span class="w">                             </span><span class="c1"># a dataset card changed since the run</span>
+</code></pre></div>
+<ol>
+<li>A name without a version matches every version. The filters can be combined. <code>--model</code> also
+   finds a run through a model that reused it (<code>models/</code>).</li>
+<li><code>--outdated</code> compares the SHA-256 of each dataset card in the run with the card of the
+   catalogs in use: the card is <code>changed</code>, or <code>unknown</code> when the catalogs do not have this
+   version of the dataset. The same evaluation made now would be another run.</li>
+<li>A run that cannot be read is always listed, with its error.</li>
+</ol>
 <h2 id="3-several-machines">3. Several machines<a class="headerlink" href="#3-several-machines" title="Permanent link">&para;</a></h2>
 <p>Runs made on several machines (a local GPU, servers reached over SSH) are copied into one store
 with <code>tysirai runs merge SOURCE</code>. Each run is checked against the SHA-256 recorded in its
@@ -3302,11 +3442,11 @@ the command exits with 1.</p>
 <li>The stores are copied back (for example with <code>rsync</code>) and merged into one, or given to the
    board build as they are (<code>STORE_A</code> and <code>STORE_B</code> are the copied stores):</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>tysirai<span class="w"> </span>runs<span class="w"> </span>merge<span class="w"> </span>STORE_A
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>tysirai<span class="w"> </span>runs<span class="w"> </span>merge<span class="w"> </span>STORE_B
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>tysirai<span class="w"> </span>leaderboard<span class="w"> </span>build<span class="w"> </span>medvqa-slake<span class="w"> </span>--out<span class="w"> </span>board/
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># or, without merging:</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>tysirai<span class="w"> </span>leaderboard<span class="w"> </span>build<span class="w"> </span>medvqa-slake<span class="w"> </span>--out<span class="w"> </span>board/<span class="w"> </span>--runs<span class="w"> </span>STORE_A<span class="w"> </span>--runs<span class="w"> </span>STORE_B
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>tysirai<span class="w"> </span>runs<span class="w"> </span>merge<span class="w"> </span>STORE_A
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>tysirai<span class="w"> </span>runs<span class="w"> </span>merge<span class="w"> </span>STORE_B
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>tysirai<span class="w"> </span>leaderboard<span class="w"> </span>build<span class="w"> </span>medvqa-slake<span class="w"> </span>--out<span class="w"> </span>board/
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># or, without merging:</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>tysirai<span class="w"> </span>leaderboard<span class="w"> </span>build<span class="w"> </span>medvqa-slake<span class="w"> </span>--out<span class="w"> </span>board/<span class="w"> </span>--runs<span class="w"> </span>STORE_A<span class="w"> </span>--runs<span class="w"> </span>STORE_B
 </code></pre></div>
 <ol>
 <li>Before a release, <code>scripts/release_check.py</code> builds the board again from the runs (it takes
@@ -3316,10 +3456,10 @@ the command exits with 1.</p>
 an editable install that was not installed again after a version bump recorded its old version.</p>
 <p>One slow run, for example a VLM asked 14 questions on each of 25,596 chest X-rays, can be split
 over the GPUs of one machine with <code>--shard I/N</code>, one process per GPU:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">4</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nv">CUDA_VISIBLE_DEVICES</span><span class="o">=</span><span class="k">$((</span><span class="nv">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="k">))</span><span class="w"> </span>tysirai<span class="w"> </span>evaluate<span class="w"> </span>MODEL<span class="w"> </span>--protocol<span class="w"> </span>cxr/nih14@v1<span class="w"> </span>--shard<span class="w"> </span><span class="nv">$i</span>/4<span class="w"> </span><span class="p">&amp;</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">done</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">wait</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">4</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nv">CUDA_VISIBLE_DEVICES</span><span class="o">=</span><span class="k">$((</span><span class="nv">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="k">))</span><span class="w"> </span>tysirai<span class="w"> </span>evaluate<span class="w"> </span>MODEL<span class="w"> </span>--protocol<span class="w"> </span>cxr/nih14@v1<span class="w"> </span>--shard<span class="w"> </span><span class="nv">$i</span>/4<span class="w"> </span><span class="p">&amp;</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">done</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">wait</span>
 </code></pre></div>
 <ol>
 <li>Shard I predicts the samples at positions I-1, I-1+N, I-1+2N, ... of each dataset, in the
@@ -3329,34 +3469,44 @@ over the GPUs of one machine with <code>--shard I/N</code>, one process per GPU:
 <li>The shard that finishes last finds all N, puts the predictions back in protocol order, removes
    the shards and completes the run as a run made in one piece: the same id, predictions,
    metrics and files. The other shards print that they are done and return no run.</li>
-<li>An interrupted shard resumes like a run: run it again. Shards of another N in the same work
+<li>An interrupted shard resumes like a run, by the same code only: run it again. Shards made by
+   different code are combined with a warning, and the record lists the code of each. Shards of another N in the same work
    folder are refused; remove them, or keep the same N.</li>
 <li>On several machines, each one runs its shards into its own store, with the same model,
    catalog and data files (they are in the run id). <code>runs merge STORE</code> copies the finished
    shard files of the copied store, then any shard run again on the target finds all N and
    completes the run (its own predictions are kept, so it does not predict again):</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>tysirai<span class="w"> </span>runs<span class="w"> </span>merge<span class="w"> </span>STORE_B<span class="w">                                     </span><span class="c1"># shards 3 and 4, from machine B</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>tysirai<span class="w"> </span>evaluate<span class="w"> </span>MODEL<span class="w"> </span>--protocol<span class="w"> </span>cxr/nih14@v1<span class="w"> </span>--shard<span class="w"> </span><span class="m">1</span>/4<span class="w">     </span><span class="c1"># completes the run</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>tysirai<span class="w"> </span>runs<span class="w"> </span>merge<span class="w"> </span>STORE_B<span class="w">                                     </span><span class="c1"># shards 3 and 4, from machine B</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>tysirai<span class="w"> </span>evaluate<span class="w"> </span>MODEL<span class="w"> </span>--protocol<span class="w"> </span>cxr/nih14@v1<span class="w"> </span>--shard<span class="w"> </span><span class="m">1</span>/4<span class="w">     </span><span class="c1"># completes the run</span>
 </code></pre></div>
 <p>A shard file that the target has with other bytes, or shards of another N, is a conflict and
    is not copied. A shard still running gives the files of the datasets it has finished, and a
    shard running on the target is skipped: merge again when it is done.
 5. Not yet: verification protocols and oracle stacks.</p>
-<h2 id="4-latency-and-peak-memory">4. Latency and peak memory<a class="headerlink" href="#4-latency-and-peak-memory" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nv">OMP_NUM_THREADS</span><span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="nv">CUDA_VISIBLE_DEVICES</span><span class="o">=</span><span class="m">0</span><span class="w"> </span>tysirai<span class="w"> </span>benchmark-latency<span class="w"> </span>tysirai/CRNN-STR@v1<span class="w"> </span>--device<span class="w"> </span>cuda
+<h2 id="4-latency-throughput-and-peak-memory">4. Latency, throughput and peak memory<a class="headerlink" href="#4-latency-throughput-and-peak-memory" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nv">OMP_NUM_THREADS</span><span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="nv">CUDA_VISIBLE_DEVICES</span><span class="o">=</span><span class="m">0</span><span class="w"> </span>tysirai<span class="w"> </span>benchmark-latency<span class="w"> </span>tysirai/CRNN-STR@v1<span class="w"> </span>--device<span class="w"> </span>cuda
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tysirai.eval.latency</span><span class="w"> </span><span class="kn">import</span> <span class="n">benchmark_latency</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">result</span> <span class="o">=</span> <span class="n">benchmark_latency</span><span class="p">(</span><span class="s2">"tysirai/CRNN-STR@v1"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cuda"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tysirai.eval.latency</span><span class="w"> </span><span class="kn">import</span> <span class="n">benchmark_latency</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">result</span> <span class="o">=</span> <span class="n">benchmark_latency</span><span class="p">(</span><span class="s2">"tysirai/CRNN-STR@v1"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cuda"</span><span class="p">)</span>
 </code></pre></div>
+<p>An image classification model is timed on its single-label or multi-label protocol, here 32
+images per call:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>tysirai<span class="w"> </span>benchmark-latency<span class="w"> </span>tysirai/MedSigLIP-448-Figshare@v1<span class="w"> </span>--protocol<span class="w"> </span>brain/figshare@v1<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span>--batch-size<span class="w"> </span><span class="m">32</span><span class="w"> </span>--device<span class="w"> </span>cuda
+</code></pre></div>
+<p>The folder of an exported file (<code>file://FOLDER</code>) is timed in the same way, on the CPU
+(<a href="../export/">Exporting a model</a>, Section 6.2).</p>
 <p>The setting is that of the STR study (DTR <code>scripts/latency.py</code>):</p>
 <ol>
-<li>Batch size 1, on the first 210 images of IIIT5K (<code>--protocol str/benchmark@v1 --dataset
-   IIIT5K</code>), read from the local copy as <code>evaluate</code> reads it.</li>
+<li>Batch size 1 (<code>--batch-size</code>), on the first 210 images of the first dataset of the protocol,
+   IIIT5K for <code>str/benchmark@v1</code> (<code>--dataset</code> names another), read from the local copy as
+   <code>evaluate</code> reads it. Text protocols and single-label and multi-label protocols with one
+   input are accepted.</li>
 <li>The first 10 images (<code>--warmup</code>) are run once and not timed; the next 200 (<code>-n</code>) are timed
    2 times (<code>--repeats</code>).</li>
-<li>Each image is timed around the call that <code>evaluate</code> makes: the conversion to a tensor, the
+<li>Each call of <code>batch_size</code> images is timed around the call that <code>evaluate</code> makes: the conversion to a tensor, the
    copy to the device, and the model with its preprocessing and decoding (generation for a VLM).
    Reading the dataset is not timed. On a GPU the time is taken after the device synchronizes (<code>tysirai.devices.synchronize</code>).</li>
 <li>Peak memory is the memory allocated by PyTorch on the device over the timed passes, weights
@@ -3373,12 +3523,75 @@ over the GPUs of one machine with <code>--shard I/N</code>, one process per GPU:
    device is found once, by its UUID. <code>null</code> on the CPU, without xpustat, or on a device
    without a counter (xpustat 0.8 reads one for NVIDIA, AMD, Intel and Apple GPUs).</li>
 </ol>
-<p>The JSON gives the mean, median and 90th percentile in milliseconds per image, the peak memory in
-GiB, the energy per image and mean power, the word accuracy of the first timed pass (a check that
-the model works), the device name,
-the torch version and the number of torch threads. Measure on a GPU that runs nothing else. On a
+<p>The JSON gives the protocol, the dataset and the batch size; the mean, median and 90th
+percentile in milliseconds per image (the time of a call divided by its images: <code>ms_per_crop_*</code>
+for text, <code>ms_per_image_*</code> for classification); the throughput (<code>images_per_second</code>, the timed
+images over the time of the timed calls); the peak memory in GiB; the energy per image
+(<code>joules_per_crop</code> or <code>joules_per_image</code>) and mean power; a check that the model works on the
+first timed pass (the word accuracy for text, the number of images whose scores are not finite,
+<code>failures</code>, for classification); the device name, the torch version and the number of torch
+threads. Measure on a GPU that runs nothing else. On a
 shared machine, set <code>OMP_NUM_THREADS</code>: with one thread per core, generation by a VLM can be much
 slower when other jobs use the CPU.</p>
+<h2 id="5-comparing-runs">5. Comparing runs<a class="headerlink" href="#5-comparing-runs" title="Permanent link">&para;</a></h2>
+<p><code>tysirai compare</code> compares two or more runs of one protocol by pairs, for the text and tables
+of a paper:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>tysirai<span class="w"> </span>compare<span class="w"> </span>0f3a9c2b1d4e5f60<span class="w"> </span>7b8c9d0e1f2a3b4c<span class="w"> </span>5d6e7f8091a2b3c4<span class="w"> </span>--latex<span class="w"> </span>compare.tex
+</code></pre></div>
+<ol>
+<li>The runs must be of the same protocol, have read the same data and have the same sample ids;
+   their values are scored again from the predictions and must equal the metrics of each run.</li>
+<li>For each pair (the first run minus the second): the difference of the metric (<code>--metric</code>,
+   default the primary), as the mean over the averaged datasets, in the unit of the metric. For
+   a metric that is a mean of per-sample values (MAE, word accuracy), it is the mean of the
+   paired differences over the samples that both runs score.</li>
+<li>Its interval is a paired percentile bootstrap (<code>--resamples</code>, default 2,000, <code>--seed</code> and
+   <code>--confidence</code>): both runs are scored on the same resamples. A dataset whose card names a
+   cluster (the patient of an X-ray) is resampled by whole clusters, as on the boards.</li>
+<li>The p-value is the two-sided bootstrap p-value of a difference of 0; <code>p_holm</code> corrects the
+   p-values of one call with Holm's method.</li>
+<li>For a metric that is right or wrong per sample (word accuracy, exact match, single-label
+   accuracy), <code>mcnemar</code> gives McNemar's exact test: <code>b</code> the samples that the first run gets
+   right and the second wrong, <code>c</code> the reverse, its p-value and <code>p_holm</code>. It treats the samples
+   as independent, also on a dataset with clusters.</li>
+<li>Missing answers are treated as on the boards: a per-sample metric leaves the sample out (a
+   text metric scores it), and a classification metric fills it as its card says.</li>
+<li><code>differences</code> lists the versions and settings that are not the same in all the runs, with the
+   values of each run: the version of TysirAI, the limit, the metric card, the overrides and
+   oracles of the model, the device, batch size, dtype and autocast, the commit and <code>dirty</code>, Python, the system,
+   the GPU and its runtime, and the packages. The command also names them in a note on stderr.
+   They refuse nothing and change no number: you decide whether a difference matters. A run
+   made in shards or in several attempts can have several values. A value that a record does not
+   have is <code>unknown</code> and always listed; when a record has no full package list (older runs),
+   only the short list <code>libraries</code> is compared.</li>
+</ol>
+<p>The JSON gives each run with its value and each pair with <code>difference</code>, <code>interval</code>, <code>p_value</code>,
+<code>p_holm</code> and <code>mcnemar</code>; <code>--latex</code> also writes them as a table (booktabs rules). Friedman and
+Wilcoxon tests across datasets are not given: they have little power on one to three datasets.</p>
+<h2 id="6-scoring-a-prediction-file">6. Scoring a prediction file<a class="headerlink" href="#6-scoring-a-prediction-file" title="Permanent link">&para;</a></h2>
+<p>Predictions made by other code (PyTorch, Lightning, an API) are scored on a protocol without a
+TysirAI model, with the labels of the local copies of its datasets:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>tysirai<span class="w"> </span>score<span class="w"> </span>predictions.jsonl<span class="w"> </span>--protocol<span class="w"> </span>brain/figshare@v1<span class="w"> </span>--name<span class="w"> </span><span class="s2">"Our method"</span>
+</code></pre></div>
+<p>The file has one JSON object per line, as <code>predictions/&lt;name&gt;.jsonl</code> of a run:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="p">{</span><span class="nt">"dataset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Figshare"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sample_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"100360/1.mat"</span><span class="p">,</span><span class="w"> </span><span class="nt">"prediction"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.10</span><span class="p">,</span><span class="w"> </span><span class="mf">0.75</span><span class="p">,</span><span class="w"> </span><span class="mf">0.15</span><span class="p">]}</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="p">{</span><span class="nt">"dataset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Figshare"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sample_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"100360/2.mat"</span><span class="p">,</span><span class="w"> </span><span class="nt">"prediction"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">}</span>
+</code></pre></div>
+<ol>
+<li><code>sample_id</code> is the id of the sample in the dataset card; <code>dataset</code> is the name of the
+   dataset in the protocol, and may be left out when the protocol has one dataset.</li>
+<li>A prediction is one probability per class, in the order of the classes of the protocol
+   (single-label protocols), or a text (text protocols). <code>null</code> is no answer. Single-label
+   classification and text protocols are accepted in this version.</li>
+<li>The labels are read from the local copy, never from the file. A sample that the file does
+   not name is a missing answer, scored as on the boards (wrong; an empty text). A repeated id,
+   an id that the dataset does not have, or a dataset with no line at all stops the scoring,
+   with their numbers.</li>
+<li>The result is a run of the run store, with the SHA-256 of the file and the number of
+   missing answers (samples not named and <code>null</code> predictions) in <code>scored_from_file</code>;
+   <code>tysirai compare</code> reads it. No model ran, so <code>leaderboard build</code> and <code>tysirai report</code> never
+   take it. The same file with the same <code>--name</code> on the same data reuses the run.</li>
+</ol>
 
 
 
@@ -3489,8 +3702,10 @@ slower when other jobs use the CPU.</p>
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

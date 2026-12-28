@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -442,6 +442,8 @@
       
         
       
+        
+      
     
     
     
@@ -609,6 +611,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3663,7 +3692,7 @@
 
 
 <h1 id="age-results">Age results<a class="headerlink" href="#age-results" title="Permanent link">&para;</a></h1>
-<p>Results of the age models on the age protocols (<a href="../../../reference/protocols/">protocols</a>, sections 5 and 6), on two dataset variants: the official releases, and the <code>crops-2021</code> copies of the first runs (v0.0.6). Existing models are evaluated only: no model is trained here.</p>
+<p>Results of the age models on the age protocols (<a href="../../../reference/protocols/">protocols</a>, sections 5 and 6), on two dataset variants: the official releases, and the <code>crops-2021</code> copies of the first runs (v0.0.6). The deep models are existing ones, evaluated only; two classical models are trained with TysirAI.</p>
 <h2 id="1-what-these-results-are">1. What these results are<a class="headerlink" href="#1-what-these-results-are" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Images.</strong> Two dataset variants:</li>
@@ -3674,14 +3703,15 @@
 <li>MiVOLO v2 (<code>age.MiVOLO@1</code>, weights of <code>iitolstykh/mivolo_v2</code>, CC BY-NC 4.0), on the face crop only; the person crop is the zero image (<a href="../">age models</a>, section 1). The port gives the outputs of the original MiVOLO code (#213); the weights are also published as <code>tysirai/MiVOLO-v2-Age@v1</code>.</li>
 <li>Five VLMs of the STR board, zero-shot, with the prompt <code>age_integer_v1</code> and the parser <code>age.IntegerParser@1</code> (<a href="../../../guides/vlm/">VLMs</a>, section 4). Florence-2-large is left out: it knows only its task tokens and gives no number for the age. Their pretraining data are described in words, not as a list of datasets, so it is not known whether the test images of these public datasets were among them. Their cards do not name these datasets, and the board cannot mark an overlap (<code>test_overlap</code> is unknown); a low error of a VLM may come in part from images it has seen.</li>
 <li>The FairFace age-group model (<code>FairFace-ViT-Groups-Age</code>, Apache-2.0) on the protocols <code>age/&lt;dataset&gt;-groups@v1</code>, scored as the 9 FairFace age classes (<a href="../">age models</a>, section 2).</li>
-<li><strong>Columns.</strong> MAE in years; CS@5, accuracy and one-off accuracy in percent. A protocol with several test sets gives the unweighted mean over them. "No number" counts the answers in which the parser found no number: 2 answers of InternVL3 on UTKFace (<code>release</code>), none otherwise. In the four board tables of Section 2.1 (snapshot <code>2026.2</code>), an image without a face or without a number counts as a miss in CS@5 (#568), and the MAE is over the scored images; in the other tables, made before that change, CS@5 is over the scored images only.</li>
-<li><strong>Hardware.</strong> <code>bfloat16</code> weights for the VLMs and <code>float32</code> for MiVOLO and the FairFace model. <code>crops-2021</code>: one AMD GPU with ROCm. <code>release</code>: one NVIDIA L4 per run (PyTorch 2.15.0, CUDA 13.2), with the code of <code>main</code> at commit <code>4c69720</code> or <code>ad97095</code>; the two differ only by the case-insensitive match of label file names (#214), and every FG-NET run scores the same 998 of 1,002 images. These were the runs of snapshot <code>2026.1</code>; the runs of FG-NET, UTKFace, CACD and APPA-REAL were made again with TysirAI 0.1.5 for snapshot <code>2026.2</code> (Section 2.1), and the AgeDB and age-group runs are still the first ones. AgeDB (<code>release</code>): one AMD Radeon RX 7900 XTX with ROCm 7.2 (PyTorch 2.9.1), with the code of <code>main</code> of 2026-12-13 and 2026-12-14; the runs span several commits, and every one scores the same 16,452 of 16,503 evaluations (51 without a face), with the same cached face crops.</li>
+<li>Two classical models, <code>LBP-BSIF-SVR-Age</code> and <code>PML-SVR-Age</code>: texture histograms and a linear support vector regression, trained with TysirAI on folders 6 and 7 of UTKFace and the validation part of CACD (<a href="../guide/">guide</a>, Section 6). No test image is a training sample, but 116 of the 19,288 test images of UTKFace and 2 of the 10,571 of CACD have the same pixels as a training image under another name; without them the MAE changes by less than 0.01 years. The board marks both rows with a dagger (<code>test_overlap</code>), because their cards name these datasets as training data.</li>
+<li><strong>Columns.</strong> MAE in years; CS@5, accuracy and one-off accuracy in percent. A protocol with several test sets gives the unweighted mean over them. "No number" counts the answers in which the parser found no number: 2 answers of InternVL3 on UTKFace (<code>release</code>), none otherwise. In the four board tables of Section 2.1 (snapshot <code>2026.3</code>), an image without a face or without a number counts as a miss in CS@5 (#568), and the MAE is over the scored images; in the other tables, made before that change, CS@5 is over the scored images only.</li>
+<li><strong>Hardware.</strong> <code>bfloat16</code> weights for the VLMs and <code>float32</code> for MiVOLO and the FairFace model. <code>crops-2021</code>: one AMD GPU with ROCm. <code>release</code>: one NVIDIA L4 per run (PyTorch 2.15.0, CUDA 13.2), with the code of <code>main</code> at commit <code>4c69720</code> or <code>ad97095</code>; the two differ only by the case-insensitive match of label file names (#214), and every FG-NET run scores the same 998 of 1,002 images. These were the runs of snapshot <code>2026.1</code>; the runs of FG-NET, UTKFace, CACD and APPA-REAL were made again with TysirAI 0.1.5 for snapshot <code>2026.2</code> (Section 2.1), and the AgeDB and age-group runs are still the first ones. The runs of the two classical models were made on one NVIDIA L4 (PyTorch 2.14.1, CUDA 13.0) with the code of <code>main</code> after v0.1.7. AgeDB (<code>release</code>): one AMD Radeon RX 7900 XTX with ROCm 7.2 (PyTorch 2.9.1), with the code of <code>main</code> of 2026-12-13 and 2026-12-14; the runs span several commits, and every one scores the same 16,452 of 16,503 evaluations (51 without a face), with the same cached face crops.</li>
 </ol>
 <h2 id="2-tables">2. Tables<a class="headerlink" href="#2-tables" title="Permanent link">&para;</a></h2>
-<p>The tables below are written by <code>scripts/age_results.py</code> from the run directories (Section 4), except the four board tables of Section 2.1, which are the rows of snapshot <code>2026.2</code> of the board, read from its results dataset.</p>
+<p>The tables below are written by <code>scripts/age_results.py</code> from the run directories (Section 4), except the four board tables of Section 2.1, which are the rows of snapshot <code>2026.3</code> of the board, read from its results dataset.</p>
 <h3 id="21-official-releases">2.1 Official releases<a class="headerlink" href="#21-official-releases" title="Permanent link">&para;</a></h3>
-<p>The MAE runs of MiVOLO v2 and the five VLMs make the <a href="https://huggingface.co/spaces/tysirai/Facial-Age-Estimation-Leaderboard">Facial Age Estimation Leaderboard</a> (snapshot <code>2026.2</code>), which ranks the models by the mean MAE over FG-NET, UTKFace and CACD (<a href="../../../reference/leaderboards/">leaderboards</a>); APPA-REAL is shown on the board and not averaged. The AgeDB runs and the age-group runs of the FairFace model are not on the board.</p>
-<p>The tables of FG-NET, UTKFace, CACD and APPA-REAL are those of snapshot <code>2026.2</code>, from <code>results.jsonl</code> of the <a href="https://huggingface.co/datasets/tysirai/Facial-Age-Estimation-Leaderboard-results">results dataset</a> at that tag. Against snapshot <code>2026.1</code>:</p>
+<p>The MAE runs of MiVOLO v2, the five VLMs and the two classical models make the <a href="https://huggingface.co/spaces/tysirai/Facial-Age-Estimation-Leaderboard">Facial Age Estimation Leaderboard</a> (snapshot <code>2026.3</code>), which ranks the models by the mean MAE over FG-NET, UTKFace and CACD (<a href="../../../reference/leaderboards/">leaderboards</a>); APPA-REAL is shown on the board and not averaged. The AgeDB runs and the age-group runs of the FairFace model are not on the board.</p>
+<p>The tables of FG-NET, UTKFace, CACD and APPA-REAL are those of snapshot <code>2026.3</code>, from <code>results.jsonl</code> of the <a href="https://huggingface.co/datasets/tysirai/Facial-Age-Estimation-Leaderboard-results">results dataset</a> at that tag. Snapshot <code>2026.3</code> adds the two classical models; the other rows are those of <code>2026.2</code>. Against snapshot <code>2026.1</code>, <code>2026.2</code> changed this:</p>
 <ol>
 <li>UTKFace and APPA-REAL use the <code>@v2</code> protocols, which have the test sets of <code>@v1</code> and add the MAE by gender and race (on the board, not in these tables). UTKFace has the two images that were missing from splits 2 and 3: 24,108 evaluations instead of 24,104.</li>
 <li>The MAE of MiVOLO v2 is the same on FG-NET, CACD and APPA-REAL, and 0.0007 years higher on UTKFace, from the two added images. The MAE of the VLMs moves by at most 0.046 years on a protocol (Qwen3-VL-2B on FG-NET) and 0.015 years on the board average; the ranks are the same.</li>
@@ -3751,6 +3781,22 @@
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">0</td>
 </tr>
+<tr>
+<td>LBP-BSIF-SVR-Age</td>
+<td style="text-align: right;">11.74</td>
+<td style="text-align: right;">24.55</td>
+<td style="text-align: right;">998 of 1,002</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>PML-SVR-Age</td>
+<td style="text-align: right;">11.96</td>
+<td style="text-align: right;">19.36</td>
+<td style="text-align: right;">998 of 1,002</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
 </tbody>
 </table>
 <h3 id="ageutkfacev2-utkface-test-folders-of-the-5-splits-of-paplham-and-franc"><code>age/utkface@v2</code>: UTKFace, test folders of the 5 splits of Paplham and Franc<a class="headerlink" href="#ageutkfacev2-utkface-test-folders-of-the-5-splits-of-paplham-and-franc" title="Permanent link">&para;</a></h3>
@@ -3811,6 +3857,22 @@
 <td>Qwen2.5-VL-7B-Age</td>
 <td style="text-align: right;">5.53</td>
 <td style="text-align: right;">62.62</td>
+<td style="text-align: right;">24,077 of 24,108</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>PML-SVR-Age</td>
+<td style="text-align: right;">8.76</td>
+<td style="text-align: right;">37.76</td>
+<td style="text-align: right;">24,077 of 24,108</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>LBP-BSIF-SVR-Age</td>
+<td style="text-align: right;">8.95</td>
+<td style="text-align: right;">36.93</td>
 <td style="text-align: right;">24,077 of 24,108</td>
 <td style="text-align: right;">31</td>
 <td style="text-align: right;">0</td>
@@ -3943,6 +4005,22 @@
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
+<tr>
+<td>PML-SVR-Age</td>
+<td style="text-align: right;">7.13</td>
+<td style="text-align: right;">43.05</td>
+<td style="text-align: right;">10,571 of 10,571</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>LBP-BSIF-SVR-Age</td>
+<td style="text-align: right;">7.43</td>
+<td style="text-align: right;">41.88</td>
+<td style="text-align: right;">10,571 of 10,571</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
 </tbody>
 </table>
 <h3 id="ageappa-realv2-appa-real-official-test-split-apparent-age"><code>age/appa-real@v2</code>: APPA-REAL, official test split, apparent age<a class="headerlink" href="#ageappa-realv2-appa-real-official-test-split-apparent-age" title="Permanent link">&para;</a></h3>
@@ -4003,6 +4081,22 @@
 <td>Qwen3-VL-2B-Age</td>
 <td style="text-align: right;">5.83</td>
 <td style="text-align: right;">64.31</td>
+<td style="text-align: right;">1,977 of 1,978</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>PML-SVR-Age</td>
+<td style="text-align: right;">9.82</td>
+<td style="text-align: right;">32.66</td>
+<td style="text-align: right;">1,977 of 1,978</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>LBP-BSIF-SVR-Age</td>
+<td style="text-align: right;">10.27</td>
+<td style="text-align: right;">30.18</td>
 <td style="text-align: right;">1,977 of 1,978</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">0</td>
@@ -4537,7 +4631,7 @@
 <h2 id="4-making-the-tables">4. Making the tables<a class="headerlink" href="#4-making-the-tables" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>scripts/age_results.py<span class="w"> </span>--variant<span class="w"> </span>release<span class="w"> </span>--runs<span class="w"> </span>RUNS<span class="w"> </span><span class="o">[</span>--runs<span class="w"> </span>RUNS2<span class="o">]</span>
 </code></pre></div>
-<p><code>RUNS</code> are run folders (<code>TYSIRAI_RUNS</code> of the evaluations). The script keeps the latest complete run of each model and protocol, names a run by its graph (matched with <code>catalog/configs/age/&lt;name&gt;/config.json</code>), and rewrites only the part between the markers of its variant in Section 2 (<code>release</code> or <code>crops-2021</code>). When a protocol has runs on several versions, only those of its newest version make its table, so the first runs on <code>age/utkface@v1</code> and <code>age/appa-real@v1</code> are left out once the runs of snapshot <code>2026.2</code> are given. Give it the runs of snapshot <code>2026.2</code> together with the first runs (AgeDB and the age groups): on the first runs alone, it would put the tables of snapshot <code>2026.1</code> back.</p>
+<p><code>RUNS</code> are run folders (<code>TYSIRAI_RUNS</code> of the evaluations). The script keeps the latest complete run of each model and protocol, names a run by its graph (matched with <code>catalog/configs/age/&lt;name&gt;/config.json</code>), and rewrites only the part between the markers of its variant in Section 2 (<code>release</code> or <code>crops-2021</code>). When a protocol has runs on several versions, only those of its newest version make its table, so the first runs on <code>age/utkface@v1</code> and <code>age/appa-real@v1</code> are left out once the runs of snapshot <code>2026.2</code> are given. Give it the runs of snapshot <code>2026.2</code> together with the first runs (AgeDB and the age groups): on the first runs alone, it would put the tables of snapshot <code>2026.1</code> back. It knows the models that have a graph in <code>catalog/configs/age/</code>; the rows of the two classical models have none and are taken from <code>results.jsonl</code> of the board, so put them back after a run of the script.</p>
 
 
 
@@ -4648,8 +4742,10 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../../redirect.json","search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../../assets/math.js"></script>
       
     
   </body>

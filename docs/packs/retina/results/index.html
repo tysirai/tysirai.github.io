@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -442,6 +442,8 @@
       
         
       
+        
+      
     
     
     
@@ -609,6 +611,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -2418,6 +2447,23 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina results
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="././" class="md-nav__link md-nav__link--active">
         
   
@@ -2433,6 +2479,37 @@
   
 
       </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#input-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Input size
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -2922,6 +2999,11 @@
                       
                     
                     
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
                   
                   <div class="md-sidebar__inner">
                     
@@ -2933,6 +3015,25 @@
   
     
   
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#input-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Input size
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -3093,11 +3194,12 @@
 
 
 <h1 id="retina-results">Retina results<a class="headerlink" href="#retina-results" title="Permanent link">&para;</a></h1>
-<p>The boards <code>retina-idrid</code>, <code>retina-idrid-dme</code>, <code>retina-rfmid-risk</code> and <code>retina-rfmid</code> of the catalog (<a href="../../../reference/leaderboards/">leaderboards</a>, section 5) rank the linear probes of the retina encoders (<a href="../">retina models</a>, section 4), one protocol each. The Space <a href="https://huggingface.co/spaces/tysirai/Retina-Leaderboard">tysirai/Retina-Leaderboard</a> shows them, and the collection <a href="https://huggingface.co/collections/tysirai/tysirai-retina-6b2c03995fb7ec60a6f6959e">TysirAI retina</a> lists the Space, the results, the encoders and the probes. The table gives snapshot <code>2026.1</code>: the primary metric in percent, with its 95% bootstrap interval, from the runs of the probes read from the Hub. The results are in <a href="https://huggingface.co/datasets/tysirai/Retina-IDRiD-DR-Leaderboard-results">Retina-IDRiD-DR</a>, <a href="https://huggingface.co/datasets/tysirai/Retina-IDRiD-DME-Leaderboard-results">Retina-IDRiD-DME</a>, <a href="https://huggingface.co/datasets/tysirai/Retina-RFMiD-Risk-Leaderboard-results">Retina-RFMiD-Risk</a> and <a href="https://huggingface.co/datasets/tysirai/Retina-RFMiD-Leaderboard-results">Retina-RFMiD</a> (<code>-Leaderboard-results</code>).</p>
+<p>The boards <code>retina-idrid</code>, <code>retina-idrid-dme</code>, <code>retina-rfmid-risk</code> and <code>retina-rfmid</code> of the catalog (<a href="../../../reference/leaderboards/">leaderboards</a>, section 5) rank the linear probes of the retina encoders (<a href="../">retina models</a>, section 4), one protocol each. The Space <a href="https://huggingface.co/spaces/tysirai/Retina-Leaderboard">tysirai/Retina-Leaderboard</a> shows them, and the collection <a href="https://huggingface.co/collections/tysirai/tysirai-retina-6b2c03995fb7ec60a6f6959e">TysirAI retina</a> lists the Space, the results, the encoders and the probes. The table gives snapshot <code>2026.2</code> of <code>retina-idrid</code>, <code>retina-rfmid-risk</code> and <code>retina-rfmid</code>, and <code>2026.1</code> of <code>retina-idrid-dme</code>: the primary metric in percent, with its 95% bootstrap interval, from the runs of the probes read from the Hub. The results are in <a href="https://huggingface.co/datasets/tysirai/Retina-IDRiD-DR-Leaderboard-results">Retina-IDRiD-DR</a>, <a href="https://huggingface.co/datasets/tysirai/Retina-IDRiD-DME-Leaderboard-results">Retina-IDRiD-DME</a>, <a href="https://huggingface.co/datasets/tysirai/Retina-RFMiD-Risk-Leaderboard-results">Retina-RFMiD-Risk</a> and <a href="https://huggingface.co/datasets/tysirai/Retina-RFMiD-Leaderboard-results">Retina-RFMiD</a> (<code>-Leaderboard-results</code>).</p>
 <table>
 <thead>
 <tr>
 <th>Model</th>
+<th>Input</th>
 <th><code>retina/idrid-dr@v1</code>, quadratic kappa</th>
 <th><code>retina/idrid-dme@v1</code>, quadratic kappa</th>
 <th><code>retina/rfmid-risk@v1</code>, AUROC</th>
@@ -3107,6 +3209,7 @@
 <tbody>
 <tr>
 <td>FLAIR probe</td>
+<td>512, full frame</td>
 <td>77.39 (65.46 to 86.44)</td>
 <td>75.28 (63.19 to 86.28)</td>
 <td>97.98 (96.98 to 98.81) &dagger;</td>
@@ -3114,6 +3217,7 @@
 </tr>
 <tr>
 <td>UrFound probe</td>
+<td>224, center crop</td>
 <td>66.91 (52.26 to 79.63)</td>
 <td>75.05 (62.21 to 86.37)</td>
 <td>98.28 (97.40 to 98.99) &dagger;</td>
@@ -3121,6 +3225,7 @@
 </tr>
 <tr>
 <td>RETFound-DINOv2-MEH probe</td>
+<td>224, center crop</td>
 <td>67.05 (52.25 to 79.09)</td>
 <td>77.34 (65.16 to 88.18)</td>
 <td>96.00 (94.59 to 97.35)</td>
@@ -3128,6 +3233,7 @@
 </tr>
 <tr>
 <td>RETFound-MAE-CFP probe</td>
+<td>224, center crop</td>
 <td>54.99 (37.83 to 68.16)</td>
 <td>59.49 (43.07 to 73.71)</td>
 <td>96.95 (95.73 to 97.97)</td>
@@ -3135,6 +3241,7 @@
 </tr>
 <tr>
 <td>DINOv2-ViT-L probe</td>
+<td>224, center crop</td>
 <td>59.25 (43.37 to 71.50)</td>
 <td>73.61 (60.48 to 85.13)</td>
 <td>97.13 (95.88 to 98.16)</td>
@@ -3142,6 +3249,7 @@
 </tr>
 <tr>
 <td>ViT-L-IN21k probe</td>
+<td>224, center crop</td>
 <td>53.63 (37.41 to 65.53)</td>
 <td>68.51 (55.18 to 80.32)</td>
 <td>96.98 (95.87 to 98.05)</td>
@@ -3150,11 +3258,82 @@
 </tbody>
 </table>
 <ol>
-<li>&dagger; is <code>test_overlap</code> of the board: FLAIR and UrFound were pretrained on the RFMiD images, test split included, and their probe cards name <code>tysirai/RFMiD-Cls</code> among the training data (<a href="../">retina models</a>, section 4, item 1). Their RFMiD scores are not those of models that never saw the test images. The other rows show the overlap as unknown, since their cards name some pretraining data in words.</li>
+<li>&dagger; is <code>test_overlap</code> of the board: FLAIR and UrFound were pretrained on the RFMiD images, test split included, and their probe cards name <code>tysirai/RFMiD</code> among the training data (<a href="../">retina models</a>, section 4, item 1). Their RFMiD scores are not those of models that never saw the test images, so from snapshot <code>2026.2</code> the two rows are shown and not ranked. The other rows show the overlap as unknown, since their cards name some pretraining data in words.</li>
 <li>The intervals are those of the boards (1,000 bootstrap resamples, seed 0); they differ slightly from those of <code>tysirai evaluate</code> in <a href="../">retina models</a>, section 4, which resamples on its own.</li>
-<li>Rank groups. On <code>retina-rfmid</code> the six probes share one group. On <code>retina-idrid</code> the RETFound-MAE-CFP and ViT-L-IN21k probes are below the other four, and on <code>retina-idrid-dme</code> the RETFound-MAE-CFP probe is below the other five. On <code>retina-rfmid-risk</code> the two probes with test overlap form the first group.</li>
+<li>Rank groups. On <code>retina-rfmid</code> and on <code>retina-rfmid-risk</code> the four ranked probes share one group. On <code>retina-idrid</code> only the ViT-L-IN21k probe is below the first group, and on <code>retina-idrid-dme</code> the RETFound-MAE-CFP probe is below the other five. Snapshot <code>2026.2</code> uses the test over all pairs of rows (<a href="../../../reference/leaderboards/">leaderboards</a>, section 4, item 13).</li>
 <li>On the IDRiD boards the RETFound-MAE-CFP probe scores below the DINOv2-ViT-L baseline, which saw no retina image; the test set has 103 images, so the intervals overlap.</li>
 <li>The notes of each probe card give the chosen C and the test scores.</li>
+</ol>
+<h2 id="input-size">Input size<a class="headerlink" href="#input-size" title="Permanent link">&para;</a></h2>
+<p>FLAIR reads the full frame at 512 x 512 pixels. The other five encoders read a center crop of 224 x 224 after a resize to 256. To see what this difference does, the probes were fitted again with other inputs (#789), with the same recipes, on an NVIDIA L4. The table gives the score in percent and, in brackets, the 95% interval of the difference from the first row of the same encoder (paired bootstrap over the test images).</p>
+<table>
+<thead>
+<tr>
+<th>Encoder</th>
+<th>Input</th>
+<th>IDRiD DR, quadratic kappa</th>
+<th>IDRiD DME, quadratic kappa</th>
+<th>RFMiD risk, AUROC</th>
+<th>RFMiD 28 labels, mean AUROC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FLAIR</td>
+<td>512, full frame (board)</td>
+<td>77.39</td>
+<td>75.28</td>
+<td>97.98</td>
+<td>89.61</td>
+</tr>
+<tr>
+<td>FLAIR</td>
+<td>512, center crop</td>
+<td>68.16 (-23.44 to +4.34)</td>
+<td>73.68 (-8.87 to +6.26)</td>
+<td>96.51 (-2.70 to -0.46)</td>
+<td>86.84 (-5.21 to -0.06)</td>
+</tr>
+<tr>
+<td>FLAIR</td>
+<td>224, full frame</td>
+<td>50.53 (-46.29 to -6.05)</td>
+<td>56.08 (-32.76 to -6.81)</td>
+<td>94.99 (-4.69 to -1.47)</td>
+<td>79.45 (-12.75 to -7.36)</td>
+</tr>
+<tr>
+<td>FLAIR</td>
+<td>224, center crop</td>
+<td>43.42 (-52.21 to -17.01)</td>
+<td>68.39 (-15.78 to +0.93)</td>
+<td>96.51 (-2.67 to -0.40)</td>
+<td>86.28 (-5.45 to -0.77)</td>
+</tr>
+<tr>
+<td>DINOv2-ViT-L</td>
+<td>224, center crop (board)</td>
+<td>59.25</td>
+<td>73.61</td>
+<td>97.13</td>
+<td>86.73</td>
+</tr>
+<tr>
+<td>DINOv2-ViT-L</td>
+<td>448, center crop</td>
+<td>62.97 (-5.55 to +13.29)</td>
+<td>78.59 (-5.36 to +15.89)</td>
+<td>97.16 (-0.57 to +0.63)</td>
+<td>86.06 (-2.89 to +1.11)</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>FLAIR scores lower with every smaller or cropped input. With the full frame at 224 the interval excludes zero on the four protocols. It was made for 512 pixels, so a part of the loss may come from an input size it does not know.</li>
+<li>The crop alone (512) gives a small loss on RFMiD, whose intervals exclude zero, and none that the 103 images of IDRiD can show.</li>
+<li>Four times the pixels give DINOv2-ViT-L no gain that these test sets can show. The other four encoders were not tested with a larger input.</li>
+<li>FLAIR was pretrained on the RFMiD images, test split included (note 1 above), so its RFMiD rows are not those of a model that never saw the test images.</li>
+<li>These runs are a control. They are not on the boards, and the encoders keep the input of their authors.</li>
 </ol>
 
 
@@ -3266,8 +3445,10 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../../redirect.json","search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../../assets/math.js"></script>
       
     
   </body>

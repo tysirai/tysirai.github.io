@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -611,6 +613,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -3186,6 +3215,8 @@
       
         
       
+        
+      
     
     
     
@@ -3250,6 +3281,11 @@
 </thead>
 <tbody>
 <tr>
+<td><code>io.Video@3</code></td>
+<td>as <code>io.Video@2</code></td>
+<td>as <code>io.Video@2</code>; <code>time</code> is the real time of the frame</td>
+</tr>
+<tr>
 <td><code>io.Video@2</code></td>
 <td><code>path</code> (a file) or <code>camera</code> (a number or a stream URL); <code>every</code> (keep one frame in N, 1); <code>limit</code> (at most N frames); <code>realtime</code> (true)</td>
 <td><code>images</code> (<code>1, 3, H, W</code> uint8 RGB, input type <code>image</code>), <code>frames</code> (the frame index, input type <code>frame_index</code>); for sinks only: <code>time</code> (seconds) and <code>index</code></td>
@@ -3262,6 +3298,12 @@
 </tbody>
 </table>
 <p><code>io.Video@2</code> reads the frame rate of a camera from the capture that then gives the frames, so a sink that takes the rate of the source (<code>io.VideoWriter@1</code> without <code>fps</code>) records at the rate of the camera. <code>io.Video@1</code>, as released in 0.1.1, gives 30 for every camera; it still works unchanged. To move a pipeline file to the camera rate, change its source type to <code>io.Video@2</code>; for a file source the two give the same items and rate.</p>
+<p><strong>The time of a frame.</strong> <code>io.Video@1</code> and <code>io.Video@2</code> give <code>time</code> as the index over the frame rate that the source declares. It is right only for a file with a constant frame rate: phones and screen recorders often write a variable one, and a camera can deliver another rate than it declares. Use <code>io.Video@3</code> when the log is joined with other data:</p>
+<ol>
+<li>For a file, <code>time</code> is the timestamp of the frame in the file. A frame without a later timestamp than the one before gets that time plus one frame.</li>
+<li>For a camera, it is the seconds since its first frame, on the clock of the machine, when the frame is read. Without <code>--stream</code>, the camera is read between two calls of the model, so a frame that waited in its buffer gets a late time; use <code>--stream</code> for a camera.</li>
+<li>The header of the log says where the times come from, as <code>"time": "timestamps"</code> or <code>"time": "clock"</code> (one per source with several sources). A header without it means the frame rate.</li>
+</ol>
 <p>With <code>realtime</code>, a file is read at its own frame rate in <code>--stream</code> mode, as a camera would give it.</p>
 <p>Several sources (two cameras, for example) are read in lockstep: each item has one frame of every source, and the run ends with the shortest one. Their graph inputs are named <code>&lt;source&gt;_&lt;port&gt;</code> (<code>left:images</code> becomes the input <code>left_images</code>); with one source the name is the port, as before. A file source paces the items at the latest time of the item, and the frame rate given to the sinks is the lowest of the sources.</p>
 <h2 id="3-sinks">3. Sinks<a class="headerlink" href="#3-sinks" title="Permanent link">&para;</a></h2>
@@ -3285,6 +3327,11 @@
 <td><code>images</code>, and to draw, <code>boxes</code> (<code>N, 4</code> as x, y, w, h) and label fields</td>
 </tr>
 <tr>
+<td><code>io.VideoWriter@2</code></td>
+<td>as <code>io.VideoWriter@1</code></td>
+<td>as <code>io.VideoWriter@1</code>; each frame at its <code>time</code></td>
+</tr>
+<tr>
 <td><code>io.Window@1</code></td>
 <td><code>title</code>; <code>label</code></td>
 <td>as <code>io.VideoWriter@1</code>; <code>q</code> in the window ends the run</td>
@@ -3299,6 +3346,11 @@
 <td><code>path</code>; <code>fps</code>; <code>min_quality</code>; <code>gallery</code></td>
 <td><code>images</code> and the inputs of <code>face.DemoLog@1</code> but <code>frame</code> and <code>time</code>: the face demo video</td>
 </tr>
+<tr>
+<td><code>face.DemoVideo@2</code></td>
+<td>as <code>face.DemoVideo@1</code></td>
+<td>as <code>face.DemoVideo@1</code>; each frame at its <code>time</code>, as <code>io.VideoWriter@2</code></td>
+</tr>
 </tbody>
 </table>
 <ol>
@@ -3306,6 +3358,7 @@
 <li>With <code>rows</code>, an input with as many rows as the <code>rows</code> input is split, one value per line, and the other inputs are repeated on every line.</li>
 <li><code>label</code> is a Python format string over the other inputs of the sink, one value per box, for example <code>"#{track} {age:.0f}y"</code>. A missing value is NaN.</li>
 <li><code>face.DemoLog@1</code> and <code>face.DemoVideo@1</code> come with the face pack. Their rows are those of <code>scripts/face_demo.py</code>: <code>time</code> to 0.001 s, <code>box</code> and <code>age</code> to 0.1, <code>score</code>, <code>quality</code> and <code>similarity</code> to 0.001. <code>age</code> is null below <code>min_quality</code>. <code>identity</code>, <code>similarity</code> and <code>gallery</code> are written once a gallery is set, with the names of the <code>gallery</code> node. The header adds <code>gallery_people</code> (the people of the gallery in use at start) and <code>min_quality</code>. A face sink whose <code>identity</code>, <code>similarity</code> or <code>gallery</code> input does not read the node named by its <code>gallery</code> argument is refused before any sink opens, since it writes the names of that node.</li>
+<li><code>io.VideoWriter@1</code> writes one frame per item, one after the other, so a video made with <code>--stream</code> plays too fast when frames were skipped. <code>io.VideoWriter@2</code> keeps the output rate <code>fps</code> constant and places each frame at the <code>time</code> of its item: a frame is repeated until the next one, also over a long pause, and of two frames nearer than one output frame the later one is kept. The video then lasts as long as the source and agrees with the <code>time</code> of the log. The MCP server takes <code>io.VideoWriter@1</code> only.</li>
 </ol>
 <h2 id="4-running">4. Running<a class="headerlink" href="#4-running" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3318,7 +3371,12 @@
 <li><code>--place NAME=DEVICE</code> puts a node or a component on a device, for example <code>--place age=cuda:1</code> to run the age model on a second GPU; it adds to and overrides <code>runtime.placement</code> of the file (<a href="../../reference/graph-format/">graph format</a>, Section 7.2). It is repeatable; the other nodes run on <code>--device</code>.</li>
 <li><code>--do "COMMAND"</code> runs a command once, after the graph is built and before any sink opens; a refused one stops the run, so no log is truncated. It is repeatable and works in both modes.</li>
 <li>The face pack adds <code>gallery DIR</code> (a new gallery from <code>DIR/&lt;name&gt;/</code> photos, as <code>--gallery</code> of the <a href="../../packs/face/demo/">face demo</a>, with the same checks; use it only with people who agreed in writing) and <code>threshold X</code> (the score threshold of the detector, in (0, 1); <code>queued</code> in <code>--stream</code> mode, as <code>set</code>). A <code>--do</code> command is applied at once, before the stream starts. A pipeline that takes a gallery declares the outputs <code>identity</code>, <code>similarity</code> and <code>gallery</code> of its <code>gallery</code> node, as <code>examples/pipelines/face_demo_full.json</code> does.</li>
-<li>At the end, the command prints the number of frames read, processed, skipped and read while paused.</li>
+<li>At the end, the command prints the number of frames read, processed, skipped and read while paused, and why the run ended: <code>end of file</code>, <code>limit</code>, <code>cancelled</code> (a command, a signal, <code>q</code> in the window), <code>file incomplete</code>, or <code>end of source</code> for a source of a pack that gives no reason. With several sources, it is the end of the source that stopped first. Two ends are not a normal success:<ol>
+<li><strong>A lost camera.</strong> A camera (or a stream URL) that stops giving frames before <code>limit</code> ends the run with an error and exit code 1. The sinks close first, so the video and the log written so far can be read. It is not opened again.</li>
+<li><strong>A cut file.</strong> <code>file incomplete</code> means that a file gave fewer frames than its header announces (by more than 2 frames and 2 %) and stopped before the duration of the header, since some containers give the number as an estimate. The run ends with exit code 0 and a warning with both numbers. A container that announces no number of frames cannot be checked.</li>
+</ol>
+</li>
+<li>Ctrl+C, SIGTERM (<code>kill</code>, a scheduler) and SIGHUP (a closed terminal) end a run with its sinks closed, so the video and the log written so far can be read. SIGKILL cannot be handled.</li>
 </ol>
 <h2 id="5-before-a-run-tysirai-doctor">5. Before a run: <code>tysirai doctor</code><a class="headerlink" href="#5-before-a-run-tysirai-doctor" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>tysirai<span class="w"> </span>doctor<span class="w"> </span>examples/stacks/face_demo.json<span class="w"> </span>--device<span class="w"> </span>cuda:0<span class="w"> </span>--input<span class="w"> </span>clip.mp4<span class="w"> </span>--fps<span class="w"> </span><span class="m">30</span>
@@ -3450,8 +3508,10 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>

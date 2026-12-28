@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -442,6 +442,8 @@
       
         
       
+        
+      
     
     
     
@@ -609,6 +611,33 @@
     
   
   Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
 
     
   </span>
@@ -1382,6 +1411,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         4. Zoo test
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-against-the-original-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Against the original code
       </span>
     </span>
   </a>
@@ -3068,6 +3108,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#5-against-the-original-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Against the original code
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3230,12 +3281,20 @@
 <li>shapes and dtypes must be equal.</li>
 <li>The command exits with 0 when every output agrees, and with 1 otherwise, listing the outputs that differ and the largest difference. An invalid name exits with 2.</li>
 </ol>
-<p>A <code>rebuild</code> model has no weights in its repository: produce them with <code>rebuild</code> (see <a href="../../guides/rebuild/">Rebuild repositories</a>) and pass the output folder with <code>--weights</code>.</p>
+<p>The command runs the model on CPU. On a GPU the outputs can differ by more than the tolerances of the card. On recent NVIDIA GPUs, PyTorch runs convolutions in TF32, a lower precision, by default. On an NVIDIA L4, the largest difference of the logits of <code>tysirai/TIAToolbox-ResNet18-PCam@v3</code> was 9.4e-4 by default and 4.8e-7 without TF32; the labels were equal in both cases. For an exact comparison on such a GPU, turn it off first:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">torch</span><span class="o">.</span><span class="n">backends</span><span class="o">.</span><span class="n">cudnn</span><span class="o">.</span><span class="n">allow_tf32</span> <span class="o">=</span> <span class="kc">False</span>
+</code></pre></div>
+<p>A <code>rebuild</code> model has no weights in its repository (see <a href="../../guides/rebuild/">Rebuild repositories</a>). Checked by name, it uses the same weights as <code>tysirai.load</code>:</p>
+<ol>
+<li>When all the original files are on Hugging Face, the first use downloads them and makes the weights.</li>
+<li>Otherwise, make the weights once with <code>tysirai models rebuild NAME --original FILE</code>; the check then finds them in the cache.</li>
+</ol>
+<p><code>--weights FOLDER</code> checks the weights of another folder made by <code>rebuild</code>. A local model folder without weights needs it.</p>
 <p>From Python:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tysirai.models.fidelity</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_model</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">card</span><span class="p">,</span> <span class="n">report</span> <span class="o">=</span> <span class="n">check_model</span><span class="p">(</span><span class="s2">"tysirai/toy@v1"</span><span class="p">)</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">ok</span><span class="p">,</span> <span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">report</span><span class="o">.</span><span class="n">failures</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tysirai.models.fidelity</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_model</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">card</span><span class="p">,</span> <span class="n">report</span> <span class="o">=</span> <span class="n">check_model</span><span class="p">(</span><span class="s2">"tysirai/toy@v1"</span><span class="p">)</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">ok</span><span class="p">,</span> <span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">report</span><span class="o">.</span><span class="n">failures</span><span class="p">])</span>
 </code></pre></div>
 <h2 id="4-zoo-test">4. Zoo test<a class="headerlink" href="#4-zoo-test" title="Permanent link">&para;</a></h2>
 <p>The zoo test (<code>tests/zoo/test_zoo.py</code>) checks every model of every board specification
@@ -3243,10 +3302,58 @@
 the core or of a node that changes an output of a published model fails it.</p>
 <ol>
 <li>It runs in the <code>zoo</code> job of CI on every pull request, on CPU, with the downloads kept in the
-   CI cache (about 4.6 GB for the 18 STR models and the tokenizers of MGP-STR and CLIP4STR, VLMs skipped).</li>
+   CI cache (the first 18 STR models and their tokenizers were about 4.6 GB). It skips the VLMs,
+   the models whose weights are rebuilt from the original, and, without <code>HF_TOKEN</code> (the CI job sets
+   none), the models that load a gated repository.</li>
 <li>Locally it runs with <code>TYSIRAI_ZOO=1 pytest tests/zoo</code>; without the variable it is skipped,
    so the other test jobs do not download the models.</li>
 </ol>
+<h2 id="5-against-the-original-code">5. Against the original code<a class="headerlink" href="#5-against-the-original-code" title="Permanent link">&para;</a></h2>
+<p>A passed check says that the model has not changed since its fidelity set was made. The sets of
+the STR models converted from an original release hold the outputs of the original code
+(<code>scripts/str_models.py</code>, stage <code>reference</code>), so the check also compares them with it. The other
+sets hold the outputs of our port. For these the comparison is a separate step: the original
+code runs on the inputs of the set, and its outputs are compared with the expected ones.</p>
+<table>
+<thead>
+<tr>
+<th>Models</th>
+<th>Script</th>
+<th>Run</th>
+<th>Largest difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>XRV-DenseNet121-NIH-CXR@v3</code>, <code>XRV-DenseNet121-All-CXR@v3</code>, <code>XRV-ResNet50-512-All-CXR@v3</code></td>
+<td><code>scripts/cxr_xrv_original.py</code></td>
+<td>each week</td>
+<td>6e-8 of a probability, torchxrayvision 1.5.7, 8 images</td>
+</tr>
+<tr>
+<td><code>BiomedCLIP-ZeroShot-CXR@v3</code></td>
+<td><code>scripts/cxr_biomedclip_original.py</code></td>
+<td>each week</td>
+<td>1.8e-6 of a probability, open_clip 2.23.0 and 4.3.0, 8 images</td>
+</tr>
+<tr>
+<td>CheXzero</td>
+<td><code>scripts/cxr_chexzero_original.py</code></td>
+<td>by hand</td>
+<td><a href="../../packs/cxr/">Chest X-ray</a></td>
+</tr>
+<tr>
+<td>MiVOLO v2</td>
+<td><code>scripts/age_mivolo_original.py</code></td>
+<td>by hand</td>
+<td><a href="../../packs/age/">Age models</a></td>
+</tr>
+</tbody>
+</table>
+<p><code>.github/workflows/original.yml</code> runs the weekly ones, with the latest versions of the original
+packages, and fails above 1e-5, the tolerance of the cards. The zoo test checks the port on the
+same fidelity sets. The others need code that is not on PyPI. A model that is not named here has its comparison, if
+one was made, on the page of its pack.</p>
 
 
 
@@ -3357,8 +3464,10 @@ the core or of a node that changes an output of a published model fails it.</p>
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
+      
+        <script src="../../assets/math.js"></script>
       
     
   </body>
