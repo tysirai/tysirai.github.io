@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -854,6 +856,33 @@
     
   
   Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/lidar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lidar scans
 
     
   </span>
@@ -3298,8 +3327,13 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
 </tr>
 <tr>
 <td><code>tysirai evaluate MODEL --protocol P</code></td>
-<td>Evaluate a model on a protocol; the run is written to the run store, or reused. <code>--shard I/N</code> makes one shard of the run, for one GPU each. <code>--check</code> only checks that the evaluation can run.</td>
+<td>Evaluate a model on a protocol; the run is written to the run store, or reused. <code>--shard I/N</code> makes one shard of the run, for one GPU each. <code>--check</code> only checks that the evaluation can run. <code>--samples FOLDER</code> scores the samples of <code>tysirai sample</code> on a generation protocol.</td>
 <td><a href="../../guides/evaluation/">Evaluation and runs</a></td>
+</tr>
+<tr>
+<td><code>tysirai sample MODEL --n N --out FOLDER</code></td>
+<td>Draw N samples from a generative model, one seed per sample; <code>--first-seed</code>, <code>--solver</code>, <code>--steps</code>, <code>--resume</code>, <code>--shard I/N</code>.</td>
+<td><a href="../../guides/training/">Training</a></td>
 </tr>
 <tr>
 <td><code>tysirai benchmark-latency MODEL</code></td>
@@ -3338,7 +3372,7 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
 </tr>
 <tr>
 <td><code>tysirai train RECIPE --out DIR</code></td>
-<td>Train the model of a recipe (needs the <code>train</code> extra). <code>--track mlflow</code> also logs the curves to MLflow (the <code>mlflow</code> extra); <code>--set FIELD=VALUE</code> changes a field of a <code>recipe/1</code> recipe for this run; <code>--check</code> only checks that the training can run.</td>
+<td>Train the model of a recipe (needs the <code>train</code> extra). <code>--track mlflow</code> also logs the curves to MLflow (the <code>mlflow</code> extra); <code>--set FIELD=VALUE</code> changes a field of a <code>recipe/1</code> recipe for this run; <code>--workers N</code> reads the images in N processes; <code>--check</code> only checks that the training can run.</td>
 <td><a href="../../guides/training/">Training</a></td>
 </tr>
 <tr>

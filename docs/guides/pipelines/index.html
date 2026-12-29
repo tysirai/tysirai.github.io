@@ -446,6 +446,8 @@
       
         
       
+        
+      
     
     
     
@@ -969,6 +971,33 @@
     
   
   Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lidar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lidar scans
 
     
   </span>
@@ -3217,6 +3246,8 @@
       
         
       
+        
+      
     
     
     
@@ -3322,8 +3353,13 @@
 <td>any; tensors are written as lists, NaN as null</td>
 </tr>
 <tr>
+<td><code>io.JSONL@2</code></td>
+<td><code>path</code>; <code>rows</code> (the list of the inputs with one value per row); <code>header</code> (true)</td>
+<td>as <code>io.JSONL@1</code>; one number of a tensor is written as a number</td>
+</tr>
+<tr>
 <td><code>io.VideoWriter@1</code></td>
-<td><code>path</code>; <code>fps</code> (the frame rate of the source; 30 for a camera of <code>io.Video@1</code>, and for one of <code>io.Video@2</code> that gives none or whose first open fails, so give it for a camera that may start late); <code>label</code></td>
+<td><code>path</code>; <code>fps</code> (the frame rate of the source; 30 for a camera of <code>io.Video@1</code>, and for one of <code>io.Video@2</code> that gives none or whose first open fails, so give it for a camera that may start late); <code>label</code>; <code>resize</code> (<code>fit</code> or <code>error</code>)</td>
 <td><code>images</code>, and to draw, <code>boxes</code> (<code>N, 4</code> as x, y, w, h) and label fields</td>
 </tr>
 <tr>
@@ -3355,10 +3391,11 @@
 </table>
 <ol>
 <li>The header line of <code>io.JSONL@1</code> gives the pipeline file, the tysirai version, the mode, the <code>--set</code> values (a URL without its user, password, query and fragment), the frame rate and, per component, its model with the host, revision and SHA-256 of its files.</li>
-<li>With <code>rows</code>, an input with as many rows as the <code>rows</code> input is split, one value per line, and the other inputs are repeated on every line.</li>
+<li>With <code>rows</code>, an input with as many rows as the <code>rows</code> input is split, one value per line, and the other inputs are repeated on every line. This goes wrong when the length of another input happens to be the number of rows, such as a size (height, width) in an image with two faces; <code>io.JSONL@1</code> warns when it splits an input in some images only. In a new pipeline use <code>io.JSONL@2</code>: <code>rows: [track, box, age]</code> are split, all others are repeated, and rows of different lengths stop the run. An image without rows has no line in both.</li>
 <li><code>label</code> is a Python format string over the other inputs of the sink, one value per box, for example <code>"#{track} {age:.0f}y"</code>. A missing value is NaN.</li>
 <li><code>face.DemoLog@1</code> and <code>face.DemoVideo@1</code> come with the face pack. Their rows are those of <code>scripts/face_demo.py</code>: <code>time</code> to 0.001 s, <code>box</code> and <code>age</code> to 0.1, <code>score</code>, <code>quality</code> and <code>similarity</code> to 0.001. <code>age</code> is null below <code>min_quality</code>. <code>identity</code>, <code>similarity</code> and <code>gallery</code> are written once a gallery is set, with the names of the <code>gallery</code> node. The header adds <code>gallery_people</code> (the people of the gallery in use at start) and <code>min_quality</code>. A face sink whose <code>identity</code>, <code>similarity</code> or <code>gallery</code> input does not read the node named by its <code>gallery</code> argument is refused before any sink opens, since it writes the names of that node.</li>
 <li><code>io.VideoWriter@1</code> writes one frame per item, one after the other, so a video made with <code>--stream</code> plays too fast when frames were skipped. <code>io.VideoWriter@2</code> keeps the output rate <code>fps</code> constant and places each frame at the <code>time</code> of its item: a frame is repeated until the next one, also over a long pause, and of two frames nearer than one output frame the later one is kept. The video then lasts as long as the source and agrees with the <code>time</code> of the log. The MCP server takes <code>io.VideoWriter@1</code> only.</li>
+<li>A video has the size of its first image. With <code>resize: fit</code> (the default), an image of another size is scaled to fit and the rest is black, with one warning; boxes and labels are drawn before. With <code>resize: error</code> the run stops and names the image and both sizes. The face sinks use <code>fit</code>.</li>
 </ol>
 <h2 id="4-running">4. Running<a class="headerlink" href="#4-running" title="Permanent link">&para;</a></h2>
 <ol>

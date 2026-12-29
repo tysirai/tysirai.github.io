@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -854,6 +856,33 @@
     
   
   Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/lidar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lidar scans
 
     
   </span>
@@ -3454,7 +3483,8 @@
 
 <h1 id="the-graph-format-graph1">The graph format (<code>graph/1</code>)<a class="headerlink" href="#the-graph-format-graph1" title="Permanent link">&para;</a></h1>
 <p>A model is a graph declared in one document. JSON is the stored format (<code>config.json</code>); YAML
-is accepted for writing graphs by hand. The full JSON Schema is
+is accepted for writing graphs by hand. A key given twice in one mapping is
+refused, here and in every other YAML file of TysirAI (cards, protocols, boards, recipes). The full JSON Schema is
 <a href="../../schema/graph-1.json"><code>schema/graph-1.json</code></a>.</p>
 <h2 id="1-top-level-fields">1. Top-level fields<a class="headerlink" href="#1-top-level-fields" title="Permanent link">&para;</a></h2>
 <table>
@@ -3545,6 +3575,10 @@ is accepted for writing graphs by hand. The full JSON Schema is
 <tr>
 <td><code>text</code></td>
 <td><code>Text(B)</code>, tag <code>text</code></td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td><code>Tensor(B)</code>: one time per row, of a generative model</td>
 </tr>
 </tbody>
 </table>

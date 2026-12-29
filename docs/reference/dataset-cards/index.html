@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -854,6 +856,33 @@
     
   
   Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/lidar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lidar scans
 
     
   </span>
@@ -1291,6 +1320,56 @@
       </span>
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-copies-with-a-part-of-the-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        11. Copies with a part of the dataset
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-numeric-arrays" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12. Numeric arrays
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-lidar-scans" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        13. Lidar scans
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Lidar scans">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-sensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The sensor
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3229,6 +3308,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#11-copies-with-a-part-of-the-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        11. Copies with a part of the dataset
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-numeric-arrays" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12. Numeric arrays
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-lidar-scans" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        13. Lidar scans
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Lidar scans">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-sensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The sensor
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3394,7 +3523,7 @@ every file. The data scanner recognizes a local copy from its variant.</p>
 </tr>
 <tr>
 <td><code>layers</code></td>
-<td>One entry per kind of label: <code>level</code> (<code>sample</code>, <code>instance</code>, ...), semantic <code>type</code> (for example <code>text.labels</code>), <code>scheme</code> (what was annotated and how), <code>coverage</code> (share of samples with the label), <code>sensitive</code>.</td>
+<td>One entry per kind of label: <code>level</code> (<code>sample</code>, <code>instance</code>, ...), semantic <code>type</code> (for example <code>text.labels</code>), <code>scheme</code> (what was annotated and how), <code>coverage</code> (share of samples with the label), <code>sensitive</code>, and <code>stored</code> and <code>bits</code> for labels per point (Section 13).</td>
 </tr>
 <tr>
 <td><code>splits</code></td>
@@ -3402,7 +3531,7 @@ every file. The data scanner recognizes a local copy from its variant.</p>
 </tr>
 <tr>
 <td><code>variants</code></td>
-<td>Known copies of the data. Each has <code>host</code> (kind of host backend), <code>repo</code>, <code>revision</code>, <code>format</code> (<code>parquet</code>, <code>image-folder</code>, <code>records</code>), <code>columns</code> (media and layers to columns), <code>splits</code> (the files of each split, in reading order) and <code>files</code> (SHA-256 of each file), or a <code>manifest</code> that lists them (Section 5). An optional <code>maker</code> writes these files from the official release (Section 9).</td>
+<td>Known copies of the data. Each has <code>host</code> (kind of host backend), <code>repo</code>, <code>revision</code>, <code>format</code> (<code>parquet</code>, <code>image-folder</code>, <code>records</code>), <code>columns</code> (media and layers to columns), <code>splits</code> (the files of each split, in reading order) and <code>files</code> (SHA-256 of each file), or a <code>manifest</code> that lists them (Section 5). An optional <code>maker</code> writes these files from the official release (Section 9). An optional <code>without</code> lists the media and the layers that the copy does not have (Section 11).</td>
 </tr>
 <tr>
 <td><code>notes</code></td>
@@ -3413,7 +3542,7 @@ every file. The data scanner recognizes a local copy from its variant.</p>
 <p>The checks report every problem with its field path. Besides the types and the closed values
 above, they require that the name has no version, that each variant lists only splits of the
 card and files it hashes, that each file path stays inside the variant, and that the columns of
-each variant cover exactly the media and the layers.</p>
+each variant cover exactly the media and the layers, but for those it is <code>without</code>.</p>
 <p><code>license.redistribution</code> is what the terms say, not what the hosts of the copies do. A card of
 data whose terms do not allow redistribution says <code>no_redistribution</code> in
 <code>governance.allowed_uses</code>, and such data is never copied to the hosts of the project.</p>
@@ -3512,9 +3641,10 @@ registered by a pack with <code>tysirai.data.loaders.register_labels</code>. The
 <p>A <code>records</code> variant is for data whose samples are not one per file, such as several questions
 about one image (SLAKE). The records reader that the variant names (<code>labels</code>), registered by a
 pack with <code>tysirai.data.loaders.register_records</code>, reads the files of a split and gives one row
-per sample; an image column holds the path of a file of the split, so every image is checked
-against the manifest like the other files. The number of rows must be the size of the split in
-the card, and <code>sample_id</code> is <code>{split}/{row}</code>. The medical VQA pack gives <code>medvqa.slake</code>.</p>
+per sample; a column of images, arrays or scans holds the path of a file of the split, so every
+file is checked against the manifest. The number of rows must be the size of the split in
+the card. The rule of the <code>sample_id</code> is <code>{split}/{row}</code>, or it names columns of the rows
+(<code>{drive}/{frame}</code>); an id that is empty or given twice stops the run. The medical VQA pack gives <code>medvqa.slake</code>.</p>
 <h2 id="6-the-age-catalog">6. The age catalog<a class="headerlink" href="#6-the-age-catalog" title="Permanent link">&para;</a></h2>
 <p>The age cards (<code>*-Age</code>) were written from the official sources read on 2026-12-05; the terms are
 listed in <a href="../../packs/age/dataset-licenses/">Age dataset licenses</a>. Split sizes come from the authors or
@@ -3645,6 +3775,197 @@ ids of its runs do not change.</p>
 <p>An old name still finds its card, in the code, the command line and the recipes. A local copy that
 was scanned under the old name is found too, and a run made under it stays on its boards. The file
 is optional, and it is separate because the hash of a card is in the id of every run.</p>
+<h2 id="11-copies-with-a-part-of-the-dataset">11. Copies with a part of the dataset<a class="headerlink" href="#11-copies-with-a-part-of-the-dataset" title="Permanent link">&para;</a></h2>
+<p>A card describes the whole dataset, but a large one is often downloaded in parts. A copy that has
+only some of the sensors or labels says what it is <code>without</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">variants</span><span class="p">:</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">lidar-only</span><span class="p">:</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">records</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="nt">labels</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">drive.scans</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span><span class="nt">columns</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">lidar</span><span class="p">:</span><span class="w"> </span><span class="nv">lidar</span><span class="p p-Indicator">,</span><span class="nt"> boxes</span><span class="p">:</span><span class="w"> </span><span class="nv">boxes</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">    </span><span class="nt">without</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">camera_left</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">camera_right</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">    </span><span class="nt">manifest</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">manifests/lidar-only.tsv</span><span class="p p-Indicator">,</span><span class="nt"> sha256</span><span class="p">:</span><span class="w"> </span><span class="nv">&lt;SHA-256 of the manifest&gt;</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<ol>
+<li>A field that has no column and is not in <code>without</code> is still an error, so a forgotten column is
+   found. A copy has at least one of the media.</li>
+<li>An evaluation or a training takes a local copy that has the media and the layers it reads. When
+   there is none, it stops before the model runs and names the missing fields and the variants that
+   have them.</li>
+<li>Two partial copies are not joined.</li>
+<li>A card without this field keeps the hash that it had, so the ids of its runs do not change.
+   TysirAI 0.1.7 and older refuse a card that has it.</li>
+</ol>
+<h2 id="12-numeric-arrays">12. Numeric arrays<a class="headerlink" href="#12-numeric-arrays" title="Permanent link">&para;</a></h2>
+<p>A medium of type <code>array</code> holds numbers that are not an 8-bit image: a depth map, a spectrogram, a
+latent. <code>samples.arrays</code> describes it, so that every command reads the same values:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nt">samples</span><span class="p">:</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">"{path}"</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span><span class="nt">media</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">depth</span><span class="p">:</span><span class="w"> </span><span class="nv">array</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="nt">arrays</span><span class="p">:</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span><span class="nt">depth</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">shape</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">null</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">null</span><span class="p p-Indicator">],</span><span class="nt"> stored</span><span class="p">:</span><span class="w"> </span><span class="nv">uint16</span><span class="p p-Indicator">,</span><span class="nt"> scale</span><span class="p">:</span><span class="w"> </span><span class="nv">0.001</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">m</span><span class="p p-Indicator">,</span><span class="nt"> missing</span><span class="p">:</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shape</code></td>
+<td>The size of each axis, <code>null</code> for an axis whose size differs between samples.</td>
+</tr>
+<tr>
+<td><code>stored</code></td>
+<td>The type of the stored values: <code>uint8</code> to <code>uint32</code>, <code>int8</code> to <code>int32</code>, <code>float16</code> to <code>float64</code>.</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>Factor from a stored value to <code>unit</code> (default 1).</td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td>Unit of the scaled values (optional).</td>
+</tr>
+<tr>
+<td><code>missing</code></td>
+<td>The stored value that means "no value", or <code>nan</code> (optional).</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>A cell is an <code>.npy</code> file (an <code>image-folder</code> variant, one file per sample, opened
+   memory-mapped), the nested list of a <code>parquet</code> column, or a file that a <code>records</code> reader names.
+   A <code>.bin</code> file has the values only, little endian; at most one axis of its <code>shape</code> is <code>null</code>.</li>
+<li><code>tysirai train</code> and <code>tysirai evaluate</code> give the model the same float32 tensor: the stored
+   shape, times <code>scale</code>. The input of the graph has the type <code>tensor</code>.</li>
+<li>A missing cell keeps its stored value: it is not scaled and not filled. The graph decides what
+   to do with it.</li>
+<li>An array whose type or shape is not the one of the card, or with a value that is not finite and
+   not declared missing, stops the run and is named.</li>
+<li><code>tysirai train</code> writes the unit and the missing value of its data into <code>training.json</code>
+   (<code>arrays</code>). An evaluation on a card with another unit or another missing value is refused, and
+   so is a probe on such a model. <code>stored</code> and <code>scale</code> may differ. When one of the two cards does
+   not say it, or the model has no such record, the evaluation runs and says so.</li>
+<li>A unit is compared as it is written, so use one spelling: <code>m</code>, <code>mm</code>, <code>cm</code>, <code>m/s</code>, <code>deg</code>,
+   <code>rad</code>, <code>dB</code>, <code>Hz</code>, <code>s</code>.</li>
+<li>TysirAI 0.1.8 and older refuse a card with <code>arrays</code>.</li>
+</ol>
+<h2 id="13-lidar-scans">13. Lidar scans<a class="headerlink" href="#13-lidar-scans" title="Permanent link">&para;</a></h2>
+<p>A medium of type <code>point-cloud</code> is an array with one row per point. <code>fields</code> names the values of a
+point in order, each with its unit or <code>null</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">samples</span><span class="p">:</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">"{drive}/{frame}"</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">  </span><span class="nt">media</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">velodyne</span><span class="p">:</span><span class="w"> </span><span class="nv">point-cloud</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">  </span><span class="nt">arrays</span><span class="p">:</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">    </span><span class="nt">velodyne</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">shape</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">null</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">4</span><span class="p p-Indicator">],</span><span class="nt"> stored</span><span class="p">:</span><span class="w"> </span><span class="nv">float32</span><span class="p p-Indicator">,</span><span class="nt"> fields</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">x</span><span class="p">:</span><span class="w"> </span><span class="nv">m</span><span class="p p-Indicator">,</span><span class="nt"> y</span><span class="p">:</span><span class="w"> </span><span class="nv">m</span><span class="p p-Indicator">,</span><span class="nt"> z</span><span class="p">:</span><span class="w"> </span><span class="nv">m</span><span class="p p-Indicator">,</span><span class="nt"> reflectance</span><span class="p">:</span><span class="w"> </span><span class="nv">null</span><span class="p p-Indicator">}}</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="nt">layers</span><span class="p">:</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">  </span><span class="nt">semantic</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="nv">point</span><span class="p p-Indicator">,</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">seg.mask</span><span class="p p-Indicator">,</span><span class="nt"> scheme</span><span class="p">:</span><span class="w"> </span><span class="nv">class of each point</span><span class="p p-Indicator">,</span><span class="nt"> stored</span><span class="p">:</span><span class="w"> </span><span class="nv">uint32</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<ol>
+<li>The number of fields is the last size of <code>shape</code>. The entry in <code>arrays</code> is required when a
+   variant has a column for the scans.</li>
+<li>A scan is a <code>.bin</code> file, as in KITTI (4 values per point) and nuScenes (5 values), or an <code>.npy</code>
+   file. A file whose size is not a whole number of points stops the run and is named.</li>
+<li>The model gets a float32 tensor <code>(N, F)</code> per scan. Scans of different sizes are given as a list,
+   without padding, to a node that declares the port in <code>ragged</code>. Range images and voxels are nodes.</li>
+<li>A run that reads the scans of a split in which some samples have none stops and gives their
+   number. It does not leave them out, since the score would be of another set.</li>
+<li><code>stored</code> in a layer of the level <code>point</code> is the type of the labels in a file beside the scan
+   (<code>.label</code>, <code>.bin</code> or <code>.npy</code>), one label per point. <code>tysirai.data.arrays.read_point_labels</code> gives
+   the points and their labels, and refuses a label file of another length. No metric reads labels
+   per point yet.</li>
+<li><code>bits</code> gives the first and the last bit of a label, from the lowest bit 0, when one stored value
+   holds several labels. It needs an unsigned <code>stored</code>. SemanticKITTI has the class in the lower 16
+   bits and the instance in the upper 16 bits of a uint32: two layers with <code>bits: [0, 15]</code> and
+   <code>bits: [16, 31]</code>. Such layers can share a column of a <code>records</code> variant, if their bits do not
+   overlap. Give the bits of the layer to <code>read_point_labels</code>.</li>
+<li>TysirAI 0.1.8 and older refuse a card with these fields.</li>
+</ol>
+<h3 id="the-sensor">The sensor<a class="headerlink" href="#the-sensor" title="Permanent link">&para;</a></h3>
+<p><code>sensor</code> in the entry of a scan describes the lidar. The nodes <code>lidar.ToRangeImage@1</code> and
+<code>lidar.FromRangeImage@1</code> read it to convert scans to range images and back
+(<a href="../../guides/lidar/">lidar scans</a>). It is optional, and a card without it does not change.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nt">arrays</span><span class="p">:</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="nt">lidar_top</span><span class="p">:</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="nt">shape</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">null</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">5</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="nt">stored</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">float32</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="nt">fields</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">x</span><span class="p">:</span><span class="w"> </span><span class="nv">m</span><span class="p p-Indicator">,</span><span class="nt"> y</span><span class="p">:</span><span class="w"> </span><span class="nv">m</span><span class="p p-Indicator">,</span><span class="nt"> z</span><span class="p">:</span><span class="w"> </span><span class="nv">m</span><span class="p p-Indicator">,</span><span class="nt"> intensity</span><span class="p">:</span><span class="w"> </span><span class="nv">null</span><span class="p p-Indicator">,</span><span class="nt"> ring</span><span class="p">:</span><span class="w"> </span><span class="nv">null</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="nt">sensor</span><span class="p">:</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">      </span><span class="nt">beams</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">10.67</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-10</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-30.67</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">      </span><span class="nt">rows</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">field</span><span class="p">:</span><span class="w"> </span><span class="nv">ring</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">      </span><span class="nt">columns</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1085</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w">      </span><span class="nt">azimuth</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">180</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-180</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="w">      </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">70</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>beams</code></td>
+<td>yes</td>
+<td>The angle of each beam above the horizontal plane of the sensor, in degrees: a list in any order, or <code>{min: -90, max: 30, count: 200}</code> for even steps. <code>min</code> and <code>max</code> are the outer borders of the lowest and the highest row: beam <code>i</code> is at <code>min + (i + 0.5) / count * (max - min)</code>.</td>
+</tr>
+<tr>
+<td><code>rows</code></td>
+<td>for points</td>
+<td>How a point gets its beam: <code>{field: NAME}</code>, where the value of the field is the position in <code>beams</code>, from 0, or <code>nearest</code>, the beam with the nearest angle.</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td>yes</td>
+<td>The number of columns of an image. A node can use another number.</td>
+</tr>
+<tr>
+<td><code>azimuth</code></td>
+<td>yes</td>
+<td>The angle at the left and at the right edge of the image, in degrees, from the x axis to the y axis of the sensor. <code>[180, -180]</code> is a full turn, clockwise from above, with the x axis in the middle.</td>
+</tr>
+<tr>
+<td><code>range</code></td>
+<td>yes</td>
+<td>The smallest and the largest distance in metres.</td>
+</tr>
+<tr>
+<td><code>heights</code></td>
+<td>no</td>
+<td>How far above the origin of the sensor each beam starts, in metres, one number per beam.</td>
+</tr>
+<tr>
+<td><code>pose</code></td>
+<td>no</td>
+<td>3 x 4 matrix, row by row, from the sensor to the frame of the points. Without it the points are in the frame of the sensor.</td>
+</tr>
+<tr>
+<td><code>per_sample</code></td>
+<td>no</td>
+<td>The keys that each sample gives itself, to the column that has them: <code>{beams: COLUMN, azimuth: COLUMN, pose: COLUMN}</code>. Possible for <code>beams</code>, <code>heights</code>, <code>azimuth</code>, <code>range</code> and <code>pose</code>.</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>A scan of points has the fields <code>x</code>, <code>y</code> and <code>z</code> in <code>m</code>. The sensor can also describe a stored
+   range image, a medium of type <code>array</code> with the field <code>range</code> in <code>m</code> and the last axes rows,
+   columns and fields. It has no <code>rows</code>, and the number of beams and columns must be that of the
+   shape, where the shape gives it.</li>
+<li>A key is given in the card or in <code>per_sample</code>, not in both. <code>load_dataset</code> gives the columns of
+   <code>per_sample</code> beside the fields of the card; a run that reads the scans stops when a sample has
+   no value.</li>
+<li>State the source of the values in the notes of the card, and whether they are nominal, from a
+   manual, or measured.</li>
+<li>A model that converts scans keeps the sensor of its training in its nodes and in
+   <code>training.json</code>. A training or an evaluation on a card with other <code>beams</code>, <code>heights</code>, <code>rows</code> or
+   <code>pose</code>, or without a <code>sensor</code>, is refused. The columns, the azimuth and the range can differ: they choose the part and
+   the size of the image.</li>
+</ol>
 
 
 
