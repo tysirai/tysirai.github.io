@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -854,6 +856,33 @@
     
   
   Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/lidar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lidar scans
 
     
   </span>
@@ -1397,6 +1426,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         15. Single-label metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-metrics-of-generated-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        16. Metrics of generated sets
       </span>
     </span>
   </a>
@@ -3339,6 +3379,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#16-metrics-of-generated-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        16. Metrics of generated sets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3486,7 +3537,7 @@ records the protocol it used, and any change of a choice is a new version.</p>
 </tr>
 <tr>
 <td><code>target</code></td>
-<td>Layer of the dataset that holds the label: <code>text</code>, <code>age</code>.</td>
+<td>Layer of the dataset that holds the label: <code>text</code>, <code>age</code>. A generation protocol has none.</td>
 </tr>
 <tr>
 <td><code>target_std</code></td>
@@ -3494,7 +3545,7 @@ records the protocol it used, and any change of a choice is a new version.</p>
 </tr>
 <tr>
 <td><code>prediction</code></td>
-<td>Output of the model that is scored: <code>text:labels</code>, <code>age:years</code>.</td>
+<td>Output of the model that is scored: <code>text:labels</code>, <code>age:years</code>. A generation protocol has none.</td>
 </tr>
 <tr>
 <td><code>preprocessing</code></td>
@@ -3506,7 +3557,7 @@ records the protocol it used, and any change of a choice is a new version.</p>
 </tr>
 <tr>
 <td><code>normalization</code></td>
-<td>Text only: <code>lowercase</code> and <code>keep</code> (the characters kept, as a regular expression class), applied to predictions and labels.</td>
+<td>Text only: <code>lowercase</code> and <code>keep</code> (the characters kept, as a regular expression class), applied to predictions and labels after both are brought to the composed Unicode form (NFC). A <code>keep</code> that removes every character of all the labels of a dataset is refused, unless they are punctuation only.</td>
 </tr>
 <tr>
 <td><code>clip</code></td>
@@ -3514,7 +3565,7 @@ records the protocol it used, and any change of a choice is a new version.</p>
 </tr>
 <tr>
 <td><code>metrics</code>, <code>primary</code></td>
-<td>Metrics computed and the one used for ranking: text (<code>word_accuracy</code>, <code>one_minus_ned</code>), numeric (<code>mae</code>, <code>cs@k</code>, and <code>epsilon_error</code> of the age pack), detection (<code>ap</code>, <code>ap@&lt;subset&gt;</code>), segmentation, verification (<code>eer</code>, <code>eer_roc</code>, <code>tar@far&lt;x&gt;</code>), binary (<code>accuracy</code>, <code>precision</code>, <code>recall</code>, <code>f1</code>, <code>specificity</code>, <code>f1_macro_by</code>, with <code>binary</code>), multi-label (<code>auroc_mean</code>, <code>auroc_&lt;class&gt;</code>, with <code>multilabel</code>), single-label (<code>accuracy</code>, <code>balanced_accuracy</code>, <code>f1_macro</code>, <code>auroc</code>, with <code>multiclass</code>) or VQA (<code>exact_match</code>, <code>token_recall</code>, each also with <code>_closed</code> and <code>_open</code>, with <code>vqa</code>), one kind per protocol. A name may also be a card of a pack with a scorer, of the family of the protocol (<a href="../metrics/">Metrics</a>, Section 4); at least one metric is of the core.</td>
+<td>Metrics computed and the one used for ranking: text (<code>word_accuracy</code>, <code>one_minus_ned</code>), numeric (<code>mae</code>, <code>cs@k</code>, and <code>epsilon_error</code> of the age pack), detection (<code>ap</code>, <code>ap@&lt;subset&gt;</code>), segmentation, verification (<code>eer</code>, <code>eer_roc</code>, <code>tar@far&lt;x&gt;</code>), binary (<code>accuracy</code>, <code>precision</code>, <code>recall</code>, <code>f1</code>, <code>specificity</code>, <code>f1_macro_by</code>, with <code>binary</code>), multi-label (<code>auroc_mean</code>, <code>auroc_&lt;class&gt;</code>, with <code>multilabel</code>), single-label (<code>accuracy</code>, <code>balanced_accuracy</code>, <code>f1_macro</code>, <code>auroc</code>, with <code>multiclass</code>) or VQA (<code>exact_match</code>, <code>token_recall</code>, each also with <code>_closed</code> and <code>_open</code>, with <code>vqa</code>) or generated sets (<code>frechet</code>, <code>mmd</code>, with <code>generation</code>), one kind per protocol. A name may also be a card of a pack with a scorer, of the family of the protocol (<a href="../metrics/">Metrics</a>, Section 4); at least one metric is of the core.</td>
 </tr>
 <tr>
 <td><code>detection</code></td>
@@ -3539,6 +3590,10 @@ records the protocol it used, and any change of a choice is a new version.</p>
 <tr>
 <td><code>vqa</code></td>
 <td>Visual question answering only: <code>kind</code>, a layer with the kind of each question, and <code>values</code>, its values mapped to <code>closed</code> or <code>open</code>; both left out (<code>vqa: {}</code>), a question is closed when its answer is yes or no. See Section 14.</td>
+</tr>
+<tr>
+<td><code>generation</code></td>
+<td>Generated sets only: how the samples are drawn (<code>samples</code>, <code>sets</code>, <code>first_seed</code>, <code>solver</code>, <code>steps</code>) and, optionally, the encoder whose output is compared (<code>features</code>). See Section 16.</td>
 </tr>
 <tr>
 <td><code>age_groups</code></td>
@@ -3703,8 +3758,11 @@ not read from the cache: the prefix runs again on the batch.</p>
 <li>The splits come from the split files of Paplham and Franc (CVPR 2024), at a pinned commit of
    their repository (MIT). For the datasets with 10 folders, split <code>k</code> tests the folders of its
    <code>tst</code> entry in their README: [8, 9], [0, 1], [2, 3], [3, 4], [4, 5]. As written there, splits
-   2 and 3 share folder 3, and folders 6 and 7 are never tested. The average is the unweighted
-   mean over the 5 test sets.</li>
+   2 and 3 share folder 3, splits 3 and 4 share folder 4 (which the notes of the protocols do not
+   say), and folders 6 and 7 are never tested. The average is the unweighted mean over the 5 test
+   sets. Its interval, on the boards and in <code>tysirai compare</code>, draws the images or the people of the
+   shared folders once per resample; before TysirAI 0.1.9 it drew each split on its own, and the
+   interval of this mean was about 1.18 times too narrow.</li>
 <li>UTKFace has no identities (<code>no_subject_ids</code>), so its folders are not subject-exclusive.</li>
 <li>Their detector (RetinaFace) is not ours (YuNet), so the numbers are not equal to theirs.</li>
 <li>The models are not trained here, so leave-one-person-out on FG-NET reduces to testing on every
@@ -3783,7 +3841,12 @@ the pixel counts <code>[TP, FP, FN, TN]</code> and the HD95, not the masks
 </tbody>
 </table>
 <p>The smoothing term is <code>s = 1e-7</code>, as the reference code of the ISIC models, so an image whose
-masks are both empty has a Dice of 1. Segmentation metrics take no prefix, clip or age groups,
+masks are both empty has a Dice of 1.</p>
+<p>An empty prediction on a label that is not empty has <code>dice</code>, <code>iou</code>, <code>recall</code> and <code>precision</code> 0
+(<code>precision</code> had 1 in version 1 of its card, <a href="https://github.com/tysirai/tysirai/issues/930">#930</a>),
+<code>specificity</code> 1, the share of background pixels as <code>accuracy</code>, and the image diagonal as <code>hd95</code>. When
+both masks are empty, all of them have their best value.</p>
+<p>Segmentation metrics take no prefix, clip or age groups,
 and are not mixed with other metrics. HD95 needs the <code>seg</code> extra. Hand-computed cases are in
 <code>tests/unit/test_segmentation.py</code>.</p>
 <h2 id="10-verification-metrics">10. Verification metrics<a class="headerlink" href="#10-verification-metrics" title="Permanent link">&para;</a></h2>
@@ -3826,6 +3889,17 @@ first trials (<code>tysirai.eval.metrics.verification</code>):</p>
 </tr>
 </tbody>
 </table>
+<p><strong>Lists with many trials per speaker.</strong> This interval takes the trials as independent. When a speaker
+or a face is in many trials, as in the usual lists of all pairs or of 40 speakers with thousands of
+trials, it is too narrow: in simulations, the 95% interval held the true EER in 57% to 76% of the
+test sets (#934). Name the speaker of a clip as <code>cluster</code> in the dataset card, or in its <code>clusters.tsv</code>
+(<a href="../dataset-cards/">dataset cards</a>, Section 8). The interval then draws whole speakers: when <code>a</code> is
+drawn <code>w_a</code> times, a trial between <code>a</code> and <code>b</code> counts <code>w_a * w_b</code> times and a trial inside <code>a</code> counts
+<code>w_a</code> times. A resample without a positive or a negative trial is left out, and the log says how many
+were. <code>metrics.json</code> has the unit and the number of speakers (<code>resample_unit</code>, <code>clusters</code>; <code>trial</code>
+without a cluster).
+A sample has one cluster, so a card whose samples hold clips of two speakers cannot name both. When
+each speaker is in a few trials only, as in a kinship list, the first interval is close to right.</p>
 <p>The definitions are those of the evaluation code they are ported from (<code>evaluate.py</code>,
 <code>tar_at_far.py</code>, MIT, see NOTICE), so its numbers are reproduced to the last digit. Hand-computed cases are in
 <code>tests/unit/test_verification_evaluation.py</code>.</p>
@@ -3931,7 +4005,8 @@ pack give the paper's zero-shot numbers (<a href="../../packs/voice/">Voice mode
 <p>A protocol with a <code>vqa</code> section feeds each model two inputs, the images and the questions,
 and scores one answer per question (a list of strings, for example <code>text:answers</code>) against a
 target layer with the answer of the dataset (<code>tysirai.eval.metrics.vqa</code>). A sample is one
-question; an image may be asked several. Answers and labels are first put in lower case, with
+question; an image may be asked several. Answers and labels are first put in the composed
+Unicode form (NFC) and in lower case, with
 spaces collapsed and punctuation at both ends removed (<code>normalize_answer</code>).</p>
 <table>
 <thead>
@@ -4010,7 +4085,16 @@ first on ties (<code>tysirai.eval.metrics.multiclass</code>):</p>
 </table>
 <p>Only the metrics of the protocol are computed; <code>auroc</code> and <code>quadratic_kappa</code> need scikit-learn (the <code>report</code> extra).
 The primary metric is reported with <code>&lt;primary&gt;_interval</code>, the 95% percentile bootstrap
-interval (2,000 resamples of the samples with replacement, NumPy <code>default_rng(0)</code>).</p>
+interval (2,000 resamples of the samples with replacement, NumPy <code>default_rng(0)</code>). When the card of
+the dataset names a cluster (several images of one patient), the interval of a run draws whole
+clusters, as the boards do (<a href="../leaderboards/">leaderboards</a>, Section 4, item 12); a dataset with one
+cluster gets no interval. The same holds for <code>auroc_mean_interval</code> and <code>f1_interval</code>. For <code>accuracy</code>
+the interval is the exact binomial one of the boards (<a href="../leaderboards/">leaderboards</a>, Section 4,
+item 18), without draws. An interval without width (every resample gives the same value) is not written. Beside the
+interval, <code>metrics.json</code> has <code>resample_unit</code>, what a resample draws (<code>patient</code>, <code>slide</code>, or <code>sample</code>
+for a card without a cluster), and <code>clusters</code>, their number (not written for <code>sample</code>). Before
+TysirAI 0.1.9 a run drew single samples and wrote neither field; score such a run again
+(<code>tysirai runs score</code>) for the new interval.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tissue</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">prediction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cls:probs</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">accuracy</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">balanced_accuracy</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">f1_macro</span><span class="p p-Indicator">]</span>
@@ -4019,6 +4103,36 @@ interval (2,000 resamples of the samples with replacement, NumPy <code>default_r
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">classes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ADI</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">BACK</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">DEB</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">LYM</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">MUC</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">MUS</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">NORM</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">STR</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">TUM</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 <p>The scores must be probabilities: each in [0, 1], summing to 1 per sample (within 0.001). Logits are refused, never turned into probabilities, since the one-vs-rest AUROC of logits is not the AUROC of their softmax; a model that gives logits ends with a softmax node. A sample whose scores are not all finite is counted in <code>failures</code> and scored as the <a href="../metrics/">metric cards</a> say (<code>missing</code>): a wrong class, or the worst answer for <code>quadratic_kappa</code> and <code>auroc</code>. With the <code>multiclass</code> section, <code>accuracy</code> is a single-label metric, not the segmentation metric of the same name. A single-label protocol takes no prefix. A leaderboard ranks by <code>accuracy</code>, <code>balanced_accuracy</code>, <code>auroc</code> or <code>quadratic_kappa</code> (<a href="../leaderboards/">leaderboards</a>, section 4, item 11). Tests: <code>tests/unit/test_multiclass_protocol.py</code>.</p>
+<h2 id="16-metrics-of-generated-sets">16. Metrics of generated sets<a class="headerlink" href="#16-metrics-of-generated-sets" title="Permanent link">&para;</a></h2>
+<p>A generative model has no prediction per sample. A protocol with a <code>generation</code> section draws sets of samples from it (<a href="../../guides/training/">Training</a>, Section 1.9) and compares each set with the split of each dataset, the reference:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">inputs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">images</span><span class="p">:</span><span class="w"> </span><span class="nv">image</span><span class="p p-Indicator">}</span><span class="w">        </span><span class="c1"># the input that the model was trained on, and its media</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">frechet</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">mmd</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nt">primary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">frechet</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nt">generation</span><span class="p">:</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="nt">samples</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span><span class="w">               </span><span class="c1"># per set</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span><span class="nt">sets</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">  </span><span class="nt">first_seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">  </span><span class="nt">solver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">euler</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">  </span><span class="nt">steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">  </span><span class="nt">precision</span><span class="p">:</span><span class="w"> </span><span class="s">"no"</span><span class="w">              </span><span class="c1"># optional: fp16 or bf16; the quotes are needed</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">  </span><span class="nt">features</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="nv">lab/encoder@v1</span><span class="p p-Indicator">,</span><span class="nt"> output</span><span class="p">:</span><span class="w"> </span><span class="s">"enc:features"</span><span class="p p-Indicator">}</span><span class="w">   </span><span class="c1"># optional</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="nt">datasets</span><span class="p">:</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">Depth</span><span class="p p-Indicator">,</span><span class="nt"> dataset</span><span class="p">:</span><span class="w"> </span><span class="nv">lab/Depth@v1</span><span class="p p-Indicator">,</span><span class="nt"> split</span><span class="p">:</span><span class="w"> </span><span class="nv">test</span><span class="p p-Indicator">,</span><span class="nt"> group</span><span class="p">:</span><span class="w"> </span><span class="nv">all</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<ol>
+<li><strong>Number of samples.</strong> <code>samples</code> has no default. The Fréchet distance falls as the sets grow, so values made with other counts do not compare. One board has one protocol, so other counts never share it.</li>
+<li><strong>Spread.</strong> Set <code>s</code> uses the seeds <code>first_seed + s * samples</code> and following. The scores are the mean over the sets, with the standard deviation (<code>frechet_std</code>). A bootstrap is not used: it repeats samples, which raises the Fréchet distance.</li>
+<li><strong>Features.</strong> With <code>features</code>, both sides go through an encoder at a fixed version, and the run records the hashes of its graph and weights. The features of the reference are cached. Without it, the values of the samples are compared, at most 8,192 per sample for <code>frechet</code>. The run warns when a set has no more samples than features, since the covariance is then singular.</li>
+<li><strong>Records.</strong> The predictions file has one row per set: its first seed, its size, its values, and the ids of the reference samples. The samples themselves are deleted after the run.</li>
+<li><strong>Samples made before.</strong> <code>tysirai evaluate MODEL --protocol P --samples FOLDER</code> keeps the samples in <code>FOLDER</code>. A folder of <code>tysirai sample</code> is scored as it is when its <code>sample.json</code> has the settings of the protocol (<code>--n</code> is <code>samples * sets</code>), and refused otherwise; missing parts are drawn. So several GPUs draw with <code>tysirai sample --shard</code>, then one call scores.</li>
+<li>
+<p><strong>Training data.</strong> The leak check compares the training data of the model with the reference: a model trained on the reference split is refused.</p>
+</li>
+<li>
+<p><strong>Precision.</strong> <code>precision</code> is that of the network while it draws (<code>no</code> by default). A protocol without the field keeps the hash that it had.</p>
+</li>
+</ol>
+<p>The metrics are computed by torchmetrics (extra <code>generate</code>), on the given features. They are the FID and the KID only with the features of the Inception network of those papers.</p>
 
 
 

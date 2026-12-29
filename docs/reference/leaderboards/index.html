@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -854,6 +856,33 @@
     
   
   Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/lidar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lidar scans
 
     
   </span>
@@ -3341,6 +3370,10 @@ published model at a pinned version, evaluated by TysirAI on the board's protoco
 <td><code>models</code></td>
 <td>Published models, each pinned to a version tag (<code>org/name@v1</code>), without repeats (ignoring case). On a board with <code>protocols</code>, an entry can also be a mapping from each protocol to a model: a row of several models (below).</td>
 </tr>
+<tr>
+<td><code>regimes</code></td>
+<td>Optional: what the rows were trained on, as <code>synthetic</code>, <code>real</code> (real data, alone or with synthetic data) and <code>zero-shot</code> (not trained for the task of the board), each with the names of its rows. A row that no list names is <code>unknown</code>. Each row of <code>results.jsonl</code> has the value in <code>regime</code> (<code>null</code> when unknown), and the board page has a filter for it. The rank does not change.</td>
+</tr>
 </tbody>
 </table>
 <p>The STR board is <a href="https://github.com/tysirai/catalog/blob/main/boards/str.yaml">catalog/boards/str.yaml</a>: the 22 STR models (3 of them trained by TysirAI, see <a href="../../guides/training/">Training</a>) and the 8 VLMs on
@@ -3408,7 +3441,7 @@ build fails, the skipped runs are listed with the reasons.</p>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>                                                    datasets with the details of their
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>                                                    cards, and the statistics settings
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>&lt;out&gt;/results.jsonl                                 one row per model, ranked
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>&lt;out&gt;/predictions/&lt;org&gt;/&lt;name&gt;/&lt;version&gt;/&lt;dataset&gt;.jsonl   sample_id, prediction
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>&lt;out&gt;/predictions/&lt;org&gt;/&lt;name&gt;/&lt;version&gt;/&lt;dataset&gt;.jsonl   sample_id, prediction (null: not scored, e.g. no face found)
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>&lt;out&gt;/samples.json                                  per-sample views, VQA and single-label
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>                                                    boards only
 </code></pre></div>
@@ -3428,7 +3461,11 @@ trained on test images (for example on a random split of all the images). It is 
 when every training dataset is a declared part, such as the <code>train</code> part of the official
 benchmark, which the evaluator keeps apart by sample ids. It is <code>null</code> (unknown) otherwise: the
 card is undisclosed, a training dataset has another name and may hold the test images, or the
-<code>leak_check</code> of a run is <code>unknown</code> (<a href="../../guides/evaluation/">evaluation</a>, section 1).</p>
+<code>leak_check</code> of a run is <code>unknown</code> (<a href="../../guides/evaluation/">evaluation</a>, section 1).
+<code>seeds</code> lists the seeds that TysirAI trained the model with, read from the <code>training.json</code> beside
+the model (<a href="../../guides/training/">training</a>, Section 5); it is <code>null</code> for a model that TysirAI did
+not train. The board page writes "one seed" in the "Training data" column of a row with a single
+one: the interval of such a row holds the noise of the test samples, not that of the training.</p>
 <p><code>made_with</code> lists what changes predictions and is not in the run id: <code>device</code> (the type, for
 example <code>cuda</code>), <code>torch</code>, <code>precision</code> (the dtype of the weights, and the <code>torch.autocast</code> if there
 was one) and <code>tysirai</code>, and the git <code>commit</code> of the code. Each is a list, since a run made in
@@ -3476,7 +3513,7 @@ predictions (<code>tysirai.eval.stats</code>, built on <code>scipy.stats.bootstr
    computed again, <code>resamples</code> times: the unweighted mean over the datasets
    (<code>mean_over_datasets</code>), or, for <code>mean_over_protocols</code>, the mean with each dataset weighted
    by 1 over the number of averaged datasets of its protocol, so that every protocol has the
-   same weight (the five UTKFace splits count as much as FG-NET).</li>
+   same weight (the five UTKFace splits count as much as FG-NET). Item 18 has the exception.</li>
 <li><strong>Rank groups.</strong> Rows are taken in rank order. A row joins the group of the row before it
    when it does not differ significantly from the first row of that group (item 13); otherwise it
    starts a new group. Comparing with the first row of the group, not with the row just above,
@@ -3542,7 +3579,8 @@ predictions (<code>tysirai.eval.stats</code>, built on <code>scipy.stats.bootstr
    items 8, 9 and 11; the mean of a dataset in a resample is over the samples of the drawn
    clusters. Samples of one cluster are not independent, so the intervals of a sample bootstrap
    are too narrow there (on the NIH ChestX-ray14 test set, about 1.4 times, #473). Without a
-   cluster the samples are drawn one by one, as before. <code>board.json</code> gives the unit of each
+   cluster the samples are drawn one by one, as before. Averaged datasets that read the same split
+   of one card (folders 3 and 4 of the age splits) share one draw of its samples or clusters. <code>board.json</code> gives the unit of each
    dataset in <code>resample_unit</code>, and <code>statistics.method</code> says so.</li>
 <li>
 <p><strong>All pairs at once.</strong> The first row of a group is chosen by the same scores that are then
@@ -3586,7 +3624,19 @@ too often (29% in the same simulation). A published snapshot keeps its groups.
    of the card of any metric of the board (a run without <code>metric_cards</code> counts as version 1) is
    refused: a new version of a card is a new edition. A version that differs only in the
    treatment of missing answers (<code>same_when_answered</code>) is accepted when the run answered every
-   sample; the refusal names the datasets with a sample without an answer.</p>
+   sample; the refusal names the datasets with a sample without an answer.
+18. <strong>Right or wrong answers.</strong> The bootstrap interval is too narrow near 0 and 1, above all with few
+   samples or patients, and it has no width for a model without an error (#923). When every sample
+   is right or wrong (<code>accuracy</code>, <code>word_accuracy</code>, <code>exact_match</code>) and the board averages one dataset,
+   <code>ci</code> is therefore the exact binomial interval (Clopper-Pearson). With clusters (item 12) the
+   number of samples is replaced by the effective number of Korn and Graubard (1998), as
+   <code>svyciprop(method = "beta")</code> of the R package <code>survey</code> does; without any error the images of one
+   patient count as one. <code>statistics.method</code> says when a board has this interval. The rank
+   groups stay those of item 2. All other metrics, and a mean over several datasets, keep the
+   bootstrap, so read their intervals with care near 0 and 1. When every resample gives the same
+   value, <code>ci</code> is null: the interval is not known, and the Space says "no error seen" for a
+   perfect score. In simulations with 45 patients the exact interval still holds the true
+   value in 90% to 94% of the test sets, not 95%.</p>
 </li>
 </ol>
 <p>Building needs the extra <code>report</code> (<code>pip install "tysirai[report]"</code>: <code>scipy</code>, and <code>rapidfuzz</code> and
@@ -3666,7 +3716,8 @@ built from <a href="https://github.com/tysirai/tysirai/tree/main/boards/spaces/a
 with the results in
 <a href="https://huggingface.co/datasets/tysirai/Facial-Age-Estimation-Leaderboard-results">tysirai/Facial-Age-Estimation-Leaderboard-results</a>
 (CC BY 4.0; first snapshot <code>2026.1</code>: MiVOLO v2 and five VLMs; <code>2026.2</code> has the same models on the
-<code>@v2</code> protocols of UTKFace and APPA-REAL, with hashed sample ids; <code>2026.3</code> adds two classical models). It is published with:</p>
+<code>@v2</code> protocols of UTKFace and APPA-REAL, with hashed sample ids; <code>2026.3</code> adds two classical models; <code>2026.4</code> has the
+new dataset names, the training regimes and the seeds, with the same models and ranks; <code>2026.5</code> changes only the prediction files: <code>null</code> for the images without a face, which the earlier files give a number). It is published with:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>scripts/publish_space.py<span class="w"> </span>--folder<span class="w"> </span>boards/spaces/age<span class="w"> </span>--space<span class="w"> </span>tysirai/Facial-Age-Estimation-Leaderboard
 </code></pre></div>
 <p>Its settings show the errors in years (<code>percent: false</code>), CS@5 in percent, the per-dataset tab

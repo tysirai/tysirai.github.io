@@ -446,6 +446,8 @@
       
         
       
+        
+      
     
     
     
@@ -856,6 +858,33 @@
     
   
   Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lidar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lidar scans
 
     
   </span>
@@ -3151,6 +3180,8 @@
       
         
       
+        
+      
     
     
     
@@ -3197,7 +3228,7 @@
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tysirai/tysirai@v0.1.8</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tysirai/tysirai@v0.1.9</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">        </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tysirai</span>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">        </span><span class="nt">with</span><span class="p">:</span>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">          </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">file://./my-model</span><span class="w">        </span><span class="c1"># or a published model, tysirai/CRNN-STR@v1</span>
@@ -3282,7 +3313,7 @@
 <h2 id="3-notes">3. Notes<a class="headerlink" href="#3-notes" title="Permanent link">&para;</a></h2>
 <ol>
 <li>TysirAI does not host datasets: the workflow brings its own copies (downloaded in a step, or from a cache) and the scan checks them against the dataset cards.</li>
-<li>The action installs TysirAI from the version it is pinned to (<code>@v0.1.8</code>), not from PyPI, so the code is the one of that tag.</li>
+<li>The action installs TysirAI from the version it is pinned to (<code>@v0.1.9</code>), not from PyPI, so the code is the one of that tag.</li>
 <li>The inputs reach the scripts of the action only through environment variables, never as shell text.</li>
 <li>Boards are not filled by this action: every row of a TysirAI board is run by the project (<a href="../../reference/leaderboards/">leaderboards</a>).</li>
 </ol>

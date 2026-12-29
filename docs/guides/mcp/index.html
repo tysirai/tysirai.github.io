@@ -17,7 +17,7 @@
       
       
       
-        <link rel="prev" href="../video/">
+        <link rel="prev" href="../lidar/">
       
       
         <link rel="next" href="../github-action/">
@@ -413,6 +413,8 @@
   
     
     
+      
+        
       
         
       
@@ -856,6 +858,33 @@
     
   
   Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lidar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lidar scans
 
     
   </span>
@@ -3251,6 +3280,8 @@
       
         
       
+        
+      
     
     
     
@@ -3390,7 +3421,7 @@
 </table>
 <ol>
 <li>The source reads a file under the roots (a path relative to the pipeline file) or a local camera given by its number. A stream URL is refused.</li>
-<li>The sinks are <code>io.JSONL@1</code> and <code>io.VideoWriter@1</code>. Each writes into <code>streams/&lt;session&gt;/</code> under the first root, under the file name it gives, so a session never replaces a file. The server never deletes them: a camera without a frame limit writes until it is stopped, so the operator watches and cleans <code>streams/</code>. The JSONL sink flushes each item, so <code>stream_read</code> follows it while the run goes on.</li>
+<li>The sinks are <code>io.JSONL@1</code>, <code>io.JSONL@2</code> and <code>io.VideoWriter@1</code>. Each writes into <code>streams/&lt;session&gt;/</code> under the first root, under the file name it gives, so a session never replaces a file. The server never deletes them: a camera without a frame limit writes until it is stopped, so the operator watches and cleans <code>streams/</code>. The JSONL sink flushes each item, so <code>stream_read</code> follows it while the run goes on.</li>
 <li>Every model of the pipeline (slots, their defaults, sources of components) must be pinned or a <code>file://</code> folder under the roots; this is checked before any download.</li>
 <li>One session runs at a time, since sessions share the device. The registered commands of the command line (<code>gallery DIR</code>) are not offered: they can read paths outside the roots.</li>
 </ol>
@@ -3417,7 +3448,7 @@
 <li><code>search</code> lists the models of the boards. With <code>license</code>, it keeps the models whose weights have that license and adds their licenses (code, weights, training data) to each record. It reads only the card of each model that matches the query, from the current hosts, not the weights. A model without a card matches no license. A model whose card cannot be read (not found on the hosts, a host that reads whole versions only, a damaged file) is listed with <code>licenses: null</code> and the reason in <code>licenses_unknown</code>, so an unchecked model is not taken for a model of another license.</li>
 <li><code>describe</code> and <code>run</code> download a model on first use, then read it from the cache. The last 8 models used are kept loaded, and so are the models of <code>--expose</code>; an older one is loaded again at its next use. A local folder (<code>file://</code>) is read again when its files change, so <code>run</code> answers with the model as it was last saved; a folder in the middle of a save gives an error. The provenance of a local model has <code>metadata_sha256</code>, the SHA-256 of its <code>tysirai.json</code>, which tells two saves apart. A stack keeps the components it was built with. Calls on one model run one at a time.</li>
 <li><code>compose</code> fetches and loads the components (<code>trust_code</code> stays false), since the ports of a slot are known only from its graph. The last 8 stacks are kept for <code>run</code>; an older <code>stack:&lt;server&gt;-N</code> is dropped. The <code>&lt;server&gt;</code> part changes with each start of the server, so a name kept from an earlier server is unknown, never another stack. Every component the stack opens (slots, their defaults, literal sources) is checked before any fetch, and a node that fetches files by itself (<code>vlm.External</code>, <code>face.YuNetDetector</code>, <code>age.ImageClassifier</code>, <code>age.MiVOLO</code>, the tokenizers of CLIP4STR and MGP-STR) must come inside a model with a card, which states its licenses; a component folder with such a node and no card is refused. The nodes of a stack document follow the rule of a loaded model: registered node types and plain <code>torch.nn</code> classes, nothing else imported.</li>
-<li><code>literature</code> reads the version of the tables that the release pins (<code>tysirai/literature@v2</code>), named by <code>version</code> in the answer. It is downloaded once (about 25 MB), checked against its SHA-256 and then read without network. <code>TYSIRAI_LITERATURE</code> names another version, <code>tysirai/literature</code> for the latest, or an address that is read at each call and has no version: the site (<code>https://tysirai.com/literature</code>) or a local build (<code>file:///path/to/build</code>). Its values are copied from papers and are not run by TysirAI: a value with <code>checked: false</code> was not yet compared with the paper by a person, and values under different stated protocols are not comparable. A paper without a recorded value (a review, for example) appears in the coverage counts only.</li>
+<li><code>literature</code> reads the version of the tables that the release pins (<code>tysirai/literature@v3</code>), named by <code>version</code> in the answer. It is downloaded once (about 25 MB), checked against its SHA-256 and then read without network. <code>TYSIRAI_LITERATURE</code> names another version, <code>tysirai/literature</code> for the latest, or an address that is read at each call and has no version: the site (<code>https://tysirai.com/literature</code>) or a local build (<code>file:///path/to/build</code>). Its values are copied from papers and are not run by TysirAI: a value with <code>checked: false</code> was not yet compared with the paper by a person, and values under different stated protocols are not comparable. A paper without a recorded value (a review, for example) appears in the coverage counts only.</li>
 <li>Every planned tool is here, composition and stream sessions included.</li>
 </ol>
 <h2 id="5-example-with-the-sdk-client">5. Example with the SDK client<a class="headerlink" href="#5-example-with-the-sdk-client" title="Permanent link">&para;</a></h2>
@@ -3486,7 +3517,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../video/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Video nodes">
+          <a href="../lidar/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Lidar scans">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -3496,7 +3527,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Video nodes
+                Lidar scans
               </div>
             </div>
           </a>

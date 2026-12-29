@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -854,6 +856,33 @@
     
   
   Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/lidar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lidar scans
 
     
   </span>
@@ -3444,8 +3473,9 @@ were trained on WIDER FACE train (CC BY-NC-ND 4.0).</p>
    suppression (overlap in inclusive pixels for RetinaFace and CenterFace; for Ultra-Light, on
    boxes relative to the image with 1e-5 added to the union, the <code>candidates</code> best boxes, 200 by default as in the repository's demo; its WIDER FACE
    evaluation uses <code>candidates</code> 800, <code>top_k</code> 400 and <code>score_threshold</code> 0.1).</li>
-<li><code>face.UltraLight@1</code> gives zeros for the landmarks, so its output does not feed
-   <code>face.Align5@2</code>.</li>
+<li><code>face.UltraLight@1</code> gives zeros for the landmarks, so its output does not feed <code>face.Align5</code>: a
+   stack accepts it, and <code>face.Align5</code> (<code>@1</code> and <code>@2</code>) then stops at the first found face, since a
+   face with five equal landmarks has no crop.</li>
 <li>The RetinaFace file is a release asset, which has no commit; TysirAI mirrors it unchanged
    at <code>tysirai/RetinaFace-MobileNet0.25-ONNX</code> on the Hub.</li>
 </ol>

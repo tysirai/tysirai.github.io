@@ -446,6 +446,8 @@
       
         
       
+        
+      
     
     
     
@@ -958,6 +960,33 @@
     
   
   Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lidar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lidar scans
 
     
   </span>
@@ -3195,6 +3224,8 @@
       
         
       
+        
+      
     
     
     
@@ -3258,7 +3289,7 @@
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="nv">head.safetensors</span><span class="p p-Indicator">,</span><span class="nt"> sha256</span><span class="p">:</span><span class="w"> </span><span class="nv">&lt;sha256&gt;</span><span class="p p-Indicator">}</span>
 </code></pre></div>
 <h2 id="2-the-weight-map">2. The weight map<a class="headerlink" href="#2-the-weight-map" title="Permanent link">&para;</a></h2>
-<p><code>weight_map.yaml</code> turns the tensors of the original checkpoint into the state dict of the graph. The rules run in order, on the merged and prefixed tensors of all sources. Each rule matches tensor names with a regular expression on the whole name, and must match at least one tensor. A pattern with a repetition of variable count inside another repetition, such as <code>(a+)+</code> or <code>(.*)*</code>, is refused when the map is read: Python matches it with no time limit, and its time can double with each character of a name.</p>
+<p><code>weight_map.yaml</code> turns the tensors of the original checkpoint into the state dict of the graph. The rules run in order, on the merged and prefixed tensors of all sources. Each rule matches tensor names with a regular expression on the whole name, and must match at least one tensor. The syntax is that of the <code>re</code> module of Python. The pattern of one rule has 10 s for all the names, and the rule is refused after that: a map comes with a model, and the time of a pattern such as <code>(a|aa)+b</code> can grow without limit with the length of a name. A usual map takes a few milliseconds.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">weight-map/1</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">state_dict</span><span class="w">                  </span><span class="c1"># nested state dict in each original file (optional)</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nt">rules</span><span class="p">:</span>

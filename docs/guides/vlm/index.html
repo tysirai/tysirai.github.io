@@ -446,6 +446,8 @@
       
         
       
+        
+      
     
     
     
@@ -980,6 +982,33 @@
     
   
   Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lidar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lidar scans
 
     
   </span>
@@ -3239,6 +3268,8 @@
       
         
       
+        
+      
     
     
     
@@ -3296,7 +3327,7 @@
 <a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">                 </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;repository&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nt">"revision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;full commit SHA&gt;"</span><span class="p">,</span>
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">                          </span><span class="nt">"max_new_tokens"</span><span class="p">:</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="nt">"dtype"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bfloat16"</span><span class="p">},</span>
 <a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">                 </span><span class="nt">"inputs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"chat"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prompt:chat"</span><span class="p">}},</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="nt">"parse"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"str.WordParser@1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"extract"</span><span class="p">},</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="nt">"parse"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"str.WordParser@2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"extract"</span><span class="p">},</span>
 <a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">              </span><span class="nt">"inputs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"generate:text"</span><span class="p">}}</span>
 <a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">  </span><span class="p">},</span>
 <a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">  </span><span class="nt">"outputs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"text:labels"</span><span class="p">:</span><span class="w"> </span><span class="s2">"parse:labels"</span><span class="p">,</span><span class="w"> </span><span class="nt">"text:clean"</span><span class="p">:</span><span class="w"> </span><span class="s2">"parse:clean"</span><span class="p">}</span>
@@ -3350,7 +3381,7 @@
 <td>as <code>vlm.YesNoScore</code>, with <code>question</code> (holds <code>{options}</code> once) and <code>choices</code> (the class names, 2 to 26) in place of <code>questions</code></td>
 </tr>
 <tr>
-<td><code>str.WordParser@1</code></td>
+<td><code>str.WordParser@2</code></td>
 <td><code>text</code> [text]</td>
 <td><code>labels</code> [text], <code>clean (B)</code> bool [text.clean]</td>
 <td><code>mode</code> (<code>extract</code>, <code>trim</code> or <code>strip</code>; default <code>extract</code>), <code>chars</code> (for <code>trim</code>; default <code>"'.,!?</code>)</td>
@@ -3375,7 +3406,8 @@
 <li><code>str.WordParser</code> turns an answer into one word:</li>
 <li><code>strip</code>: the answer without the surrounding white space; the protocol's normalization does the rest.</li>
 <li><code>trim</code>: the answer without the surrounding white space, then without the characters of <code>chars</code> at both ends (the post-processing of the DTR study).</li>
-<li><code>extract</code>: the first non-empty line; in it, the first quoted span (<code>"..."</code>, curly double quotes, <code>`...`</code>, <code>**...**</code>, <code>'...'</code>) if there is one, else the text after the last colon; then without the punctuation at both ends.</li>
+<li><code>extract</code>: a clean answer (item 5) as it is; else the first non-empty line; in it, the first quoted span (<code>"..."</code>, curly double quotes, <code>`...`</code>, <code>**...**</code>, <code>'...'</code>) if there is one, else the text after the last colon followed by a space; then without the punctuation at both ends. A single quote counts only outside a word. It fits a model that answers with a sentence around the word; <code>trim</code> fits a model that follows the prompt, and is what the models of the board use.</li>
+<li><code>str.WordParser@1</code> differs in <code>extract</code> only: it cuts an answer that is one word with a colon or quotes (<code>12:30</code> gives <code>30</code>, <code>ROCK'N'ROLL</code> gives <code>N</code>).</li>
 <li><code>clean</code> is true when the answer, without the surrounding white space, is one non-empty token without quotes or punctuation at its ends. The rate of false values over a dataset is the rate of answers that did not follow the prompt.
    <code>clean</code> does not say that the answer is complete: it is about the format of the answer, and a sentence cut in the middle can be one clean line. <code>vlm.External@2</code> gives the same answers as <code>@1</code> and <code>cut</code>, true for an answer that reached <code>max_new_tokens</code> before an end token or its stop string. A cut answer can still parse: "The person looks to be about 35", cut after the 3, gives the age 3. Publish it as the graph output <code>text:cut</code> (<code>"text:cut": "generate:cut"</code>) and the evaluator writes <code>"cut": true</code> in the record of the sample, gives the number of cut answers per dataset under <code>cut</code> in <code>metrics.json</code>, and prints it when it is not 0. The scores do not change. A high count means that <code>max_new_tokens</code> is too low for the model. A model whose generation configuration forces an end token at the limit (Florence-2) is cut whenever it reaches the limit.</li>
 <li><code>vlm.YesNoScore</code> scores a multi-label task without generation: each image is asked every question of <code>questions</code> (one conversation per pair, through the chat template), the model is run once on each conversation, and the score of a class is <code>sigmoid(log P(yes) - log P(no))</code> at the first answer token, each side summing its spellings that are one token (<code>Yes</code>, <code>yes</code>, ...). A ranking metric such as AUROC needs such a score; a generated yes or no gives only two values. <code>image_size</code> resizes each image to a square first, which bounds the image tokens of models with a dynamic resolution. The chest X-ray pack gives its questions (<code>tysirai.packs.cxr.vlm.yesno_questions</code>, prompt <code>cxr_yesno_v1</code>).</li>

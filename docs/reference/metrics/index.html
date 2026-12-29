@@ -444,6 +444,8 @@
       
         
       
+        
+      
     
     
     
@@ -854,6 +856,33 @@
     
   
   Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/lidar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lidar scans
 
     
   </span>
@@ -1564,6 +1593,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#frechet" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>frechet</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#hd95" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1590,6 +1630,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         <code>mae</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>mmd</code>
       </span>
     </span>
   </a>
@@ -3809,6 +3860,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#frechet" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>frechet</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#hd95" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3835,6 +3897,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         <code>mae</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>mmd</code>
       </span>
     </span>
   </a>
@@ -4141,7 +4214,10 @@ card lists 1 in <code>same_when_answered</code>, so a run scored with version 1 
 still counts as version 2. Version 3 of <code>quadratic_kappa</code>, <code>auroc</code>, <code>auroc_mean</code> and <code>auroc_class</code>
 scores a missing answer as the worst answer for its sample
 (<a href="https://github.com/tysirai/tysirai/issues/839">#839</a>): in version 2 a model could score higher by
-not answering. It equals versions 1 and 2 when every sample is answered.</p>
+not answering. It equals versions 1 and 2 when every sample is answered.
+Version 2 of <code>pixel_precision</code> gives 0 to an image with an empty prediction and a label that is not
+empty (<a href="https://github.com/tysirai/tysirai/issues/930">#930</a>); version 1 gave 1. A run scored with
+version 1 keeps its value.</p>
 <p>They are read by:</p>
 <ol>
 <li>the protocol, for the metric names of each kind of protocol;</li>
@@ -4663,6 +4739,26 @@ protocol. A metric of a pack is scored by the function that its card names in <c
 <td>scored</td>
 <td>the standard library</td>
 </tr>
+<tr>
+<td><code>frechet</code></td>
+<td><code>frechet</code></td>
+<td>generation</td>
+<td>lower</td>
+<td>score</td>
+<td>no</td>
+<td>scored</td>
+<td>torchmetrics</td>
+</tr>
+<tr>
+<td><code>mmd</code></td>
+<td><code>mmd</code></td>
+<td>generation</td>
+<td>lower</td>
+<td>score</td>
+<td>no</td>
+<td>scored</td>
+<td>torchmetrics</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Calibration</strong> (#696). <code>ece</code> and <code>brier</code> measure whether a probability of 0.8 is right 80% of
@@ -4919,6 +5015,15 @@ is such a metric, and its values are the values of the core function it replaced
 <li><span class="arithmatex">\(FP_v\)</span>: false positives of class 1 among the samples of value v</li>
 <li><span class="arithmatex">\(FN_v\)</span>: false negatives of class 1 among the samples of value v</li>
 </ul>
+<h3 id="frechet"><code>frechet</code><a class="headerlink" href="#frechet" title="Permanent link">&para;</a></h3>
+<p>Fréchet distance.</p>
+<div class="arithmatex">\mathrm{FD} = \lVert \mu_g - \mu_r \rVert^2 + \operatorname{Tr}\!\left(\Sigma_g + \Sigma_r - 2\,(\Sigma_g \Sigma_r)^{1/2}\right)</div>
+<ul>
+<li><span class="arithmatex">\(\mu_g\)</span>: mean of the features of the generated samples</li>
+<li><span class="arithmatex">\(\mu_r\)</span>: mean of the features of the reference samples</li>
+<li><span class="arithmatex">\(\Sigma_g\)</span>: covariance of the features of the generated samples</li>
+<li><span class="arithmatex">\(\Sigma_r\)</span>: covariance of the features of the reference samples</li>
+</ul>
 <h3 id="hd95"><code>hd95</code><a class="headerlink" href="#hd95" title="Permanent link">&para;</a></h3>
 <p>95th percentile Hausdorff distance.</p>
 <div class="arithmatex">\mathrm{HD95} = \frac{1}{N} \sum_{i=1}^{N} P_{95}\!\left(\{d(a, \partial Y_i) : a \in \partial \hat{Y}_i\} \uplus \{d(b, \partial \hat{Y}_i) : b \in \partial Y_i\}\right)</div>
@@ -4946,6 +5051,16 @@ is such a metric, and its values are the values of the core function it replaced
 <li><span class="arithmatex">\(N\)</span>: number of samples with a prediction</li>
 <li><span class="arithmatex">\(\hat{y}_i\)</span>: prediction for sample i</li>
 <li><span class="arithmatex">\(y_i\)</span>: target of sample i</li>
+</ul>
+<h3 id="mmd"><code>mmd</code><a class="headerlink" href="#mmd" title="Permanent link">&para;</a></h3>
+<p>Maximum mean discrepancy.</p>
+<div class="arithmatex">\mathrm{MMD}^2 = \frac{1}{m(m-1)} \sum_{i \neq j} \left(k(x_i, x_j) + k(y_i, y_j)\right) - \frac{2}{m^2} \sum_{i,j} k(x_i, y_j), \quad k(a, b) = \left(\frac{a^\top b}{D} + 1\right)^3</div>
+<ul>
+<li><span class="arithmatex">\(m\)</span>: samples in a subset</li>
+<li><span class="arithmatex">\(x_i\)</span>: features of a generated sample</li>
+<li><span class="arithmatex">\(y_i\)</span>: features of a reference sample</li>
+<li><span class="arithmatex">\(D\)</span>: number of features</li>
+<li><span class="arithmatex">\(k\)</span>: polynomial kernel</li>
 </ul>
 <h3 id="one_minus_ned"><code>one_minus_ned</code><a class="headerlink" href="#one_minus_ned" title="Permanent link">&para;</a></h3>
 <p>1 - normalized edit distance.</p>

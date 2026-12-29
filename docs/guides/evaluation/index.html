@@ -446,6 +446,8 @@
       
         
       
+        
+      
     
     
     
@@ -969,6 +971,33 @@
     
   
   Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lidar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lidar scans
 
     
   </span>
@@ -3217,6 +3246,8 @@
       
         
       
+        
+      
     
     
     
@@ -3303,7 +3334,7 @@ failed; the <a href="../training/">training guide</a> describes the statuses.</p
    the variant that was read (a derived copy such as <code>crops-2021</code> is named in the run), and the
    SHA-256 of the files of the split;</li>
 <li>the limit, and the version of TysirAI. Between two releases <code>main</code> has a development version
-   (<code>0.1.8.dev0</code>), so its runs never carry the version of a release. The runs of v0.1.7 and the
+   (<code>0.1.9.dev0</code>), so its runs never carry the version of a release. The runs of v0.1.7 and the
    ones made from <code>main</code> right after it both say <code>0.1.7</code>: the commit in <code>run.json</code> (<code>code</code>) tells
    them apart.</li>
 </ol>
@@ -3351,6 +3382,11 @@ chose the model (<code>selected_on</code> of the record: the validation splits o
 the <code>val</code> splits of a probe), <code>leak_check</code> is <code>selected</code>: the score is not a test score, and a
 board shows the overlap of such a run as unknown. A record written by v0.1.7 or earlier does not
 name these splits.</p>
+<p>For a model trained on numeric arrays, <code>training.json</code> also has <code>arrays</code>: the unit and the missing
+value of the training data, or the unit of each field of a lidar scan, and the sensor when the model
+converts scans to range images. A test set with another unit, missing value or sensor is refused
+before the first batch (<a href="../../reference/dataset-cards/">dataset cards</a>, sections 12 and 13). <code>run.json</code> has both descriptions in <code>arrays</code>, per dataset and medium (<code>test</code> and
+<code>model</code>, which is <code>null</code> for a model without the record); the id of the run does not change.</p>
 <p>When the model was trained on another dataset, a reviewed overlap report
 (<a href="../data/">data</a>, section 7) says which test images are also in its training data. <code>leak_check</code>
 then has an <code>overlap</code>: <code>samples</code>, the scored samples that are in the training data, <code>of</code>, the
@@ -3407,7 +3443,9 @@ the weights, and the FLOPs of one forward pass on the first sample of the protoc
 model and input shape (later runs with the same shape reuse it; the protocol is recorded), counted by
 <code>torch.utils.flop_counter</code> (operations outside PyTorch, such as Pillow resizing, are not
 counted). The count depends on the PyTorch version, which is recorded with it
-(<code>flops_counter</code>).</p>
+(<code>flops_counter</code>). One multiply-add is two FLOPs. The fused kernels of PyTorch for attention and
+LSTM layers are off during the count, since the counter would take them as 0. A value kept by a
+version that counted in another way is measured again.</p>
 <p><code>tysirai runs list</code> lists the runs of the store. To find the runs that used something:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>tysirai<span class="w"> </span>runs<span class="w"> </span>list<span class="w"> </span>--dataset<span class="w"> </span>tysirai/IIIT5K-STR<span class="w">           </span><span class="c1"># every version of the dataset</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>tysirai<span class="w"> </span>runs<span class="w"> </span>list<span class="w"> </span>--model<span class="w"> </span>tysirai/CRNN-STR@v1<span class="w"> </span>--protocol<span class="w"> </span>str/benchmark
@@ -3548,8 +3586,11 @@ of a paper:</p>
 <li>Its interval is a paired percentile bootstrap (<code>--resamples</code>, default 2,000, <code>--seed</code> and
    <code>--confidence</code>): both runs are scored on the same resamples. A dataset whose card names a
    cluster (the patient of an X-ray) is resampled by whole clusters, as on the boards.</li>
-<li>The p-value is the two-sided bootstrap p-value of a difference of 0; <code>p_holm</code> corrects the
-   p-values of one call with Holm's method.</li>
+<li>The p-value is the two-sided bootstrap p-value of a difference of 0, <code>2 (1 + k) / (B + 1)</code>: <code>B</code>
+   is the number of resamples and <code>k</code> the number of them on the rarer side of 0. It is never 0;
+   with 2,000 resamples the smallest value is 0.001. <code>p_holm</code> corrects the p-values of one call
+   with Holm's method. When <code>B</code> is too low for any <code>p_holm</code> to reach 0.05 (2,000 resamples with
+   more than 50 pairs, which is 11 runs), a warning names the number of resamples needed.</li>
 <li>For a metric that is right or wrong per sample (word accuracy, exact match, single-label
    accuracy), <code>mcnemar</code> gives McNemar's exact test: <code>b</code> the samples that the first run gets
    right and the second wrong, <code>c</code> the reverse, its p-value and <code>p_holm</code>. It treats the samples
