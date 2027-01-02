@@ -572,6 +572,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -631,6 +635,33 @@
     
   
   Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/your-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Open, divide and share a dataset
 
     
   </span>
@@ -766,6 +797,33 @@
     
   
   Image classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/other-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and datasets of other libraries
 
     
   </span>
@@ -1120,6 +1178,8 @@
       
         
       
+        
+      
     
     
     
@@ -1260,6 +1320,33 @@
     
   
   Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The list of layers, layers.json
 
     
   </span>
@@ -2996,6 +3083,8 @@
       
         
       
+        
+      
     
     
     
@@ -3039,6 +3128,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/0.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.1.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -3522,7 +3638,7 @@ shows how to use a GPU build with uv.</p>
 <p><a href="../../guides/data/">Datasets</a>, Section 3, lists every setting.</p>
 <h2 id="5-checking-a-downloaded-release">5. Checking a downloaded release<a class="headerlink" href="#5-checking-a-downloaded-release" title="Permanent link">&para;</a></h2>
 <p>From 0.1.3 on, the wheel and the source archive of each release (on PyPI and on the <a href="https://github.com/tysirai/tysirai/releases">GitHub release</a>) carry a signed build provenance attestation: a <a href="https://www.sigstore.dev/">Sigstore</a> signature that ties the file to the release workflow of <code>tysirai/tysirai</code> and to the commit it was built from. To check a file you downloaded:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>gh<span class="w"> </span>attestation<span class="w"> </span>verify<span class="w"> </span>tysirai-0.1.9-py3-none-any.whl<span class="w"> </span>--repo<span class="w"> </span>tysirai/tysirai<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>gh<span class="w"> </span>attestation<span class="w"> </span>verify<span class="w"> </span>tysirai-0.2.0-py3-none-any.whl<span class="w"> </span>--repo<span class="w"> </span>tysirai/tysirai<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>--signer-workflow<span class="w"> </span>tysirai/tysirai/.github/workflows/release.yml
 </code></pre></div>
 <h2 id="6-the-same-installation-on-a-cluster">6. The same installation on a cluster<a class="headerlink" href="#6-the-same-installation-on-a-cluster" title="Permanent link">&para;</a></h2>
@@ -3537,7 +3653,7 @@ published board run.</p>
    extra is named in the error.</li>
 </ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>.<span class="w"> </span>venv/bin/activate
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tysirai[vision,data,matlab]==0.1.9"</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tysirai[vision,data,matlab]==0.2.0"</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import torch; print(torch.__version__, torch.cuda.is_available())"</span>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>pip<span class="w"> </span>freeze<span class="w"> </span>&gt;<span class="w"> </span>requirements-lock.txt<span class="w">   </span><span class="c1"># the same packages for the next environment</span>
 </code></pre></div>

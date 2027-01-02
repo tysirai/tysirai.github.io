@@ -448,6 +448,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -507,6 +511,33 @@
     
   
   Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../your-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Open, divide and share a dataset
 
     
   </span>
@@ -755,6 +786,33 @@
     
   
   Image classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../other-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and datasets of other libraries
 
     
   </span>
@@ -1109,6 +1167,8 @@
       
         
       
+        
+      
     
     
     
@@ -1249,6 +1309,33 @@
     
   
   Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The list of layers, layers.json
 
     
   </span>
@@ -2985,6 +3072,8 @@
       
         
       
+        
+      
     
     
     
@@ -3028,6 +3117,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/0.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.1.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -3248,6 +3364,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3401,7 +3521,8 @@ more.</p>
    start and written to <code>&lt;home&gt;/api-PORT.token</code> (<code>TYSIRAI_HOME</code>, default <code>~/.tysirai</code>), one
    file per port; it is removed when the server stops. The token is checked before a request
    body is read, and a body is at most 10 MB; a body without <code>Content-Length</code> (chunked) is
-   refused with 411. The page gets it from the link that <code>tysirai ui</code> opens.</li>
+   refused with 411. The page gets it from the link that <code>tysirai ui</code> opens. A body has to be
+   JSON (<code>Content-Type: application/json</code>, else 415).</li>
 <li>The endpoints and their arguments are described by <code>/api/openapi.json</code> (OpenAPI), which
    needs the token like every endpoint. The server has no <code>/docs</code> page: it would load its
    scripts from a CDN on the page that holds the token.</li>
@@ -3409,8 +3530,9 @@ more.</p>
    answer has <code>error</code>, the message of the command line, and <code>problems</code>.</li>
 <li>Paths in a request (<code>validate</code>, <code>describe</code>, <code>render</code>) are paths on the machine of the server.</li>
 <li>The long commands (evaluate, benchmark-latency, export, train, sample, run, doctor, the <code>models</code>
-   commands, data scan, data overlap, data make, runs merge, runs score, catalog refresh, leaderboard build, report,
-   compare, score, sweep, evaluate-checkpoints) are jobs:</li>
+   commands, data scan, data overlap, data audit, data make, data download, data extract, data prepare, data init, data folds, protocol check, protocol export, protocol import, runs merge, runs score, runs combine, runs folds, catalog refresh, leaderboard build, report,
+   compare, score, sweep, evaluate-checkpoints, evaluate-suite) are jobs. <code>data publish</code> is only on
+   the command line. A job:</li>
 </ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nv">T</span><span class="o">=</span><span class="k">$(</span>cat<span class="w"> </span>~/.tysirai/api-8000.token<span class="k">)</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$T</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>

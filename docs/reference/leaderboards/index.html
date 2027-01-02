@@ -446,6 +446,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -505,6 +509,33 @@
     
   
   Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/your-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Open, divide and share a dataset
 
     
   </span>
@@ -640,6 +671,33 @@
     
   
   Image classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/other-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and datasets of other libraries
 
     
   </span>
@@ -996,6 +1054,8 @@
       
         
       
+        
+      
     
     
     
@@ -1136,6 +1196,33 @@
     
   
   Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The list of layers, layers.json
 
     
   </span>
@@ -2996,6 +3083,8 @@
       
         
       
+        
+      
     
     
     
@@ -3039,6 +3128,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/0.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.1.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -3264,6 +3380,8 @@
       
         
       
+        
+      
     
     
     
@@ -3371,6 +3489,10 @@ published model at a pinned version, evaluated by TysirAI on the board's protoco
 <td>Published models, each pinned to a version tag (<code>org/name@v1</code>), without repeats (ignoring case). On a board with <code>protocols</code>, an entry can also be a mapping from each protocol to a model: a row of several models (below).</td>
 </tr>
 <tr>
+<td><code>outside</code></td>
+<td>Optional: models of <code>transformers</code> or <code>timm</code>, each pinned to its full commit (<code>org/name@&lt;commit&gt;</code>), one row per model. Such a row has <code>outside: true</code> and its <code>source</code> (repository, commit, files, library and version), the board page marks it, and its training data and test overlap are unknown. A copy of such a model in <code>models</code> is refused, unless it has a training record of TysirAI. A model in a local folder is on no board, since nobody else can load it.</td>
+</tr>
+<tr>
 <td><code>regimes</code></td>
 <td>Optional: what the rows were trained on, as <code>synthetic</code>, <code>real</code> (real data, alone or with synthetic data) and <code>zero-shot</code> (not trained for the task of the board), each with the names of its rows. A row that no list names is <code>unknown</code>. Each row of <code>results.jsonl</code> has the value in <code>regime</code> (<code>null</code> when unknown), and the board page has a filter for it. The rank does not change.</td>
 </tr>
@@ -3450,11 +3572,13 @@ build fails, the skipped runs are listed with the reasons.</p>
 are null for a row that is not ranked, items 15 and 16), <code>model</code>, <code>version</code>, <code>models</code> (only for a row of several models: the model of each protocol), <code>run</code> (the run id; on a board with <code>protocols</code>, the run id of each protocol), <code>tysirai</code> (the
 version that made the run), <code>made_with</code> (what the runs were made with, below), <code>revision</code> (the host revision of the model), <code>primary</code>, <code>average</code>
 (each metric over the averaged datasets, with the weights of the aggregation), <code>groups</code> (the group averages of the protocol; on a board with <code>protocols</code>, per protocol name the mean of its averaged datasets),
-<code>datasets</code> (per dataset: <code>n</code>, each metric, and the groups the run scored: <code>mae_by_group</code>, <code>mae_by_layer</code>), <code>coverage</code> (per averaged dataset, <code>[answered, total]</code>: the samples with a value of the primary metric, or with a prediction for AP, AUROC and the single-label metrics, and all samples; for the <code>_closed</code> and <code>_open</code> VQA parts the questions of the other part count as without a value), <code>complexity</code> (parameters, bytes of the weights,
+<code>datasets</code> (per dataset: <code>n</code>, each metric, and the groups the run scored: <code>mae_by_group</code>, <code>mae_by_layer</code>, <code>groups_by</code>), <code>coverage</code> (per averaged dataset, <code>[answered, total]</code>: the samples with a value of the primary metric, or with a prediction for AP, AUROC and the single-label metrics, and all samples; for the <code>_closed</code> and <code>_open</code> VQA parts the questions of the other part count as without a value), <code>complexity</code> (parameters, bytes of the weights,
 FLOPs and the counter that measured them), and from the model card: <code>task</code>, <code>type</code> (the model
 type facet of the card, for example <code>specialized</code> or <code>vlm</code>), <code>paper</code>, <code>arxiv</code>,
 <code>year</code>, <code>code</code> and <code>licenses</code>. <code>arxiv</code> and <code>year</code> are read from the free-text <code>paper</code> of the
-card (<code>null</code> when absent). <code>training</code> lists the training datasets of the card (<code>null</code> when the
+card (<code>null</code> when absent). A row of a model of another library (<code>outside</code>) has no card: its
+<code>version</code> is the commit, <code>task</code> is that of the protocol, and the license of the weights is the one that its
+repository states. <code>training</code> lists the training datasets of the card (<code>null</code> when the
 card says <code>undisclosed</code>), and <code>test_overlap</code> is <code>true</code> when one of them is a test dataset of
 the board and the card names no benchmark part of that version for it: the model may have been
 trained on test images (for example on a random split of all the images). It is <code>false</code> only
@@ -3465,7 +3589,15 @@ card is undisclosed, a training dataset has another name and may hold the test i
 <code>seeds</code> lists the seeds that TysirAI trained the model with, read from the <code>training.json</code> beside
 the model (<a href="../../guides/training/">training</a>, Section 5); it is <code>null</code> for a model that TysirAI did
 not train. The board page writes "one seed" in the "Training data" column of a row with a single
-one: the interval of such a row holds the noise of the test samples, not that of the training.</p>
+one: the interval of such a row holds the noise of the test samples, not that of the training.
+<code>input</code> says what the encoder sees of an image, read from its graph: <code>{"pixels": 224, "view":
+"center crop"}</code>. A row has it when its graph has one of the preprocessing nodes that the build
+knows (<code>_INPUTS</code>). The page of the retina boards shows it as a column (<code>showInput</code> in <code>config.js</code>).</p>
+<p><code>answer_mass</code> is only in the row of a VLM scored without generation (<code>multilabel</code> and <code>multiclass</code>
+protocols): per dataset, how much probability its counted answers hold together at the first token
+(<a href="../../guides/vlm/">VLMs</a>, item 9), or <code>null</code> when the run did not record it. The board page shows
+the median in the column "Counted answers (%)" and marks a row with a median below 50% with a
+double dagger. The row keeps its place and its rank.</p>
 <p><code>made_with</code> lists what changes predictions and is not in the run id: <code>device</code> (the type, for
 example <code>cuda</code>), <code>torch</code>, <code>precision</code> (the dtype of the weights, and the <code>torch.autocast</code> if there
 was one) and <code>tysirai</code>, and the git <code>commit</code> of the code. Each is a list, since a run made in
@@ -3539,7 +3671,9 @@ predictions (<code>tysirai.eval.stats</code>, built on <code>scipy.stats.bootstr
    counts over the images (<code>tysirai.eval.metrics.detection</code>). For these metrics the images of
    each averaged dataset are resampled with replacement and AP is computed again from the
    counts of the drawn images, <code>resamples</code> times, with the scores normalized once over the full
-   set. <code>ci</code> is the percentile interval of these values, and the rank groups use the rule of
+   set. The COCO metrics (<code>coco_ap</code>, ...) are resampled in the same way: the predictions are matched
+   and sorted once, and each counts as many times as its image is drawn.
+   <code>ci</code> is the percentile interval of these values, and the rank groups use the rule of
    item 2 on the differences over the same resamples. <code>board.json</code> names this method in
    <code>statistics.method</code>.</li>
 <li><strong>Multi-label metrics.</strong> AUROC (<code>auroc_mean</code>, <code>auroc_&lt;class&gt;</code>) is not a mean of per-sample
@@ -3547,7 +3681,9 @@ predictions (<code>tysirai.eval.stats</code>, built on <code>scipy.stats.bootstr
    and the AUROCs are computed again on each resample (a drawn image counts as many times as it
    is drawn). An image without a prediction from a model takes the worst scores for its labels (item 15), so
    every row is resampled on the same images. With several protocols the metric is computed
-   again on each dataset, and the means are weighted as the primary value.</li>
+   again on each dataset, and the means are weighted as the primary value. The ECE and the Brier
+   score (<code>ece_mean</code>, <code>brier_&lt;class&gt;</code>) take the same path; they leave an image without a
+   prediction out.</li>
 <li><strong>VQA metrics.</strong> <code>exact_match</code> and <code>token_recall</code> are means over the questions: the
    per-sample value is the score of each question (1 or 0 for <code>exact_match</code>). For the <code>_closed</code>
    and <code>_open</code> parts, a question of the other part has no value and is left out, as a sample
@@ -3558,11 +3694,12 @@ predictions (<code>tysirai.eval.stats</code>, built on <code>scipy.stats.bootstr
    so the rows pair the same questions; set <code>data_variant</code> when copies of several variants
    exist.</li>
 <li><strong>Single-label metrics.</strong> On a protocol with a <code>multiclass</code> section, a board ranks by
-   <code>accuracy</code>, <code>balanced_accuracy</code>, <code>auroc</code> or <code>quadratic_kappa</code>. Balanced accuracy, AUROC and
-   kappa are not means of per-sample values (kappa takes the draws as sample weights), so the samples are resampled as the images of item 9, with the same draws
-   for every row, and the metric is computed again on each resample; accuracy takes the same
-   path. A class without a drawn sample has no recall, as a class that is not a label of the
-   dataset. A sample without a prediction is filled as item 15 says (a wrong class, or the
+   <code>accuracy</code>, <code>balanced_accuracy</code>, <code>f1_macro</code>, <code>auroc</code>, <code>quadratic_kappa</code>, <code>ece</code>,
+   <code>brier</code>, <code>aurc</code>, <code>augrc</code>, <code>accuracy@cov&lt;N&gt;</code> or <code>coverage@err&lt;N&gt;</code>. Most of them are not means of per-sample values (kappa takes the draws as sample weights), so the samples are resampled as the images of item 9, with the same draws
+   for every row, and the metric is computed again on each resample; accuracy and the Brier score
+   take the same path. A class without a drawn sample has no recall, as a class that is not a label of the
+   dataset, and a class that is neither a drawn label nor an answer has no F1. A sample that the
+   prefix dropped (<code>not_found: drop</code>) is not scored, drawn or counted in <code>coverage</code>, as in the run. A sample without a prediction is filled as item 15 says (a wrong class, or the
    worst answer for AUROC and kappa), so every row is resampled on the same samples. With more than
    two classes, the AUROC of a resample is the mean over the classes it can score (a class
    without a drawn sample, or with only its own samples, has none); with two classes it is the
@@ -3570,8 +3707,7 @@ predictions (<code>tysirai.eval.stats</code>, built on <code>scipy.stats.bootstr
    AUROC with two classes) stops the build, as for AP and multi-label AUROC: the dataset is too
    small for the bootstrap. As for VQA, every run
    must have read the same data (card, variant and files), since the sample ids of a parquet
-   variant are row positions. <code>f1_macro</code> does not rank a board yet. A single-label board has one
-   protocol.</li>
+   variant are row positions. A single-label board has one protocol.</li>
 <li><strong>Clusters.</strong> When the card of an averaged dataset names a <code>cluster</code> (several images of one
    patient, several questions of one image), or a <code>clusters.tsv</code> beside it lists one
    (<a href="../dataset-cards/">dataset cards</a>, Section 8), the bootstrap draws whole clusters of that dataset
@@ -3601,31 +3737,34 @@ by 5 points stands alone in group 1 in 73% of the boards of 10 models, and in 25
 models (three test sets of 600 samples). <code>statistics.method</code> names the rule
 (<a href="https://github.com/tysirai/tysirai/issues/756">#756</a>). Boards built up to v0.1.7 compare each
 row with the first row of its group only, with Holm's correction: their groups split equal models
-too often (29% in the same simulation). A published snapshot keeps its groups.
-14. <strong>No common sample.</strong> When two ranked rows score no common sample on a
+too often (29% in the same simulation). A published snapshot keeps its groups.</p>
+</li>
+<li>
+<p><strong>No common sample.</strong> When two ranked rows score no common sample on a
    dataset (every sample lacks a value in one of them), there is no paired difference and the
-   build stops, naming the two rows and the dataset.
-15. <strong>Missing answers and coverage.</strong> A sample without a usable answer is scored as the card of
+   build stops, naming the two rows and the dataset.</p>
+</li>
+<li><strong>Missing answers and coverage.</strong> A sample without a usable answer is scored as the card of
    the metric says (<code>missing</code>, <a href="../metrics/">Metrics</a>): wrong for the accuracy-type metrics, the
    worst answer for its label for AUROC and the quadratic kappa, left out for MAE. A row that answers less than 95% of the samples of
    an averaged dataset (<code>coverage</code>) is shown with its value and interval, and is not ranked (a
    metric whose card scores every sample, such as the VQA and text metrics, has no missing
    answer, so the rule does not apply there):
    <code>ranked</code> is false, <code>rank</code> and <code>rank_group</code> are null, and <code>results.jsonl</code>, the command line and
-   the Spaces put it after the ranked rows.
-16. <strong>Test overlap.</strong> A row with <code>test_overlap: true</code> (Section 3) is shown with its value and
+   the Spaces put it after the ranked rows.</li>
+<li><strong>Test overlap.</strong> A row with <code>test_overlap: true</code> (Section 3) is shown with its value and
    interval, and is not ranked, like a row of item 15: a model that may have been trained on the
    test images is not compared with the others. A row whose overlap is unknown (<code>null</code>) stays
    ranked, since most vision-language models do not say what they were trained on; its training
    data are shown as undisclosed or listed. Snapshots built before this rule ranked every row; <code>statistics.method</code> of <code>board.json</code> says
-   which rule a snapshot used.
-17. <strong>Cards of the build.</strong> The build scores the predictions again with the installed metric
+   which rule a snapshot used.</li>
+<li><strong>Cards of the build.</strong> The build scores the predictions again with the installed metric
    cards and shows the stored values of the other metrics, so a run scored with another version
    of the card of any metric of the board (a run without <code>metric_cards</code> counts as version 1) is
    refused: a new version of a card is a new edition. A version that differs only in the
    treatment of missing answers (<code>same_when_answered</code>) is accepted when the run answered every
-   sample; the refusal names the datasets with a sample without an answer.
-18. <strong>Right or wrong answers.</strong> The bootstrap interval is too narrow near 0 and 1, above all with few
+   sample; the refusal names the datasets with a sample without an answer.</li>
+<li><strong>Right or wrong answers.</strong> The bootstrap interval is too narrow near 0 and 1, above all with few
    samples or patients, and it has no width for a model without an error (#923). When every sample
    is right or wrong (<code>accuracy</code>, <code>word_accuracy</code>, <code>exact_match</code>) and the board averages one dataset,
    <code>ci</code> is therefore the exact binomial interval (Clopper-Pearson). With clusters (item 12) the
@@ -3636,8 +3775,7 @@ too often (29% in the same simulation). A published snapshot keeps its groups.
    bootstrap, so read their intervals with care near 0 and 1. When every resample gives the same
    value, <code>ci</code> is null: the interval is not known, and the Space says "no error seen" for a
    perfect score. In simulations with 45 patients the exact interval still holds the true
-   value in 90% to 94% of the test sets, not 95%.</p>
-</li>
+   value in 90% to 94% of the test sets, not 95%.</li>
 </ol>
 <p>Building needs the extra <code>report</code> (<code>pip install "tysirai[report]"</code>: <code>scipy</code>, and <code>rapidfuzz</code> and
 <code>scikit-learn</code> to score the predictions again). An earlier build in <code>--out</code>, of schema <code>board-results/1</code> or 2, is
@@ -3668,7 +3806,12 @@ snapshot tag, so a new snapshot appears without a change of code. Its tabs:</p>
    and a link to the dataset card. On the age board, also the MAE by group of the test set,
    with a selector: the age groups (<code>mae_by_group</code> of the row) and each layer of
    <code>mae_by_layer</code> (gender, race), each cell with the images scored in the group. The view is
-   hidden when no row of the test set has groups.</li>
+   hidden when no row of the test set has groups. On a single-label board (brain,
+   histopathology, retina), also a chart of the error on the 5%, 10%, ... 100% of the samples that
+   each model is surest of (<code>error_at_coverage</code> of the row), with a table of the values. The build
+   computes them from the stored predictions, so no model runs again; the chart is hidden for an
+   edition built before them. The first eight models of the board have a color each, the others
+   are grey.</li>
 <li><strong>Datasets</strong>: the test sets of the protocol from <code>datasets</code> of <code>board.json</code>: name (a link
    to the card on Hugging Face), title, group, split, samples, whether it is averaged, paper,
    year, source, license, and whether the terms allow redistribution and commercial use.</li>
@@ -3763,7 +3906,8 @@ shows four single-protocol boards of the linear probes of the retina pack: <code
 weighted kappa), <code>retina-rfmid</code> on <code>retina/rfmid@v1</code> (RFMiD, 28 labels, ranked by the mean AUROC)
 and <code>retina-rfmid-risk</code> on <code>retina/rfmid-risk@v1</code> (ranked by AUROC). A probe answers one protocol,
 so each target has its own board. The Space is published as <code>tysirai/Retina-Leaderboard</code> (first snapshot <code>2026.1</code>; from <code>2026.2</code> the RFMiD
-boards show FLAIR and UrFound without a rank, since they were pretrained on RFMiD),
+boards show FLAIR and UrFound without a rank, since they were pretrained on RFMiD; the newest one
+of each board, <code>2026.3</code> or <code>2026.2</code> for <code>retina-idrid-dme</code>, has the input size of each encoder),
 with the results in <code>tysirai/Retina-IDRiD-DR-Leaderboard-results</code>,
 <code>tysirai/Retina-IDRiD-DME-Leaderboard-results</code>, <code>tysirai/Retina-RFMiD-Leaderboard-results</code> and
 <code>tysirai/Retina-RFMiD-Risk-Leaderboard-results</code>, with:</p>

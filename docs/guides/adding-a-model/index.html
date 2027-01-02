@@ -17,7 +17,7 @@
       
       
       
-        <link rel="prev" href="../image-classification/">
+        <link rel="prev" href="../other-libraries/">
       
       
         <link rel="next" href="../converting-checkpoints/">
@@ -448,6 +448,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -507,6 +511,33 @@
     
   
   Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../your-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Open, divide and share a dataset
 
     
   </span>
@@ -642,6 +673,33 @@
     
   
   Image classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../other-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and datasets of other libraries
 
     
   </span>
@@ -1109,6 +1167,8 @@
       
         
       
+        
+      
     
     
     
@@ -1249,6 +1309,33 @@
     
   
   Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The list of layers, layers.json
 
     
   </span>
@@ -2985,6 +3072,8 @@
       
         
       
+        
+      
     
     
     
@@ -3028,6 +3117,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/0.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.1.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -3248,6 +3364,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3309,6 +3429,7 @@
 <li>Reuse the existing nodes first: <code>docs/packs/str/index.md</code>, <code>docs/packs/face/index.md</code> and <code>cls.LinearHead@1</code> cover most STR, face and classification models.</li>
 <li>Keep the layer names of the original code where you can: the weight map is then a few prefixes.</li>
 <li>Nodes of a pack live in <code>src/tysirai/packs/&lt;pack&gt;/</code>, and the module that the pack declares in the <code>tysirai.nodes</code> entry points of <code>pyproject.toml</code> (for STR, <code>tysirai.packs.str.nodes</code>) must import the new module: a file that nothing imports registers nothing. A new pack adds its own entry point. A node outside the package is installed as a plugin, a package with a <code>tysirai.nodes</code> entry point of its own. A graph that names a type that is not registered (an import path) can only be loaded with <code>trust_code=True</code>.</li>
+<li>A node whose network is no PyTorch module keeps it in a file of its own, with <code>save_files</code> and <code>load_files</code> (see <a href="../../reference/graph-format/">Graph format</a>, Section 8).</li>
 </ol>
 <h2 id="2-graph">2. Graph<a class="headerlink" href="#2-graph" title="Permanent link">&para;</a></h2>
 <p>The graph binds the nodes; its public outputs carry a semantic tag (<code>class:logits</code>). See <a href="../../reference/graph-format/">Graph format</a>.</p>
@@ -3398,7 +3519,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../image-classification/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Image classification">
+          <a href="../other-libraries/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Models and datasets of other libraries">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -3408,7 +3529,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Image classification
+                Models and datasets of other libraries
               </div>
             </div>
           </a>

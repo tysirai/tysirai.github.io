@@ -446,6 +446,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -505,6 +509,33 @@
     
   
   Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/your-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Open, divide and share a dataset
 
     
   </span>
@@ -640,6 +671,33 @@
     
   
   Image classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/other-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and datasets of other libraries
 
     
   </span>
@@ -996,6 +1054,8 @@
       
         
       
+        
+      
     
     
     
@@ -1136,6 +1196,33 @@
     
   
   Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The list of layers, layers.json
 
     
   </span>
@@ -2974,6 +3061,8 @@
       
         
       
+        
+      
     
     
     
@@ -3017,6 +3106,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/0.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.1.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -3220,6 +3336,8 @@
       
         
       
+        
+      
     
     
     
@@ -3304,10 +3422,12 @@
 </code></pre></div>
 <ol>
 <li>The card is checked first, with the checksums of every file of the set.</li>
-<li>The model runs on the inputs, and every expected output is compared:</li>
-<li>integer, boolean and text outputs must be equal;</li>
+<li>The model runs on the inputs, and every expected output is compared:<ul>
+<li>integer, boolean and text outputs must be equal, except a <code>uint8</code> image to which the card gives a tolerance: the same crop differs by a few values of 255 between two versions of OpenCV;</li>
 <li>floating-point outputs must agree within the <code>atol</code> and <code>rtol</code> of the card for that output, and exactly when the card gives none;</li>
 <li>shapes and dtypes must be equal.</li>
+</ul>
+</li>
 <li>The command exits with 0 when every output agrees, and with 1 otherwise, listing the outputs that differ and the largest difference. An invalid name exits with 2.</li>
 </ol>
 <p>The command runs the model on CPU. On a GPU the outputs can differ by more than the tolerances of the card. On recent NVIDIA GPUs, PyTorch runs convolutions in TF32, a lower precision, by default. On an NVIDIA L4, the largest difference of the logits of <code>tysirai/TIAToolbox-ResNet18-PCam@v3</code> was 9.4e-4 by default and 4.8e-7 without TF32; the labels were equal in both cases. For an exact comparison on such a GPU, turn it off first:</p>

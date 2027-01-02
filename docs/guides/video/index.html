@@ -448,6 +448,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -507,6 +511,33 @@
     
   
   Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../your-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Open, divide and share a dataset
 
     
   </span>
@@ -642,6 +673,33 @@
     
   
   Image classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../other-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and datasets of other libraries
 
     
   </span>
@@ -1131,6 +1189,8 @@
       
         
       
+        
+      
     
     
     
@@ -1271,6 +1331,33 @@
     
   
   Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The list of layers, layers.json
 
     
   </span>
@@ -3007,6 +3094,8 @@
       
         
       
+        
+      
     
     
     
@@ -3050,6 +3139,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/0.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.1.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -3292,6 +3408,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3384,6 +3504,12 @@ classify them (Sections 3 to 7); the blink pack adds two temporal nodes and its 
 </table>
 <p>An empty clip is refused with an error that names it. An empty batch is a <code>(0, T, 3, H, W)</code>
 tensor; an empty list is refused, since it has no frame size.</p>
+<p>When this node (or several, with the same <code>num_frames</code>) is all that reads the clips of a graph,
+evaluation and training turn only the frames it keeps into pixels, so the memory of a clip
+follows <code>num_frames</code> and not its length. The output is the same. Every frame is still kept when
+another node reads the clip too, and in training with <code>augment.transforms</code>, since some
+transforms draw a value for each frame. A node of your own asks for the same with
+<code>keeps_frames = {"video": "num_frames"}</code>, if it keeps the frames named above.</p>
 <h2 id="2-videovideomaeprocessor1">2. <code>video.VideoMAEProcessor@1</code><a class="headerlink" href="#2-videovideomaeprocessor1" title="Permanent link">&para;</a></h2>
 <p><code>transformers.VideoMAEImageProcessorPil</code> on every frame: the shortest edge resized to <code>size</code>
 (bilinear), a center crop of <code>crop</code> x <code>crop</code>, values rescaled to [0, 1] and normalized.</p>

@@ -446,6 +446,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -505,6 +509,33 @@
     
   
   Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/your-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Open, divide and share a dataset
 
     
   </span>
@@ -640,6 +671,33 @@
     
   
   Image classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/other-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and datasets of other libraries
 
     
   </span>
@@ -996,6 +1054,8 @@
       
         
       
+        
+      
     
     
     
@@ -1155,6 +1215,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The list of layers, layers.json
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../dataset-cards/" class="md-nav__link">
         
   
@@ -1275,6 +1362,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="1. Fields (protocol&#x2f;2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-several-datasets-in-short-protocol3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.1 Several datasets in short (<code>protocol/3</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1437,6 +1541,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         16. Metrics of generated sets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-results-per-group-of-samples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        17. Results per group of samples
       </span>
     </span>
   </a>
@@ -3095,6 +3210,8 @@
       
         
       
+        
+      
     
     
     
@@ -3138,6 +3255,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/0.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.1.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -3222,6 +3366,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="1. Fields (protocol&#x2f;2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-several-datasets-in-short-protocol3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.1 Several datasets in short (<code>protocol/3</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3390,6 +3551,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#17-results-per-group-of-samples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        17. Results per group of samples
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3433,6 +3605,8 @@
   
     
     
+      
+        
       
         
       
@@ -3533,7 +3707,7 @@ records the protocol it used, and any change of a choice is a new version.</p>
 </tr>
 <tr>
 <td><code>inputs</code></td>
-<td>Model input to the media of the dataset that feeds it: <code>{images: image}</code>. A verification protocol feeds one input with each clip of its trials: <code>{audio: clip}</code>. A VQA protocol feeds two, the images and the questions (a <code>text</code> media of the card): <code>{images: image, questions: question}</code>; no other protocol feeds more than one.</td>
+<td>Model input to the media of the dataset that feeds it: <code>{images: image}</code>. A verification protocol feeds one input with each clip of its trials: <code>{audio: clip}</code>. A VQA protocol feeds two, the images and the questions (a <code>text</code> media of the card): <code>{images: image, questions: question}</code>; no other protocol feeds more than one. The input of the other protocols is an image, a video or an array: a <code>text</code> or <code>audio</code> media is refused before the model is loaded.</td>
 </tr>
 <tr>
 <td><code>target</code></td>
@@ -3553,7 +3727,7 @@ records the protocol it used, and any change of a choice is a new version.</p>
 </tr>
 <tr>
 <td><code>prefix</code></td>
-<td>A graph run before every model (<code>graph</code>: file relative to the protocols folder of the pack), the output that feeds the model (<code>output</code>), the output that marks the samples where the prefix found its object (<code>found</code>), and, for a prefix that gives all the faces of an image, its <code>(B, N)</code> mask of face slots (<code>valid</code>, optional).</td>
+<td>A graph run before every model (<code>graph</code>: file relative to the protocols folder of the pack; or <code>model</code>: a published model with its version, such as <code>tysirai/YuNet-FaceCrop@v1</code>), the output that feeds the model (<code>output</code>), the output that marks the samples where the prefix found its object (<code>found</code>), and, for a prefix that gives all the faces of an image, its <code>(B, N)</code> mask of face slots (<code>valid</code>, optional). <code>not_found</code>: <code>drop</code> (default here) does not score a sample where nothing was found, <code>image</code> gives the model its full image.</td>
 </tr>
 <tr>
 <td><code>normalization</code></td>
@@ -3565,7 +3739,7 @@ records the protocol it used, and any change of a choice is a new version.</p>
 </tr>
 <tr>
 <td><code>metrics</code>, <code>primary</code></td>
-<td>Metrics computed and the one used for ranking: text (<code>word_accuracy</code>, <code>one_minus_ned</code>), numeric (<code>mae</code>, <code>cs@k</code>, and <code>epsilon_error</code> of the age pack), detection (<code>ap</code>, <code>ap@&lt;subset&gt;</code>), segmentation, verification (<code>eer</code>, <code>eer_roc</code>, <code>tar@far&lt;x&gt;</code>), binary (<code>accuracy</code>, <code>precision</code>, <code>recall</code>, <code>f1</code>, <code>specificity</code>, <code>f1_macro_by</code>, with <code>binary</code>), multi-label (<code>auroc_mean</code>, <code>auroc_&lt;class&gt;</code>, with <code>multilabel</code>), single-label (<code>accuracy</code>, <code>balanced_accuracy</code>, <code>f1_macro</code>, <code>auroc</code>, with <code>multiclass</code>) or VQA (<code>exact_match</code>, <code>token_recall</code>, each also with <code>_closed</code> and <code>_open</code>, with <code>vqa</code>) or generated sets (<code>frechet</code>, <code>mmd</code>, with <code>generation</code>), one kind per protocol. A name may also be a card of a pack with a scorer, of the family of the protocol (<a href="../metrics/">Metrics</a>, Section 4); at least one metric is of the core.</td>
+<td>Metrics computed and the one used for ranking: text (<code>word_accuracy</code>, <code>one_minus_ned</code>), numeric (<code>mae</code>, <code>cs@k</code>, and <code>epsilon_error</code> of the age pack), detection (<code>ap</code>, <code>ap@&lt;subset&gt;</code>, <code>coco_ap</code>, <code>coco_ap50</code>, <code>coco_ap75</code>, <code>coco_ar100</code>), segmentation, verification (<code>eer</code>, <code>eer_roc</code>, <code>tar@far&lt;x&gt;</code>), binary (<code>accuracy</code>, <code>precision</code>, <code>recall</code>, <code>f1</code>, <code>specificity</code>, <code>f1_macro_by</code>, with <code>binary</code>), multi-label (<code>auroc_mean</code>, <code>auroc_&lt;class&gt;</code>, with <code>multilabel</code>), single-label (<code>accuracy</code>, <code>balanced_accuracy</code>, <code>f1_macro</code>, <code>auroc</code>, with <code>multiclass</code>) or VQA (<code>exact_match</code>, <code>token_recall</code>, each also with <code>_closed</code> and <code>_open</code>, with <code>vqa</code>) or generated sets (<code>frechet</code>, <code>mmd</code>, with <code>generation</code>), one kind per protocol. A name may also be a card of a pack with a scorer, of the family of the protocol (<a href="../metrics/">Metrics</a>, Section 4); at least one metric is of the core.</td>
 </tr>
 <tr>
 <td><code>detection</code></td>
@@ -3604,6 +3778,14 @@ records the protocol it used, and any change of a choice is a new version.</p>
 <td>Layers of the dataset cards whose values split the MAE (<code>mae_by_layer</code>), for example <code>[gender, race]</code>. Numeric metrics with <code>mae</code> only; every dataset must have the layers. The run records the values of each sample (<code>layers</code>).</td>
 </tr>
 <tr>
+<td><code>groups_by</code></td>
+<td>Layers of the dataset cards whose values split the samples into groups, each with every metric of the protocol, for example <code>[{layer: hospital}]</code>. Text, numeric, binary, multi-label and single-label metrics. See Section 17.</td>
+</tr>
+<tr>
+<td><code>min_group</code></td>
+<td>With <code>groups_by</code>: a group with fewer samples is reported but not compared with the others. Default 100.</td>
+</tr>
+<tr>
 <td><code>classes</code></td>
 <td>Lower edges of the classes of <code>class_accuracy</code> and <code>one_off</code>: <code>[0, 3, 10]</code> gives the classes 0-2, 3-9 and 10+, numbered 0, 1, 2. Only with these two metrics, and without <code>clip</code> or <code>age_groups</code>.</td>
 </tr>
@@ -3621,6 +3803,46 @@ records the protocol it used, and any change of a choice is a new version.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="11-several-datasets-in-short-protocol3">1.1 Several datasets in short (<code>protocol/3</code>)<a class="headerlink" href="#11-several-datasets-in-short-protocol3" title="Permanent link">&para;</a></h3>
+<p>A <code>protocol/3</code> file has the common part once, and gives for each dataset only what differs, in the
+form of an entry of its <code>protocols.yaml</code>. It is read as a <code>protocol/2</code> with these datasets.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">protocol/3</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">face/race</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ethnicity on two datasets</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">facial-ethnicity-classification</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nt">inputs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">images</span><span class="p">:</span><span class="w"> </span><span class="nv">image</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ethnicity</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nt">prediction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ethnicity:probs</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nt">classes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">White</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Black</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Asian</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Indian</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">accuracy</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">balanced_accuracy</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="nt">datasets</span><span class="p">:</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">  </span><span class="nt">FairFace</span><span class="p">:</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="nt">dataset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tysirai/FairFace@v1</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="nt">data</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">split</span><span class="p">:</span><span class="w"> </span><span class="nv">val</span><span class="p p-Indicator">,</span><span class="nt"> train</span><span class="p">:</span><span class="w"> </span><span class="nv">train</span><span class="p p-Indicator">,</span><span class="nt"> where</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">ethnicity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">White</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Black</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Asian</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Indian</span><span class="p p-Indicator">]}}</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">    </span><span class="nt">fields</span><span class="p">:</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">      </span><span class="nt">ethnicity</span><span class="p">:</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">        </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">race</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">        </span><span class="nt">map</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">White</span><span class="p">:</span><span class="w"> </span><span class="nv">White</span><span class="p p-Indicator">,</span><span class="nt"> Black</span><span class="p">:</span><span class="w"> </span><span class="nv">Black</span><span class="p p-Indicator">,</span><span class="nt"> Indian</span><span class="p">:</span><span class="w"> </span><span class="nv">Indian</span><span class="p p-Indicator">,</span><span class="nt"> East Asian</span><span class="p">:</span><span class="w"> </span><span class="nv">Asian</span><span class="p p-Indicator">,</span><span class="nt"> Southeast Asian</span><span class="p">:</span><span class="w"> </span><span class="nv">Asian</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">  </span><span class="nt">APPA-REAL</span><span class="p">:</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">    </span><span class="nt">dataset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tysirai/APPA-REAL@v2</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">    </span><span class="nt">data</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">split</span><span class="p">:</span><span class="w"> </span><span class="nv">test</span><span class="p p-Indicator">,</span><span class="nt"> train</span><span class="p">:</span><span class="w"> </span><span class="nv">train</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="w">    </span><span class="nt">fields</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">ethnicity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="nv">race</span><span class="p p-Indicator">,</span><span class="nt"> map</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">caucasian</span><span class="p">:</span><span class="w"> </span><span class="nv">White</span><span class="p p-Indicator">,</span><span class="nt"> afroamerican</span><span class="p">:</span><span class="w"> </span><span class="nv">Black</span><span class="p p-Indicator">,</span><span class="nt"> asian</span><span class="p">:</span><span class="w"> </span><span class="nv">Asian</span><span class="p p-Indicator">}}}</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">    </span><span class="nt">lacks</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">ethnicity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">Indian</span><span class="p p-Indicator">]}</span>
+</code></pre></div>
+<ol>
+<li><code>data.train</code> is the official training split. It changes no score and is not in the identity of
+   the protocol.</li>
+<li><code>lacks</code> names, by label, the classes that a dataset does not have. A missing class that is not
+   named is an error, and so is a named class that the dataset has. It is only for a label with one
+   class per sample; with several labels per sample, a label of -1 is not scored (Section 12).</li>
+<li>The datasets share the inputs, the label, the output of the model, the prefix and the metrics;
+   a difference is an error. Each has one test set: folds are refused.</li>
+<li>With several labels in <code>target</code>, each has a protocol of its own, <code>face/people-age@v1</code> of
+   <code>face/people@v1</code>.</li>
+<li>In Python: <code>tysirai.new_protocol</code> and <code>tysirai.open_protocol</code> (<a href="../../guides/your-dataset/">guide</a>,
+   Section 3.1).</li>
+</ol>
 <h2 id="2-text-metrics">2. Text metrics<a class="headerlink" href="#2-text-metrics" title="Permanent link">&para;</a></h2>
 <p>Both metrics are computed on the normalized prediction and label.</p>
 <ol>
@@ -3706,7 +3928,8 @@ largest face, and <code>face.Align5</code> maps its 5 landmarks to a 224 x 224 c
 cache folder (<code>&lt;TYSIRAI_CACHE&gt;/prefix/&lt;key&gt;/</code>, <code>safetensors</code> files), and the next models read
 them from there. The key is the hash of the prefix graph, the outputs the protocol reads from
 it and the media column it is fed, the dataset (card, variant, files of the splits with their
-SHA-256), and the device type, so a change of any of them starts a new cache; the run record
+SHA-256; for a card of the format 3, its list of files, so all splits share one cache), and the
+device type, so a change of any of them starts a new cache; the run record
 lists the key of each dataset (<code>prefix_cache</code>). The results are the same with and without the
 cache, and the folder can be deleted at any time. A prefix that gives all the faces of an image
 (<code>face.Align5@2</code>) names its mask of face slots in <code>prefix.valid</code>: the cache keeps the valid
@@ -3792,6 +4015,9 @@ WiderFace-Evaluation):</p>
 <li>Proposals and found faces are summed over the images at 1,000 score thresholds; AP is the
    area under the precision envelope (VOC, all points).</li>
 </ol>
+<p>An image without a face is skipped, as in that evaluation. <code>coco_ap</code>, <code>coco_ap50</code>, <code>coco_ap75</code> and
+<code>coco_ar100</code> count the predictions on it, and follow <code>pycocotools</code> (<code>tysirai.eval.metrics.coco</code>);
+<a href="../metrics/">Metric cards</a>, Section 3, says when to use which.</p>
 <p><code>ap</code> scores every face; <code>ap@&lt;subset&gt;</code> scores the faces listed in the layer <code>&lt;subset&gt;</code> of the
 card. Hand-computed cases are in <code>tests/unit/test_detection_metrics.py</code>. On the full WIDER FACE
 validation set, YuNet (<code>face_detection_yunet_2026may.onnx</code>) at the setting of opencv_zoo
@@ -3887,8 +4113,22 @@ first trials (<code>tysirai.eval.metrics.verification</code>):</p>
 <td><code>tar@far&lt;x&gt;</code></td>
 <td>The share of positives at or above the negative of rank <code>floor(x% * n)</code> from the top, counted from 0, as in the evaluation code it is ported from; <code>tar@far1</code> is TAR at FAR 1%. Without ties, <code>floor(x% * n) + 1</code> negatives are at or above the threshold, slightly more than <code>x%</code> (10 of 901 at 1%).</td>
 </tr>
+<tr>
+<td><code>tar@far0.1</code>, <code>tar@far0.01</code>, <code>tar@far0.001</code></td>
+<td>TAR at a FAR of 0.1%, 0.01% and 0.001% (1e-3, 1e-4 and 1e-5 in papers): the highest share of accepted positives while at most <code>floor(rate * n)</code> negatives are accepted. This rule is stricter than that of <code>tar@far1</code>, which accepts one more.</td>
+</tr>
+<tr>
+<td><code>min_dcf@0.01</code>, <code>min_dcf@0.05</code></td>
+<td>The lowest detection cost over all thresholds, for the prior of a target trial in the name and a cost of 1 for each error, divided by the prior. Lower is better; a model that refuses every trial has 1, and no model has more.</td>
+</tr>
 </tbody>
 </table>
+<p><strong>Low rates need long lists.</strong> With fewer than 1,000, 10,000 and 100,000 negatives, a FAR of 0.1%,
+0.01% and 0.001% cannot be measured: the value is <code>null</code>, and <code>undefined</code> in <code>metrics.json</code> gives the
+number of negatives. Use ten times more for a stable value: in a simulation with a TAR of 0.72 at
+0.01%, the standard deviation was 0.070 with 10,000 negatives and 0.027 with 100,000. When one of
+these metrics or <code>min_dcf</code> is the primary metric, the run has its interval (<code>&lt;metric&gt;_interval</code>) in
+place of that of the EER.</p>
 <p><strong>Lists with many trials per speaker.</strong> This interval takes the trials as independent. When a speaker
 or a face is in many trials, as in the usual lists of all pairs or of 40 speakers with thousands of
 trials, it is too narrow: in simulations, the 95% interval held the true EER in 57% to 76% of the
@@ -3943,13 +4183,13 @@ and <code>fn</code>, which the run also records; a zero denominator gives 0, as 
 <p>With <code>by: eye</code>, the run also records every metric and count per value of the layer, under
 <code>by</code>, with the names of <code>values</code> (two values may not share a name). A prediction or a label
 other than 0 or 1 (0.9, for example) is refused, never rounded:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">label</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">prediction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cls:label</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">f1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">accuracy</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">precision</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">recall</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">specificity</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">f1_macro_by</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nt">primary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nt">binary</span><span class="p">:</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nt">by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eye</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="nt">values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">zuo</span><span class="p">:</span><span class="w"> </span><span class="nv">left</span><span class="p p-Indicator">,</span><span class="nt"> you</span><span class="p">:</span><span class="w"> </span><span class="nv">right</span><span class="p p-Indicator">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">label</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">prediction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cls:label</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">f1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">accuracy</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">precision</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">recall</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">specificity</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">f1_macro_by</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nt">primary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nt">binary</span><span class="p">:</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="nt">by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eye</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="nt">values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">zuo</span><span class="p">:</span><span class="w"> </span><span class="nv">left</span><span class="p p-Indicator">,</span><span class="nt"> you</span><span class="p">:</span><span class="w"> </span><span class="nv">right</span><span class="p p-Indicator">}</span>
 </code></pre></div>
 <p>A sample without a prediction is counted in <code>failures</code> and scored as the <a href="../metrics/">metric cards</a> say (<code>missing</code>): as an error. <code>by</code> names a layer of the dataset card, and every scored sample needs a value of it. Leaderboards do not rank binary metrics yet: a binary protocol gives runs, not a ranked board. Hand-computed cases and
 scikit-learn as the oracle are in <code>tests/unit/test_binary_metrics.py</code>.</p>
@@ -3976,12 +4216,12 @@ and 1 are scored (<code>tysirai.eval.metrics.multilabel</code>, scikit-learn <co
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">findings</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">prediction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">multilabel:probs</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">auroc_mean</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">auroc_atelectasis</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">auroc_cardiomegaly</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nt">primary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auroc_mean</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nt">multilabel</span><span class="p">:</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="nt">classes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">Atelectasis</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Cardiomegaly</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Effusion</span><span class="p p-Indicator">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">findings</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">prediction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">multilabel:probs</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">auroc_mean</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">auroc_atelectasis</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">auroc_cardiomegaly</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nt">primary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auroc_mean</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nt">multilabel</span><span class="p">:</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span><span class="nt">classes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">Atelectasis</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Cardiomegaly</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Effusion</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 <p>A score is a probability or a logit: the AUROC depends only on the order of the scores. A sample whose scores are not all finite is counted in <code>failures</code>; the AUROC gives it the worst scores for its labels, and the calibration metrics leave it out (<code>missing</code> of the <a href="../metrics/">metric cards</a>). A multi-label protocol takes no prefix. Leaderboards do not rank multi-label metrics yet. Tests: <code>tests/unit/test_multilabel_protocol.py</code>.</p>
 <h2 id="13-voicekinship-matchedv1-and-voicekinship-legacyv1">13. <code>voice/kinship-matched@v1</code> and <code>voice/kinship-legacy@v1</code><a class="headerlink" href="#13-voicekinship-matchedv1-and-voicekinship-legacyv1" title="Permanent link">&para;</a></h2>
@@ -4030,12 +4270,12 @@ spaces collapsed and punctuation at both ends removed (<code>normalize_answer</c
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">inputs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">images</span><span class="p">:</span><span class="w"> </span><span class="nv">image</span><span class="p p-Indicator">,</span><span class="nt"> questions</span><span class="p">:</span><span class="w"> </span><span class="nv">question</span><span class="p p-Indicator">}</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">answer</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nt">prediction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">text:answers</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">exact_match</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">exact_match_closed</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">exact_match_open</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">token_recall</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nt">primary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exact_match</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nt">vqa</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">  </span><span class="c1"># closed: the answer is yes or no</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">inputs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">images</span><span class="p">:</span><span class="w"> </span><span class="nv">image</span><span class="p p-Indicator">,</span><span class="nt"> questions</span><span class="p">:</span><span class="w"> </span><span class="nv">question</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">answer</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">prediction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">text:answers</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">exact_match</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">exact_match_closed</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">exact_match_open</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">token_recall</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nt">primary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exact_match</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nt">vqa</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">  </span><span class="c1"># closed: the answer is yes or no</span>
 </code></pre></div>
 <p>With <code>vqa: {kind: answer_type, values: {CLOSED: closed, OPEN: open}}</code>, the kind comes from the
 card. Every question is scored: an empty answer is wrong. A VQA protocol takes no prefix, and
@@ -4081,6 +4321,14 @@ first on ties (<code>tysirai.eval.metrics.multiclass</code>):</p>
 <td><code>quadratic_kappa</code></td>
 <td>Cohen's kappa of the predicted classes with quadratic weights over the classes in their order, for ordered classes such as a disease grade (scikit-learn <code>cohen_kappa_score</code>); undefined when the labels and the predictions hold one class only.</td>
 </tr>
+<tr>
+<td><code>ece</code>, <code>brier</code></td>
+<td>How far the probabilities are from the share of right answers (<a href="../metrics/">metrics</a>).</td>
+</tr>
+<tr>
+<td><code>accuracy@cov&lt;c&gt;</code>, <code>coverage@err&lt;e&gt;</code>, <code>aurc</code>, <code>augrc</code></td>
+<td>How good the model is when it may leave out the samples it is unsure about: the accuracy on the <code>c</code>% it is most sure of, the share it can answer with at most <code>e</code>% errors, and the area under the curve (<a href="../metrics/">metrics</a>).</td>
+</tr>
 </tbody>
 </table>
 <p>Only the metrics of the protocol are computed; <code>auroc</code> and <code>quadratic_kappa</code> need scikit-learn (the <code>report</code> extra).
@@ -4095,29 +4343,29 @@ interval, <code>metrics.json</code> has <code>resample_unit</code>, what a resam
 for a card without a cluster), and <code>clusters</code>, their number (not written for <code>sample</code>). Before
 TysirAI 0.1.9 a run drew single samples and wrote neither field; score such a run again
 (<code>tysirai runs score</code>) for the new interval.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tissue</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">prediction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cls:probs</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">accuracy</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">balanced_accuracy</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">f1_macro</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nt">primary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">balanced_accuracy</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nt">multiclass</span><span class="p">:</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">classes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ADI</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">BACK</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">DEB</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">LYM</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">MUC</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">MUS</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">NORM</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">STR</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">TUM</span><span class="p p-Indicator">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tissue</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nt">prediction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cls:probs</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">accuracy</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">balanced_accuracy</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">f1_macro</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nt">primary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">balanced_accuracy</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="nt">multiclass</span><span class="p">:</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span><span class="nt">classes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ADI</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">BACK</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">DEB</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">LYM</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">MUC</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">MUS</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">NORM</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">STR</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">TUM</span><span class="p p-Indicator">]</span>
 </code></pre></div>
-<p>The scores must be probabilities: each in [0, 1], summing to 1 per sample (within 0.001). Logits are refused, never turned into probabilities, since the one-vs-rest AUROC of logits is not the AUROC of their softmax; a model that gives logits ends with a softmax node. A sample whose scores are not all finite is counted in <code>failures</code> and scored as the <a href="../metrics/">metric cards</a> say (<code>missing</code>): a wrong class, or the worst answer for <code>quadratic_kappa</code> and <code>auroc</code>. With the <code>multiclass</code> section, <code>accuracy</code> is a single-label metric, not the segmentation metric of the same name. A single-label protocol takes no prefix. A leaderboard ranks by <code>accuracy</code>, <code>balanced_accuracy</code>, <code>auroc</code> or <code>quadratic_kappa</code> (<a href="../leaderboards/">leaderboards</a>, section 4, item 11). Tests: <code>tests/unit/test_multiclass_protocol.py</code>.</p>
+<p>The scores must be probabilities: each in [0, 1], summing to 1 per sample (within 0.001). Logits are refused, never turned into probabilities, since the one-vs-rest AUROC of logits is not the AUROC of their softmax; a model that gives logits ends with a softmax node. A sample whose scores are not all finite is counted in <code>failures</code> and scored as the <a href="../metrics/">metric cards</a> say (<code>missing</code>): a wrong class, or the worst answer for <code>quadratic_kappa</code> and <code>auroc</code>. With the <code>multiclass</code> section, <code>accuracy</code> is a single-label metric, not the segmentation metric of the same name. A label of the dataset can be a class number or a name of <code>classes</code>; a sample whose label is neither stops the evaluation. After a prefix with <code>not_found: drop</code>, a sample where nothing was found is left out and counted in <code>no_face</code>. A leaderboard ranks by <code>accuracy</code>, <code>balanced_accuracy</code>, <code>auroc</code> or <code>quadratic_kappa</code> (<a href="../leaderboards/">leaderboards</a>, section 4, item 11). Tests: <code>tests/unit/test_multiclass_protocol.py</code>.</p>
 <h2 id="16-metrics-of-generated-sets">16. Metrics of generated sets<a class="headerlink" href="#16-metrics-of-generated-sets" title="Permanent link">&para;</a></h2>
 <p>A generative model has no prediction per sample. A protocol with a <code>generation</code> section draws sets of samples from it (<a href="../../guides/training/">Training</a>, Section 1.9) and compares each set with the split of each dataset, the reference:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">inputs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">images</span><span class="p">:</span><span class="w"> </span><span class="nv">image</span><span class="p p-Indicator">}</span><span class="w">        </span><span class="c1"># the input that the model was trained on, and its media</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">frechet</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">mmd</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nt">primary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">frechet</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nt">generation</span><span class="p">:</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="nt">samples</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span><span class="w">               </span><span class="c1"># per set</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span><span class="nt">sets</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">  </span><span class="nt">first_seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">  </span><span class="nt">solver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">euler</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">  </span><span class="nt">steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">  </span><span class="nt">precision</span><span class="p">:</span><span class="w"> </span><span class="s">"no"</span><span class="w">              </span><span class="c1"># optional: fp16 or bf16; the quotes are needed</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">  </span><span class="nt">features</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="nv">lab/encoder@v1</span><span class="p p-Indicator">,</span><span class="nt"> output</span><span class="p">:</span><span class="w"> </span><span class="s">"enc:features"</span><span class="p p-Indicator">}</span><span class="w">   </span><span class="c1"># optional</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="nt">datasets</span><span class="p">:</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">Depth</span><span class="p p-Indicator">,</span><span class="nt"> dataset</span><span class="p">:</span><span class="w"> </span><span class="nv">lab/Depth@v1</span><span class="p p-Indicator">,</span><span class="nt"> split</span><span class="p">:</span><span class="w"> </span><span class="nv">test</span><span class="p p-Indicator">,</span><span class="nt"> group</span><span class="p">:</span><span class="w"> </span><span class="nv">all</span><span class="p p-Indicator">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">inputs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">images</span><span class="p">:</span><span class="w"> </span><span class="nv">image</span><span class="p p-Indicator">}</span><span class="w">        </span><span class="c1"># the input that the model was trained on, and its media</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">frechet</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">mmd</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nt">primary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">frechet</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nt">generation</span><span class="p">:</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="nt">samples</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span><span class="w">               </span><span class="c1"># per set</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">  </span><span class="nt">sets</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">  </span><span class="nt">first_seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">  </span><span class="nt">solver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">euler</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">  </span><span class="nt">steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">  </span><span class="nt">precision</span><span class="p">:</span><span class="w"> </span><span class="s">"no"</span><span class="w">              </span><span class="c1"># optional: fp16 or bf16; the quotes are needed</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">  </span><span class="nt">features</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="nv">lab/encoder@v1</span><span class="p p-Indicator">,</span><span class="nt"> output</span><span class="p">:</span><span class="w"> </span><span class="s">"enc:features"</span><span class="p p-Indicator">}</span><span class="w">   </span><span class="c1"># optional</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="nt">datasets</span><span class="p">:</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">Depth</span><span class="p p-Indicator">,</span><span class="nt"> dataset</span><span class="p">:</span><span class="w"> </span><span class="nv">lab/Depth@v1</span><span class="p p-Indicator">,</span><span class="nt"> split</span><span class="p">:</span><span class="w"> </span><span class="nv">test</span><span class="p p-Indicator">,</span><span class="nt"> group</span><span class="p">:</span><span class="w"> </span><span class="nv">all</span><span class="p p-Indicator">}</span>
 </code></pre></div>
 <ol>
 <li><strong>Number of samples.</strong> <code>samples</code> has no default. The Fréchet distance falls as the sets grow, so values made with other counts do not compare. One board has one protocol, so other counts never share it.</li>
@@ -4133,6 +4381,69 @@ TysirAI 0.1.9 a run drew single samples and wrote neither field; score such a ru
 </li>
 </ol>
 <p>The metrics are computed by torchmetrics (extra <code>generate</code>), on the given features. They are the FID and the KID only with the features of the Inception network of those papers.</p>
+<h2 id="17-results-per-group-of-samples">17. Results per group of samples<a class="headerlink" href="#17-results-per-group-of-samples" title="Permanent link">&para;</a></h2>
+<p>One score for a whole dataset can hide a group on which the model fails, or a model that reads the
+hospital in the image and not the disease. <code>groups_by</code> gives the scores of each group:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">groups_by</span><span class="p">:</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">layer</span><span class="p">:</span><span class="w"> </span><span class="nv">hospital</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">layer</span><span class="p">:</span><span class="w"> </span><span class="nv">sex</span><span class="p p-Indicator">,</span><span class="nt"> values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">F</span><span class="p">:</span><span class="w"> </span><span class="nv">women</span><span class="p p-Indicator">,</span><span class="nt"> M</span><span class="p">:</span><span class="w"> </span><span class="nv">men</span><span class="p p-Indicator">}}</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">layer</span><span class="p">:</span><span class="w"> </span><span class="nv">age</span><span class="p p-Indicator">,</span><span class="nt"> edges</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">18</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">40</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">65</span><span class="p p-Indicator">]}</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">layer</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">hospital</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">sex</span><span class="p p-Indicator">]}</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="nt">min_group</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+</code></pre></div>
+<p><code>values</code> names the groups, and two values with one name are one group. <code>edges</code> splits a layer of
+numbers: <code>[18, 40, 65]</code> gives <code>&lt;18</code>, <code>18 to &lt;40</code>, <code>40 to &lt;65</code> and <code>&gt;=65</code>. A list of layers gives a
+group for each combination of their values, for example <code>north, F</code>. A value that has a comma or a
+quote itself is in quotes: <code>"Paris, North", F</code>. A sample without a value is in the group <code>unknown</code>,
+so every sample is counted; a value <code>unknown</code> in the data means the same and joins them.</p>
+<p><code>metrics.json</code> holds, for each dataset and each entry of <code>groups_by</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>groups</code></td>
+<td>Per group, the scores of a run on its samples alone, with the interval when the metrics have one. Also <code>samples</code> (all of them, answered or not), <code>small</code>, and <code>labels</code>: the samples of each class, or for multi-label metrics the positive samples of each class. <code>small</code> and <code>labels</code> do not count the samples that the prefix dropped (<code>not_found: drop</code>), since these are not scored.</td>
+</tr>
+<tr>
+<td><code>metric</code></td>
+<td>The primary metric, which the next three fields compare.</td>
+</tr>
+<tr>
+<td><code>worst</code></td>
+<td>The worst group and its value.</td>
+</tr>
+<tr>
+<td><code>gap</code></td>
+<td>The distance between the best and the worst group.</td>
+</tr>
+<tr>
+<td><code>mean</code></td>
+<td>The unweighted mean over the groups.</td>
+</tr>
+<tr>
+<td><code>left_out</code></td>
+<td>The groups that are not compared: those with fewer than <code>min_group</code> samples that count (see <code>small</code>), and those without a value of the primary metric.</td>
+</tr>
+</tbody>
+</table>
+<p>A metric that a group cannot have is <code>null</code>, never 0: a group with one class has no AUROC. When the
+labels of a group cannot be scored at all, <code>problem</code> says why.</p>
+<p>Read <code>mean</code> next to the score of the dataset. When the disease is common in one hospital and rare in
+another, a model that only recognises the hospital gets a high AUROC on all the images, and a low
+one inside each hospital. The gap also grows by chance with the number of groups and with small
+groups, so read the intervals before you call a group worse.</p>
+<p>Every dataset must have the layers. They are checked before the model runs. The predictions of the
+run keep the values of each sample (<code>layers</code>), which can be personal data (sex, age, race): they
+stay in the run store. A board publishes the scores per group, not the values of the samples.
+Use a layer with sensitive personal data (the ethnicity, or the sex or age of patients) in
+<code>groups_by</code> only when the dataset card marks it with <code>sensitive: true</code>. The code cannot know that an
+unmarked layer is sensitive, so it does not check this.</p>
+<p><code>by_layers</code> (Section 4) and <code>binary.by</code> (Section 11) are unchanged.</p>
 
 
 

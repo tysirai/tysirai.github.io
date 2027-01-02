@@ -1,0 +1,5482 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research framework: one model graph for training, evaluation, composition and leaderboards.">
+      
+      
+      
+        <link rel="canonical" href="https://tysirai.com/docs/changelog/0.1/">
+      
+      
+      
+      
+        <link rel="prev" href="../../packs/blink/dataset-licenses/">
+      
+      
+        <link rel="next" href="../0.0/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/logo.svg">
+      <meta name="generator" content="zensical-0.1.8">
+    
+    
+      
+        <title>Changelog: 0.1.x - TysirAI</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/tysirai-docs.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="TysirAI" class="md-header__button md-logo" aria-label="TysirAI" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="TysirAI">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TysirAI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Changelog: 0.1.x
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/tysirai/tysirai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tysirai/tysirai
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="TysirAI" class="md-nav__button md-logo" aria-label="TysirAI" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="TysirAI">
+
+    </a>
+    TysirAI
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tysirai/tysirai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tysirai/tysirai
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/using-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Using a published model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/your-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Open, divide and share a dataset
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Evaluation and runs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/explorer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prediction explorer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page and HTTP API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/image-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/other-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and datasets of other libraries
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/adding-a-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Adding a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/converting-checkpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Converting original checkpoints
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/pipelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pipelines
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/rebuild/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rebuild repositories
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/dtr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DTR configurations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/vlm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VLMs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Video nodes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/lidar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lidar scans
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  MCP server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Action
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment variables
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/graph-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The graph format (graph/1)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/model-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The list of layers, layers.json
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dataset-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dataset cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmarks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Protocols
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Metrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/taxonomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Taxonomy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/leaderboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Leaderboards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Paper tables
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fidelity sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Stability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dependencies and their licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Packs
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Packs
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../packs/str/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scene text recognition
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Scene text recognition
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/str/guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scene text recognition: guide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/str/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR models: measured results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/str/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STR dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../packs/age/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age estimation
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Age estimation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/age/guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Facial age estimation: guide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/age/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/age/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Age dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../packs/face/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Face
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Face
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/face/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Face detection results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/face/demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The face demo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../packs/voice/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Voice
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../packs/cxr/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Chest X-ray
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/cxr/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/cxr/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chest X-ray dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../packs/medvqa/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Medical VQA
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Medical VQA
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/medvqa/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Medical VQA results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/medvqa/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Medical VQA dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../packs/histo/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Histopathology
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Histopathology
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/histo/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Histopathology results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/histo/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Histopathology dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../packs/retina/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Retina
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/retina/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/retina/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Retina dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../packs/brain/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Brain MRI
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Brain MRI
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/brain/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Brain MRI results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/brain/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Brain MRI dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../packs/seg/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Skin lesion segmentation
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_10" id="__nav_5_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_10">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Skin lesion segmentation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/seg/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Skin lesion segmentation dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../packs/blink/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Blink
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_11" id="__nav_5_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Blink
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/blink/dataset-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Eye blink dataset licenses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Changelog
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.1.x
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.1.x
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#019-2026-12-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.9] - 2026-12-29
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.9] - 2026-12-29">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upgrade-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrade notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#018-2026-12-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.8] - 2026-12-28
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.8] - 2026-12-28">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upgrade-notes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrade notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Catalog
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#017-2026-12-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.7] - 2026-12-26
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.7] - 2026-12-26">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#catalog_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Catalog
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#016-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.6] - 2026-12-24
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.6] - 2026-12-24">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Removed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#catalog_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Catalog
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#015-2026-12-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.5] - 2026-12-22
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.5] - 2026-12-22">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#release-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Release test
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#014-2026-12-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.4] - 2026-12-21
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.4] - 2026-12-21">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#013-2026-12-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.3] - 2026-12-16
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.3] - 2026-12-16">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#012-2026-12-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.2] - 2026-12-13
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.2] - 2026-12-13">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#011-2026-12-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.1] - 2026-12-13
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.1] - 2026-12-13">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#010-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.0] - 2026-12-11
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.0] - 2026-12-11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.0.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#019-2026-12-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.9] - 2026-12-29
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.9] - 2026-12-29">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upgrade-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrade notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#018-2026-12-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.8] - 2026-12-28
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.8] - 2026-12-28">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upgrade-notes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrade notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Catalog
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#017-2026-12-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.7] - 2026-12-26
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.7] - 2026-12-26">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#catalog_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Catalog
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#016-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.6] - 2026-12-24
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.6] - 2026-12-24">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Removed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#catalog_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Catalog
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#015-2026-12-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.5] - 2026-12-22
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.5] - 2026-12-22">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#release-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Release test
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#014-2026-12-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.4] - 2026-12-21
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.4] - 2026-12-21">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#013-2026-12-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.3] - 2026-12-16
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.3] - 2026-12-16">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#012-2026-12-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.2] - 2026-12-13
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.2] - 2026-12-13">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#011-2026-12-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.1] - 2026-12-13
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.1] - 2026-12-13">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#010-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.0] - 2026-12-11
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.0] - 2026-12-11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="././" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Changelog
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/tysirai/tysirai/edit/main/docs/changelog/0.1.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
+    </a>
+  
+  
+
+
+<h1 id="changelog-01x">Changelog: 0.1.x<a class="headerlink" href="#changelog-01x" title="Permanent link">&para;</a></h1>
+<p>The changes of the 0.1.x series, moved here from <code>CHANGELOG.md</code> at v0.2.0.</p>
+<h2 id="019-2026-12-29">[0.1.9] - 2026-12-29<a class="headerlink" href="#019-2026-12-29" title="Permanent link">&para;</a></h2>
+<p>A release for generative models and lidar data: a recipe trains a flow matching or DDPM model, a
+command draws its samples, a protocol scores them, and dataset cards describe numeric arrays, lidar
+scans and their sensors. It also corrects many faults, most of them reported by ldb0071 with scripts
+that reproduce them.</p>
+<h3 id="upgrade-notes">Upgrade notes<a class="headerlink" href="#upgrade-notes" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Augmentation.</strong> <code>data.augment</code> draws a new change of each image in every epoch. Before, it drew
+  one for the whole training. <code>redraw: per_run</code> gives the old behavior, and a run that was started
+  before resumes with its own value (#998).</li>
+<li><strong>Intervals.</strong> The 95% interval of a run draws whole patients, slides or speakers when the dataset
+  card names them (#987, #1005), draws shared samples of averaged splits once (#1003), and is exact
+  for right or wrong answers (#1008). Most intervals become wider; the scores do not change.
+  Published boards get the new intervals at their next edition.</li>
+<li><code>pixel_precision</code> has version 2: an empty mask on an image with a lesion scores 0, not 1. Saved
+  runs keep their values (#979).</li>
+<li><code>tysirai compare</code> never gives a bootstrap p-value of 0, and warns when there are too few resamples
+  for the number of pairs (#978).</li>
+<li>A video with a rotation tag is turned in evaluation and training, as in pipelines. The id of a run
+  does not change, so a run saved before on such clips is given again: evaluate it in a new store.
+  The extra <code>video</code> needs PyAV 14.1 (#991).</li>
+<li>The FLOPs of models with attention or LSTM layers are higher, since these layers were counted as 0
+  before (#994).</li>
+<li>A key given twice in a protocol, a dataset card, a board or a recipe is an error (#997).</li>
+<li>A label that does not fit the loss stops a training before the first step, for every loss (#989).</li>
+<li><code>slots</code> in a <code>pairs/1</code> recipe whose model is not a graph file are refused. They were ignored
+  before, although <code>train.json</code> listed them (#990).</li>
+<li>A handwritten recipe with <code>adamw</code> and an <code>eps</code> now trains with this value. Before, it was ignored
+  without a message (#914).</li>
+<li><code>face.Align5</code> refuses a found face without landmarks. Before, it gave a black crop (#984).</li>
+<li>New core dependency: <code>regex</code> (#995).</li>
+</ul>
+<h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Generative models:</li>
+<li><code>objective</code> in a recipe trains a <code>flow_matching</code> or <code>ddpm</code> model, or one of a package (#928).
+    The linear schedule of DDPM ends in noise for any number of steps (#977).</li>
+<li><code>tysirai sample</code> draws samples, one seed each, and can be resumed and shared between machines
+    (#940). <code>--precision</code> draws in half precision (#982).</li>
+<li>Protocols with a <code>generation</code> section score sets of samples with <code>frechet</code> and <code>mmd</code> (#963).</li>
+<li>The extra <code>generate</code> installs the packages that these parts need.</li>
+<li>Numeric arrays and lidar scans:</li>
+<li>A dataset card describes arrays such as depth maps and spectrograms, with their unit and missing
+    value, for training and evaluation (#889). An evaluation on another unit or missing value than
+    that of the training is refused (#983).</li>
+<li>Lidar scans are a media type (#962), and a layer can name the <code>bits</code> of a stored label (#1001).</li>
+<li><code>lidar.ToRangeImage@1</code> and <code>lidar.FromRangeImage@1</code> convert scans to range images and back, with
+    the sensor described in the dataset card (#1011, #1017).</li>
+<li>Datasets:</li>
+<li>A copy can have a part of the sensors and labels of its card, and says what it is <code>without</code>
+    (#911).</li>
+<li><code>tysirai/catalog@v13</code> has cards for KITTI, KITTI-360, nuScenes and Waymo Open Perception. The
+    lidar values of KITTI and nuScenes are checked on real scans; those of KITTI-360 are nominal.</li>
+<li>The literature tables are <code>tysirai/literature@v3</code>.</li>
+<li>Training:</li>
+<li><code>--workers</code> reads the images ahead, with the same result (#967).</li>
+<li><code>ema</code> keeps a moving average of the weights (#969).</li>
+<li>Label smoothing (#973), Mixup and CutMix (#981), and <code>betas</code> and <code>eps</code> for Adam and AdamW (#914).</li>
+<li><code>no_decay</code> takes <code>model</code>, the weights that a model names itself, as in timm (#999).</li>
+<li><code>holdout_group: card</code> holds out whole patients when a probe chooses <code>C</code>. A probe that does not
+    use it on such a dataset gives a warning (#1002).</li>
+<li>Pipelines: <code>io.JSONL@2</code> splits only the inputs that <code>rows</code> names (#992).</li>
+<li>Boards: a filter by what the rows were trained on (#966), and a mark for a row that TysirAI trained
+  with one seed (#968).</li>
+<li>Text recognition: <code>str.WordParser@2</code> keeps an answer that is one word, such as <code>12:30</code> (#986).</li>
+<li>Model pages: the usage example loads a real sample (#980, #1004), and a page can show the output of
+  a run (#1007).</li>
+</ul>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>tysirai.load</code> reads the five published FLAIR models again, which v0.1.8 refused. The patterns of a
+  weight map have a time limit instead of a check of their form (#995).</li>
+<li>Windows:</li>
+<li>A training goes on, and a publish to a local store works, when another program holds a new file
+    open for a short time (#996).</li>
+<li>OpenCV models and gallery photos load from a path with letters such as <code>ë</code> (#985).</li>
+<li>A video keeps all its images when their size changes: they are scaled to fit the first size (#993).</li>
+<li>The text and VQA metrics compare predictions and labels in one Unicode form (#988).</li>
+<li><code>tysirai runs show</code> draws the boxes of a turned photo at the right place (#1000).</li>
+<li>The prediction files of a board have no value for an image without a found face (#975).</li>
+<li>An unknown address of the page of <code>tysirai ui</code> opens the catalog (#971).</li>
+</ul>
+<h2 id="018-2026-12-28">[0.1.8] - 2026-12-28<a class="headerlink" href="#018-2026-12-28" title="Permanent link">&para;</a></h2>
+<p>A release of research tools: runs can be compared and tested, a trained model can be swept,
+checked and resumed safely, and a board says what its rows were made with. It also gives each
+dataset one name, and corrects the faults found by the reviews of the framework.</p>
+<h3 id="upgrade-notes_1">Upgrade notes<a class="headerlink" href="#upgrade-notes_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Dataset names.</strong> A dataset has one card and one name, whatever the task: <code>UTKFace-Age</code> is now
+  <code>UTKFace</code>, <code>NIH-ChestXray14-Cls</code> is <code>NIH-ChestXray14</code> (26 cards, the list is <code>names.yaml</code> of the
+  catalog). An old name still finds its card, a copy scanned under an old name needs no new scan,
+  and saved runs stay valid (#893, #895, #899, #900).</li>
+<li><code>tysirai.load</code> returns the model in evaluation mode. Code that trains a loaded model further calls
+  <code>.train()</code> (#792).</li>
+<li>A row with known test overlap is shown on a board and not ranked (#841), and the rank groups come
+  from one test over all pairs of rows (#837). Published snapshots do not change.</li>
+<li>A missing answer is the worst answer for its sample in the quadratic kappa and in AUROC (#849).
+  Runs that answered every sample keep their values.</li>
+<li>Images with more than 8 bits per channel, and masks that would be read as empty, are refused
+  (#850).</li>
+<li>A recipe whose validation split is scored by a protocol of the catalog is refused, unless it sets
+  <code>data.val_on_test: true</code> (#896).</li>
+<li>A job of the HTTP API refuses <code>trust_code: true</code> (#791).</li>
+<li>A camera or a stream that stops before <code>limit</code> ends <code>tysirai run</code> with exit code 1 (#852).</li>
+</ul>
+<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Comparison and scoring of runs:</li>
+<li><code>tysirai compare</code> gives paired differences, intervals and tests between runs (#713), and the
+    versions and settings that differ between them (#742).</li>
+<li><code>tysirai score</code> scores a prediction file made outside TysirAI on a protocol (#714).</li>
+<li>Calibration metrics <code>ece</code> and <code>brier</code>, and <code>tysirai runs score</code> (#711).</li>
+<li><code>tysirai runs list</code> filters by dataset, model and protocol, and finds the runs whose dataset card
+    changed (#743).</li>
+<li><code>tysirai search</code> lists the protocols of a dataset and the boards that rank on them (#910).</li>
+<li>Training:</li>
+<li><code>tysirai sweep</code> trains a grid of configurations, and <code>tysirai train --set</code> changes a field of a
+    recipe (#727). A failure that cannot pass is not tried again (#745).</li>
+<li><code>--check</code> for <code>tysirai train</code> and <code>tysirai evaluate</code> finds the problems before a long run (#748).</li>
+<li>LoRA adapters through <code>peft</code> (extra <code>peft</code>, #731).</li>
+<li>Parameter groups, layer decay and weights without decay (#898), and <code>order: pair</code>, which draws
+    the order of an epoch from the seed and the epoch (#874).</li>
+<li>A checkpoint of the current step on SIGTERM and SIGHUP (#751), which a sweep passes on to its
+    trainings (#753).</li>
+<li><code>tysirai evaluate-checkpoints</code>, and the evaluation of one checkpoint by its folder (#749).</li>
+<li>Each attempt keeps its end state and its error (#744).</li>
+<li>Data:</li>
+<li><code>tysirai data make</code> writes a dataset from its official files, with an optional maker in the card;
+    the first one is that of CIFAR-10 (#867, #871).</li>
+<li><code>tysirai data overlap</code> searches the images of one split in another (#870), and the leak check
+    reads the reviewed reports beside a dataset card (#897).</li>
+<li><code>tysirai data scan --verify</code> hashes every file again (#796).</li>
+<li><code>clusters.tsv</code> beside a card groups the samples of one slide or image (#840), and
+    <code>evidence.yaml</code> records the license terms that were read (#747).</li>
+<li>Export: an exported ONNX or TensorFlow Lite file is evaluated on a protocol (#864), and ONNX files
+  are written in fp16 and int8 with a measured cost (#875).</li>
+<li>Models:</li>
+<li>Two classical age models: texture histograms with a linear SVR, <code>texture.Histograms@1</code> and
+    <code>reg.LinearSVR@1</code> (#709, #710, #712), on the age board since snapshot <code>2026.3</code> (#715). Their
+    cards name the parts of the datasets they were trained on (#912).</li>
+<li>Three linear probes on the official NIH ChestX-ray14 split (#890), on the chest X-ray board since
+    edition <code>2026.4</code> (#902).</li>
+<li>The probes of the five folds of the Figshare brain dataset (#843), and their board and Space tab
+    (#846).</li>
+<li>An image classification guide with a timm ResNet-18 on CIFAR-10 (#730).</li>
+<li><code>str.ImageProcessor@2</code> gives the pixels in the dtype of the model, for half precision (#799).</li>
+<li>Boards: a row of one model per protocol, for the folds of one dataset (#842), and <code>made_with</code>, the
+  versions, device and precision of the runs of a row (#830).</li>
+<li>Model cards record the comparison of a port with the original code (#863), which
+  <code>tysirai models check</code> prints (#872); a weekly CI job makes it for the chest X-ray ports (#861).</li>
+<li>Metric cards have the formula in LaTeX and its symbols (#851), shown in the documentation (#857).</li>
+<li><code>tysirai benchmark-latency</code> times image classification models, with a batch size and the throughput
+  (#706).</li>
+<li>The answers of a VLM cut by the token limit are recorded and counted (<code>vlm.External@2</code>, #855).</li>
+<li><code>publishers</code> in <code>config.yaml</code> limits the organizations that <code>hf://</code> addresses load from (#800).</li>
+<li>Records: the code of trainings and the full package list (#707), and the sources of the outside
+  packages of a run (#746).</li>
+</ul>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The literature tables are read from a pinned and checked version (#877).</li>
+<li>A pinned model in the cache is loaded without asking the Hub (#859).</li>
+<li>The next training batch is read in a thread while the step runs (#868), and a copy of many files is
+  scanned with several threads (#873).</li>
+<li>A dataset is scored from its predictions file, not from a list in memory (#726).</li>
+<li>The cached catalog is checked against its checksums, and a run records its revision (#795).</li>
+<li>The ports of each node are checked during an evaluation (#831).</li>
+<li><code>tysirai validate</code> checks the types of the arguments, names a node that cannot be built, and takes
+  <code>--shape</code> (#804).</li>
+<li><code>main</code> has a development version between two releases (#823).</li>
+<li>New editions of eight boards with the new rules (#858).</li>
+<li>Docs: the installation on a cluster (#708), the losses of a recipe and the plugin template (#716),
+  TF32 and rebuild models on the fidelity page (#702, #704), the selection by MAE in the age guide
+  (#703), eight corrections (#813), the gap of the XRV DenseNet-121 to its upstream number (#882), the
+  input sizes of the retina encoders with a control run (#892), MedGemma with all six orders of the
+  options (#884), and the Figshare probes with five seeds (#906).</li>
+<li>README: the contributors of all repositories (#829).</li>
+<li>CI and tests: the zoo job caches the files of GitHub only (#905), unit tests write nothing into the
+  caches of the user (#805), a fixed Brier reference for scikit-learn 1.5 (#741), and no CPU bfloat16
+  case on Windows (#834). zensical 0.1.8 (#845).</li>
+</ul>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Security: the token guard of <code>tysirai api</code> could be passed with a crafted <code>Host</code> header on Starlette
+  before 1.0.1 (#791). Credentials of an address are hidden in error texts (#722). A weight map
+  refuses a pattern that could run forever (#797).</li>
+<li>Evaluation:</li>
+<li>The weights are hashed at each call, so a stored run of older weights is not returned (#793).</li>
+<li>An interrupted run makes its predictions again when the code changed (#854).</li>
+<li>Group averages count missing answers in their weights (#725).</li>
+<li>The leak check sees the splits that chose a model, also for probes and pairs (#798).</li>
+<li>Predictions with a Unicode line separator are read back (#844).</li>
+<li>Boards accept the runs made before a dataset card had a cluster (#901).</li>
+<li>Training:</li>
+<li><code>--resume</code> goes back a checkpoint only when the newest one is damaged (#814, #856).</li>
+<li>Class labels are checked in full by <code>--check</code> and at the first step (#802).</li>
+<li>A sweep reports a complete run of another recipe (#794), refuses a value given twice (#844), and
+    reads <code>1e-05</code> as a number (#835).</li>
+<li><code>probe/1</code> gives no weight to a constant feature (#848) and keeps the numbers of v0.1.7 (#903).</li>
+<li>Video: frames have their real time (<code>io.Video@3</code>, <code>io.VideoWriter@2</code>, <code>face.DemoVideo@2</code>, #866).</li>
+<li>Stream and serve: a batch with items of several shapes runs once per shape (#869), and a link joined
+  to a batch is sized from the batch (#860).</li>
+<li>MCP: a local model is loaded again when its files change, and the last 8 models are kept (#862).</li>
+<li>SIGTERM and SIGHUP run the cleanup of a command (#729, #750), and the API of <code>tysirai ui</code> stops when
+  the UI process is killed (#723).</li>
+<li>Files are read as written: a UTF-8 byte order mark (#719, #835), and a key given twice is refused in
+  a graph, a recipe and a sweep (#801, #835).</li>
+<li>Clearer errors: typos, missing extras, <code>--check</code> without network, out of memory (#801), a count
+  below 1 (#718), and the suggested model names (#720).</li>
+<li><code>tysirai describe</code> and <code>render</code> take a stack that <code>validate</code> accepts (#724), <code>data list</code> does not
+  count a copy whose folder is gone (#721), and any name prints to a redirected output on Windows
+  (#848).</li>
+<li>The API keeps the token file of a server that already runs on the port (#844).</li>
+<li>The GitHub Action installs the CUDA build of PyTorch when the device is not a CPU (#803).</li>
+</ul>
+<h3 id="catalog">Catalog<a class="headerlink" href="#catalog" title="Permanent link">&para;</a></h3>
+<ul>
+<li>This release pins <code>tysirai/catalog@v12</code> (tysirai/catalog#52 to #64): one name per dataset with
+  <code>names.yaml</code>, the CIFAR boards, the five-fold brain board, the rows of the classical age models and
+  of the chest X-ray probes, the manifests of FG-NET, APPA-REAL and UTKFace, the cluster files of
+  PatchCamelyon, VQA-RAD and SLAKE, the maker of CIFAR-10, and the first license evidence.</li>
+<li>The literature tables are <code>tysirai/literature@v2</code>, with the new dataset names.</li>
+</ul>
+<h2 id="017-2026-12-26">[0.1.7] - 2026-12-26<a class="headerlink" href="#017-2026-12-26" title="Permanent link">&para;</a></h2>
+<p>A release of the brain MRI topic, of the Design tab of <code>tysirai ui</code>, of search from the command
+line and of the fixes found by the review of the framework of 2026-12-23.</p>
+<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Brain MRI pack (#587, #589, #590, #594, #595, #597, #622, #623, #647, #655, #670, #691;
+  <a href="../../packs/brain/">brain MRI</a>): the tumor type (meningioma, glioma, pituitary tumor) of
+  2D slices.</li>
+<li>Datasets: the Figshare brain tumor dataset, laid out by patient (label reader
+    <code>brain.figshare</code>, extra <code>matlab</code>), and BDNeuro-MRI without the slices it shares with Figshare
+    (reader <code>brain.bdneuro</code>, <code>scripts/brain_bdneuro.py</code>). 4,742 of the 5,154 tumor images of
+    BDNeuro-MRI are Figshare slices, often mirrored, rotated or with another contrast.</li>
+<li>Models: linear probes of six encoders (DINOv2-ViT-L, ViT-L-IN21k, RAD-DINO, BiomedCLIP,
+    RadImageNet ResNet-50, MedSigLIP-448), zero-shot BiomedCLIP and MedSigLIP, and MedGemma 4B
+    zero-shot. New nodes: <code>brain.ResNetEncoder@1</code>, <code>brain.HubSigLIPVision@1</code>.</li>
+<li>Two boards, <code>brain-figshare</code> (fold 1, snapshot <code>2026.3</code>) and the external test
+    <code>brain-bdneuro</code> (snapshot <code>2026.1</code>), shown by one Space (#640, #649, #650, #675).</li>
+<li>The five-fold mean of the probes, from published fold protocols.</li>
+<li>Multiple-choice scoring of a VLM (#647): <code>vlm.ChoiceScore@1</code> lists the classes as lettered
+  options and gives the probability of each class from the log-probabilities of its letter; no
+  text is generated.</li>
+<li>Design tab of <code>tysirai ui</code> (#663, #665, #668, #671, #673, #674, #676; TYSIR decisions 81 to
+  84): a canvas that writes <code>graph/1</code> documents.</li>
+<li>Combine published models and registered nodes into a stack, checked after each change.</li>
+<li>Draw a new model and train it.</li>
+<li>Save a part of a graph as a module with versions (<code>module://NAME@vN</code>).</li>
+<li>Set the size and dtype of each input.</li>
+<li>New nodes <code>cls.ImagePreprocess@1</code>, <code>cls.TimmBackbone@1</code> and <code>cls.TimmClassifier@1</code> (#668),
+    and <code>cls.HubTimmClassifier@1</code>, a timm classifier with pinned Hub weights (#690).</li>
+<li><code>tysirai validate</code> checks a stack by inlining the graphs of its components (#663).</li>
+<li><code>tysirai search WORDS</code> finds models, datasets, protocols and boards in the catalogs, and
+  <code>tysirai literature [TOPIC]</code> shows the results that papers report (#678).</li>
+<li><code>tysirai report SPEC --out DIR</code> writes the LaTeX tables of a paper from its runs
+  (<code>report/1</code>, #648); the STR tables give each family its own tables (#651).</li>
+<li>Protocols name the fold of their benchmark (<code>fold</code> in a dataset entry, #679), so a protocol can
+  test any fold of a cross-validation benchmark. A protocol without the field keeps its hash.</li>
+<li>Protocols are searched in the extra catalogs before the core catalog (#637), and search lists
+  them (#644).</li>
+<li><code>tysirai train</code> writes <code>training.json</code> beside the model, the training splits that the leak
+  check reads for a model without a card (#639, TYSIR decision 80).</li>
+<li>A resumed run records each attempt (<code>attempts.json</code>, #620).</li>
+<li>A <code>rebuild</code> model whose original files are on Hugging Face at a full commit is rebuilt at the
+  first <code>tysirai.load</code> or <code>tysirai evaluate</code>, with the SHA-256 checks of <code>tysirai models rebuild</code>
+  (#694); <code>tysirai models check</code> uses the same weights (#700).</li>
+<li>Spaces: the address names the board and the edition shown (#614).</li>
+<li>Docs: guide pages for facial age estimation (#612) and scene text recognition (#615).</li>
+<li>CI: a weekly job for the tests that read real pinned files (#611).</li>
+</ul>
+<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The training data of the model is checked before a shard claims the run, and every dataset of
+  a protocol before the first one is predicted (#653).</li>
+<li>A board refuses a primary metric without a metric card, which it ranked as higher is better
+  (#619).</li>
+<li>MCP: <code>validate</code>, <code>evaluate</code> and <code>export</code> go through the service layer (#616), and <code>describe</code>
+  marks card texts as data (#602).</li>
+<li>Layering: the framework imports no pack; <code>Triplets</code> moved to <code>tysirai.train.pairs</code> and is still
+  exported by the voice pack (#617).</li>
+<li>STR: one forward pass per batch of images of mixed sizes (#599).</li>
+<li>The chest X-ray board resamples whole patients from snapshot <code>2026.3</code> on (#610).</li>
+<li>The <code>tysirai ui</code> page and the documentation take the colors, fonts and icons of the shared style
+  (#585, #588, #591), and a pre-commit hook checks the colors of the pages (#596).</li>
+<li>Request forms list every board and ask for the task (#654).</li>
+<li>Docs: the age results at snapshot <code>2026.2</code> (#613), the unknown VLM test overlap of the age and
+  STR boards (#605), the quickstart loads a real model (#608), CONTRIBUTING links the model and
+  dataset card steps (#603), the README says how to ask for the removal of hosted weights (#607),
+  the pins of the action and the wheel follow the version (#604), the age Space links to the
+  literature tables (#598).</li>
+<li>CI: the zoo job has 25 minutes (#664). <code>types-pyyaml</code> 6.0.12.20261223 (#667).</li>
+</ul>
+<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A literature filter without a topic is refused by the service, the MCP tool and the HTTP API
+  (<code>400</code>); before, the filter was ignored (#681). A topic without the asked dataset gives a hint
+  (#593).</li>
+<li>A model of another organization says why it is not found (#645); a path given as a model name
+  says how to write a folder, an unknown input type names the closest type, and the help of
+  <code>--stop-after</code> and of exact resume is clearer (#634).</li>
+<li>The Hub host asks once more before a repository is reported missing, and names the token in the
+  miss (#636); <code>fetch_pinned</code> asks a busy server again (#606).</li>
+<li>A catalog that cannot be fetched is a plain error, not a traceback (#609).</li>
+<li>A detection or a trial score that is not finite is a failure (#600).</li>
+<li>Multi-GPU training prints the model folder once (#635); <code>tysirai runs list</code> shows a model read
+  from a folder as <code>local model</code> (#638).</li>
+<li>Serve benchmark waits for the warm-up; the sdist includes are anchored at the root (#601).</li>
+<li>Tests: WIDER FACE AP against a plain-loop reference of the original evaluation (#618).</li>
+<li>Windows: <code>import tysirai</code> waits for pending GPU work at the exit, so a process on the ROCm
+  build of PyTorch ends (#692).</li>
+</ul>
+<h3 id="catalog_1">Catalog<a class="headerlink" href="#catalog_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>This release pins <code>tysirai/catalog@v11</code> (tysirai/catalog#44 to #51, #693): the brain boards and
+  their rows, the BDNeuro-MRI card variant <code>without-figshare</code> and <code>brain/bdneuro@v1</code>,
+  <code>brain/figshare-fold2@v1</code> to <code>fold5@v1</code>, the ImageNet-1K, CIFAR-10 and CIFAR-100 cards and
+  protocols, and the actions of its CI pinned by commit.</li>
+</ul>
+<h2 id="016-2026-12-24">[0.1.6] - 2026-12-24<a class="headerlink" href="#016-2026-12-24" title="Permanent link">&para;</a></h2>
+<p>A release of fixes, of the service layer, of the retina topic and of the second edition of the
+age board. It follows the review of the framework of 2026-12-23.</p>
+<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Service layer (#497, #499, TYSIR decision 62): <code>tysirai.service</code> holds the logic of every
+  command; the CLI, the MCP server and the HTTP API call it.</li>
+<li>HTTP API and page (#500, #502, <a href="../../guides/ui/">UI and HTTP API</a>): <code>tysirai api</code> serves the service
+  functions on FastAPI with a token (extra <code>api</code>); <code>tysirai ui</code> opens a page that reads the
+  catalog, boards, runs, datasets, literature and jobs from it. Long commands run as jobs in
+  their own process, with state, log and cancel (<code>--max-jobs</code>).</li>
+<li>Metric cards (#498, #501, #506, #509, #511, #523): every metric has a card (<code>metric/1</code>) with its
+  unit and range; protocols and boards read them; a dataset is scored through the scorer of its
+  family; a run records the card version of each metric (<code>metric_cards</code>), and a board refuses
+  runs scored with different versions of a card (#537). A verification dataset is scored through
+  the same table by family (#541).</li>
+<li>Scorers of a pack (#572, closes #485): a metric card can name a scorer of a pack
+  (<code>scorer: package.module:function</code>), which returns one value per record; the age pack's
+  epsilon-error moved there. A run scored before a card version that only adds missing-answer
+  rules counts as the new version at full coverage (#569).</li>
+<li>Runs record more (#519, #520, #522): the code of every shard (commit, dirty), the settings of
+  each shard, the terms of each dataset read, a leak check per training dataset
+  (<code>checked</code> or <code>unknown</code> with reasons), and the hash of the weights loaded by <code>tysirai.load</code>.</li>
+<li>Evaluation progress (#464): progress lines, and batches saved as they are made; a rerun resumes.</li>
+<li>Dataset governance (#519): a withdrawn dataset is refused unless allowed
+  (<code>--allow-withdrawn</code>), a deprecated one gives a warning; the trainer checks before it writes.</li>
+<li><code>val_on_test</code> in recipes and probes (#520): a validation split that is a test part of a
+  benchmark is refused unless set.</li>
+<li>Board statistics (#560): a dataset card can name a cluster (<code>samples.cluster</code>: patient, subject,
+  slide or image, and a pattern on the sample id); intervals and rank groups then resample whole
+  clusters. <code>board.json</code> gives the unit of resampling of each dataset and says that no
+  multiple-comparison correction is applied; each row gives its coverage (answered and total).
+  On NIH ChestX-ray14 a patient bootstrap gives intervals about 1.4 times wider (#473). The
+  cards and boards adopt it in a later catalog version and edition.</li>
+<li>Missing answers and multiple comparisons on boards (#568, decision 64): a missing answer is
+  scored as its card says (<code>wrong</code> for accuracy-type metrics, <code>lowest</code> for AUROC, AP, EER and
+  TAR@FAR, <code>excluded</code> for MAE and epsilon error; these cards are now version 2); a row below 95%
+  coverage of a dataset is shown unranked; rank groups use Holm's correction at a family-wise
+  level of 5%.</li>
+<li>A run scored before version 2 of a card counts as version 2 on a protocol where it answered every
+  sample, when that version changed only the treatment of missing answers (card field
+  <code>same_when_answered</code>, #569). The published chest X-ray, histopathology, medical VQA and blink
+  runs stay valid; a run with a missing answer is refused and named.</li>
+<li>Runs record the version of every installed direct dependency (#552).</li>
+<li>Hashed sample ids (#566): a board specification can set <code>sample_ids: sha256</code>, so its published
+  predictions carry the SHA-256 of <code>&lt;card name&gt;/&lt;sample id&gt;</code>; <code>python -m tysirai.packs.age.ids</code>
+  gives the ids of a local copy. The age board adopts it in its next edition.</li>
+<li>Age board (#564): the page shows the MAE of each age group per dataset (from the published
+  results); a protocol can name card layers (<code>by_layers</code>, such as gender and race) whose values
+  the run records and scores.</li>
+<li>Training on several GPUs and machines (#574, closes #395 and #426): <code>tysirai train</code> under
+  <code>accelerate launch</code> with FSDP2 shards weights, gradients and optimizer state, writes whole
+  checkpoints and resumes exactly (1000 of 1000 steps equal after a kill on 2 GPUs); two
+  accelerate nodes give the steps of two processes on one machine. Runs on separate hosts are not
+  tested yet.</li>
+<li>Feature cache in training (#570): a recipe can <code>freeze</code> its first nodes; their outputs are
+  computed once per row and cached on disk (5.4 times faster on a CPU test).</li>
+<li>Per-sample views (#571): the VQA and single-label boards write <code>samples.json</code> (the hardest
+  samples, errors by type, confusion matrices), shown in a Samples tab of the Spaces; a sample is
+  listed only when the shown answers cannot give its label away.</li>
+<li>Retina datasets (#573, catalog #32, closes #399): IDRiD (retinopathy and macular edema
+  grades) and RFMiD (release B, 28 labels) with cards, manifests, benchmarks, four protocols,
+  label readers, the pack page and its license page. The IDRiD card lists six pairs of
+  identical images, one of them across the train and test split.</li>
+<li>Retina probes (#576, closes #400): linear probes of six encoders (RETFound MAE and DINOv2,
+  FLAIR, UrFound, DINOv2 and an ImageNet ViT) on the four retina protocols, with results on the
+  pack page. <code>probe/1</code> can select by <code>quadratic_kappa</code> and <code>auroc</code>; the feature cache handles
+  batches of images of different sizes.</li>
+<li>Retina boards (#577, catalog #34, closes #401): four boards (IDRiD retinopathy and macular
+  edema grades, RFMiD 28 labels and disease risk), a static Space, a results page and the probe
+  staging script; snapshot <code>2026.1</code> on the Hub with 24 probes (links in the docs, #581).</li>
+<li>CITATION.cff names the released version and its date, checked by a test (#578).</li>
+<li>The default catalog is pinned to the version published with the release (<code>tysirai/catalog@v10</code>,
+  #580, #582), so a newer catalog with fields this release does not read never reaches its users;
+  <code>catalog: tysirai/catalog</code> follows the latest version. <code>scripts/catalog_check.py</code> checks the
+  pinned version.</li>
+<li>Tests (#539): a snapshot of the public names that 1.0 freezes, tests for the refusals that had
+  none, and a CI job for the extras (audio, ui, mlflow, tflite, monitor).</li>
+<li>Release checks (#535, #536): <code>scripts/catalog_check.py</code> compares the published catalog with the
+  submodule; the release workflow installs the wheel and requires a green CI run of main on the
+  tagged commit; a release checklist in <code>CONTRIBUTING.md</code>.</li>
+<li>Tests: an independent oracle for the WIDER FACE AP (#556).</li>
+<li>Docs: every extra on the installation page, and front pages that name every pack (#551);
+  environment variables (#505), dependencies and their licenses (#508), a first evaluation
+  that runs on a CPU and how to work offline (#540), links from the pack pages to
+  tysirai/examples (#510), a README in <code>examples/</code> that points to tysirai/examples (#483), three
+  fixes from the review of the v0.1.5 website (#467), the topic of the literature tool named by
+  its task id in the examples (#575), and the age board page saying that the sample ids of
+  snapshot 2026.1 are file names that hold labels (#557).</li>
+<li>Retina: two baselines without retina data, DINOv2 ViT-L/14 and ImageNet ViT-L/16 (#468).</li>
+</ul>
+<h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>CLI (#558): <code>-h</code> is <code>--help</code>; an unknown <code>--device</code> stops before any work; a misspelled
+  node type or protocol gets close names; <code>doctor</code> runs without a stack and prints the versions;
+  a node argument that the constructor does not take fails validation; <code>render --out</code>;
+  <code>evaluate</code> prints each metric in the unit of its card (<code>hd95</code> and <code>quadratic_kappa</code> are no
+  longer multiplied by 100).</li>
+<li>Models (#567): a misspelled model name gets up to three close names of the namespace (listed
+  only on that error); a name that differs only in case uses the cached folder of the model.</li>
+<li><strong><code>GraphModel.from_pretrained</code> defaults to <code>trust_code=False</code></strong> (#516), as <code>tysirai.load</code>,
+  <code>build</code>, <code>evaluate</code> and <code>train</code> already did; <code>validate</code>, <code>describe</code> and <code>render</code> (CLI, service,
+  HTTP) refuse a graph that names unregistered code unless <code>--trust-code</code> is given.</li>
+<li><strong>Boards</strong> (#520, #522): <code>test_overlap</code> is <code>null</code> when the overlap cannot be decided (a training
+  dataset of another name, or an unknown leak check), <code>false</code> only when every training dataset is
+  a declared part of the tested version. A board refuses a run whose weights differ from the
+  published ones, a run made from a dirty checkout, and rows that read different copies of one
+  dataset (for every kind of protocol).</li>
+<li>Protocols are checked before a run starts (#520); the statistics of a board follow the family of
+  its protocol (#511).</li>
+<li>Dependency floors (#533): torch 2.6 (pickle checkpoints load from there; below 2.10 they load
+  with a warning that names CVE-2026-24747), pillow 13.0, fsspec 2026.6, onnx 1.22, mlflow 3.18,
+  datasets 5.0.1, accelerate 1.15, filelock 4.3, typer 0.16, onnxscript 0.7 (<code>onnx</code>, <code>tflite</code>), safetensors 0.8, torchvision 0.23,
+  torchaudio 2.6, scikit-image 0.25. No locked version changes.</li>
+<li>Evaluation (#559): the weights hash is kept on the model until a weight changes, the check of
+  a run folder is kept within a process, and the next batch is read while the model runs (256
+  JPEG images on a CPU: 1.75 s to 0.96 s).</li>
+<li>CI (#555): a weekly job runs the unit tests on the lowest direct versions.</li>
+<li>Locked versions (#565): torch 2.16, huggingface-hub 2.8, transformers 5.27.1 and 14 others;
+  supervision stays at 0.30 (0.34 removed <code>ByteTrack</code>). A checkpoint in the format of torch
+  before 1.6 loads on torch 2.16 through the restricted unpickler of torch. The Hub host asks for
+  the version tags of a repository once per download instead of twice.</li>
+<li>The board build checks every field of a run record that it reads, and names the field of a
+  run it skips (#563); the run explorer takes the kind of a metric from its card.</li>
+<li>HD95 is computed with scipy; the <code>seg</code> extra no longer installs MedPy (GPL-3.0) (#512).</li>
+<li>Catalog and registry lookups read one card and resolve each copy root once (#534).</li>
+<li>The Hugging Face publisher leaves <code>.gitattributes</code> to the Hub (#535).</li>
+<li>CI (#513, #536): zoo cache key, Python 3.12, a coverage floor, a pinned DCO checkout; runs of
+  main are no longer cancelled.</li>
+<li>Board Spaces take their colors and base styles from the shared style of tysirai.com (#579);
+  without it a page still works, unstyled in part.</li>
+<li>Dependabot watches the Python dependencies of <code>uv.lock</code> (#489); soupsieve is updated (#504).</li>
+</ul>
+<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A board whose two rows share no scored sample on a dataset stops with an error that names the
+  rows and the dataset (#560).</li>
+<li>The face extra stays on OpenCV 5 in the lock, with a test: the face crops differ between
+  OpenCV 4.14 and 5.1 (#553).</li>
+<li>Training tests the loss before the optimizer step and never saves weights that are not finite
+  (#515).</li>
+<li>The executor releases a value after its last reader; <code>serve</code> runs the model in eval mode and
+  checks the inputs of a request (#514).</li>
+<li>The HTTP API (#532): <code>/docs</code> and <code>/redoc</code> are gone (they loaded scripts from a CDN), and the
+  schema is at <code>/api/openapi.json</code>, behind the token; a body without <code>Content-Length</code> is refused
+  (411); <code>tysirai ui</code> opens the host it checked (<code>127.0.0.1</code>); the token file is created
+  restricted to the user. MCP refuses a network path (<code>\\host\share</code>) by its text, before
+  resolving it.</li>
+<li>A FLOP count of 0 is not kept in the complexity cache (#533).</li>
+<li>Windows: <code>job.json</code> is read again while another process replaces it (#521).</li>
+<li>
+<p>Small fixes (#538): the dataset license pages say where TysirAI hosts data, public text no longer
+  cites the design documents, the Space tabs wrap on phones, the rows of the <code>tysirai ui</code> page
+  work with the keyboard.</p>
+</li>
+<li>
+<p>Age labels and <code>make_manifest.py --assign</code> match a release name that differs from the split
+  files in case, spaces or a broken JPEG suffix (<code>24_0_1_20170116220224657 .jpg</code> and
+  <code>44_1_4_20170116235150272.pg</code> of UTKFace): all 24,107 images of the UTKFace split files now
+  get a split and a label (#554, #562).</p>
+</li>
+</ul>
+<h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>LOWER_IS_BETTER</code> of the board specification: the direction of a metric comes from its card
+  (#501).</li>
+<li>61 modules that held only a docstring, and the empty extras (#518).</li>
+</ul>
+<h3 id="catalog_2">Catalog<a class="headerlink" href="#catalog_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>tysirai/catalog@v7</code> on the Hub: the chest X-ray, medical VQA, histopathology and blink
+  protocols and boards are now reachable from a PyPI install (v6 stays published, but its manifest
+  does not match the <code>.gitattributes</code> the Hub wrote, so it fails its check; use v7 or later).</li>
+<li>The CACD card says that the file names hold the age and the name of the person (catalog #31).</li>
+<li>Age board edition 2 (catalog #38, closes #473, #542, #543, #544): subject clusters on the
+  FG-NET, CACD and AgeDB cards, so their intervals resample whole people; <code>age/utkface@v2</code> and
+  <code>age/appa-real@v2</code> with the MAE by gender and race (<code>age/agedb@v2</code> by gender); the age board on
+  the v2 protocols with hashed sample ids. All rows were run again on the official releases,
+  which also scores the two UTKFace images of folder 3 left out of snapshot <code>2026.1</code>
+  (snapshot <code>2026.2</code> of the board, docs and Space #582).</li>
+</ul>
+<h2 id="015-2026-12-22">[0.1.5] - 2026-12-22<a class="headerlink" href="#015-2026-12-22" title="Permanent link">&para;</a></h2>
+<p>A finishing release (TYSIR decision 58): no new topic. Chest X-ray and medical VQA are finished,
+the documentation is grouped per pack, and the decisions on stability and contributions are public.</p>
+<h3 id="added_4">Added<a class="headerlink" href="#added_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Medical VQA board and Space (#421, #433, #435, #440, <a href="../../packs/medvqa/results/">medical VQA results</a>):
+  the boards <code>medvqa-vqa-rad</code> and <code>medvqa-slake</code>, snapshot <code>2026.1</code>, with the five VLMs zero-shot;
+  the Space tysirai/Medical-VQA-Leaderboard shows both boards. The model-index of the five models
+  holds the scores of both boards, and the Hub collection "TysirAI medical VQA" holds the Space,
+  the results, the models and the cards of VQA-RAD and SLAKE.</li>
+<li>Chest X-ray board snapshot <code>2026.2</code> (#407, #408, <a href="../../packs/cxr/results/">chest X-ray results</a>):
+  <code>RAD-DINO-NIH-CXR@v2</code>, whose v2 cards list NIH ChestX-ray14 among the pretraining data, so its
+  row marks the training overlap. The zero-shot VLM table of the chest X-ray page has the
+  LLaVA-NeXT-Mistral-7B row, mean AUROC 0.540, run on an NVIDIA A100 (#392, #466).</li>
+<li>Retina pack, encoder nodes (#405): <code>retina.FLAIRPreprocess@1</code>, <code>retina.FLAIRVision@1</code> and
+  <code>retina.RETFound@1</code>, and the task <code>medical/retina/embedding</code>. The probes follow with the datasets
+  (#399, v0.1.6).</li>
+<li>Documentation grouped by section and by pack, with redirects from the old addresses (#417,
+  #439, #441): every pack has its page, its results page where it has a board, and its dataset
+  licenses page; the licenses pages of the medical and blink packs are written from the cards by
+  <code>scripts/dataset_licenses.py</code>, checked in CI.</li>
+<li>Stability of the packs and what 1.0 freezes (#413, <a href="../../reference/stability/">stability</a>, Sections 5
+  and 6); the README states the common format and when a model is reimplemented (#415).</li>
+<li>Contributions under the DCO, checked in CI, and owners per pack in CODEOWNERS (#414).</li>
+<li>A board spread over several machines (<a href="../../guides/evaluation/">evaluation</a>, Section 3, #438).</li>
+<li>Prediction explorer (#424, #444, <a href="../../guides/explorer/">prediction explorer</a>): <code>tysirai runs show
+  RUN [--compare RUN2]</code> opens the samples of a run in the FiftyOne app, with labels, predictions and
+  per-sample metric values, from the local copy of each dataset; <code>--remote</code> serves it on a GPU server
+  for an SSH tunnel. Extra <code>ui</code>; with <code>face</code>, pip installs OpenCV 4 (#447, #453).</li>
+<li>Sharded evaluation (#431, #443, #446): <code>tysirai evaluate ... --shard I/N</code>, one process per GPU;
+  the last shard completes the run, the same run as one made in one piece. On several machines,
+  <code>tysirai runs merge</code> also copies the finished shard files of another store.</li>
+<li>Training curves in MLflow (#427, #448, <a href="../../guides/training/">training</a>, Section 3.2):
+  <code>tysirai train --track mlflow</code> logs the recipe, the loss and learning rate per step and the
+  validation scores per epoch, to a tracking server or to a local database; a resume goes on in
+  the same MLflow run. Extra <code>mlflow</code>; with it, the lock keeps <code>python-dateutil</code> below 3.</li>
+<li>Samples tab on the STR board Space (#423, #451): how many of the 30 ranked models read each
+  sample, the samples that no model reads with each model's reading, and the errors of each model
+  by type, from <code>samples.json</code> of the results dataset (<code>scripts/sample_views.py</code>); no label and no
+  image is shown.</li>
+<li>STR demo in the browser (#423, #456, <a href="../../guides/export/">export</a>, Section 7): the Space
+  tysirai/STR-Demo reads a word with the ONNX file of <code>tysirai/CRNN-STR@v1</code> (tysirai/CRNN-STR-ONNX)
+  in ONNX Runtime Web; its code and the notebook that checks it against the Python steps are in
+  tysirai/examples, <code>str/</code>.</li>
+<li>Mermaid diagrams of graph files in the docs (#423, #449), written by <code>scripts/graph_diagrams.py</code>
+  and checked in CI: the quickstart, the STR and blink pack pages.</li>
+<li>Single-label metric <code>quadratic_kappa</code>, for ordered classes (#399, #442).</li>
+<li><code>scripts/board_cards.py</code> takes several results datasets, for models on more than one board (#435).</li>
+<li>MCP tool <code>literature</code> (#465, part of #462, <a href="../../guides/mcp/">MCP</a>): the results that papers report
+  for a topic, read from the tables of tysirai/literature and filtered by dataset, metric, year,
+  status and text; <code>TYSIRAI_LITERATURE</code> names another address or a local build.</li>
+<li>The TysirAI logo in the README, the documentation site and the board Spaces (#457, #458).</li>
+<li>The README links the examples repository tysirai/examples (#454); releasing moves the pins of its
+  notebooks to the new version (#455).</li>
+</ul>
+<h3 id="changed_3">Changed<a class="headerlink" href="#changed_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The upstream files that <code>scripts/retina_encoders.py</code> runs are pinned to a commit and a SHA-256,
+  every third-party action is pinned to a commit, and Dependabot updates the pins (#419).</li>
+<li>The workflows and the GitHub Action use checkout 7, setup-uv 10, cache 6, upload-artifact 7 and
+  download-artifact 8 (#432). These run on Node.js 24: a self-hosted runner of the TysirAI action
+  needs Actions Runner 2.327.1 or later.</li>
+<li><code>server.json</code> keeps the version of <code>pyproject.toml</code>, checked by a test (#422).</li>
+<li>AGENTS.md: the roadmap project follows every issue and pull request (#463).</li>
+<li>The face nodes run on OpenCV 4.14 or 5 (#447, #453): RetinaFace through onnxruntime, since
+  OpenCV 4 does not load its file, and CenterFace with a new network per input size on OpenCV 4.
+  The four detectors give the published WIDER FACE scores on both. The <code>face</code> extra adds
+  onnxruntime; the lock keeps it on OpenCV 5.</li>
+</ul>
+<h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Two processes fetching the same model version share the finished copy instead of failing on
+  the rename (#430).</li>
+<li>Board Spaces drop the replies of a board that is no longer selected, clear it on a switch, and
+  stop a request after 30 s (#436).</li>
+<li>In a source checkout, the version recorded by runs, model folders and exports is that of
+  <code>pyproject.toml</code>, not of an old editable install (#437). Published rows that record an old
+  version: the histopathology boards, snapshot <code>2026.2</code> (<code>0.0.5</code>), and the six rows of chest X-ray
+  snapshot <code>2026.1</code> and the four retina encoders (<code>0.1.2</code>). Their values are right.</li>
+<li>The age pack requires the <code>vlm</code> extra, which installs <code>transformers</code> for the FairFace age
+  classifier: <code>pip install "tysirai[vision,face,vlm]"</code> runs the face and age stack (#459, #461).</li>
+<li>The Space card of medical VQA fits the 60 characters of the Hub (#434).</li>
+<li>Documentation: the probe holdout counts images; when a single-label AUROC resample stops a
+  build (#398); the gated histopathology encoders are meant for a GPU (#406).</li>
+</ul>
+<h3 id="release-test">Release test<a class="headerlink" href="#release-test" title="Permanent link">&para;</a></h3>
+<p>All 25 board models (chest X-ray 7, histopathology CRC 9 and PCam 9) were run again in a fresh
+run store on a GPU server: every row matches the published rows, the largest difference is
+1.39e-04, and no rank changes.</p>
+<h2 id="014-2026-12-21">[0.1.4] - 2026-12-21<a class="headerlink" href="#014-2026-12-21" title="Permanent link">&para;</a></h2>
+<h3 id="added_5">Added<a class="headerlink" href="#added_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Histopathology pack <code>tysirai.packs.histo</code> (#365, #368, #369, #380, #387,
+  <a href="../../packs/histo/">histopathology models</a>): the task <code>medical/classification/multiclass</code>,
+  the label reader <code>histo.nct_crc</code>, and the nodes <code>histo.Preprocess@1</code> and <code>@2</code>, <code>histo.DINOv2@1</code>,
+  <code>histo.TimmViT@1</code> (timm vision transformers, with a fixed set of MLP and activation layers),
+  <code>histo.ResNetClassifier@1</code> (the TIAToolbox ResNets), <code>histo.CLIPVision@1</code> and
+  <code>histo.ZeroShot@1</code> (QuiltNet-B-32), and <code>histo.HubTimmViT@1</code> and <code>histo.HubDINOv2@1</code>, which
+  load the weights of a gated encoder from its own Hub repository at a pinned commit, so the
+  model folder holds no copy of them.</li>
+<li>Histopathology models on the Hub (#368, #380, #382, #387): Midnight-12k with its two linear
+  probes, four TIAToolbox ResNets, two QuiltNet-B-32 zero-shot models, and the linear probes of
+  five gated encoders (H-optimus-0, Virchow, Prov-GigaPath, Hibou-B, Hibou-L) on NCT-CRC-HE and
+  PatchCamelyon. The catalog adds the NCT-CRC-HE and PatchCamelyon cards, the benchmarks
+  <code>histo/nct-crc-official@v1</code> and <code>histo/pcam-official@v1</code>, the protocols <code>histo/crc@v1</code> and
+  <code>histo/pcam@v1</code>, and the boards <code>histo-crc</code> and <code>histo-pcam</code>, published as snapshot <code>2026.2</code>
+  with the model-index of every board model on its Hub page (#394).</li>
+<li>Single-label protocols (#365, <a href="../../reference/protocols/">protocols</a>, Section 15): a <code>multiclass</code>
+  section scores one probability per class with <code>accuracy</code>, <code>balanced_accuracy</code>, <code>f1_macro</code> and
+  <code>auroc</code>, and a bootstrap interval of the primary metric. Scores that are not probabilities are
+  refused.</li>
+<li>Single-label boards and the histopathology Space (#381, #386,
+  <a href="../../reference/leaderboards/">leaderboards</a>, Section 5): a board ranks by <code>accuracy</code>,
+  <code>balanced_accuracy</code> or <code>auroc</code>, resampling the samples. The Space
+  tysirai/Histopathology-Leaderboard shows both boards.</li>
+<li>Linear probe <code>probe/1</code> and the feature cache (#366, #372, #390, <a href="../../guides/training/">training</a>,
+  Section 7): a frozen model runs once per split and its features are kept in
+  <code>TYSIRAI_CACHE/features</code>; scikit-learn <code>LogisticRegression</code> is fitted for each <code>C</code>, chosen on
+  the <code>val</code> splits or on a holdout of the training rows (<code>holdout_group</code> keeps the rows of one
+  group, for example one patient, on the same side). <code>labels: multilabel</code> fits one binary
+  regression per class, chosen by <code>auroc_mean</code>, and saves a <code>cls.MultiLabelHead@1</code> head. An
+  optional <code>task</code> names the task of the saved graph.</li>
+<li>Chest X-ray: RAD-DINO and its linear probe on NIH ChestX-ray14 (#391,
+  <a href="../../packs/cxr/">chest X-ray models</a>, Section 8): the node <code>cxr.DINOv2@1</code>, the task
+  <code>medical/chest_xray/embedding</code> and the recipe <code>rad-dino-nih14-v1</code>, with the validation images
+  drawn by patient. tysirai/RAD-DINO and tysirai/RAD-DINO-NIH-CXR are published (mean AUROC
+  0.809 on the official test split). The Qwen2.5-VL-72B yes/no result is in Section 7 (#393).</li>
+<li>Recipe <code>init</code> from a pretrained checkpoint (#378, <a href="../../guides/training/">training</a>): a Hub file at
+  a pinned revision or an https address, checked by its SHA-256, and a weight map; the other
+  nodes are drawn from the seed, and <code>cover</code> refuses a map that misses a weight of the named
+  nodes.</li>
+<li>Blink: the experiments of the BlinkVideoMAE paper (#374, #375, #377, #379,
+  <a href="../../guides/video/">video nodes</a>): every blink graph also gives <code>cls:probs</code>;
+  <code>scripts/blink_validation_split.py --draw paper</code> draws the paper's validation split, whose
+  files ship in the pack; one training recipe per graph with the settings of the paper, the
+  backbone starting from its Kinetics checkpoint. The catalog adds the HUST-LBEW and
+  Epan-EyeBlink2 cards and their F1 and AUC protocols.</li>
+<li>Evaluation decodes video clips (#376).</li>
+</ul>
+<h3 id="changed_4">Changed<a class="headerlink" href="#changed_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A recipe reads a relative <code>ids</code> file or graph file from its own folder when the file is
+  there, else from the current folder as before (#377).</li>
+<li><code>probe/1</code> passes <code>alpha = 1 / C</code> to scikit-learn 1.10 and later; the recipe field stays <code>C</code>
+  (#370).</li>
+<li>A run reused under another model records that model (#383).</li>
+<li>The Midnight PCam probe uses a wider <code>C</code> grid (#371).</li>
+<li>Docs: the <code>&lt;finding&gt;</code> placeholders of the chest X-ray prompts, and a recipe that splits over
+  four GPUs (#364); the chest X-ray board is published (#367).</li>
+</ul>
+<h2 id="013-2026-12-16">[0.1.3] - 2026-12-16<a class="headerlink" href="#013-2026-12-16" title="Permanent link">&para;</a></h2>
+<h3 id="added_6">Added<a class="headerlink" href="#added_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Chest X-ray pack <code>tysirai.packs.cxr</code> (#331, #334, #335, #336, #339, #337,
+  <a href="../../packs/cxr/">chest X-ray models</a>): the label reader <code>cxr.nih14</code> (the 14 findings of
+  NIH ChestX-ray14 in the order of the protocol <code>cxr/nih14@v1</code>) and the split of every image
+  from the official lists, and the nodes of six models, each checked against its original
+  code on a fidelity set: the TorchXRayVision DenseNet-121 (NIH and All) and ResNet-50 at
+  512 px, CheXNet with its ten-crop test, BiomedCLIP (zero-shot, prompt pairs) and CheXzero
+  (an ensemble of 10 CLIP models, zero-shot). The <code>cxr</code> extra installs what they need, and
+  <code>medical/classification/multilabel</code> maps to the Hub task <code>image-classification</code>.</li>
+<li>Chest X-ray models on the Hub (#347, #349, #351, #353, <a href="../../packs/cxr/">chest X-ray models</a>,
+  Sections 3 to 6): the three TorchXRayVision models with their weights at <code>@v3</code> (CC BY 4.0,
+  stated by TorchXRayVision), BiomedCLIP hosted at <code>@v2</code>, and CheXNet and CheXzero as <code>rebuild</code>
+  repositories whose weights are made from the original files with <code>tysirai models rebuild</code>.
+  The v2 and v3 cards give a tolerance for <code>multilabel:logits</code>. The catalog adds the chest X-ray
+  board.</li>
+<li>Multi-label classification (#321, #330, <a href="../../guides/training/">training</a>,
+  <a href="../../reference/protocols/">protocols</a>, Section 12): the semantic tags <code>multilabel.logits</code>,
+  <code>multilabel.probs</code> and <code>multilabel.labels</code>; the loss <code>bce</code>, with missing labels skipped and
+  uncertain labels skipped or counted as 0 or 1 (<code>loss.uncertain</code>); validation and epoch
+  selection by <code>auroc_mean</code>; protocols with a <code>multilabel</code> section and the metrics
+  <code>auroc_mean</code> (with a bootstrap interval) and <code>auroc_&lt;class&gt;</code>.</li>
+<li>Multi-label boards and the chest X-ray Space (#332, <a href="../../reference/leaderboards/">leaderboards</a>,
+  Section 4): a board on AUROC resamples the images; each row gives the training data of its
+  card, and a model whose training data includes a test dataset of the board is marked with a
+  dagger (<code>test_overlap</code>).</li>
+<li><code>vlm.YesNoScore@1</code> (#342, #343, <a href="../../guides/vlm/">VLM</a>): a VLM scores each class of a multi-label
+  task by a yes/no question, as <code>sigmoid(log P(yes) - log P(no))</code> at the first answer token,
+  without generation. <code>scripts/cxr_vlms.py</code> writes and stages the chest X-ray VLMs with the
+  prompt <code>cxr_yesno_v1</code>.</li>
+<li>Rebuild from pickled networks (#339, #347, #349, <a href="../../guides/rebuild/">rebuild</a>,
+  <a href="../../guides/converting-checkpoints/">converting checkpoints</a>, Section 1.1):
+  <code>load_checkpoint(..., module=True)</code> reads a file that pickles a whole network without running
+  any code of its classes, and a rebuild source of a model card takes <code>module: true</code>. The
+  safety scan reads <code>.pth.tar</code> files, and <code>rebuild</code> fills a missing <code>num_batches_tracked</code>
+  (checkpoints of torch before 0.4) and uses less memory.</li>
+<li>Visual question answering (#344, #345, <a href="../../reference/protocols/">protocols</a>, Section 14): a <code>vqa</code>
+  protocol section feeds two model inputs (images and questions) and scores <code>exact_match</code> and
+  <code>token_recall</code>, also over the closed and open questions. Nodes <code>vlm.QuestionPrompt@1</code> and, in
+  the new pack <code>medvqa</code>, <code>medvqa.AnswerParser@1</code>. A card variant with <code>format: records</code> names a
+  reader registered by a pack, for datasets with several samples per image; <code>medvqa.slake</code>
+  reads SLAKE. The catalog adds the VQA-RAD and SLAKE cards and the protocols
+  <code>medvqa/vqa-rad@v1</code> and <code>medvqa/slake@v1</code>.</li>
+<li>Medical VQA models and boards (#346, #352, <a href="../../guides/vlm/">VLM</a>, Section 5,
+  <a href="../../reference/fidelity/">fidelity</a>): fidelity sets take text inputs (<code>inputs.json</code>);
+  <code>scripts/medvqa_vlms.py</code> writes and stages the VLMs; boards rank VQA runs with a bootstrap
+  interval. The catalog adds the VQA-RAD and SLAKE boards with five VLMs published as v1.</li>
+<li><code>tysirai export</code> (#327, #329, <a href="../../guides/export/">export</a>): writes the network of a published
+  model to ONNX, or to TensorFlow Lite with <code>--to tflite</code>, with the existing converters, and
+  checks it on the fidelity set of the model; a failed check writes nothing. A manual workflow
+  (Actions &gt; Export a model) exports a model on a GitHub runner. Extras <code>onnx</code> and <code>tflite</code>.</li>
+<li>GitHub Action (#323, <a href="../../guides/github-action/">GitHub Action</a>): <code>uses: tysirai/tysirai@&lt;tag&gt;</code>
+  evaluates a model on a protocol and gives the run id, the results file and a summary table.</li>
+<li>MCP server (#310, #313, #314, #329, #360, <a href="../../guides/mcp/">MCP</a>): <code>search</code> filters models by the
+  license of their weights; <code>compose</code> fills the slots of a stack with pinned models, and <code>run</code>
+  runs it with the provenance of each component; with <code>--allow-stream</code>, stream sessions run a
+  pipeline in the background (<code>stream_start</code>, <code>stream_read</code>, <code>stream_command</code>, <code>stream_stop</code>);
+  with <code>--allow-export</code>, the <code>export</code> tool. The server is listed in the MCP Registry as
+  <code>io.github.tysirai/tysirai</code> (<code>server.json</code>), published by the release workflow from this
+  version on (Section 6).</li>
+<li>Stream executor (#309, #311, #312, <a href="../../reference/graph-format/">graph format</a>, Section 7.1): a
+  batching executor reads <code>CONSTANT</code> keys and joins other streaming keys to the items of its
+  batch, and an executor without a streaming input runs on its constants each time one changes.</li>
+<li>Pipelines (<a href="../../guides/pipelines/">pipelines</a>): several sources in one file, read in lockstep
+  (#307); the live command <code>cancel</code> and <code>swap KEY VALUE</code>, through
+  <code>StreamExecutor.swap_constant</code> (#306); <code>io.Video@2</code>, which reads the frame rate of a camera
+  (<code>io.Video@1</code> gives 30) (#302).</li>
+<li>Trainer (<a href="../../guides/training/">training</a>): several GPUs with DDP under <code>accelerate launch</code>, with
+  <code>device_batch_size</code> for gradient accumulation, and checkpoints with the random states of
+  every process (#315, #316, Section 3.1); validation of more than two classes (<code>accuracy</code>,
+  <code>f1_macro</code>) and the losses <code>l1</code> and <code>mse</code>, validated by <code>mae</code> (#300); the torchvision v2
+  transforms in <code>data.augment.transforms</code>, seeded per row (#304); the SHA-256 of the ids files
+  in <code>ids.json</code>, checked on resume (#297).</li>
+<li>Energy in <code>tysirai benchmark-latency</code> (#338, #340, <a href="../../guides/evaluation/">evaluation</a>,
+  Section 4): <code>joules_per_crop</code> and <code>mean_power_w</code>, read through xpustat (<code>monitor</code> extra);
+  <code>null</code> when the device has no counter.</li>
+<li><code>video.SampleOrPad@1</code> takes <code>size</code>, so clips of several frame sizes make one batch (#301,
+  <a href="../../guides/video/">video nodes</a>, Section 1).</li>
+<li>APPA-REAL: the label reader of the age pack reads the real age and the extended annotations
+  (<code>gender</code>, <code>race</code>, <code>makeup</code>, <code>time</code>, <code>happiness</code>) when the copy has their files (#308,
+  <a href="../../reference/dataset-cards/">dataset cards</a>).</li>
+<li>Release files carry build provenance attestations, checked with <code>gh attestation verify</code>
+  (#322, <a href="../../start/installation/">installation</a>, Section 5).</li>
+<li>Issue forms: "Request a dataset", and the age and face detection boards in "Request a model"
+  (#317, #320).</li>
+</ul>
+<h3 id="changed_5">Changed<a class="headerlink" href="#changed_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>tysirai.data.audio.read_wav</code> decodes with soundfile, so 8 and 24-bit PCM and FLAC are read;
+  the <code>audio</code> extra names <code>soundfile</code> (#299).</li>
+<li>Prefix cache: padded prefixes (all-faces mode) are read from the cache instead of run again
+  (#305, <a href="../../reference/protocols/">protocols</a>).</li>
+<li>README: a row of badges and a contributors section (#319, #333).</li>
+<li>Docs: age results on the official AgeDB release (#328, <a href="../../packs/age/results/">age results</a>,
+  Section 2.1); the STR comparison table renders and the reproduce section covers all 30 models
+  (#325, <a href="../../packs/str/results/">STR results</a>); medical VQA results of ten VLMs on VQA-RAD and
+  SLAKE (#355, #357, <a href="../../guides/vlm/">VLM</a>, Section 5); chest X-ray results of the zero-shot VLMs
+  on <code>cxr/nih14@v1</code> (#359, <a href="../../packs/cxr/">chest X-ray models</a>, Section 7).</li>
+</ul>
+<h3 id="fixed_5">Fixed<a class="headerlink" href="#fixed_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Composition keeps the <code>runtime</code> section of a stack, with component outputs in <code>edges</code> and
+  <code>taps</code> mapped to their inlined producers (#303, <a href="../../reference/graph-format/">graph format</a>,
+  Section 9).</li>
+<li>Trainer: <code>data.filter_targets</code> counts the frames of the loss per image size when there is no
+  <code>data.resize</code>; a target that did not fit a narrower image could stop the CTC training (#298).</li>
+<li>Stream executor: closing a run early closes the indexed run at once, instead of at garbage
+  collection (#341).</li>
+<li>Hub export: the README metadata <code>datasets</code> keeps only Hub dataset ids; the Hub refused a
+  README with plain names (#348).</li>
+</ul>
+<h2 id="012-2026-12-13">[0.1.2] - 2026-12-13<a class="headerlink" href="#012-2026-12-13" title="Permanent link">&para;</a></h2>
+<h3 id="added_7">Added<a class="headerlink" href="#added_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Trained kinship heads and the <code>pairs/1</code> recipe (#271, <a href="../../guides/training/">training</a>, Section 6):
+  the voice pack heads <code>voice.ParentAffine@1</code>, <code>voice.KinshipTripletNet@1</code>,
+  <code>voice.KinshipDisentangle@1</code> and <code>voice.KinshipHyperbolic@1</code> train on frozen speaker
+  embeddings from a triplets file of the protocol folder (with its SHA-256), with <code>threads</code>
+  CPU threads (default 8), and <code>tysirai train --seed</code> picks the seed. A model with <code>left</code> and
+  <code>right</code> outputs scores its own trials with its head's <code>score</code> (<a href="../../reference/protocols/">protocols</a>,
+  Section 10). Twenty KinshipVoice recipes in <code>tysirai/packs/voice/recipes</code>. The KinshipVoice
+  card and its two protocols come with the catalog (<a href="../../reference/protocols/">protocols</a>, Section
+  12), and <code>scripts/voice_models.py</code> builds the speaker models, their fidelity sets and cards.</li>
+<li>Video preprocessing nodes (#264, <a href="../../guides/video/">video nodes</a>): <code>video.SampleOrPad@1</code>
+  (a fixed number of frames per clip, sampled or padded with the last frame) and
+  <code>video.VideoMAEProcessor@1</code> (the <code>transformers</code> VideoMAE processor with the settings of the
+  Kinetics checkpoint).</li>
+<li>Binary classification metrics (#266, <a href="../../reference/protocols/">protocols</a>, Section 11): a protocol
+  with a <code>binary</code> section scores predictions of class 0 or 1 with <code>accuracy</code>, <code>precision</code>,
+  <code>recall</code>, <code>f1</code> (with a bootstrap interval), <code>specificity</code> and the counts, per value of a
+  layer with <code>binary.by</code>, and <code>f1_macro_by</code>.</li>
+<li>Blink pack (#269, <a href="../../guides/video/">video nodes</a>, Sections 3 to 8): <code>video.VideoMAE@1</code>,
+  <code>video.TemporalTokens@1</code>, <code>video.VideoMAEClassifierHead@1</code>, <code>video.R3D18@1</code>,
+  <code>cls.MLPHead@1</code> and <code>glue.Mean@1</code>; the pack <code>tysirai.packs.blink</code> with its taxonomy,
+  blueprint, <code>blink.TDM@1</code>, <code>blink.TemporalEncoder@1</code> and eight graphs.</li>
+<li><code>blink.TDM@2</code> (#281, <a href="../../guides/video/">video nodes</a>, Section 8): the nonlinear temporal
+  difference module, and the graph <code>blinkvideomae-tdm2</code>.</li>
+<li>Trainer (#278, <a href="../../guides/training/">training</a>): video clips, sample id files for the <code>train</code>
+  and <code>val</code> splits, augmentation of the training rows, <code>epochs</code> instead of <code>steps</code>, a
+  validation after each epoch scored with the binary metrics, selection of the best epoch
+  (<code>select</code>) and one run per seed (<code>seeds</code>). A recipe without these fields trains as before.</li>
+<li><code>AGENTS.md</code> and <code>CLAUDE.md</code> (#274): a guide for coding agents.</li>
+</ul>
+<h3 id="changed_6">Changed<a class="headerlink" href="#changed_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Feature pull requests no longer edit <code>CHANGELOG.md</code>; the release pull request writes the
+  section of the version (#274, CONTRIBUTING.md).</li>
+<li>The <code>audio</code> extra installs scikit-learn (the null-space projection of the kinship heads),
+  and the <code>video</code> extra installs what the VideoMAE processor needs.</li>
+<li>Docs: the commit ids cited in the training and age results pages after the history rewrite
+  (#280).</li>
+</ul>
+<h2 id="011-2026-12-13">[0.1.1] - 2026-12-13<a class="headerlink" href="#011-2026-12-13" title="Permanent link">&para;</a></h2>
+<h3 id="added_8">Added<a class="headerlink" href="#added_8" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Video media (#261, <a href="../../guides/data/">data</a>): a <code>video</code> media of a parquet card is read
+  undecoded, and <code>tysirai.data.video.decode_video</code> gives every frame of a clip as uint8 RGB
+  <code>(T, 3, H, W)</code> with PyAV. The <code>video</code> extra installs PyAV.</li>
+<li>Serve mode (#241, <a href="../../reference/graph-format/">graph format</a>, Section 7.3):
+  <code>tysirai.runtime.serve.Server</code> runs one graph for many clients. <code>submit</code> gives a future per
+  request, and a <code>BATCH</code> link runs the items of several requests at once, for example the
+  faces of all clients before the age model. Limits: <code>max_pending</code> requests (<code>Busy</code> when
+  full), a timeout per request, no <code>LIFO</code> or <code>CONSTANT</code> link, results copied per request; a
+  node error fails only the requests in the stream at that time. <code>age.MiVOLO@1</code> is declared
+  rowwise. <code>scripts/serve_benchmark.py</code> measures a stack with N clients against one client in
+  eager.</li>
+<li><code>tysirai doctor STACK</code> (#242, <a href="../../guides/pipelines/">pipelines</a>, Section 5): checks the machine
+  and a stack before a run (the device, the packages with the extra that gives each, the size
+  of the weights, a dry run with the time per node and, with <code>--fps</code>, the frame rate the stack
+  can follow, the input and the MP4 output), prints a fix for each problem and exits with 1
+  when a check fails. It changes nothing on the machine, except downloads into the caches.</li>
+<li>Oracle components (#207, <a href="../../reference/graph-format/">graph format</a>, Section 9.1): a stack slot
+  filled with <code>oracle:&lt;public output&gt;=&lt;field&gt;</code> becomes <code>eval.Oracle@1</code>, which gives the fields
+  of the evaluation samples (for example the true boxes) with the port types of the default
+  component, so the error a component causes can be measured.</li>
+<li>Split and merge nodes (#207, <a href="../../reference/graph-format/">graph format</a>, Sections 4 and 5): the
+  reference and stream executors run <code>split</code> and <code>merge</code> nodes, and the graph checks units on
+  every binding, so a per-face value cannot feed a per-image input. <code>face.EveryFace@2</code> is
+  <code>face.EveryFace@1</code> as a <code>split</code> node (unit <code>face</code>); the face stacks use it. A node that
+  reads child rows beside per-item inputs names those in <code>Node.item_inputs</code> (<code>valid</code> for
+  <code>face.ByteTrack@1</code> and <code>@2</code>, and <code>frames</code> for <code>@2</code>). The generic <code>glue.Merge@1</code> puts per-face values
+  back in the padded per-image layout. A <code>LIFO</code> or <code>CONSTANT</code> link cannot carry the rows of a
+  split or an input of a merge. <code>Node.outputs_for(args)</code> gives output ports that depend on
+  the arguments.</li>
+<li><code>BATCH</code> links in the stream executor (#240, <a href="../../reference/graph-format/">graph format</a>, Section
+  7.1): the executor that reads a <code>BATCH</code> key takes up to <code>max</code> items, or fewer after
+  <code>timeout_ms</code>, runs its nodes once on their concatenated values and splits the outputs back
+  per item, with their own numbers. Its nodes must declare <code>Node.rowwise</code> (row i of each output
+  from row i of the inputs only). <code>StreamExecutor.batched()</code> gives the batch sizes and the
+  waiting time.</li>
+<li>Placement (#239, <a href="../../reference/graph-format/">graph format</a>, Section 7.2): <code>runtime.placement</code> puts
+  a node, or every inlined node of a component, on a device, and <code>Executor.place</code> moves each
+  placed node's inputs to its device before it runs, in eager and stream mode. <code>tysirai run</code>
+  applies it and takes <code>--place NAME=DEVICE</code>, as <code>scripts/face_demo.py</code> does; a model built
+  with <code>tysirai.build</code> needs an explicit <code>Executor.place</code> call.</li>
+<li>Pipelines and <code>tysirai run</code> (<a href="../../guides/pipelines/">pipelines</a>, #244): one graph file with a source
+  node (<code>io.Video@1</code>, a file or a camera) and sink nodes (<code>io.JSONL@1</code>, <code>io.VideoWriter@1</code> with
+  boxes and labels, <code>io.Window@1</code>), run in eager or <code>--stream</code> mode, with <code>--set NODE.ARG=VALUE</code>
+  and the live commands <code>pause</code>, <code>resume</code> and <code>set</code>. The runner takes the source and the sinks
+  out before the graph is built, so graphs and executors are unchanged. Example:
+  <code>examples/pipelines/face_age_video.json</code>.</li>
+<li>Audio and verification: the voice pack (<code>tysirai.packs.voice</code>, <code>audio</code> extra) with the graph
+  input <code>audio</code> and four speaker models (<code>voice.ECAPA@1</code>, <code>voice.ReDimNet@1</code>,
+  <code>voice.WavLMXVector@1</code>, <code>voice.UniSpeechSatXVector@1</code>); audio media of parquet copies, read
+  by <code>tysirai.data.audio.decode_audio</code>; verification protocols (<code>verification</code>, per-dataset
+  <code>trials</code> files with their SHA-256) scored by cosine similarity with <code>eer</code>, its bootstrap
+  interval, <code>eer_roc</code> and <code>tar@far&lt;x&gt;</code> (<a href="../../packs/voice/">Voice models</a>,
+  <a href="../../reference/protocols/">Protocols</a>, Section 10).</li>
+<li>The face demo as a pipeline (#244): <code>examples/pipelines/face_demo_full.json</code> with the sinks
+  <code>face.DemoLog@1</code> and <code>face.DemoVideo@1</code> (the rows and labels of the demo), the face pack
+  commands <code>gallery DIR</code> and <code>threshold X</code>, and <code>tysirai run --do "COMMAND"</code> (once, before any
+  sink opens). Packs register commands with <code>register_command</code>; <code>set</code> refuses a value of
+  another kind and says <code>queued</code> in <code>--stream</code> mode. The gallery helpers of the demo script
+  moved to <code>tysirai.packs.face.demo</code>.</li>
+<li><code>tysirai.devices</code>: the default device, synchronization, peak memory, device name, runtime and
+  random states for any accelerator type (<code>cuda</code>, <code>npu</code>, <code>xpu</code>, <code>mps</code>). Latency, evaluation, run
+  provenance, checkpoints and the face demo use it and name no vendor; checked on NVIDIA and AMD
+  (ROCm), not yet on Ascend (<a href="../../start/installation/">installation</a>, Section 2). Checkpoints store
+  <code>device_rng</code>; older ones with <code>cuda_rng</code> still load.</li>
+<li><code>tysirai train</code> records the git blob id of the graph file it trains (<code>graph_blob</code> in
+  <code>train.json</code>), and <code>scripts/training_cards.py</code> refuses a run whose graph is not the file at
+  the cited commit (<a href="../../guides/training/">Training</a>, Section 5). A resume after the graph file
+  changed is refused.</li>
+<li><code>scripts/blink_validation_split.py</code> (#259): a validation split of the HUST-LBEW training
+  clips, grouped by shot (both eyes and both spans of a shot on the same side) and stratified
+  by class, with a fixed seed. It writes one sample id per line and a <code>summary.json</code> with the
+  counts and the SHA-256 of each file. The split is not subject-disjoint: the packs have no
+  movie identity.</li>
+<li>Face demo (<a href="../../packs/face/demo/">face demo</a>): <code>--min-quality</code> gives no age to a face of low
+  quality; in <code>--stream</code>, the <code>pause</code>, <code>resume</code> and <code>gallery DIR</code> commands; the log header gives
+  the host, revision and file SHA-256 of each published component (<code>GraphModel.component_provenance</code>,
+  kept by <code>compose</code>). The gallery photos are
+  embedded by the gallery stack of the face pack (<code>src/tysirai/packs/face/gallery.json</code>). The labels of the annotated video are larger
+  (scaled to the frame), on a filled background, and stay inside the frame (a label wider than the frame is cut at its right edge). <code>face.Gallery@2</code> (used by the demo stack): as
+  <code>face.Gallery@1</code>, plus <code>gallery</code>, the number of the gallery that gave each match, which the log
+  records, and a removed person (a row of zeros) never matches. <code>face.Gallery@1</code> is unchanged
+  in its outputs and now replaces its names and embeddings in one assignment.</li>
+<li><code>face.ByteTrack@2</code>: ByteTrack that also reads the index of each frame (input type
+  <code>frame_index</code>) and moves its tracks over the frames skipped since its last call; the face demo
+  uses it, so <code>--stream</code> keeps the track of a face across skipped frames.</li>
+</ul>
+<h3 id="changed_7">Changed<a class="headerlink" href="#changed_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>scripts/face_demo.py</code> wraps its stack in a pipeline and runs it with
+  <code>tysirai.runtime.pipeline.run</code> (#244); its options and log rows are unchanged. The log header
+  now gives the mode, the frame rate and the models, no longer the stack name and slots (the
+  slot models are in <code>models</code>). In <code>--stream</code> mode the images of the newest 64 frames (was 32)
+  are held for the annotated video.</li>
+</ul>
+<h3 id="fixed_6">Fixed<a class="headerlink" href="#fixed_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Stream executor: a <code>LIFO</code> key read by more than one executor is refused. Each reader dropped
+  other items, so a node that joins their paths matched few items and could wait forever. The
+  face demo runs the detector and both alignments, which read the frame, in one executor:
+  <code>--stream</code> skipped most frames and could deadlock when the detector was slower than the video.</li>
+</ul>
+<h2 id="010-2026-12-11">[0.1.0] - 2026-12-11<a class="headerlink" href="#010-2026-12-11" title="Permanent link">&para;</a></h2>
+<h3 id="added_9">Added<a class="headerlink" href="#added_9" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Training records on the Hub: <code>scripts/training_cards.py</code> writes a <code>training.json</code> record
+  (recipe, code commit, hardware, final loss) to a model trained by TysirAI, after checking that
+  the run trained the published weights, and <code>export_readme</code> adds a <code>## Training</code> section from
+  it; <code>scripts/board_cards.py</code> keeps the section (<a href="../../guides/training/">Training</a>, Section 5).</li>
+<li>The facial age estimation board (#164): boards on several protocols (<code>protocols</code>, with <code>average</code>
+  per protocol, and the aggregate <code>mean_over_protocols</code>), error metrics ranked lowest first
+  with per-sample absolute errors for the intervals and rank groups (samples without a
+  prediction are left out), and <code>data_variant</code> to take only runs on the official releases. The
+  board (<code>catalog/boards/age.yaml</code>), its results <code>tysirai/Facial-Age-Estimation-Leaderboard-results</code> and its Space
+  <code>tysirai/Facial-Age-Estimation-Leaderboard</code> (<code>boards/spaces/age/</code>). <code>tysirai/Qwen3-VL-2B-Age@v1</code> is
+  published.</li>
+<li>Segmentation metrics and the <code>seg</code> pack: protocols with <code>dice</code>, <code>iou</code>, <code>accuracy</code>,
+  <code>precision</code>, <code>recall</code>, <code>specificity</code>, <code>pooled_dice</code>, <code>pooled_iou</code> and <code>hd95</code>, computed from
+  the pixel counts and the HD95 of each image, which the run records instead of the masks
+  (<code>tysirai.eval.metrics.segmentation</code>); the label reader <code>seg.isic</code> for the ISIC lesion
+  segmentation releases; the extra <code>seg</code> (medpy) (<a href="../../reference/protocols/">Protocols</a>, Section 9).</li>
+<li><code>scripts/board_cards.py</code> and <code>board_results</code> accept a board on several protocols (the age
+  board): the results of every protocol, each citing its own run, error metrics (MAE) in their
+  unit instead of percent, and an average named after the board.</li>
+<li>Benchmarks: named, versioned and cited ways of splitting one dataset,
+  <code>benchmarks/&lt;domain&gt;/&lt;name&gt;-&lt;version&gt;.yaml</code>, with folds and parts that are official splits of
+  the card or files of sample ids (<code>tysirai.catalog.benchmarks</code>). A protocol entry can name its
+  benchmark, a model card names the benchmark and part it was trained on, and the evaluator
+  refuses a run whose tested samples are in that part (<a href="../../reference/benchmarks/">Benchmarks</a>).</li>
+<li>The three STR models trained from the recipes, published on the Hub: <code>tysirai/CRNN-MJST-STR@v1</code>,
+  <code>tysirai/PBBN-CTC-MJST-STR@v1</code> and <code>tysirai/PBBN-BiLSTM-MJST-STR@v1</code>
+  (<a href="../../guides/training/">Training</a>, Section 1.2).</li>
+<li>Age results on the official releases of FG-NET, UTKFace, CACD and APPA-REAL (MiVOLO v2, five
+  VLMs, the FairFace age groups) next to the <code>crops-2021</code> results (<a href="../../packs/age/results/">age results</a>);
+  <code>scripts/age_results.py --variant</code> writes the tables of one dataset variant.</li>
+<li>Results of the three STR recipes (CRNN, PBBN with CTC, PBBN with BiLSTM and CTC) trained
+  on MJSynth and SynthText and evaluated on <code>str/benchmark@v1</code>
+  (<a href="../../guides/training/">Training</a>, Section 1.2).</li>
+<li><code>scripts/face_demo.py --stream</code>: the face demo on the stream executor, with the newest frame
+  only (LIFO input) and the detection threshold changed live from the keyboard;
+  <code>StreamExecutor</code> accepts a built executor and <code>edges</code> overrides, and <code>run_indexed</code> gives
+  the input number of each output.</li>
+<li>The face demo (<a href="../../packs/face/demo/">face demo</a>, step D6): <code>face.EDifFIQA@1</code> (face quality,
+  eDifFIQA(T) of the OpenCV Zoo), <code>face.AdaFace@1</code> (AdaFace IR-101 of CVLface, ported, from
+  <code>model.safetensors</code> only), <code>face.Gallery@1</code> (identity only with a gallery given at run time),
+  <code>examples/stacks/face_demo.json</code>, and in <code>scripts/face_demo.py</code> a gallery of consenting
+  people and an annotated video.</li>
+<li>Video and face tracking (face demo, step D4): <code>tysirai.data.readers.video.read_video</code>, the
+  frames of a file or a camera in order; <code>face.ByteTrack@1</code>, a track id per face kept across
+  frames (ByteTrack of <code>supervision</code> 0.30.0, new <code>tracking</code> extra);
+  <code>examples/stacks/face_age_video.json</code>; and <code>scripts/face_demo.py</code>, one JSON line per face and
+  frame.</li>
+<li><code>tysirai.runtime.stream.StreamExecutor</code>, the <code>stream</code> mode: executors as threads, <code>FIFO</code>,
+  <code>LIFO</code>, <code>CONSTANT</code> and <code>BROADCAST</code> links from the <code>runtime</code> section, <code>set_param</code> between
+  steps, and the outputs of the reference executor on lossless links (face demo, step D5).</li>
+<li><code>face.EveryFace@1</code> and <code>examples/stacks/face_age_all.json</code>: the age model runs on every face
+  of an image (MiVOLO v2 by default) and returns one age per face, with its box, its score and
+  the index of its image (face demo, step D3).</li>
+<li><code>scripts/age_mivolo_original.py</code>: runs the original MiVOLO v2 code (timm 0.8.13.dev0) on
+  the fidelity set of <code>age.MiVOLO@1</code>; the ages agree within 0.000008 years (#116).</li>
+<li><code>str.PBBN@1</code>, the Pyramid Bottleneck Block Network of Bekhouche et al. (Neural Networks
+  2022) as a backbone of text crops, with a stride per block and for the pooling of the
+  starting block. <code>src/tysirai/packs/str/graphs/</code> holds PBBN P4B2 with a CTC head and with a
+  BiLSTM and a CTC head, and <code>src/tysirai/packs/str/recipes/pbbn-{ctc,bilstm}-mjst-v1.yaml</code>
+  train them as the CRNN recipe does (#208).</li>
+<li>Documentation site, built from <code>docs/</code> with Zensical (<code>zensical.toml</code>, the <code>docs</code>
+  dependency group) and published at tysirai.com/docs with each release. New pages:
+  Installation (the extras, GPU, from source, where the files are kept), Using a published
+  model, and Command line, which a unit test keeps in step with the commands. CI builds the
+  site in strict mode, so a broken link fails the pull request (#193).</li>
+<li><code>docs/guides/adding-a-model.md</code>: how to port a model (nodes, graph, weights, card, fidelity set,
+  zoo test), with <code>examples/porting/port_tiny_classifier.py</code>, which a unit test runs (#193).</li>
+<li>Recipes: <code>data.filter_targets</code> keeps the samples whose label the CTC decoder can read, and
+  <code>adadelta</code> takes <code>rho</code> and <code>eps</code>. <code>src/tysirai/packs/str/recipes/crnn-mjst-v1.yaml</code> retrains CRNN on
+  MJSynth and SynthText with the settings of the clova training code (#188); its SynthText
+  copy needs <code>tysirai/catalog@v4</code> or later (published, with the Qwen3-VL-32B-FP8 STR
+  graph and its board entry).</li>
+<li><code>face.KeepOne@1</code>: glue from a detector that keeps every face to the nodes that take one face
+  per image (the largest valid face). <code>examples/stacks/face_age.json</code> stacks a face detector,
+  this node, <code>face.Align5@1</code> and an age model, with the detector and the age model as slots
+  (#189).</li>
+<li>Composition: <code>tysirai.build</code> builds a stack of published components. A node of type <code>graph</code>
+  names a model (a pinned name, a <code>file://</code> folder or a slot <code>${name}</code>); its public outputs
+  are read as <code>&lt;node&gt;:&lt;output&gt;</code>, and <code>slots</code> in the document or the call choose the
+  components. The components are inlined into one flat graph with their weights, so a stack
+  runs, saves and loads like any model (a node that fetches its own weights on first use, such
+  as <code>age.MiVOLO@1</code>, still needs its repository or the cache); ports that do not fit are refused (#189).</li>
+<li>Prefix cache: the prefix graph of a protocol (the face detection and alignment of the age
+  protocols) runs once per dataset; its outputs are kept per sample in the local cache folder
+  and read by the next models, with the same results. The key covers the prefix graph, the
+  outputs and media the protocol uses, the dataset (card, variant, files) and the device type;
+  the run record lists it (#190).</li>
+<li>Training: <code>tysirai train RECIPE --out DIR</code> and <code>tysirai.train(recipe, out)</code> train a graph
+  from a recipe (<code>recipe/1</code>: model, data, loss on a graph output, optimizer, schedule, steps)
+  on one device through <code>accelerate</code>. Losses <code>ctc</code> (with the alphabet of the model's CTC
+  decoder) and <code>cross_entropy</code>; checkpoints with <code>safetensors</code> weights and a state read with
+  <code>weights_only=True</code>; a stopped run resumes exactly (<code>--resume</code>, <code>--stop-after</code>). The <code>train</code>
+  extra installs <code>accelerate</code> (#188).</li>
+<li>MCP tools <code>evaluate</code> and <code>run_status</code>, offered only with <code>tysirai mcp --allow-evaluate</code>: an
+  agent starts the evaluation of a pinned model on a protocol in the background, then reads
+  its progress, its run id and its metrics (#196).</li>
+<li>Joint transforms (<code>tysirai.data.transforms</code>): <code>HorizontalFlipSwap</code> flips images, boxes,
+  masks and keypoints with <code>torchvision.transforms.v2</code> and swaps the left and right keypoints
+  of each pair; <code>FIVE_POINT_PAIRS</code> for the 5-point face landmarks (#194).</li>
+<li><code>docs/reference/stability.md</code>: what users can rely on from v0.1.0 (the public Python names and
+  commands, frozen node types, the zoo test), the deprecation policy and the checks before a
+  release. <code>tests/unit/test_stability.py</code> fails when a public name, argument, command or option
+  is removed (#192).</li>
+</ul>
+<h3 id="changed_8">Changed<a class="headerlink" href="#changed_8" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The STR Space is titled "Scene Text Recognition Leaderboard". Its repository ids
+  (<code>tysirai/STR-Leaderboard</code> and <code>-results</code>) stay, since the published snapshots are cited by them.</li>
+<li>The catalog adds Qwen3-VL-32B-FP8-STR to the STR board (tysirai/catalog#7): 27 models, 19 STR
+  models and 8 VLMs. The board snapshot <code>2026.5</code> has it, and runs CLIP4STR-B-Synth-STR again
+  with 0.0.7.</li>
+</ul>
+<h3 id="fixed_7">Fixed<a class="headerlink" href="#fixed_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The help of <code>tysirai train</code> and <code>tysirai mcp</code> named the extra they need as <code>[train]</code> and
+  <code>[mcp]</code>, which the terminal formatting dropped ("needs )"); it now says "the train extra" and
+  "the mcp extra".</li>
+<li>The age label readers matched file names by exact case, so 15 images of the official FG-NET
+  release (<code>001A02.JPG</code> where the split file has <code>001a02.JPG</code>) got no label. A name now also
+  matches without case when only one entry of the split file does (#195).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../packs/blink/dataset-licenses/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Eye blink dataset licenses">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Eye blink dataset licenses
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../0.0/" class="md-footer__link md-footer__link--next" aria-label="Next: Changelog: 0.0.x">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Changelog: 0.0.x
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 TysirAI contributors. Code under Apache-2.0.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.edit","content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+        <script src="../../assets/math.js"></script>
+      
+    
+  </body>
+</html>

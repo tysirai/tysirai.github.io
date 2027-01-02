@@ -446,6 +446,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -505,6 +509,33 @@
     
   
   Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/your-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Open, divide and share a dataset
 
     
   </span>
@@ -640,6 +671,33 @@
     
   
   Image classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/other-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and datasets of other libraries
 
     
   </span>
@@ -996,6 +1054,8 @@
       
         
       
+        
+      
     
     
     
@@ -1216,6 +1276,33 @@
     
   
   Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The list of layers, layers.json
 
     
   </span>
@@ -2952,6 +3039,8 @@
       
         
       
+        
+      
     
     
     
@@ -2995,6 +3084,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/0.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.1.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -3176,6 +3292,8 @@
       
         
       
+        
+      
     
     
     
@@ -3255,7 +3373,12 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
 </tr>
 <tr>
 <td><code>tysirai models get NAME</code></td>
-<td>Download a model into the local cache; print its folder and resolved version.</td>
+<td>Download a model into the local cache; print its folder and resolved version (the commit, for a model of another library).</td>
+<td><a href="../../start/using-models/">Using a published model</a></td>
+</tr>
+<tr>
+<td><code>tysirai models save NAME FOLDER</code></td>
+<td>Save a model as a TysirAI folder; for a model of <code>transformers</code> or <code>timm</code>, with a draft card. <code>--full</code> puts the weights into the folder, <code>--task</code>.</td>
 <td><a href="../../start/using-models/">Using a published model</a></td>
 </tr>
 <tr>
@@ -3265,7 +3388,7 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
 </tr>
 <tr>
 <td><code>tysirai export NAME</code></td>
-<td>Export the network of a model to ONNX or TensorFlow Lite (<code>--to tflite</code>) and check it on the fidelity set; <code>--precision fp16</code> or <code>int8</code> for a smaller ONNX file (needs the <code>onnx</code> or <code>tflite</code> extra).</td>
+<td>Export the network of a model to ONNX or TensorFlow Lite (<code>--to tflite</code>) and check it on the fidelity set; <code>--precision fp16</code> or <code>int8</code> for a smaller ONNX file (needs the <code>onnx</code> or <code>tflite</code> extra). <code>--to layers</code> writes the <a href="../layers/">list of every operation</a>, <code>--blocks</code> also the outputs after each block.</td>
 <td><a href="../../guides/export/">Exporting a model</a></td>
 </tr>
 <tr>
@@ -3297,7 +3420,7 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
 </tr>
 <tr>
 <td><code>tysirai data scan FOLDERS</code></td>
-<td>Recognize local copies of the catalog datasets, check their files, record them; <code>--verify</code> hashes every file again.</td>
+<td>Recognize local copies of the catalog datasets, check their files, record them; <code>--verify</code> hashes every file again, and <code>--protocol age@v2</code> checks only the files that a protocol of a <code>dataset-card/3</code> card needs.</td>
 <td><a href="../../guides/data/">Datasets</a></td>
 </tr>
 <tr>
@@ -3306,13 +3429,68 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
 <td><a href="../../guides/data/">Datasets</a></td>
 </tr>
 <tr>
+<td><code>tysirai data audit NAME</code></td>
+<td>Report what can make a result on a dataset wrong: identical images in train and test, or with other labels or persons, persons in several splits, missing labels. <code>--with OTHER</code> also searches the images in another dataset. Changes nothing.</td>
+<td><a href="../../guides/data/">Datasets</a></td>
+</tr>
+<tr>
+<td><code>tysirai data download NAME --to FOLDER</code></td>
+<td>Show the archives of a dataset that are missing, their size and the license; <code>--yes</code> downloads them and checks them against the card. <code>--alternative</code> takes data that the card names from somebody other than the authors, <code>--only 'wiki*'</code> only the archives of this name. A second call continues after a stop. NAME can be a card folder (<code>file://PATH</code>).</td>
+<td><a href="../dataset-cards/">Dataset cards</a></td>
+</tr>
+<tr>
+<td><code>tysirai data extract NAME --from DOWNLOAD</code></td>
+<td>Show what the archives give in the folder tree of the card (<code>files.yaml</code>); <code>--yes</code> writes it, into <code>--to FOLDER</code> or beside the archives. <code>--alternative</code> takes the archives of an alternative, <code>--only</code> those of one name. No file is replaced or deleted.</td>
+<td><a href="../dataset-cards/">Dataset cards</a></td>
+</tr>
+<tr>
 <td><code>tysirai data make NAME --from DOWNLOAD --out FOLDER</code></td>
 <td>Write a dataset from its official files, when its card has a maker, check the result and record it.</td>
 <td><a href="../dataset-cards/">Dataset cards</a></td>
 </tr>
 <tr>
+<td><code>tysirai data init PATH --name ORG/NAME</code></td>
+<td>Make a dataset from a folder or file of images, audio or tables: parquet files and a draft card. PATH can be <code>hf://datasets/user/name</code>, and <code>--subset</code> one of its configurations. <code>--inputs</code>, <code>--task</code>, <code>--version</code>, <code>--to FOLDER</code>.</td>
+<td><a href="../../guides/your-dataset/">Open, divide and share</a></td>
+</tr>
+<tr>
+<td><code>tysirai data folds NAME --name FOLDS</code></td>
+<td>Divide a dataset by a rule (<code>--kind kfold</code>, <code>holdout</code>, <code>leave_one_out</code>) and save the folds for protocols; <code>--folds</code>, <code>--test</code>, <code>--repeats</code>, <code>--group</code>, <code>--stratify</code>, <code>--val</code>, <code>--seed</code>, <code>--split</code>.</td>
+<td><a href="../../guides/your-dataset/">Open, divide and share</a></td>
+</tr>
+<tr>
+<td><code>tysirai data publish NAME</code></td>
+<td>Publish the card of a dataset, its protocols and its folds to Hugging Face, private unless <code>--public</code>; <code>--files</code> adds the data, <code>--to FOLDER</code> is a folder in place of Hugging Face.</td>
+<td><a href="../../guides/your-dataset/">Open, divide and share</a></td>
+</tr>
+<tr>
 <td><code>tysirai data list</code></td>
 <td>List the datasets of the catalogs, their terms, and the splits available locally.</td>
+<td><a href="../../guides/data/">Datasets</a></td>
+</tr>
+<tr>
+<td><code>tysirai data prepare NAME --field FIELD</code></td>
+<td>Make a field that the <code>protocols.yaml</code> of the dataset makes from another one, such as <code>face</code>, for every sample, and keep it in the cache folder. A second call makes only what is missing.</td>
+<td><a href="../dataset-cards/">Dataset cards</a></td>
+</tr>
+<tr>
+<td><code>tysirai protocol check NAME</code></td>
+<td>Show what a protocol gives, <code>my.yaml</code> or <code>org/dataset/age@v2</code>: the fields of a sample, the sets with their sizes, and what an evaluation still needs. <code>--trust-code</code> allows the functions of Python files that it names.</td>
+<td><a href="../dataset-cards/">Dataset cards</a></td>
+</tr>
+<tr>
+<td><code>tysirai protocol export NAME --out FILE.zip [--yes]</code></td>
+<td>Write a protocol of a <code>protocols.yaml</code>, its card, its benchmark and its lists into one zip file, without data and code. Without <code>--yes</code>, only show what would be in it.</td>
+<td><a href="../dataset-cards/">Dataset cards</a></td>
+</tr>
+<tr>
+<td><code>tysirai protocol import FILE.zip</code></td>
+<td>Read such a file into <code>&lt;TYSIRAI_HOME&gt;/protocols/</code>. No catalog is changed.</td>
+<td><a href="../dataset-cards/">Dataset cards</a></td>
+</tr>
+<tr>
+<td><code>tysirai data show NAME</code></td>
+<td>Show one dataset: its fields, splits and protocols, what the last scan found on this computer, and how to get what is missing. Reads no file of the data.</td>
 <td><a href="../../guides/data/">Datasets</a></td>
 </tr>
 <tr>
@@ -3327,12 +3505,12 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
 </tr>
 <tr>
 <td><code>tysirai evaluate MODEL --protocol P</code></td>
-<td>Evaluate a model on a protocol; the run is written to the run store, or reused. <code>--shard I/N</code> makes one shard of the run, for one GPU each. <code>--check</code> only checks that the evaluation can run. <code>--samples FOLDER</code> scores the samples of <code>tysirai sample</code> on a generation protocol.</td>
+<td>Evaluate a model on a protocol; the run is written to the run store, or reused. <code>--shard I/N</code> makes one shard of the run, for one GPU each. <code>--check</code> only checks that the evaluation can run. <code>--samples FOLDER</code> scores the samples of <code>tysirai sample</code> on a generation protocol. A protocol file whose target has several labels gives one run per label. <code>--task</code> is for a model of <code>transformers</code> or <code>timm</code> that can do more than one thing, and <code>--classes FILE.yaml</code> or <code>--classes same-order</code> for one whose classes have other names than those of the protocol, or none.</td>
 <td><a href="../../guides/evaluation/">Evaluation and runs</a></td>
 </tr>
 <tr>
 <td><code>tysirai sample MODEL --n N --out FOLDER</code></td>
-<td>Draw N samples from a generative model, one seed per sample; <code>--first-seed</code>, <code>--solver</code>, <code>--steps</code>, <code>--resume</code>, <code>--shard I/N</code>.</td>
+<td>Draw N samples from a generative model, one seed per sample; <code>--first-seed</code>, <code>--solver</code>, <code>--steps</code>, <code>--condition y=7</code>, <code>--guidance</code>, <code>--resume</code>, <code>--shard I/N</code>; <code>--backend</code> is the build of a model with several.</td>
 <td><a href="../../guides/training/">Training</a></td>
 </tr>
 <tr>
@@ -3361,6 +3539,16 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
 <td><a href="../../guides/evaluation/">Evaluation and runs</a></td>
 </tr>
 <tr>
+<td><code>tysirai runs combine RUN RUN...</code></td>
+<td>Combine runs of one protocol into an ensemble: the mean of their probabilities or numbers per sample, scored as a run of its own and compared with its best member; <code>--weights 1,1,2</code>, <code>--name</code>, <code>--missing others</code>, <code>--json</code>. The run never ranks on a board.</td>
+<td><a href="../../guides/evaluation/">Evaluation and runs</a></td>
+</tr>
+<tr>
+<td><code>tysirai runs folds RUN RUN...</code></td>
+<td>Join the runs of a cross-validation where each fold has its own model: the mean and the standard deviation over the folds, or the pooled score. Every fold is needed.</td>
+<td><a href="../../guides/your-dataset/">Open, divide and share</a></td>
+</tr>
+<tr>
 <td><code>tysirai runs merge STORE</code></td>
 <td>Copy the complete runs of another store into this one, and the finished shard files of its runs in shards; report conflicts.</td>
 <td><a href="../../guides/evaluation/">Evaluation and runs</a></td>
@@ -3376,13 +3564,18 @@ command. Exit codes: 0 success, 1 invalid graph or model, 2 usage error.</p>
 <td><a href="../../guides/training/">Training</a></td>
 </tr>
 <tr>
+<td><code>tysirai evaluate-suite MODEL SUITE</code></td>
+<td>Evaluate a model on every protocol of a suite and average the scores; <code>--device</code>, <code>--batch-size</code>, <code>--limit</code>.</td>
+<td><a href="../../guides/your-dataset/">Open, divide and share</a></td>
+</tr>
+<tr>
 <td><code>tysirai evaluate-checkpoints RUN --protocol P</code></td>
 <td>Evaluate the checkpoints of a training folder on a validation split, one row per checkpoint; a second call evaluates only the new ones. <code>--every N</code>, <code>--allow-test</code>.</td>
 <td><a href="../../guides/training/">Training</a>, Section 3.4</td>
 </tr>
 <tr>
 <td><code>tysirai sweep FILE --out DIR</code></td>
-<td>Train every combination of values of a sweep file (<code>sweep/1</code>), one process per configuration; complete ones are skipped, <code>--device</code> (repeatable) runs one per device.</td>
+<td>Train every combination of values of a sweep file (<code>sweep/1</code>), or a random sample of them, one process per configuration; complete ones are skipped, <code>--device</code> (repeatable) runs one per device. With <code>select</code>, the configurations are ranked; <code>--out DIR --show</code>, without the file, prints the last result again.</td>
 <td><a href="../../guides/training/">Training</a>, Section 3.3</td>
 </tr>
 <tr>

@@ -508,6 +508,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#6-use-a-model-of-transformers-or-timm" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Use a model of <code>transformers</code> or <code>timm</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -543,6 +554,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -637,6 +652,33 @@
     
   
   Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/your-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Open, divide and share a dataset
 
     
   </span>
@@ -772,6 +814,33 @@
     
   
   Image classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/other-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and datasets of other libraries
 
     
   </span>
@@ -1126,6 +1195,8 @@
       
         
       
+        
+      
     
     
     
@@ -1266,6 +1337,33 @@
     
   
   Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The list of layers, layers.json
 
     
   </span>
@@ -3002,6 +3100,8 @@
       
         
       
+        
+      
     
     
     
@@ -3045,6 +3145,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/0.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.1.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -3187,6 +3314,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         5. Combine it with other models
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-use-a-model-of-transformers-or-timm" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Use a model of <code>transformers</code> or <code>timm</code>
       </span>
     </span>
   </a>
@@ -3373,6 +3511,58 @@ the Hub. To ask the Hub again, delete the folder of that version in the cache.</
 <h2 id="5-combine-it-with-other-models">5. Combine it with other models<a class="headerlink" href="#5-combine-it-with-other-models" title="Permanent link">&para;</a></h2>
 <p>A stack puts published models in one graph, for example a face detector, an alignment and an
 age model: see <a href="../../reference/graph-format/">The graph format</a>, Section 9, and the example <code>examples/stacks/face_age.json</code>.</p>
+<h2 id="6-use-a-model-of-transformers-or-timm">6. Use a model of <code>transformers</code> or <code>timm</code><a class="headerlink" href="#6-use-a-model-of-transformers-or-timm" title="Permanent link">&para;</a></h2>
+<p>An image model in a repository of its own on Hugging Face loads by its name. Nothing is converted
+or uploaded, and no code of the repository is run.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tysirai[vision,vlm]"</span><span class="w">   </span><span class="c1"># timm, transformers</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tysirai</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">name</span> <span class="o">=</span> <span class="s2">"google/vit-base-patch16-224@3f49326eb077187dfe1c2a2bb15fbd74e6ab91e3"</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">tysirai</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># cls:logits, cls:probs, cls:label</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">encoder</span> <span class="o">=</span> <span class="n">tysirai</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">task</span><span class="o">=</span><span class="s2">"features"</span><span class="p">)</span>  <span class="c1"># features, one vector per image</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">out</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">images</span><span class="o">=</span><span class="p">[</span><span class="n">image</span><span class="p">])</span>  <span class="c1"># uint8 tensors (3, H, W), of any size</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="n">names</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">executor</span><span class="o">.</span><span class="n">node</span><span class="p">(</span><span class="s2">"model"</span><span class="p">)</span><span class="o">.</span><span class="n">class_names</span>  <span class="c1"># None when the repository names no classes</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">label</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="s2">"cls:label"</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="k">if</span> <span class="n">names</span> <span class="k">else</span> <span class="n">label</span><span class="p">)</span>
+</code></pre></div>
+<ol>
+<li>The part after <code>@</code> is the full commit of the repository. Without it, the newest commit is taken
+   and a warning gives the name to write. Offline (<code>HF_HUB_OFFLINE=1</code>), a name without a commit
+   takes the one commit in the cache, which can be older than the newest; with several in the cache,
+   the error lists them, and you name one. <code>hf://google/...</code> and a local folder
+   (<code>file:///path/to/folder</code>) work too.</li>
+<li>The images are prepared as the files of the repository say, with the code of the library, so the
+   outputs are those of the library.</li>
+<li><code>task</code> is needed only when the settings of the model do not say what you want. On the
+   command line, <code>tysirai evaluate</code> has <code>--task</code>.</li>
+<li>Supported are the image classifiers and image encoders that the installed <code>transformers</code> or
+   <code>timm</code> knows, and vision-language models with weights in <code>safetensors</code> (see
+   <a href="../../guides/vlm/">Vision-language models</a>, Section 1.1). Refused, with the reason: a model that
+   needs the code of its repository, a quantized model, a model that gives neither classes nor one
+   vector for an image (a detector, for example), a folder with an adapter, and a file without some
+   of the weights.</li>
+<li>An image model whose only weights are <code>pytorch_model.bin</code> loads too. This is a pickle file,
+   which can hold code. It is scanned and read without running it, as in
+   <a href="../../guides/converting-checkpoints/">Converting checkpoints</a>, and a file that does not pass is
+   refused; there is no option to load it anyway. Weights in several pickle files are refused.</li>
+<li>Names of <code>tysirai</code>, and of an organization that one of your hosts serves, are only looked for
+   on those hosts, so a typing error never loads another model.</li>
+<li>Most repositories of <code>timm</code> name no classes, so <code>class_names</code> is None and you have the number of
+   the class.</li>
+</ol>
+<p><code>tysirai models get NAME</code> downloads the files and prints the name with its commit.</p>
+<p>To keep such a model as a TysirAI folder, save it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">model</span><span class="o">.</span><span class="n">save_pretrained</span><span class="p">(</span><span class="s2">"vit"</span><span class="p">)</span>  <span class="c1"># the graph; the weights stay in their repository</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">model</span><span class="o">.</span><span class="n">save_pretrained</span><span class="p">(</span><span class="s2">"vit-full"</span><span class="p">,</span> <span class="n">full</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># with the weights: loads without network</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">again</span> <span class="o">=</span> <span class="n">tysirai</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"file://vit-full"</span><span class="p">)</span>
+</code></pre></div>
+<p>The command is <code>tysirai models save NAME FOLDER</code>, with <code>--full</code> and <code>--task</code>. Both forms check the
+SHA-256 of the weights when they load. A model from a local folder is always saved with its weights.
+The folder has a draft card, <code>tysirai_card.draft.yaml</code>, with the repository, the commit and the
+license, and <code>unknown</code> for the rest. A folder with a draft cannot be published: complete the card
+(the task is that of the graph, <code>model.document.task</code>, set before you save) and rename it to
+<code>tysirai_card.yaml</code>.</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../guides/training/">Training</a>: train a model from a recipe.</li>

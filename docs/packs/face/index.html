@@ -446,6 +446,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -505,6 +509,33 @@
     
   
   Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/your-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Open, divide and share a dataset
 
     
   </span>
@@ -640,6 +671,33 @@
     
   
   Image classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/other-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and datasets of other libraries
 
     
   </span>
@@ -994,6 +1052,8 @@
       
         
       
+        
+      
     
     
     
@@ -1134,6 +1194,33 @@
     
   
   Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The list of layers, layers.json
 
     
   </span>
@@ -2874,6 +2961,8 @@
       
         
       
+        
+      
     
     
     
@@ -2917,6 +3006,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/0.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.1.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -3495,6 +3611,22 @@ were trained on WIDER FACE train (CC BY-NC-ND 4.0).</p>
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">  </span><span class="nt">"outputs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"faces"</span><span class="p">:</span><span class="w"> </span><span class="s2">"align:faces"</span><span class="p">,</span><span class="w"> </span><span class="nt">"found"</span><span class="p">:</span><span class="w"> </span><span class="s2">"detect:found"</span><span class="p">}</span>
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="p">}</span>
 </code></pre></div>
+<p>The published model <code>tysirai/YuNet-FaceCrop@v1</code> gives the same crops, as a stack of
+<code>tysirai/YuNet-FaceDet@v2</code>, <code>face.KeepOne@1</code> and <code>face.Align5@1</code>. It has the outputs <code>faces</code>,
+<code>found</code> and <code>landmarks</code>, and the settings of the detector can be changed when it is loaded:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tysirai</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">crop</span> <span class="o">=</span> <span class="n">tysirai</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"tysirai/YuNet-FaceCrop@v1"</span><span class="p">)</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">out</span> <span class="o">=</span> <span class="n">crop</span><span class="p">(</span><span class="n">images</span><span class="o">=</span><span class="p">[</span><span class="n">image</span><span class="p">])</span>  <span class="c1"># RGB, uint8, 3 x H x W</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">strict</span> <span class="o">=</span> <span class="n">tysirai</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"tysirai/YuNet-FaceCrop@v1"</span><span class="p">,</span> <span class="n">overrides</span><span class="o">=</span><span class="p">{</span><span class="s2">"det__detect.score_threshold"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">})</span>
+</code></pre></div>
+<ol>
+<li><code>tysirai/YuNet-FaceDet@v2</code> has the weights and the outputs of <code>v1</code>; its <code>score_threshold</code>,
+   <code>nms_threshold</code> and <code>max_size</code> can be set by a stack.</li>
+<li>Both were compared on 2,009 photos of UTKFace, on a CPU: every crop is identical to the one of
+   the graph above, and every output of <code>v2</code> to the one of <code>v1</code>.</li>
+<li>The age protocols keep the graph above.</li>
+</ol>
 <h2 id="6-licenses">6. Licenses<a class="headerlink" href="#6-licenses" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

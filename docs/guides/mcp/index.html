@@ -448,6 +448,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -507,6 +511,33 @@
     
   
   Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../your-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Open, divide and share a dataset
 
     
   </span>
@@ -642,6 +673,33 @@
     
   
   Image classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../other-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and datasets of other libraries
 
     
   </span>
@@ -1126,6 +1184,8 @@
       
         
       
+        
+      
     
     
     
@@ -1266,6 +1326,33 @@
     
   
   Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The list of layers, layers.json
 
     
   </span>
@@ -3002,6 +3089,8 @@
       
         
       
+        
+      
     
     
     
@@ -3045,6 +3134,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/0.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.1.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -3282,6 +3398,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3350,7 +3470,7 @@
 </tr>
 <tr>
 <td><code>run</code></td>
-<td><code>model</code> (<code>org/name@v1</code>, or <code>stack:&lt;server&gt;-N</code> of <code>compose</code>), <code>files</code> (image files under the roots)</td>
+<td><code>model</code> (<code>org/name@v1</code>, or <code>stack:&lt;server&gt;-N</code> of <code>compose</code>), <code>files</code> (image files under the roots), <code>backend</code> (a build of a model with several, such as <code>onnx</code>)</td>
 <td>per file, the outputs of the model as JSON; the provenance: pinned name, host, revision, the licenses of the code, weights and training data, and the training datasets; for a stack, the model, host, revision and licenses of each component</td>
 </tr>
 <tr>
@@ -3370,7 +3490,7 @@
 </tr>
 <tr>
 <td><code>evaluate</code></td>
-<td><code>model</code> (<code>org/name@v1</code>), <code>protocol</code> (<code>pack/name@v1</code>), <code>limit</code>, <code>datasets</code>; only with <code>--allow-evaluate</code></td>
+<td><code>model</code> (<code>org/name@v1</code>), <code>protocol</code> (<code>pack/name@v1</code>), <code>limit</code>, <code>datasets</code>, <code>backend</code>; only with <code>--allow-evaluate</code></td>
 <td>a <code>job</code> id at once; the model is fetched and evaluated in the background</td>
 </tr>
 <tr>
@@ -3380,7 +3500,7 @@
 </tr>
 <tr>
 <td><code>export</code></td>
-<td><code>model</code> (<code>org/name@v1</code>, or a model folder <code>file://</code> under the roots), <code>to</code> (<code>onnx</code> or <code>tflite</code>); only with <code>--allow-export</code></td>
+<td><code>model</code> (<code>org/name@v1</code>, or a model folder <code>file://</code> under the roots), <code>to</code> (<code>onnx</code>, <code>tflite</code> or <code>layers</code>, whose operations are in the file and not in the answer); only with <code>--allow-export</code></td>
 <td>a <code>job</code> id at once; the network of the model is exported and checked on its fidelity set in the background (<a href="../export/">Exporting a model</a>)</td>
 </tr>
 </tbody>
@@ -3436,7 +3556,7 @@
 <p>The model is loaded when the server starts, so a wrong or unpinned name stops the start, and so do two models whose tool names would be the same (or the name of a base tool). Only models with one image input can be exposed.</p>
 <h2 id="3-rules">3. Rules<a class="headerlink" href="#3-rules" title="Permanent link">&para;</a></h2>
 <ol>
-<li>A model name must be pinned: <code>tysirai/CRNN-STR@v1</code> or <code>hf://org/name@v1</code>. A name without a version, or <code>@latest</code>, is refused, since a tool must not change behind the agent. A local model folder is allowed as <code>file://</code> under a root.</li>
+<li>A model name must be pinned: <code>tysirai/CRNN-STR@v1</code> or <code>hf://org/name@v1</code>, or a full commit for a model of another library. A name without a version, or <code>@latest</code>, is refused, since a tool must not change behind the agent. A local model folder is allowed as <code>file://</code> under a root.</li>
 <li><code>trust_code</code> is always false: a graph that names code outside the registered node types and plain <code>torch.nn</code> classes is refused, by <code>run</code> and also by <code>describe</code> and <code>validate</code>, before any of that code is imported.</li>
 <li>Files are read only under the <code>--root</code> folders. Paths that leave them (<code>..</code>, other drives, links) and URLs are refused (the <code>literature</code> tool reads one fixed address, set by the person who starts the server, never one given by the agent), and so is a local model folder with a link that leads out of it.</li>
 <li>The server is read-only by default: it does not train, publish or change a catalog, and it evaluates only with <code>--allow-evaluate</code>, which writes run folders to the run store. With <code>--allow-stream</code>, it runs pipelines, opens local cameras named by a pipeline file, and writes the sink files of each session under <code>streams/</code> of the first root. With <code>--allow-export</code>, it writes each export under <code>exports/&lt;job&gt;/</code> of the first root; an export that fails its check writes nothing. An evaluation reads the registered local copies of the datasets of the protocol, which are outside the <code>--root</code> folders. Evaluations and exports run one at a time; at most 8 can be queued or running.</li>
