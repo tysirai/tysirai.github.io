@@ -448,6 +448,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -507,6 +511,33 @@
     
   
   Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../your-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Open, divide and share a dataset
 
     
   </span>
@@ -642,6 +673,33 @@
     
   
   Image classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../other-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and datasets of other libraries
 
     
   </span>
@@ -1170,6 +1228,8 @@
       
         
       
+        
+      
     
     
     
@@ -1310,6 +1370,33 @@
     
   
   Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The list of layers, layers.json
 
     
   </span>
@@ -3046,6 +3133,8 @@
       
         
       
+        
+      
     
     
     
@@ -3089,6 +3178,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/0.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.1.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -3370,6 +3486,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3419,11 +3539,12 @@
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>tysirai<span class="w"> </span><span class="nb">export</span><span class="w"> </span>tysirai/CRNN-STR@v1<span class="w"> </span>--to<span class="w"> </span>tflite<span class="w">     </span><span class="c1"># into CRNN-STR-v1-tflite/</span>
 </code></pre></div>
 <p>The folder gets <code>model.onnx</code> (and <code>model.tflite</code>) and <code>tysirai-export.json</code>.</p>
+<p>To build the network again in another framework by hand, <code>--to layers</code> writes <a href="../../reference/layers/">every operation of it</a>.</p>
 <h2 id="1-what-is-exported">1. What is exported<a class="headerlink" href="#1-what-is-exported" title="Permanent link">&para;</a></h2>
 <p>A graph is more than a network: it resizes and normalizes the images before the network, and decodes its outputs after it (CTC or attention decoding to text, for example). The export takes the part in between, the one that runs as tensors from end to end:</p>
 <ol>
 <li>It starts at the input of the first node with weights. The nodes before it stay in Python, since they read images of any size.</li>
-<li>It ends at the tensors that the outputs are made from: from each output of the graph, it steps back over the nodes whose output is not a tensor. Tensors of the network that a later node reads are outputs too.</li>
+<li>It ends at the tensors that the outputs are made from: from each output of the graph, it steps back over the nodes that give something else than tensors (a decoder that gives a text and its scores), through every value that such a node reads. Tensors of the network that a later node reads are outputs too.</li>
 <li>The nodes after it stay in Python.</li>
 </ol>
 <p><code>--start node:port</code> and <code>--end node:port</code> (repeatable) replace the values found. The first dimension of the input and of the outputs is the batch, of any size.</p>
@@ -3688,7 +3809,7 @@
 <h2 id="7-without-a-local-install">7. Without a local install<a class="headerlink" href="#7-without-a-local-install" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>GitHub workflow.</strong> In the repository, open Actions, then "Export a model", then "Run workflow". Give the pinned model name and the format. The workflow runs <code>tysirai export</code> on a GitHub runner (CPU) and keeps the folder (the files and <code>tysirai-export.json</code>) as an artifact of the run, named after the model and the format. An export that fails the check fails the run and keeps nothing.</li>
-<li><strong>MCP tool.</strong> <code>tysirai mcp --root FOLDER --allow-export</code> offers an <code>export</code> tool to agents (<a href="../mcp/">MCP server</a>): <code>model</code> (pinned) and <code>to</code> (<code>onnx</code> or <code>tflite</code>). It runs the same export in the background and writes the folder to <code>exports/&lt;job&gt;/</code> under the first root; <code>run_status</code> gives its progress and, when done, the manifest.</li>
+<li><strong>MCP tool.</strong> <code>tysirai mcp --root FOLDER --allow-export</code> offers an <code>export</code> tool to agents (<a href="../mcp/">MCP server</a>): <code>model</code> (pinned) and <code>to</code> (<code>onnx</code>, <code>tflite</code> or <code>layers</code>). It runs the same export in the background and writes the folder to <code>exports/&lt;job&gt;/</code> under the first root; <code>run_status</code> gives its progress and, when done, the manifest.</li>
 </ol>
 <h2 id="8-a-demo-in-the-browser">8. A demo in the browser<a class="headerlink" href="#8-a-demo-in-the-browser" title="Permanent link">&para;</a></h2>
 <p>The folder <code>str/</code> of <a href="https://github.com/tysirai/examples/tree/main/str">tysirai/examples</a> is a static page that reads a word with the ONNX file of <code>tysirai/CRNN-STR@v1</code> in the browser, with ONNX Runtime Web; the image is not uploaded. The steps that stay in Python (Section 4, <code>python</code>) are written again in JavaScript: the image processing before the network and the CTC decoding after it. Its notebook exports the network with a pinned release, checks that the JavaScript gives the network input of Python value for value, and reads a word with both.</p>

@@ -448,6 +448,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -507,6 +511,33 @@
     
   
   Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../your-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Open, divide and share a dataset
 
     
   </span>
@@ -642,6 +673,33 @@
     
   
   Image classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../other-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and datasets of other libraries
 
     
   </span>
@@ -890,6 +948,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="1. A VLM as a graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-by-the-name-of-the-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.1 By the name of the repository
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1120,6 +1195,8 @@
       
         
       
+        
+      
     
     
     
@@ -1260,6 +1337,33 @@
     
   
   Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The list of layers, layers.json
 
     
   </span>
@@ -2996,6 +3100,8 @@
       
         
       
+        
+      
     
     
     
@@ -3039,6 +3145,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/0.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.1.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -3123,6 +3256,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="1. A VLM as a graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-by-the-name-of-the-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.1 By the name of the repository
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3270,6 +3420,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3333,6 +3487,19 @@
 <a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">  </span><span class="nt">"outputs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"text:labels"</span><span class="p">:</span><span class="w"> </span><span class="s2">"parse:labels"</span><span class="p">,</span><span class="w"> </span><span class="nt">"text:clean"</span><span class="p">:</span><span class="w"> </span><span class="s2">"parse:clean"</span><span class="p">}</span>
 <a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="p">}</span>
 </code></pre></div>
+<h3 id="11-by-the-name-of-the-repository">1.1 By the name of the repository<a class="headerlink" href="#11-by-the-name-of-the-repository" title="Permanent link">&para;</a></h3>
+<p>A vision-language model that <code>transformers</code> supports also loads by its name, without a graph of your
+own. It answers one question for each image:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tysirai</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">name</span> <span class="o">=</span> <span class="s2">"HuggingFaceTB/SmolVLM-256M-Instruct@d039ab0d4b9311b617e8ffec1d06c8464364aeb3"</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">tysirai</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"cuda"</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">out</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">images</span><span class="o">=</span><span class="p">[</span><span class="n">image</span><span class="p">],</span> <span class="n">questions</span><span class="o">=</span><span class="p">[</span><span class="s2">"What is in the image?"</span><span class="p">])</span>  <span class="c1"># uint8 tensors (3, H, W)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span> <span class="n">out</span><span class="p">[</span><span class="s2">"cut"</span><span class="p">])</span>
+</code></pre></div>
+<p>The dtype is that of the repository, and an answer has at most 128 tokens; <code>cut</code> marks an answer that
+reached this limit before it ended. A repository without a chat template needs a graph with its own <code>input_mode</code>. Such a
+model is saved without its weights only, and one from a local folder is not saved.</p>
 <h2 id="2-nodes">2. Nodes<a class="headerlink" href="#2-nodes" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3369,6 +3536,12 @@
 <td>as <code>vlm.External@1</code></td>
 </tr>
 <tr>
+<td><code>vlm.External@3</code> (kind <code>external</code>)</td>
+<td>as <code>vlm.External@1</code></td>
+<td>as <code>vlm.External@2</code></td>
+<td>as <code>vlm.External@1</code>, with <code>source</code> (<code>host</code>, <code>repository</code>, <code>commit</code>, and <code>files</code> with their SHA-256) in place of <code>model</code> and <code>revision</code></td>
+</tr>
+<tr>
 <td><code>vlm.YesNoScore@1</code> (kind <code>external</code>)</td>
 <td><code>images (B, C, H, W)</code>, or a list of images of different sizes</td>
 <td><code>probs (B, K)</code> [multilabel.probs]</td>
@@ -3379,6 +3552,12 @@
 <td><code>images</code> as <code>vlm.YesNoScore</code></td>
 <td><code>probs (B, K)</code> [cls.probs]</td>
 <td>as <code>vlm.YesNoScore</code>, with <code>question</code> (holds <code>{options}</code> once) and <code>choices</code> (the class names, 2 to 26) in place of <code>questions</code></td>
+</tr>
+<tr>
+<td><code>vlm.YesNoScore@2</code>, <code>vlm.ChoiceScore@2</code> (kind <code>external</code>)</td>
+<td>as <code>@1</code></td>
+<td><code>probs</code> as <code>@1</code>, <code>mass</code> [answer.mass] and <code>first</code> [answer.first], both <code>(B, K)</code> for yes/no and <code>(B)</code> for a choice</td>
+<td>as <code>@1</code></td>
 </tr>
 <tr>
 <td><code>str.WordParser@2</code></td>
@@ -3396,23 +3575,29 @@
 </table>
 <ol>
 <li><code>vlm.ChatPrompt</code> builds one conversation per image: the optional system message, then a user message with the image and the instruction. The chat template of the model is applied by its processor in <code>vlm.External</code>. It handles each image on its own, so its input accepts a list of images of different sizes (<code>Node.ragged</code>): the evaluator then passes a batch of consecutive samples as they are, without grouping them by size.</li>
-<li><code>vlm.External</code> loads the model with <code>AutoModelForImageTextToText</code> and <code>AutoProcessor</code> from its own repository, at the given commit. Only <code>safetensors</code> weights are loaded and no code of the repository is run. Decoding is greedy (<code>do_sample=False</code>, one beam); the generation configuration of the repository, at that commit, applies otherwise. A local folder with the name of the repository is refused, so the commit always applies.</li>
+<li><code>vlm.External</code> loads the model with <code>AutoModelForImageTextToText</code> and <code>AutoProcessor</code> from its own repository, at the given commit. Only <code>safetensors</code> weights are loaded and no code of the repository is run. Decoding is greedy (<code>do_sample=False</code>, one beam); the generation configuration of the repository, at that commit, applies otherwise. A local folder with the name of the repository is refused, so the commit always applies.<ul>
 <li><code>input_mode</code>: <code>chat</code> applies the chat template of the processor (general VLMs); <code>prompt</code> sends the text of the user message as a plain prompt with the image (task tokens such as Florence-2's <code>&lt;OCR&gt;</code>); <code>image_only</code> sends the image alone, and the processor builds the prompt (GOT-OCR 2.0).</li>
 <li><code>stop_strings</code> stops generation at a string; when it is one known token, that token is the end token instead (and the padding token if the tokenizer has none), so a batch answers like single images, and no stop-string criteria are built at every call unless the generation configuration of the repository sets stop strings of its own (they are then replaced).</li>
 <li><code>max_batch</code> splits a batch into chunks of at most that many conversations, in order. It bounds the memory; since the composition of a batch can change the numerics, it is part of the graph.</li>
 <li><code>device_map</code> places the model over all visible GPUs with <code>transformers</code> (through <code>accelerate</code>), for a model too large for one GPU; the device the graph was moved to is then ignored, and the model is never moved. Left out, nothing changes: the graph and its hash stay the same.</li>
 <li>A pre-quantized repository, such as <code>Qwen/Qwen3-VL-32B-Instruct-FP8</code>, loads quantized, as its configuration at the pinned commit says; <code>dtype</code> is then the dtype of the layers left unquantized.</li>
+<li><code>vlm.External@3</code> is <code>vlm.External@2</code> with the files fetched by TysirAI: the SHA-256 of the weights, the tokenizer and the chat template are in the graph, and a changed file is refused. For a decoder-only model with a text prompt, it refuses a processor that pads a batch on another side than <code>padding_side</code>, since its answers in a batch would be wrong. <code>tysirai.load</code> of a repository makes this node (Section 1.1).</li>
+</ul>
+</li>
 <li>The weights are loaded on the first call, on the device the graph was moved to. They are not part of the graph's state dict: the repository and the commit identify them. Complexity reports still count their parameters and bytes.</li>
-<li><code>str.WordParser</code> turns an answer into one word:</li>
+<li><code>str.WordParser</code> turns an answer into one word:<ul>
 <li><code>strip</code>: the answer without the surrounding white space; the protocol's normalization does the rest.</li>
 <li><code>trim</code>: the answer without the surrounding white space, then without the characters of <code>chars</code> at both ends (the post-processing of the DTR study).</li>
 <li><code>extract</code>: a clean answer (item 5) as it is; else the first non-empty line; in it, the first quoted span (<code>"..."</code>, curly double quotes, <code>`...`</code>, <code>**...**</code>, <code>'...'</code>) if there is one, else the text after the last colon followed by a space; then without the punctuation at both ends. A single quote counts only outside a word. It fits a model that answers with a sentence around the word; <code>trim</code> fits a model that follows the prompt, and is what the models of the board use.</li>
 <li><code>str.WordParser@1</code> differs in <code>extract</code> only: it cuts an answer that is one word with a colon or quotes (<code>12:30</code> gives <code>30</code>, <code>ROCK'N'ROLL</code> gives <code>N</code>).</li>
+</ul>
+</li>
 <li><code>clean</code> is true when the answer, without the surrounding white space, is one non-empty token without quotes or punctuation at its ends. The rate of false values over a dataset is the rate of answers that did not follow the prompt.
    <code>clean</code> does not say that the answer is complete: it is about the format of the answer, and a sentence cut in the middle can be one clean line. <code>vlm.External@2</code> gives the same answers as <code>@1</code> and <code>cut</code>, true for an answer that reached <code>max_new_tokens</code> before an end token or its stop string. A cut answer can still parse: "The person looks to be about 35", cut after the 3, gives the age 3. Publish it as the graph output <code>text:cut</code> (<code>"text:cut": "generate:cut"</code>) and the evaluator writes <code>"cut": true</code> in the record of the sample, gives the number of cut answers per dataset under <code>cut</code> in <code>metrics.json</code>, and prints it when it is not 0. The scores do not change. A high count means that <code>max_new_tokens</code> is too low for the model. A model whose generation configuration forces an end token at the limit (Florence-2) is cut whenever it reaches the limit.</li>
 <li><code>vlm.YesNoScore</code> scores a multi-label task without generation: each image is asked every question of <code>questions</code> (one conversation per pair, through the chat template), the model is run once on each conversation, and the score of a class is <code>sigmoid(log P(yes) - log P(no))</code> at the first answer token, each side summing its spellings that are one token (<code>Yes</code>, <code>yes</code>, ...). A ranking metric such as AUROC needs such a score; a generated yes or no gives only two values. <code>image_size</code> resizes each image to a square first, which bounds the image tokens of models with a dynamic resolution. The chest X-ray pack gives its questions (<code>tysirai.packs.cxr.vlm.yesno_questions</code>, prompt <code>cxr_yesno_v1</code>).</li>
 <li><code>vlm.QuestionPrompt</code> asks each image its own question (visual question answering): the user message holds the image, then the question, then the instruction on a new line when there is one. The protocol feeds the questions from a <code>text</code> media of the card (<a href="../../reference/protocols/">protocols</a>, Section 14). The medical VQA pack gives the instruction <code>medvqa_short_v1</code> (<code>Answer with one word or a short phrase.</code>, <code>tysirai.packs.medvqa.MEDVQA_SHORT_V1</code>) and <code>medvqa.AnswerParser</code>, which keeps the first non-empty line of the answer, trimmed; <code>clean</code> is false when the answer had more lines.</li>
 <li><code>vlm.ChoiceScore</code> scores a multiclass task without generation: <code>{options}</code> in <code>question</code> is replaced by one line per class, <code>A. &lt;choice&gt;</code>, in the order of <code>choices</code> (the order of the task), each image is asked that one question, and the probability of a class is the softmax over the options of <code>log P(letter)</code> at the first answer token, each letter summing its spellings that are one token (<code>A</code>, <code>A</code>). The probabilities sum to 1 over the classes. A letter that is not one token, or two letters that share a token, are refused. Since the scores can depend on the position of an option, a model is best also scored with the options in another order; the brain pack does so for MedGemma (<code>scripts/brain_medgemma.py order</code>).</li>
+<li>A score of items 6 and 8 compares the counted answers with each other only. When a model starts with another word ("The image shows...", or a reasoning token), these answers can hold one part in 10,000 of the probability, and the score still looks normal. <code>vlm.YesNoScore@2</code> and <code>vlm.ChoiceScore@2</code> give the same <code>probs</code> as <code>@1</code>, and two more outputs: <code>mass</code>, the probability of all counted spellings together at the first answer token, and <code>first</code>, the most likely first token as text. Publish them as <code>"answer:mass": "score:mass"</code> and <code>"answer:first": "score:first"</code>: the evaluator then writes both in the record of each sample, and <code>metrics.json</code> has <code>answer_mass</code> per dataset: the <code>median</code>, the share of the questions <code>below_half</code> (a mass below 0.5) and the five most frequent <code>first</code> tokens with their share. The scores do not change. The run prints a warning when the median is below 0.5; the prompt then does not fit the model, and the score rests on unlikely words. Use <code>@2</code> for a new model.</li>
 </ol>
 <h2 id="3-the-vlms-of-the-str-board">3. The VLMs of the STR board<a class="headerlink" href="#3-the-vlms-of-the-str-board" title="Permanent link">&para;</a></h2>
 <p>The seven VLMs of the DTR study are published as <code>tysirai/&lt;name&gt;</code>, at <code>@v1</code> for Florence-2-large, GOT-OCR 2.0 and Qwen3-VL-2B and at <code>@v2</code> for the other four (<code>catalog/configs/str/vlms.yaml</code>, built with <code>scripts/str_vlms.py</code>): Florence-2-large, GOT-OCR 2.0, Qwen3-VL-2B, Qwen3-VL-8B, Qwen2.5-VL-7B, LLaVA-NeXT (Mistral 7B) and InternVL3-8B. Each is a graph of the three nodes with the settings of the study: the instruction "What word is written in this image? Reply with only the word, nothing else." (Florence-2: the task token <code>&lt;OCR&gt;</code>; GOT-OCR 2.0: the prompt of its processor), greedy decoding, at most 16 new tokens, <code>bfloat16</code> weights, batches of 16 images (4 for GOT-OCR 2.0, Qwen2.5-VL-7B, LLaVA-NeXT and InternVL3, and 2 for Qwen3-VL-8B; the <code>v2</code> of the four 7B and 8B models differs from their <code>v1</code> only by this setting, since 16 images do not fit in a 24 GB GPU: the batch sizes were measured on the largest images of the benchmark), and the parser in mode <code>trim</code>. The repositories hold no weights: their cards list the repository and commit of the VLM (<code>external</code>) with its license, and <code>model_type: vlm</code>.</p>

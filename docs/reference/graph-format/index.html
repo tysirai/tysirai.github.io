@@ -446,6 +446,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -505,6 +509,33 @@
     
   
   Datasets: local copies, scan and load
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/your-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Open, divide and share a dataset
 
     
   </span>
@@ -640,6 +671,33 @@
     
   
   Image classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/other-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and datasets of other libraries
 
     
   </span>
@@ -967,6 +1025,8 @@
   
     
     
+      
+        
       
         
       
@@ -1349,6 +1409,33 @@
     
   
   Model cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The list of layers, layers.json
 
     
   </span>
@@ -3085,6 +3172,8 @@
       
         
       
+        
+      
     
     
     
@@ -3128,6 +3217,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/0.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog: 0.1.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -3442,6 +3558,8 @@
       
         
       
+        
+      
     
     
     
@@ -3580,9 +3698,13 @@ refused, here and in every other YAML file of TysirAI (cards, protocols, boards,
 <td><code>time</code></td>
 <td><code>Tensor(B)</code>: one time per row, of a generative model</td>
 </tr>
+<tr>
+<td><code>class</code></td>
+<td><code>Tensor(B)</code>, <code>int64</code>: one class number per row, a condition of a generative model</td>
+</tr>
 </tbody>
 </table>
-<p>Packages can add types with <code>tysirai.core.graph.register_input_type</code>.</p>
+<p>Packages can add types with <code>tysirai.core.graph.register_input_type(name, port, unit=None)</code>. A name that is taken by another type is refused.</p>
 <h2 id="3-node-entries">3. Node entries<a class="headerlink" href="#3-node-entries" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">"head"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cls.LinearHead@1"</span><span class="p">,</span>
@@ -3592,13 +3714,15 @@ refused, here and in every other YAML file of TysirAI (cards, protocols, boards,
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">}</span>
 </code></pre></div>
 <ol>
-<li><code>type</code> is one of:</li>
+<li><code>type</code> is one of:<ul>
 <li>a registered node type with its version, <code>namespace.Name@version</code>;</li>
 <li>a dotted path to a <code>torch.nn.Module</code> class or a factory function, for example
-     <code>torch.nn.Linear</code> or <code>timm.create_model</code> (with <code>"build": "factory"</code>). Plain modules get
-     the default signature: one input <code>x</code>, one output <code>out</code>;</li>
+ <code>torch.nn.Linear</code> or <code>timm.create_model</code> (with <code>"build": "factory"</code>). Plain modules get
+ the default signature: one input <code>x</code>, one output <code>out</code>;</li>
 <li><code>graph</code>, with a <code>source</code>, for a published component (Section 9) or a
-     module of this machine (Section 9.2).</li>
+ module of this machine (Section 9.2).</li>
+</ul>
+</li>
 <li><code>args</code> are the constructor arguments. Their names must be parameters of the constructor, and a value must have the type of its parameter when the type is a plain one (<code>int</code>, <code>float</code>, <code>bool</code>, <code>str</code>, or one of them or <code>null</code>): <code>"16"</code>, <code>3.5</code> and <code>true</code> are refused for an <code>int</code>, and an integer is taken for a <code>float</code>. A value that the constructor still refuses stops the build with the name of the node (<code>nodes.drop (torch.nn.Dropout): cannot be built: ...</code>).</li>
 <li><code>inputs</code> binds each input port of the node to a graph input name or to <code>node:port</code>.</li>
 <li>The execution order is derived from the bindings; there is no <code>order</code> field.</li>
@@ -3611,8 +3735,9 @@ refused, here and in every other YAML file of TysirAI (cards, protocols, boards,
 <li>Two ports can be bound when the kinds match, the ranks match (<code>...</code> matches any rank),
   dimensions known on both sides are equal, dtypes agree, and the tag required by the consumer
   is the tag of the producer.</li>
-<li><code>B</code> counts units of work: <code>sample</code>, <code>face</code>, <code>patch</code>, <code>tile</code>, <code>frame</code>, <code>step</code>, <code>token</code>. Units
-  must match on every binding; only <code>split</code> and <code>merge</code> nodes change them. A node that declares
+<li><code>B</code> counts units of work: <code>sample</code>, <code>face</code>, <code>patch</code>, <code>tile</code>, <code>frame</code>, <code>step</code>, <code>token</code>, and the
+  units that a package adds with <code>tysirai.core.types.register_unit(name)</code>, before the node
+  classes and input types that use them. Units must match on every binding; only <code>split</code> and <code>merge</code> nodes change them. A node that declares
   no unit takes the unit of its inputs, and the inputs of every node must have the same unit:
   a per-face value cannot feed a per-image input. A node that reads child rows beside inputs
   of their parent items names those in <code>item_inputs</code> (<code>face.ByteTrack@1</code> reads the faces and
@@ -3679,14 +3804,35 @@ refused, here and in every other YAML file of TysirAI (cards, protocols, boards,
 <h2 id="7-the-runtime-section">7. The <code>runtime</code> section<a class="headerlink" href="#7-the-runtime-section" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">"runtime"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"edges"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"act:out"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"policy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BATCH"</span><span class="p">,</span><span class="w"> </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span><span class="w"> </span><span class="nt">"timeout_ms"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">}},</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">"taps"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"head:probs"</span><span class="p">],</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">"deterministic"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">}</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">"placement"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"head"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu"</span><span class="p">}</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">}</span>
 </code></pre></div>
 <p>It describes how a graph is served (devices, placement, link policies <code>FIFO</code>, <code>LIFO</code>,
-<code>CONSTANT</code>, <code>BATCH</code>, <code>BROADCAST</code>, taps). It never changes what the graph computes. Of it, the
-executors apply <code>placement</code> (Section 7.2) and the stream executor the link policies; the rest
-is read by later modes.</p>
+<code>CONSTANT</code>, <code>BATCH</code>, <code>BROADCAST</code>, taps). It never changes what the graph computes.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>placement</code></td>
+<td>Works: <code>tysirai run</code> and the server put the nodes on these devices (Section 7.2).</td>
+</tr>
+<tr>
+<td><code>edges</code></td>
+<td>Works in the stream mode and in the server (Sections 7.1 and 7.3).</td>
+</tr>
+<tr>
+<td><code>taps</code>, <code>nodes</code>, <code>devices</code>, <code>deterministic</code></td>
+<td>No effect yet. They are checked and kept in the file, and a run that has one of them gives a warning with its name.</td>
+</tr>
+</tbody>
+</table>
+<p>The names in <code>edges</code>, <code>taps</code>, <code>nodes</code> and <code>placement</code> are checked when the graph is built: an
+unknown node, component or port is an error.</p>
 <h3 id="71-the-stream-mode">7.1 The <code>stream</code> mode<a class="headerlink" href="#71-the-stream-mode" title="Permanent link">&para;</a></h3>
 <p><code>tysirai.runtime.stream.StreamExecutor</code> runs a graph on a stream of inputs, for example the
 frames of a video or a camera.</p>
@@ -3760,8 +3906,9 @@ recognition model on another:</p>
 <li>A key is a node, or a component of a stack: a component names all its inlined nodes
    (<code>&lt;component&gt;__&lt;node&gt;</code>, Section 9). The longest matching key wins.</li>
 <li><code>Executor.place(placement, default)</code> moves each node to its device, and the nodes not named
-   to <code>default</code>. Before a placed node runs, its inputs are moved to its device (the transfer at
-   the link, also inside lists and dicts), in eager and stream mode alike. So the outputs are
+   to <code>default</code>. From then on the inputs of a placed node, and of every node with weights or
+   buffers, are moved to its device before it runs (the transfer at the link, also inside lists
+   and dicts), in eager and stream mode alike. So the outputs are
    those of one device, up to the numerics of each device.</li>
 <li><code>tysirai run</code> applies the placement of the pipeline file and <code>--place NAME=DEVICE</code>, which
    overrides it; the other nodes run on <code>--device</code> (<a href="../../guides/pipelines/">pipelines</a>).</li>
@@ -3856,14 +4003,28 @@ runs it once and gives each request its own rows back:</p>
 <td>the weights</td>
 </tr>
 <tr>
+<td>files of nodes</td>
+<td>what a node writes with <code>save_files</code>, for example a network in the format of another framework</td>
+</tr>
+<tr>
 <td><code>tysirai.json</code></td>
-<td>framework version, schema version, node types used, SHA-256 of <code>config.json</code> and <code>model.safetensors</code></td>
+<td>framework version, schema version, node types used, SHA-256 of the other files</td>
 </tr>
 </tbody>
 </table>
 <p><code>GraphModel.from_pretrained(folder)</code> checks every checksum before reading, and never loads
 pickle files. Like <code>tysirai.load</code>, it allows only registered node types and plain <code>torch.nn</code>
-classes unless <code>trust_code=True</code>.</p>
+classes unless <code>trust_code=True</code>. So do <code>tysirai.core.graph.validate</code>,
+<code>tysirai.core.compose.check_stack</code> and <code>tysirai.core.shapes.preview</code>. <code>Graph.build(document)</code> and
+<code>GraphModel(document)</code> do not check it: they import what the graph names, so use them only for a
+graph that you trust.</p>
+<p>A node class can keep files of its own in the folder with two methods: <code>save_files(folder)</code>
+writes them and returns their names, and <code>load_files(folder)</code> reads them after the weights. A
+name is a path inside the folder (<code>params/weights.npz</code>): an absolute path, <code>..</code>, a backslash, a
+link that leads outside and the names of our own files (the table above, <code>tysirai_card.yaml</code>,
+<code>training.json</code>, <code>generation.json</code>, <code>layers.json</code>, <code>manifest.json</code>, <code>README.md</code>, <code>LICENSE</code>) are
+refused, and so is a file that two nodes write. A stack and a probe copy these files with the weights. A recipe cannot train a model
+with such a node yet, because a checkpoint holds tensors only.</p>
 <h2 id="9-stacks">9. Stacks<a class="headerlink" href="#9-stacks" title="Permanent link">&para;</a></h2>
 <p>A stack attaches published components into one model. A node of type <code>graph</code> names a model in <code>source</code>: a pinned name (<code>tysirai/CRNN-STR@v1</code>), a <code>file://</code> folder, or a slot (<code>${detector}</code>). Its <code>inputs</code> bind the inputs of that model, and the public outputs of the model are read as <code>&lt;node&gt;:&lt;public output&gt;</code>: the node name ends at the first colon.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
@@ -3895,7 +4056,7 @@ classes unless <code>trust_code=True</code>.</p>
 </code></pre></div>
 <ol>
 <li>Only a slot value asks for an oracle: a graph node whose own <code>source</code> starts with <code>oracle:</code> is opened as any other source.</li>
-<li>The outputs of the oracle have the port types of the same outputs of the default component of the slot, which is opened for them; the rest of the stack is checked as before. Every output of the component that the stack reads must be given a field.</li>
+<li>The outputs of the oracle have the port types of the same outputs of the default component of the slot. Only the graph of that component is read, not its weights. The rest of the stack is checked as before. Every output of the component that the stack reads must be given a field.</li>
 <li>The values are the fields of the evaluation samples (<code>box</code> above), which the dataset card declares as layers. The evaluator gives each model call the fields of its samples; a protocol with a dataset without a field the oracles read is refused before any dataset is scored. The values go to the thread that selected them: a call of the same model instance from another thread during the evaluation fails instead of taking them.</li>
 <li>Out of an evaluation an oracle has no values, and the run fails. Verification protocols do not support oracles yet.</li>
 <li>Only the caller chooses an oracle: <code>compose</code> records the nodes its slots replaced (<code>GraphModel.oracle_nodes</code>), and the evaluator refuses a graph with any other oracle node (a published graph cannot ask for the ground truth). An oracle reads no input, so it cannot replace an output that has a unit (per face, for example). The run records the fields it gave (<code>oracles</code>), and leaderboards never rank such a run.</li>
@@ -3908,11 +4069,12 @@ classes unless <code>trust_code=True</code>.</p>
 </code></pre></div>
 <ol>
 <li>The file is <code>&lt;home&gt;/modules/&lt;name&gt;/v&lt;N&gt;.json</code> (<code>TYSIRAI_HOME</code>, default <code>~/.tysirai</code>), schema <code>module/1</code>: <code>name</code>, <code>version</code>, <code>doc</code>, <code>settings</code> and <code>graph</code>, a <code>graph/1</code> document. A setting names one or more arguments (<code>"width": ["conv.out_channels", "norm.num_features"]</code>), and its default is their value in the graph.</li>
-<li><code>tysirai validate</code>, <code>tysirai.build</code> and the Design tab inline the modules first: the nodes of <code>one</code> become <code>one__&lt;node&gt;</code>. Each use gets its own new weights. A saved model is the flat graph, so it does not need the module files.</li>
+<li><code>tysirai validate</code>, <code>tysirai.build</code>, <code>tysirai train</code> and the Design tab inline the modules first: the nodes of <code>one</code> become <code>one__&lt;node&gt;</code>. Each use gets its own new weights. A saved model is the flat graph, so it does not need the module files.</li>
 <li>The outputs of a module may have no semantic tag; those of the whole graph need one.</li>
 <li>A module may use other modules and published components, but not itself.</li>
 <li>A version is never changed. A graph names the exact version; there is no <code>latest</code>.</li>
-<li>The trainer and the MCP server do not read modules. The Design tab gives the trainer the flat graph.</li>
+<li>A recipe names the nodes of a module by their new names: <code>loss.logits: one__conv:out</code>. <code>train.json</code> records the modules of the graph (<code>modules</code>), and the saved model is the flat graph.</li>
+<li>The MCP server and the linear probes do not read modules.</li>
 </ol>
 
 
